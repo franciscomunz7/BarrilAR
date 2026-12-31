@@ -1,10 +1,10 @@
 {
   "isSample": false,
   "lastUpdated": "2026-12-31",
-  "usdArsRate": 1185.5,
-  "usdArsSource": "Dólar MEP (referencia)",
-  "eurArsRate": 1244.8,
-  "usdEurRate": 0.952,
+  "usdArsRate": 1667.5,
+  "usdArsSource": "Dólar MEP (dolarapi.com)",
+  "eurArsRate": 1730.73,
+  "usdEurRate": 0.9635,
   "usdBrlRate": 6.08,
   "benchmarks": [
     {
@@ -13,15 +13,15 @@
       "symbol": "BRENT",
       "category": "Crudos",
       "unit": "bbl",
-      "priceUsd": 74.82,
-      "change1d": 1.24,
-      "change1w": 2.65,
-      "change1m": -1.42,
-      "change3m": 3.34,
-      "changeYtd": -4.18,
-      "change1y": -4.18,
-      "high52w": 91.17,
-      "low52w": 68.68,
+      "priceUsd": 88.09,
+      "change1d": -2.24,
+      "change1w": -2.54,
+      "change1m": -10.24,
+      "change3m": -24.07,
+      "changeYtd": 45.34,
+      "change1y": 45.34,
+      "high52w": 138.21,
+      "low52w": 60.61,
       "source": "EIA / ICE Futures",
       "description": "Referencia internacional de crudo ligero dulce extraído en el Mar del Norte.",
       "history": [
@@ -753,15 +753,15 @@
       "symbol": "WTI",
       "category": "Crudos",
       "unit": "bbl",
-      "priceUsd": 70.94,
-      "change1d": 1.08,
-      "change1w": 2.31,
-      "change1m": -1.65,
-      "change3m": 3.26,
-      "changeYtd": -3.82,
-      "change1y": -3.82,
-      "high52w": 87.67,
-      "low52w": 65.27,
+      "priceUsd": 80.9,
+      "change1d": -1.84,
+      "change1w": -4.23,
+      "change1m": -3.04,
+      "change3m": -5.08,
+      "changeYtd": 43.9,
+      "change1y": 43.9,
+      "high52w": 114.58,
+      "low52w": 56.01,
       "source": "EIA / NYMEX",
       "description": "West Texas Intermediate, referencia principal de petróleo crudo en Norteamérica.",
       "history": [
@@ -2514,68 +2514,56 @@
       "group": "Minería & Metales",
       "category": "Metales Preciosos",
       "unit": "oz t",
-      "priceUsd": 2648.5,
+      "priceUsd": 3590.3,
       "change1d": 0.48,
       "change1w": 1.32,
-      "change1m": 3.15,
+      "change1m": -7.92,
       "change3m": 6.4,
-      "changeYtd": 27.8,
-      "change1y": 27.8,
-      "high52w": 2790.1,
-      "low52w": 2015.4,
+      "changeYtd": -24.34,
+      "change1y": -24.34,
+      "high52w": 4745.1,
+      "low52w": 3590.3,
       "source": "COMEX / Referencia Snapshot",
-      "isReference": true,
+      "isReference": false,
       "referenceBadge": "Referencia",
       "yfTicker": "GC=F",
       "description": "Metal precioso de referencia global como reserva de valor y cobertura ante inflación y tasas reales.",
       "history": [
         {
           "date": "2026-01",
-          "price": 2072.0
-        },
-        {
-          "date": "2026-02",
-          "price": 2071.3
-        },
-        {
-          "date": "2026-03",
-          "price": 2209.47
+          "price": 4745.1
         },
         {
           "date": "2026-04",
-          "price": 2296.1
+          "price": 4629.6
         },
         {
           "date": "2026-05",
-          "price": 2258.82
+          "price": 4593.0
         },
         {
           "date": "2026-06",
-          "price": 2380.73
+          "price": 4038.5
         },
         {
           "date": "2026-07",
-          "price": 2493.84
+          "price": 4107.0
         },
         {
           "date": "2026-08",
-          "price": 2463.25
+          "price": 4481.5
         },
         {
           "date": "2026-09",
-          "price": 2453.9
+          "price": 4186.7
         },
         {
           "date": "2026-10",
-          "price": 2607.27
-        },
-        {
-          "date": "2026-11",
-          "price": 2622.05
+          "price": 3898.9
         },
         {
           "date": "2026-12",
-          "price": 2648.5
+          "price": 3590.3
         }
       ]
     },
@@ -2586,68 +2574,56 @@
       "group": "Minería & Metales",
       "category": "Metales Preciosos",
       "unit": "oz t",
-      "priceUsd": 30.84,
+      "priceUsd": 42.65,
       "change1d": 1.12,
       "change1w": 2.04,
-      "change1m": -0.85,
+      "change1m": -13.14,
       "change3m": 4.9,
-      "changeYtd": 29.4,
-      "change1y": 29.4,
-      "high52w": 34.85,
-      "low52w": 22.1,
+      "changeYtd": -45.52,
+      "change1y": -45.52,
+      "high52w": 78.29,
+      "low52w": 42.65,
       "source": "COMEX / Referencia Snapshot",
-      "isReference": true,
+      "isReference": false,
       "referenceBadge": "Referencia",
       "yfTicker": "SI=F",
       "description": "Metal precioso e industrial clave para paneles solares, electrónica y transición energética.",
       "history": [
         {
           "date": "2026-01",
-          "price": 23.83
-        },
-        {
-          "date": "2026-02",
-          "price": 23.86
-        },
-        {
-          "date": "2026-03",
-          "price": 25.48
+          "price": 78.29
         },
         {
           "date": "2026-04",
-          "price": 26.51
+          "price": 73.53
         },
         {
           "date": "2026-05",
-          "price": 26.12
+          "price": 75.62
         },
         {
           "date": "2026-06",
-          "price": 27.56
+          "price": 59.48
         },
         {
           "date": "2026-07",
-          "price": 28.9
+          "price": 57.59
         },
         {
           "date": "2026-08",
-          "price": 28.57
+          "price": 66.22
         },
         {
           "date": "2026-09",
-          "price": 28.49
+          "price": 60.1
         },
         {
           "date": "2026-10",
-          "price": 30.3
-        },
-        {
-          "date": "2026-11",
-          "price": 30.5
+          "price": 49.1
         },
         {
           "date": "2026-12",
-          "price": 30.84
+          "price": 42.65
         }
       ]
     },
@@ -2658,68 +2634,56 @@
       "group": "Minería & Metales",
       "category": "Metales Industriales",
       "unit": "lb",
-      "priceUsd": 4.18,
+      "priceUsd": 6.04,
       "change1d": -0.64,
       "change1w": 0.95,
-      "change1m": 2.4,
+      "change1m": -6.5,
       "change3m": -1.8,
-      "changeYtd": 7.45,
-      "change1y": 7.45,
-      "high52w": 5.19,
-      "low52w": 3.68,
+      "changeYtd": 2.37,
+      "change1y": 2.37,
+      "high52w": 6.59,
+      "low52w": 5.9,
       "source": "COMEX / Referencia Snapshot",
-      "isReference": true,
+      "isReference": false,
       "referenceBadge": "Referencia",
       "yfTicker": "HG=F",
       "description": "Metal base crítico para redes eléctricas, vehículos eléctricos e infraestructura. Fuerte cartera de proyectos en Argentina (San Juan, Salta, Catamarca).",
       "history": [
         {
           "date": "2026-01",
-          "price": 3.89
-        },
-        {
-          "date": "2026-02",
-          "price": 3.82
-        },
-        {
-          "date": "2026-03",
-          "price": 4.0
+          "price": 5.9
         },
         {
           "date": "2026-04",
-          "price": 4.09
+          "price": 5.93
         },
         {
           "date": "2026-05",
-          "price": 3.96
+          "price": 6.36
         },
         {
           "date": "2026-06",
-          "price": 4.1
+          "price": 6.19
         },
         {
           "date": "2026-07",
-          "price": 4.23
+          "price": 6.44
         },
         {
           "date": "2026-08",
-          "price": 4.12
+          "price": 6.59
         },
         {
           "date": "2026-09",
-          "price": 4.04
+          "price": 6.56
         },
         {
           "date": "2026-10",
-          "price": 4.23
-        },
-        {
-          "date": "2026-11",
-          "price": 4.2
+          "price": 6.46
         },
         {
           "date": "2026-12",
-          "price": 4.18
+          "price": 6.04
         }
       ]
     },
@@ -2730,68 +2694,56 @@
       "group": "Minería & Metales",
       "category": "Metales Preciosos",
       "unit": "oz t",
-      "priceUsd": 946.2,
+      "priceUsd": 1455.1,
       "change1d": 0.25,
       "change1w": -1.1,
-      "change1m": -2.35,
+      "change1m": 1.19,
       "change3m": 0.75,
-      "changeYtd": -4.6,
-      "change1y": -4.6,
-      "high52w": 1095.0,
-      "low52w": 872.0,
+      "changeYtd": -30.8,
+      "change1y": -30.8,
+      "high52w": 2102.8,
+      "low52w": 1438.0,
       "source": "NYMEX / Referencia Snapshot",
-      "isReference": true,
+      "isReference": false,
       "referenceBadge": "Referencia",
       "yfTicker": "PL=F",
       "description": "Metal del grupo del platino empleado en catalizadores automotrices, electrolizadores de hidrógeno y joyería.",
       "history": [
         {
           "date": "2026-01",
-          "price": 991.8
-        },
-        {
-          "date": "2026-02",
-          "price": 962.96
-        },
-        {
-          "date": "2026-03",
-          "price": 998.26
+          "price": 2102.8
         },
         {
           "date": "2026-04",
-          "price": 1008.74
+          "price": 1979.0
         },
         {
           "date": "2026-05",
-          "price": 965.47
+          "price": 1922.2
         },
         {
           "date": "2026-06",
-          "price": 990.49
+          "price": 1550.2
         },
         {
           "date": "2026-07",
-          "price": 1010.44
+          "price": 1650.3
         },
         {
           "date": "2026-08",
-          "price": 972.41
+          "price": 1788.4
         },
         {
           "date": "2026-09",
-          "price": 944.26
+          "price": 1702.3
         },
         {
           "date": "2026-10",
-          "price": 978.35
-        },
-        {
-          "date": "2026-11",
-          "price": 959.85
+          "price": 1438.0
         },
         {
           "date": "2026-12",
-          "price": 946.2
+          "price": 1455.1
         }
       ]
     },
@@ -2802,68 +2754,56 @@
       "group": "Minería & Metales",
       "category": "Metales Industriales",
       "unit": "t",
-      "priceUsd": 2548.0,
+      "priceUsd": 2547.75,
       "change1d": 0.72,
       "change1w": 1.65,
-      "change1m": 3.1,
+      "change1m": -23.04,
       "change3m": 5.2,
-      "changeYtd": 11.8,
-      "change1y": 11.8,
-      "high52w": 2710.0,
-      "low52w": 2150.0,
+      "changeYtd": -16.04,
+      "change1y": -16.04,
+      "high52w": 3917.75,
+      "low52w": 2547.75,
       "source": "LME / Referencia Snapshot",
-      "isReference": true,
+      "isReference": false,
       "referenceBadge": "Referencia",
       "yfTicker": "ALI=F",
       "description": "Metal ligero intensivo en energía eléctrica, esencial para transmisión, transporte liviano y construcción.",
       "history": [
         {
           "date": "2026-01",
-          "price": 2279.0
-        },
-        {
-          "date": "2026-02",
-          "price": 2245.87
-        },
-        {
-          "date": "2026-03",
-          "price": 2362.83
+          "price": 3034.5
         },
         {
           "date": "2026-04",
-          "price": 2422.93
+          "price": 3450.5
         },
         {
           "date": "2026-05",
-          "price": 2353.05
+          "price": 3917.75
         },
         {
           "date": "2026-06",
-          "price": 2449.3
+          "price": 3435.25
         },
         {
           "date": "2026-07",
-          "price": 2534.88
+          "price": 3334.75
         },
         {
           "date": "2026-08",
-          "price": 2474.68
+          "price": 3376.5
         },
         {
           "date": "2026-09",
-          "price": 2437.52
+          "price": 3285.0
         },
         {
           "date": "2026-10",
-          "price": 2561.57
-        },
-        {
-          "date": "2026-11",
-          "price": 2548.78
+          "price": 3310.5
         },
         {
           "date": "2026-12",
-          "price": 2548.0
+          "price": 2547.75
         }
       ]
     },
@@ -2874,15 +2814,15 @@
       "group": "Minería & Metales",
       "category": "Litio & Baterías",
       "unit": "acción",
-      "priceUsd": 41.35,
-      "change1d": -1.35,
+      "priceUsd": 55.33,
+      "change1d": 0.92,
       "change1w": -2.8,
-      "change1m": 4.2,
+      "change1m": -1.48,
       "change3m": 9.1,
-      "changeYtd": -18.6,
-      "change1y": -18.6,
-      "high52w": 52.4,
-      "low52w": 35.15,
+      "changeYtd": -20.56,
+      "change1y": -20.56,
+      "high52w": 87.86,
+      "low52w": 55.33,
       "source": "Global X LIT (ETF sustituto)",
       "isReference": true,
       "referenceBadge": "Referencia ETF",
@@ -2891,51 +2831,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 50.8
+          "price": 69.65
         },
         {
           "date": "2026-02",
-          "price": 48.69
+          "price": 75.08
         },
         {
           "date": "2026-03",
-          "price": 49.82
+          "price": 74.03
         },
         {
           "date": "2026-04",
-          "price": 49.67
+          "price": 87.86
         },
         {
           "date": "2026-05",
-          "price": 46.89
+          "price": 86.78
         },
         {
           "date": "2026-06",
-          "price": 47.43
+          "price": 78.28
         },
         {
           "date": "2026-07",
-          "price": 47.7
+          "price": 69.22
         },
         {
           "date": "2026-08",
-          "price": 45.23
+          "price": 76.37
         },
         {
           "date": "2026-09",
-          "price": 43.27
+          "price": 68.42
         },
         {
           "date": "2026-10",
-          "price": 44.14
+          "price": 59.81
         },
         {
           "date": "2026-11",
-          "price": 42.63
+          "price": 56.16
         },
         {
           "date": "2026-12",
-          "price": 41.35
+          "price": 55.33
         }
       ]
     }

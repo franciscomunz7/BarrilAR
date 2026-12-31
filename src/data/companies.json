@@ -8,11 +8,11 @@
       "country": "Argentina",
       "exchange": "NYSE",
       "sector": "Integrada",
-      "priceUsd": 38.03,
-      "change1d": -0.13,
-      "change1m": 14.86,
-      "change1y": -4.42,
-      "marketCapB": 14.96,
+      "priceUsd": 38.37,
+      "change1d": 0.89,
+      "change1m": 15.89,
+      "change1y": -3.57,
+      "marketCapB": 15.09,
       "revenueB": 32736.31,
       "ebitdaB": 11567.31,
       "netDebtB": 7.12,
@@ -71,7 +71,7 @@
         },
         {
           "date": "2026-12",
-          "price": 38.03
+          "price": 38.37
         }
       ],
       "evEbitdax": 4.2,
@@ -83,7 +83,7 @@
       "refiningCapacityKbd": 328,
       "rocePct": 11.2,
       "fcfYieldPct": 5.1,
-      "peRatio": 8.4,
+      "peRatio": 7.1,
       "changeYtd": -4.42
     },
     {
@@ -92,11 +92,11 @@
       "country": "Argentina",
       "exchange": "NYSE",
       "sector": "Upstream Shale",
-      "priceUsd": 51.64,
-      "change1d": -1.71,
-      "change1m": -0.56,
-      "change1y": -14.63,
-      "marketCapB": 5.66,
+      "priceUsd": 52.24,
+      "change1d": 1.16,
+      "change1m": 0.6,
+      "change1y": -13.64,
+      "marketCapB": 5.72,
       "revenueB": 4.11,
       "ebitdaB": 2.54,
       "netDebtB": 0.68,
@@ -155,7 +155,7 @@
         },
         {
           "date": "2026-12",
-          "price": 51.64
+          "price": 52.24
         }
       ],
       "evEbitdax": 5.1,
@@ -167,7 +167,7 @@
       "refiningCapacityKbd": 0,
       "rocePct": 19.4,
       "fcfYieldPct": 4.6,
-      "peRatio": 10.6,
+      "peRatio": 7.4,
       "changeYtd": -14.63
     },
     {
@@ -260,18 +260,18 @@
       "country": "Argentina",
       "exchange": "NYSE",
       "sector": "Midstream / Gas",
-      "priceUsd": 28.95,
-      "change1d": 1.18,
-      "change1m": 4.8,
+      "priceUsd": 23.89,
+      "change1d": 0.34,
+      "change1m": 13.98,
       "changeYtd": 62.4,
-      "change1y": 62.4,
-      "marketCapB": 4.35,
-      "peRatio": 11.4,
+      "change1y": -25.09,
+      "marketCapB": 3.6,
+      "peRatio": 8.8,
       "evEbitdax": 7.2,
-      "revenueB": 1.12,
-      "ebitdaB": 0.62,
+      "revenueB": 1823.33,
+      "ebitdaB": 993.93,
       "netDebtB": 0.24,
-      "freeCashFlowB": 0.28,
+      "freeCashFlowB": -105.16,
       "dividendYield": 0.0,
       "debtToEbitda": 0.39,
       "rocePct": 16.2,
@@ -290,51 +290,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 17.8
+          "price": 31.89
         },
         {
           "date": "2026-02",
-          "price": 18.65
+          "price": 29.62
         },
         {
           "date": "2026-03",
-          "price": 19.86
+          "price": 34.61
         },
         {
           "date": "2026-04",
-          "price": 21.01
+          "price": 30.51
         },
         {
           "date": "2026-05",
-          "price": 21.83
+          "price": 31.08
         },
         {
           "date": "2026-06",
-          "price": 22.95
+          "price": 29.73
         },
         {
           "date": "2026-07",
-          "price": 24.02
+          "price": 31.83
         },
         {
           "date": "2026-08",
-          "price": 24.95
+          "price": 28.9
         },
         {
           "date": "2026-09",
-          "price": 25.85
+          "price": 25.95
         },
         {
           "date": "2026-10",
-          "price": 27.03
+          "price": 23.67
         },
         {
           "date": "2026-11",
-          "price": 27.85
+          "price": 20.96
         },
         {
           "date": "2026-12",
-          "price": 28.95
+          "price": 23.89
         }
       ]
     },
@@ -344,11 +344,11 @@
       "country": "Brasil",
       "exchange": "NYSE",
       "sector": "Integrada",
-      "priceUsd": 16.49,
-      "change1d": -1.08,
-      "change1m": 3.45,
-      "change1y": 18.04,
-      "marketCapB": 106.27,
+      "priceUsd": 16.55,
+      "change1d": 0.33,
+      "change1m": 3.83,
+      "change1y": 18.47,
+      "marketCapB": 106.62,
       "revenueB": 589.94,
       "ebitdaB": 269.58,
       "netDebtB": 43.8,
@@ -407,7 +407,7 @@
         },
         {
           "date": "2026-12",
-          "price": 16.49
+          "price": 16.55
         }
       ],
       "evEbitdax": 2.9,
@@ -419,7 +419,7 @@
       "refiningCapacityKbd": 1980,
       "rocePct": 18.8,
       "fcfYieldPct": 27.7,
-      "peRatio": 4.8,
+      "peRatio": 4.0,
       "changeYtd": 18.04
     },
     {
@@ -428,19 +428,19 @@
       "country": "Colombia",
       "exchange": "NYSE",
       "sector": "Integrada",
-      "priceUsd": 9.68,
-      "change1d": 0.73,
-      "change1m": -1.92,
+      "priceUsd": 12.29,
+      "change1d": 0.99,
+      "change1m": -9.43,
       "changeYtd": -12.8,
-      "change1y": -12.8,
-      "marketCapB": 19.8,
-      "peRatio": 5.4,
+      "change1y": 2.59,
+      "marketCapB": 25.27,
+      "peRatio": 5.5,
       "evEbitdax": 3.2,
       "revenueB": 33.4,
-      "ebitdaB": 13.8,
+      "ebitdaB": 53054.0,
       "netDebtB": 23.6,
-      "freeCashFlowB": 5.2,
-      "dividendYield": 13.4,
+      "freeCashFlowB": 13860.75,
+      "dividendYield": 534.0,
       "debtToEbitda": 1.71,
       "rocePct": 14.2,
       "fcfYieldPct": 26.3,
@@ -458,51 +458,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 11.1
+          "price": 11.98
         },
         {
           "date": "2026-02",
-          "price": 10.97
+          "price": 11.33
         },
         {
           "date": "2026-03",
-          "price": 10.84
+          "price": 14.28
         },
         {
           "date": "2026-04",
-          "price": 10.71
+          "price": 14.16
         },
         {
           "date": "2026-05",
-          "price": 10.58
+          "price": 14.61
         },
         {
           "date": "2026-06",
-          "price": 10.45
+          "price": 14.24
         },
         {
           "date": "2026-07",
-          "price": 10.33
+          "price": 16.77
         },
         {
           "date": "2026-08",
-          "price": 10.2
+          "price": 16.67
         },
         {
           "date": "2026-09",
-          "price": 10.07
+          "price": 16.48
         },
         {
           "date": "2026-10",
-          "price": 9.94
+          "price": 17.19
         },
         {
           "date": "2026-11",
-          "price": 9.81
+          "price": 13.57
         },
         {
           "date": "2026-12",
-          "price": 9.68
+          "price": 12.29
         }
       ]
     },
@@ -512,11 +512,11 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Supermajor",
-      "priceUsd": 161.81,
-      "change1d": -0.63,
-      "change1m": 0.19,
-      "change1y": 17.47,
-      "marketCapB": 660.06,
+      "priceUsd": 162.93,
+      "change1d": 0.7,
+      "change1m": 0.89,
+      "change1y": 18.28,
+      "marketCapB": 664.65,
       "revenueB": 388.23,
       "ebitdaB": 77.96,
       "netDebtB": 16.8,
@@ -575,7 +575,7 @@
         },
         {
           "date": "2026-12",
-          "price": 161.81
+          "price": 162.93
         }
       ],
       "evEbitdax": 6.8,
@@ -587,7 +587,7 @@
       "refiningCapacityKbd": 4000,
       "rocePct": 14.5,
       "fcfYieldPct": 7.1,
-      "peRatio": 13.8,
+      "peRatio": 16.8,
       "changeYtd": 17.47
     },
     {
@@ -596,11 +596,11 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Supermajor",
-      "priceUsd": 213.12,
-      "change1d": -0.93,
-      "change1m": 0.53,
-      "change1y": 24.87,
-      "marketCapB": 415.85,
+      "priceUsd": 214.6,
+      "change1d": 0.69,
+      "change1m": 1.23,
+      "change1y": 25.73,
+      "marketCapB": 418.74,
       "revenueB": 227.18,
       "ebitdaB": 58.09,
       "netDebtB": 19.4,
@@ -659,7 +659,7 @@
         },
         {
           "date": "2026-12",
-          "price": 213.12
+          "price": 214.6
         }
       ],
       "evEbitdax": 6.3,
@@ -671,7 +671,7 @@
       "refiningCapacityKbd": 1800,
       "rocePct": 12.1,
       "fcfYieldPct": 7.0,
-      "peRatio": 14.5,
+      "peRatio": 15.4,
       "changeYtd": 24.87
     },
     {
@@ -680,11 +680,11 @@
       "country": "Reino Unido",
       "exchange": "NYSE",
       "sector": "Supermajor",
-      "priceUsd": 98.8,
-      "change1d": -0.45,
-      "change1m": 3.13,
-      "change1y": 32.83,
-      "marketCapB": 276.19,
+      "priceUsd": 99.15,
+      "change1d": 0.36,
+      "change1m": 3.5,
+      "change1y": 33.3,
+      "marketCapB": 277.18,
       "revenueB": 321.29,
       "ebitdaB": 67.56,
       "netDebtB": 35.2,
@@ -743,7 +743,7 @@
         },
         {
           "date": "2026-12",
-          "price": 98.8
+          "price": 99.15
         }
       ],
       "evEbitdax": 4.1,
@@ -755,7 +755,7 @@
       "refiningCapacityKbd": 1600,
       "rocePct": 13.0,
       "fcfYieldPct": 14.9,
-      "peRatio": 9.1,
+      "peRatio": 8.6,
       "changeYtd": 32.83
     },
     {
@@ -764,19 +764,19 @@
       "country": "Francia",
       "exchange": "NYSE",
       "sector": "Supermajor",
-      "priceUsd": 59.84,
-      "change1d": 0.74,
-      "change1m": -2.1,
+      "priceUsd": 85.04,
+      "change1d": -0.49,
+      "change1m": -1.29,
       "changeYtd": -5.4,
-      "change1y": -5.4,
-      "marketCapB": 139.6,
-      "peRatio": 8.9,
+      "change1y": 20.11,
+      "marketCapB": 185.2,
+      "peRatio": 8.4,
       "evEbitdax": 4.0,
-      "revenueB": 212.4,
-      "ebitdaB": 41.8,
+      "revenueB": 214.4,
+      "ebitdaB": 48.61,
       "netDebtB": 19.2,
-      "freeCashFlowB": 19.4,
-      "dividendYield": 5.42,
+      "freeCashFlowB": 13.98,
+      "dividendYield": 448.0,
       "debtToEbitda": 0.46,
       "rocePct": 13.6,
       "fcfYieldPct": 13.9,
@@ -794,51 +794,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 63.25
+          "price": 70.8
         },
         {
           "date": "2026-02",
-          "price": 62.99
+          "price": 78.56
         },
         {
           "date": "2026-03",
-          "price": 62.62
+          "price": 89.92
         },
         {
           "date": "2026-04",
-          "price": 62.27
+          "price": 91.63
         },
         {
           "date": "2026-05",
-          "price": 62.02
+          "price": 86.3
         },
         {
           "date": "2026-06",
-          "price": 61.67
+          "price": 76.85
         },
         {
           "date": "2026-07",
-          "price": 61.35
+          "price": 86.84
         },
         {
           "date": "2026-08",
-          "price": 61.06
+          "price": 87.28
         },
         {
           "date": "2026-09",
-          "price": 60.79
+          "price": 85.5
         },
         {
           "date": "2026-10",
-          "price": 60.43
+          "price": 95.33
         },
         {
           "date": "2026-11",
-          "price": 60.18
+          "price": 86.15
         },
         {
           "date": "2026-12",
-          "price": 59.84
+          "price": 85.04
         }
       ]
     },
@@ -848,19 +848,19 @@
       "country": "Reino Unido",
       "exchange": "NYSE",
       "sector": "Supermajor",
-      "priceUsd": 30.62,
-      "change1d": -0.35,
-      "change1m": -3.4,
+      "priceUsd": 44.33,
+      "change1d": 0.62,
+      "change1m": 1.72,
       "changeYtd": -12.8,
-      "change1y": -12.8,
-      "marketCapB": 83.2,
-      "peRatio": 10.2,
+      "change1y": 22.76,
+      "marketCapB": 114.19,
+      "peRatio": 13.1,
       "evEbitdax": 3.6,
-      "revenueB": 194.8,
-      "ebitdaB": 35.6,
+      "revenueB": 235.14,
+      "ebitdaB": 47.1,
       "netDebtB": 24.3,
-      "freeCashFlowB": 11.8,
-      "dividendYield": 6.18,
+      "freeCashFlowB": 17.02,
+      "dividendYield": 472.0,
       "debtToEbitda": 0.68,
       "rocePct": 10.4,
       "fcfYieldPct": 14.2,
@@ -878,51 +878,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 35.12
+          "price": 36.11
         },
         {
           "date": "2026-02",
-          "price": 34.78
+          "price": 37.52
         },
         {
           "date": "2026-03",
-          "price": 34.29
+          "price": 45.38
         },
         {
           "date": "2026-04",
-          "price": 33.83
+          "price": 45.75
         },
         {
           "date": "2026-05",
-          "price": 33.49
+          "price": 40.89
         },
         {
           "date": "2026-06",
-          "price": 33.04
+          "price": 36.09
         },
         {
           "date": "2026-07",
-          "price": 32.61
+          "price": 44.16
         },
         {
           "date": "2026-08",
-          "price": 32.23
+          "price": 42.38
         },
         {
           "date": "2026-09",
-          "price": 31.87
+          "price": 43.49
         },
         {
           "date": "2026-10",
-          "price": 31.39
+          "price": 49.82
         },
         {
           "date": "2026-11",
-          "price": 31.06
+          "price": 43.58
         },
         {
           "date": "2026-12",
-          "price": 30.62
+          "price": 44.33
         }
       ]
     },
@@ -932,19 +932,19 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Upstream Independiente",
-      "priceUsd": 103.4,
-      "change1d": 0.88,
-      "change1m": -2.75,
+      "priceUsd": 139.15,
+      "change1d": 0.55,
+      "change1m": 0.48,
       "changeYtd": -8.2,
-      "change1y": -8.2,
-      "marketCapB": 134.8,
-      "peRatio": 12.1,
+      "change1y": 37.34,
+      "marketCapB": 164.52,
+      "peRatio": 14.3,
       "evEbitdax": 5.5,
-      "revenueB": 57.6,
-      "ebitdaB": 24.8,
+      "revenueB": 68.97,
+      "ebitdaB": 29.83,
       "netDebtB": 16.2,
-      "freeCashFlowB": 9.4,
-      "dividendYield": 3.02,
+      "freeCashFlowB": 11.46,
+      "dividendYield": 269.0,
       "debtToEbitda": 0.65,
       "rocePct": 13.8,
       "fcfYieldPct": 7.0,
@@ -962,51 +962,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 112.64
+          "price": 101.32
         },
         {
           "date": "2026-02",
-          "price": 111.94
+          "price": 111.15
         },
         {
           "date": "2026-03",
-          "price": 110.94
+          "price": 129.31
         },
         {
           "date": "2026-04",
-          "price": 109.98
+          "price": 123.21
         },
         {
           "date": "2026-05",
-          "price": 109.3
+          "price": 112.48
         },
         {
           "date": "2026-06",
-          "price": 108.37
+          "price": 102.6
         },
         {
           "date": "2026-07",
-          "price": 107.48
+          "price": 118.9
         },
         {
           "date": "2026-08",
-          "price": 106.71
+          "price": 131.62
         },
         {
           "date": "2026-09",
-          "price": 105.97
+          "price": 124.33
         },
         {
           "date": "2026-10",
-          "price": 104.99
+          "price": 153.02
         },
         {
           "date": "2026-11",
-          "price": 104.31
+          "price": 138.48
         },
         {
           "date": "2026-12",
-          "price": 103.4
+          "price": 139.15
         }
       ]
     },
@@ -1016,19 +1016,19 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "E&P Independiente",
-      "priceUsd": 124.8,
-      "change1d": 0.82,
-      "change1m": -1.45,
+      "priceUsd": 149.46,
+      "change1d": 0.0,
+      "change1m": -1.36,
       "changeYtd": 3.8,
-      "change1y": 3.8,
-      "marketCapB": 70.6,
-      "peRatio": 10.2,
+      "change1y": 36.23,
+      "marketCapB": 77.49,
+      "peRatio": 9.5,
       "evEbitdax": 4.9,
-      "revenueB": 24.1,
-      "ebitdaB": 13.6,
+      "revenueB": 29.17,
+      "ebitdaB": 16.06,
       "netDebtB": -2.4,
-      "freeCashFlowB": 5.3,
-      "dividendYield": 3.12,
+      "freeCashFlowB": 5.56,
+      "dividendYield": 294.0,
       "debtToEbitda": 0.0,
       "rocePct": 19.8,
       "fcfYieldPct": 7.5,
@@ -1046,51 +1046,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 120.23
+          "price": 109.71
         },
         {
           "date": "2026-02",
-          "price": 120.65
+          "price": 121.4
         },
         {
           "date": "2026-03",
-          "price": 121.06
+          "price": 141.45
         },
         {
           "date": "2026-04",
-          "price": 121.48
+          "price": 138.6
         },
         {
           "date": "2026-05",
-          "price": 121.89
+          "price": 131.51
         },
         {
           "date": "2026-06",
-          "price": 122.31
+          "price": 127.91
         },
         {
           "date": "2026-07",
-          "price": 122.72
+          "price": 147.7
         },
         {
           "date": "2026-08",
-          "price": 123.14
+          "price": 143.99
         },
         {
           "date": "2026-09",
-          "price": 123.55
+          "price": 136.84
         },
         {
           "date": "2026-10",
-          "price": 123.97
+          "price": 165.54
         },
         {
           "date": "2026-11",
-          "price": 124.38
+          "price": 151.52
         },
         {
           "date": "2026-12",
-          "price": 124.8
+          "price": 149.46
         }
       ]
     },
@@ -1100,19 +1100,19 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Upstream Independiente",
-      "priceUsd": 51.4,
-      "change1d": 1.15,
-      "change1m": -1.85,
+      "priceUsd": 53.22,
+      "change1d": 0.73,
+      "change1m": -2.97,
       "changeYtd": -13.2,
-      "change1y": -13.2,
-      "marketCapB": 48.2,
-      "peRatio": 14.1,
+      "change1y": 19.51,
+      "marketCapB": 53.22,
+      "peRatio": 11.9,
       "evEbitdax": 5.2,
-      "revenueB": 28.4,
-      "ebitdaB": 13.2,
+      "revenueB": 24.97,
+      "ebitdaB": 14.7,
       "netDebtB": 21.8,
-      "freeCashFlowB": 4.9,
-      "dividendYield": 1.71,
+      "freeCashFlowB": 4.91,
+      "dividendYield": 212.0,
       "debtToEbitda": 1.65,
       "rocePct": 11.4,
       "fcfYieldPct": 10.2,
@@ -1130,51 +1130,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 59.22
+          "price": 44.53
         },
         {
           "date": "2026-02",
-          "price": 58.51
+          "price": 52.08
         },
         {
           "date": "2026-03",
-          "price": 57.8
+          "price": 64.07
         },
         {
           "date": "2026-04",
-          "price": 57.09
+          "price": 59.72
         },
         {
           "date": "2026-05",
-          "price": 56.38
+          "price": 55.82
         },
         {
           "date": "2026-06",
-          "price": 55.67
+          "price": 48.1
         },
         {
           "date": "2026-07",
-          "price": 54.95
+          "price": 56.52
         },
         {
           "date": "2026-08",
-          "price": 54.24
+          "price": 59.6
         },
         {
           "date": "2026-09",
-          "price": 53.53
+          "price": 55.04
         },
         {
           "date": "2026-10",
-          "price": 52.82
+          "price": 63.67
         },
         {
           "date": "2026-11",
-          "price": 52.11
+          "price": 54.85
         },
         {
           "date": "2026-12",
-          "price": 51.4
+          "price": 53.22
         }
       ]
     },
@@ -1184,19 +1184,19 @@
       "country": "Noruega",
       "exchange": "NYSE",
       "sector": "Integrada / Offshore",
-      "priceUsd": 24.85,
-      "change1d": 0.64,
-      "change1m": -2.4,
+      "priceUsd": 39.47,
+      "change1d": 0.42,
+      "change1m": -0.08,
       "changeYtd": -11.5,
-      "change1y": -11.5,
-      "marketCapB": 69.5,
-      "peRatio": 7.6,
+      "change1y": 53.34,
+      "marketCapB": 93.19,
+      "peRatio": 8.2,
       "evEbitdax": 2.4,
-      "revenueB": 102.6,
-      "ebitdaB": 36.4,
+      "revenueB": 120.57,
+      "ebitdaB": 48.08,
       "netDebtB": -8.5,
-      "freeCashFlowB": 14.2,
-      "dividendYield": 5.63,
+      "freeCashFlowB": 32.35,
+      "dividendYield": 397.0,
       "debtToEbitda": 0.0,
       "rocePct": 19.2,
       "fcfYieldPct": 20.4,
@@ -1214,51 +1214,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 28.08
+          "price": 25.74
         },
         {
           "date": "2026-02",
-          "price": 27.79
+          "price": 28.98
         },
         {
           "date": "2026-03",
-          "price": 27.49
+          "price": 41.0
         },
         {
           "date": "2026-04",
-          "price": 27.2
+          "price": 39.59
         },
         {
           "date": "2026-05",
-          "price": 26.91
+          "price": 35.32
         },
         {
           "date": "2026-06",
-          "price": 26.61
+          "price": 30.82
         },
         {
           "date": "2026-07",
-          "price": 26.32
+          "price": 40.33
         },
         {
           "date": "2026-08",
-          "price": 26.02
+          "price": 42.41
         },
         {
           "date": "2026-09",
-          "price": 25.73
+          "price": 41.22
         },
         {
           "date": "2026-10",
-          "price": 25.44
+          "price": 48.31
         },
         {
           "date": "2026-11",
-          "price": 25.14
+          "price": 39.5
         },
         {
           "date": "2026-12",
-          "price": 24.85
+          "price": 39.47
         }
       ]
     },
@@ -1268,19 +1268,19 @@
       "country": "Canadá",
       "exchange": "NYSE",
       "sector": "E&P Independiente",
-      "priceUsd": 33.45,
-      "change1d": 0.58,
-      "change1m": -2.6,
+      "priceUsd": 46.68,
+      "change1d": 0.84,
+      "change1m": 0.65,
       "changeYtd": -6.8,
-      "change1y": -6.8,
-      "marketCapB": 70.2,
-      "peRatio": 11.6,
+      "change1y": 30.35,
+      "marketCapB": 95.0,
+      "peRatio": 9.6,
       "evEbitdax": 5.8,
-      "revenueB": 27.6,
-      "ebitdaB": 13.9,
+      "revenueB": 47.95,
+      "ebitdaB": 22.32,
       "netDebtB": 13.5,
-      "freeCashFlowB": 6.9,
-      "dividendYield": 5.15,
+      "freeCashFlowB": 12.18,
+      "dividendYield": 375.0,
       "debtToEbitda": 0.97,
       "rocePct": 15.4,
       "fcfYieldPct": 9.8,
@@ -1298,51 +1298,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 35.89
+          "price": 35.81
         },
         {
           "date": "2026-02",
-          "price": 35.67
+          "price": 42.12
         },
         {
           "date": "2026-03",
-          "price": 35.45
+          "price": 47.32
         },
         {
           "date": "2026-04",
-          "price": 35.22
+          "price": 46.31
         },
         {
           "date": "2026-05",
-          "price": 35.0
+          "price": 44.05
         },
         {
           "date": "2026-06",
-          "price": 34.78
+          "price": 38.76
         },
         {
           "date": "2026-07",
-          "price": 34.56
+          "price": 46.79
         },
         {
           "date": "2026-08",
-          "price": 34.34
+          "price": 49.14
         },
         {
           "date": "2026-09",
-          "price": 34.12
+          "price": 46.61
         },
         {
           "date": "2026-10",
-          "price": 33.89
+          "price": 55.56
         },
         {
           "date": "2026-11",
-          "price": 33.67
+          "price": 46.38
         },
         {
           "date": "2026-12",
-          "price": 33.45
+          "price": 46.68
         }
       ]
     },
@@ -1352,19 +1352,19 @@
       "country": "Canadá",
       "exchange": "NYSE",
       "sector": "Integrada / Oil Sands",
-      "priceUsd": 38.75,
-      "change1d": 0.72,
-      "change1m": -1.9,
+      "priceUsd": 68.81,
+      "change1d": 0.48,
+      "change1m": 5.39,
       "changeYtd": 14.2,
-      "change1y": 14.2,
-      "marketCapB": 49.0,
-      "peRatio": 9.9,
+      "change1y": 33.53,
+      "marketCapB": 79.22,
+      "peRatio": 10.1,
       "evEbitdax": 4.6,
-      "revenueB": 37.8,
-      "ebitdaB": 12.1,
+      "revenueB": 62.9,
+      "ebitdaB": 23.22,
       "netDebtB": 6.4,
-      "freeCashFlowB": 5.1,
-      "dividendYield": 4.34,
+      "freeCashFlowB": 12.13,
+      "dividendYield": 268.0,
       "debtToEbitda": 0.53,
       "rocePct": 13.5,
       "fcfYieldPct": 10.4,
@@ -1382,51 +1382,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 33.93
+          "price": 51.53
         },
         {
           "date": "2026-02",
-          "price": 34.37
+          "price": 54.98
         },
         {
           "date": "2026-03",
-          "price": 34.81
+          "price": 64.81
         },
         {
           "date": "2026-04",
-          "price": 35.24
+          "price": 67.11
         },
         {
           "date": "2026-05",
-          "price": 35.68
+          "price": 61.13
         },
         {
           "date": "2026-06",
-          "price": 36.12
+          "price": 52.97
         },
         {
           "date": "2026-07",
-          "price": 36.56
+          "price": 66.4
         },
         {
           "date": "2026-08",
-          "price": 37.0
+          "price": 65.94
         },
         {
           "date": "2026-09",
-          "price": 37.44
+          "price": 67.41
         },
         {
           "date": "2026-10",
-          "price": 37.87
+          "price": 78.88
         },
         {
           "date": "2026-11",
-          "price": 38.31
+          "price": 65.29
         },
         {
           "date": "2026-12",
-          "price": 38.75
+          "price": 68.81
         }
       ]
     },
@@ -1436,19 +1436,19 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Refinación / Downstream",
-      "priceUsd": 128.4,
-      "change1d": 0.94,
-      "change1m": -2.15,
+      "priceUsd": 377.38,
+      "change1d": 0.6,
+      "change1m": 11.11,
       "changeYtd": -4.2,
-      "change1y": -4.2,
-      "marketCapB": 40.8,
-      "peRatio": 11.8,
+      "change1y": 111.86,
+      "marketCapB": 105.24,
+      "peRatio": 8.6,
       "evEbitdax": 6.4,
-      "revenueB": 131.5,
-      "ebitdaB": 7.6,
+      "revenueB": 146.53,
+      "ebitdaB": 20.75,
       "netDebtB": 5.8,
-      "freeCashFlowB": 4.2,
-      "dividendYield": 3.33,
+      "freeCashFlowB": 12.58,
+      "dividendYield": 128.0,
       "debtToEbitda": 0.76,
       "rocePct": 14.1,
       "fcfYieldPct": 10.3,
@@ -1466,51 +1466,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 134.03
+          "price": 178.13
         },
         {
           "date": "2026-02",
-          "price": 133.52
+          "price": 202.15
         },
         {
           "date": "2026-03",
-          "price": 133.01
+          "price": 244.07
         },
         {
           "date": "2026-04",
-          "price": 132.49
+          "price": 249.51
         },
         {
           "date": "2026-05",
-          "price": 131.98
+          "price": 242.99
         },
         {
           "date": "2026-06",
-          "price": 131.47
+          "price": 258.49
         },
         {
           "date": "2026-07",
-          "price": 130.96
+          "price": 311.76
         },
         {
           "date": "2026-08",
-          "price": 130.45
+          "price": 357.61
         },
         {
           "date": "2026-09",
-          "price": 129.94
+          "price": 386.2
         },
         {
           "date": "2026-10",
-          "price": 129.42
+          "price": 398.2
         },
         {
           "date": "2026-11",
-          "price": 128.91
+          "price": 339.65
         },
         {
           "date": "2026-12",
-          "price": 128.4
+          "price": 377.38
         }
       ]
     },
@@ -1520,19 +1520,19 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Refinación / Downstream",
-      "priceUsd": 146.2,
-      "change1d": 1.12,
-      "change1m": -1.8,
+      "priceUsd": 378.93,
+      "change1d": 0.74,
+      "change1m": 1.96,
       "changeYtd": -5.6,
-      "change1y": -5.6,
-      "marketCapB": 47.4,
-      "peRatio": 12.1,
+      "change1y": 118.18,
+      "marketCapB": 103.18,
+      "peRatio": 7.5,
       "evEbitdax": 7.2,
-      "revenueB": 142.8,
-      "ebitdaB": 9.8,
+      "revenueB": 175.4,
+      "ebitdaB": 23.75,
       "netDebtB": 20.4,
-      "freeCashFlowB": 5.6,
-      "dividendYield": 2.49,
+      "freeCashFlowB": 16.24,
+      "dividendYield": 117.0,
       "debtToEbitda": 2.08,
       "rocePct": 15.2,
       "fcfYieldPct": 11.8,
@@ -1550,51 +1550,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 154.87
+          "price": 173.68
         },
         {
           "date": "2026-02",
-          "price": 154.08
+          "price": 196.37
         },
         {
           "date": "2026-03",
-          "price": 153.29
+          "price": 241.91
         },
         {
           "date": "2026-04",
-          "price": 152.51
+          "price": 245.98
         },
         {
           "date": "2026-05",
-          "price": 151.72
+          "price": 247.4
         },
         {
           "date": "2026-06",
-          "price": 150.93
+          "price": 254.26
         },
         {
           "date": "2026-07",
-          "price": 150.14
+          "price": 314.73
         },
         {
           "date": "2026-08",
-          "price": 149.35
+          "price": 372.28
         },
         {
           "date": "2026-09",
-          "price": 148.56
+          "price": 394.32
         },
         {
           "date": "2026-10",
-          "price": 147.78
+          "price": 443.49
         },
         {
           "date": "2026-11",
-          "price": 146.99
+          "price": 371.64
         },
         {
           "date": "2026-12",
-          "price": 146.2
+          "price": 378.93
         }
       ]
     },
@@ -1604,19 +1604,19 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Refinación / Midstream",
-      "priceUsd": 118.9,
-      "change1d": 0.65,
-      "change1m": -3.05,
+      "priceUsd": 260.05,
+      "change1d": -0.04,
+      "change1m": 5.75,
       "changeYtd": -9.4,
-      "change1y": -9.4,
-      "marketCapB": 49.2,
-      "peRatio": 13.4,
+      "change1y": 85.88,
+      "marketCapB": 101.44,
+      "peRatio": 8.3,
       "evEbitdax": 7.8,
-      "revenueB": 145.2,
-      "ebitdaB": 8.4,
+      "revenueB": 168.19,
+      "ebitdaB": 15.38,
       "netDebtB": 17.2,
-      "freeCashFlowB": 3.8,
-      "dividendYield": 3.87,
+      "freeCashFlowB": 9.52,
+      "dividendYield": 205.0,
       "debtToEbitda": 2.05,
       "rocePct": 10.6,
       "fcfYieldPct": 7.7,
@@ -1634,51 +1634,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 131.24
+          "price": 139.9
         },
         {
           "date": "2026-02",
-          "price": 130.12
+          "price": 151.63
         },
         {
           "date": "2026-03",
-          "price": 129.0
+          "price": 178.99
         },
         {
           "date": "2026-04",
-          "price": 127.87
+          "price": 176.02
         },
         {
           "date": "2026-05",
-          "price": 126.75
+          "price": 174.06
         },
         {
           "date": "2026-06",
-          "price": 125.63
+          "price": 167.3
         },
         {
           "date": "2026-07",
-          "price": 124.51
+          "price": 209.49
         },
         {
           "date": "2026-08",
-          "price": 123.39
+          "price": 245.32
         },
         {
           "date": "2026-09",
-          "price": 122.27
+          "price": 254.01
         },
         {
           "date": "2026-10",
-          "price": 121.14
+          "price": 281.39
         },
         {
           "date": "2026-11",
-          "price": 120.02
+          "price": 245.92
         },
         {
           "date": "2026-12",
-          "price": 118.9
+          "price": 260.05
         }
       ]
     },
@@ -1688,19 +1688,19 @@
       "country": "Canadá",
       "exchange": "NYSE",
       "sector": "Midstream / Infraestructura",
-      "priceUsd": 42.9,
-      "change1d": 0.44,
-      "change1m": 1.25,
+      "priceUsd": 48.7,
+      "change1d": -1.22,
+      "change1m": 2.5,
       "changeYtd": 19.6,
-      "change1y": 19.6,
-      "marketCapB": 93.4,
-      "peRatio": 18.2,
+      "change1y": 5.23,
+      "marketCapB": 108.65,
+      "peRatio": 23.5,
       "evEbitdax": 11.4,
-      "revenueB": 34.2,
-      "ebitdaB": 13.1,
+      "revenueB": 89.93,
+      "ebitdaB": 17.35,
       "netDebtB": 68.5,
-      "freeCashFlowB": 6.8,
-      "dividendYield": 6.18,
+      "freeCashFlowB": -2.06,
+      "dividendYield": 563.0,
       "debtToEbitda": 5.23,
       "rocePct": 7.8,
       "fcfYieldPct": 7.3,
@@ -1718,51 +1718,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 35.87
+          "price": 46.28
         },
         {
           "date": "2026-02",
-          "price": 36.51
+          "price": 51.03
         },
         {
           "date": "2026-03",
-          "price": 37.15
+          "price": 51.99
         },
         {
           "date": "2026-04",
-          "price": 37.79
+          "price": 53.22
         },
         {
           "date": "2026-05",
-          "price": 38.43
+          "price": 53.23
         },
         {
           "date": "2026-06",
-          "price": 39.07
+          "price": 52.72
         },
         {
           "date": "2026-07",
-          "price": 39.7
+          "price": 52.96
         },
         {
           "date": "2026-08",
-          "price": 40.34
+          "price": 49.86
         },
         {
           "date": "2026-09",
-          "price": 40.98
+          "price": 45.83
         },
         {
           "date": "2026-10",
-          "price": 41.62
+          "price": 48.76
         },
         {
           "date": "2026-11",
-          "price": 42.26
+          "price": 47.51
         },
         {
           "date": "2026-12",
-          "price": 42.9
+          "price": 48.7
         }
       ]
     },
@@ -1772,19 +1772,19 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Servicios Petroleros",
-      "priceUsd": 41.28,
-      "change1d": 1.05,
-      "change1m": -4.15,
+      "priceUsd": 46.61,
+      "change1d": -0.98,
+      "change1m": -5.13,
       "changeYtd": -18.6,
-      "change1y": -18.6,
-      "marketCapB": 58.6,
-      "peRatio": 13.2,
+      "change1y": -1.5,
+      "marketCapB": 68.8,
+      "peRatio": 22.6,
       "evEbitdax": 8.4,
-      "revenueB": 36.4,
-      "ebitdaB": 8.9,
+      "revenueB": 36.89,
+      "ebitdaB": 7.39,
       "netDebtB": 8.4,
-      "freeCashFlowB": 4.1,
-      "dividendYield": 2.66,
+      "freeCashFlowB": 3.08,
+      "dividendYield": 251.0,
       "debtToEbitda": 0.94,
       "rocePct": 15.6,
       "fcfYieldPct": 7.0,
@@ -1802,51 +1802,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 50.71
+          "price": 47.32
         },
         {
           "date": "2026-02",
-          "price": 49.99
+          "price": 50.51
         },
         {
           "date": "2026-03",
-          "price": 48.97
+          "price": 50.56
         },
         {
           "date": "2026-04",
-          "price": 48.0
+          "price": 55.96
         },
         {
           "date": "2026-05",
-          "price": 47.3
+          "price": 53.66
         },
         {
           "date": "2026-06",
-          "price": 46.35
+          "price": 45.97
         },
         {
           "date": "2026-07",
-          "price": 45.45
+          "price": 49.04
         },
         {
           "date": "2026-08",
-          "price": 44.66
+          "price": 59.43
         },
         {
           "date": "2026-09",
-          "price": 43.9
+          "price": 48.43
         },
         {
           "date": "2026-10",
-          "price": 42.9
+          "price": 53.42
         },
         {
           "date": "2026-11",
-          "price": 42.21
+          "price": 49.13
         },
         {
           "date": "2026-12",
-          "price": 41.28
+          "price": 46.61
         }
       ]
     },
@@ -1856,19 +1856,19 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Servicios Petroleros",
-      "priceUsd": 29.15,
-      "change1d": 0.92,
-      "change1m": -3.1,
+      "priceUsd": 31.21,
+      "change1d": -0.29,
+      "change1m": -3.28,
       "changeYtd": -16.4,
-      "change1y": -16.4,
-      "marketCapB": 25.8,
-      "peRatio": 10.4,
+      "change1y": -5.11,
+      "marketCapB": 25.81,
+      "peRatio": 13.1,
       "evEbitdax": 6.1,
-      "revenueB": 23.1,
-      "ebitdaB": 5.3,
+      "revenueB": 22.48,
+      "ebitdaB": 4.14,
       "netDebtB": 5.2,
-      "freeCashFlowB": 2.4,
-      "dividendYield": 2.33,
+      "freeCashFlowB": 1.63,
+      "dividendYield": 217.0,
       "debtToEbitda": 0.98,
       "rocePct": 16.5,
       "fcfYieldPct": 9.3,
@@ -1886,51 +1886,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 34.86
+          "price": 32.89
         },
         {
           "date": "2026-02",
-          "price": 34.34
+          "price": 35.33
         },
         {
           "date": "2026-03",
-          "price": 33.82
+          "price": 38.45
         },
         {
           "date": "2026-04",
-          "price": 33.3
+          "price": 41.71
         },
         {
           "date": "2026-05",
-          "price": 32.78
+          "price": 38.31
         },
         {
           "date": "2026-06",
-          "price": 32.26
+          "price": 33.62
         },
         {
           "date": "2026-07",
-          "price": 31.75
+          "price": 31.94
         },
         {
           "date": "2026-08",
-          "price": 31.23
+          "price": 36.49
         },
         {
           "date": "2026-09",
-          "price": 30.71
+          "price": 31.64
         },
         {
           "date": "2026-10",
-          "price": 30.19
+          "price": 35.98
         },
         {
           "date": "2026-11",
-          "price": 29.67
+          "price": 32.27
         },
         {
           "date": "2026-12",
-          "price": 29.15
+          "price": 31.21
         }
       ]
     },
@@ -1940,19 +1940,19 @@
       "country": "Estados Unidos",
       "exchange": "NASDAQ",
       "sector": "Servicios Petroleros",
-      "priceUsd": 42.15,
-      "change1d": 1.08,
-      "change1m": 2.4,
+      "priceUsd": 47.9,
+      "change1d": -1.4,
+      "change1m": 0.02,
       "changeYtd": 24.5,
-      "change1y": 24.5,
-      "marketCapB": 41.8,
-      "peRatio": 16.4,
+      "change1y": -13.19,
+      "marketCapB": 47.57,
+      "peRatio": 16.5,
       "evEbitdax": 9.6,
-      "revenueB": 27.9,
-      "ebitdaB": 4.6,
+      "revenueB": 28.74,
+      "ebitdaB": 5.02,
       "netDebtB": 3.4,
-      "freeCashFlowB": 2.2,
-      "dividendYield": 2.02,
+      "freeCashFlowB": 5.08,
+      "dividendYield": 189.0,
       "debtToEbitda": 0.74,
       "rocePct": 12.6,
       "fcfYieldPct": 5.3,
@@ -1970,51 +1970,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 33.86
+          "price": 55.18
         },
         {
           "date": "2026-02",
-          "price": 34.61
+          "price": 64.5
         },
         {
           "date": "2026-03",
-          "price": 35.37
+          "price": 60.34
         },
         {
           "date": "2026-04",
-          "price": 36.12
+          "price": 68.85
         },
         {
           "date": "2026-05",
-          "price": 36.87
+          "price": 63.34
         },
         {
           "date": "2026-06",
-          "price": 37.63
+          "price": 55.03
         },
         {
           "date": "2026-07",
-          "price": 38.38
+          "price": 59.98
         },
         {
           "date": "2026-08",
-          "price": 39.14
+          "price": 63.25
         },
         {
           "date": "2026-09",
-          "price": 39.89
+          "price": 54.64
         },
         {
           "date": "2026-10",
-          "price": 40.64
+          "price": 54.97
         },
         {
           "date": "2026-11",
-          "price": 41.4
+          "price": 47.89
         },
         {
           "date": "2026-12",
-          "price": 42.15
+          "price": 47.9
         }
       ]
     },
@@ -2026,16 +2026,16 @@
       "group": "Minería & Litio",
       "sector": "Litio",
       "isReference": true,
-      "priceUsd": 89.4,
-      "change1d": 1.85,
-      "change1m": 6.2,
-      "change1y": -34.5,
-      "marketCapB": 10.5,
-      "revenueB": 5.8,
-      "ebitdaB": 1.1,
+      "priceUsd": 81.23,
+      "change1d": 2.1,
+      "change1m": -0.99,
+      "change1y": -51.75,
+      "marketCapB": 9.59,
+      "revenueB": 6.15,
+      "ebitdaB": 1.7,
       "netDebtB": 3.2,
-      "freeCashFlowB": -0.4,
-      "dividendYield": 1.81,
+      "freeCashFlowB": 1.25,
+      "dividendYield": 206.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
       "liftingCostUsd": 0,
@@ -2045,53 +2045,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 136.49
+          "price": 168.36
         },
         {
           "date": "2026-02",
-          "price": 128.9
+          "price": 176.29
         },
         {
           "date": "2026-03",
-          "price": 129.85
+          "price": 177.58
         },
         {
           "date": "2026-04",
-          "price": 127.36
+          "price": 194.56
         },
         {
           "date": "2026-05",
-          "price": 118.17
+          "price": 174.5
         },
         {
           "date": "2026-06",
-          "price": 117.39
+          "price": 133.91
         },
         {
           "date": "2026-07",
-          "price": 115.79
+          "price": 116.66
         },
         {
           "date": "2026-08",
-          "price": 107.59
+          "price": 133.85
         },
         {
           "date": "2026-09",
-          "price": 100.71
+          "price": 105.25
         },
         {
           "date": "2026-10",
-          "price": 100.41
+          "price": 90.55
         },
         {
           "date": "2026-11",
-          "price": 94.62
+          "price": 82.04
         },
         {
           "date": "2026-12",
-          "price": 89.4
+          "price": 81.23
         }
-      ]
+      ],
+      "peRatio": 19.5
     },
     {
       "ticker": "SQM",
@@ -2101,16 +2102,16 @@
       "group": "Minería & Litio",
       "sector": "Litio",
       "isReference": true,
-      "priceUsd": 37.8,
-      "change1d": -0.74,
-      "change1m": -2.1,
-      "change1y": -36.8,
-      "marketCapB": 10.8,
-      "revenueB": 4.6,
-      "ebitdaB": 1.5,
+      "priceUsd": 47.58,
+      "change1d": 1.64,
+      "change1m": -0.65,
+      "change1y": -36.18,
+      "marketCapB": 13.59,
+      "revenueB": 7.66,
+      "ebitdaB": 3.61,
       "netDebtB": 2.4,
-      "freeCashFlowB": 0.3,
-      "dividendYield": 4.1,
+      "freeCashFlowB": 2.69,
+      "dividendYield": 518.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
       "liftingCostUsd": 0,
@@ -2120,53 +2121,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 59.81
+          "price": 74.55
         },
         {
           "date": "2026-02",
-          "price": 56.36
+          "price": 74.03
         },
         {
           "date": "2026-03",
-          "price": 56.65
+          "price": 78.53
         },
         {
           "date": "2026-04",
-          "price": 55.42
+          "price": 89.42
         },
         {
           "date": "2026-05",
-          "price": 51.29
+          "price": 84.26
         },
         {
           "date": "2026-06",
-          "price": 50.8
+          "price": 72.65
         },
         {
           "date": "2026-07",
-          "price": 49.96
+          "price": 65.8
         },
         {
           "date": "2026-08",
-          "price": 46.26
+          "price": 77.53
         },
         {
           "date": "2026-09",
-          "price": 43.15
+          "price": 64.87
         },
         {
           "date": "2026-10",
-          "price": 42.85
+          "price": 54.65
         },
         {
           "date": "2026-11",
-          "price": 40.2
+          "price": 47.89
         },
         {
           "date": "2026-12",
-          "price": 37.8
+          "price": 47.58
         }
-      ]
+      ],
+      "peRatio": 7.8
     },
     {
       "ticker": "LAC",
@@ -2176,15 +2178,15 @@
       "group": "Minería & Litio",
       "sector": "Litio",
       "isReference": true,
-      "priceUsd": 3.42,
-      "change1d": 2.4,
-      "change1m": 8.9,
-      "change1y": -45.2,
-      "marketCapB": 0.75,
+      "priceUsd": 1.2,
+      "change1d": 3.91,
+      "change1m": -14.89,
+      "change1y": -75.36,
+      "marketCapB": 0.45,
       "revenueB": 0.0,
-      "ebitdaB": -0.1,
+      "ebitdaB": -0.06,
       "netDebtB": -0.2,
-      "freeCashFlowB": -0.2,
+      "freeCashFlowB": -1.43,
       "dividendYield": 0.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
@@ -2195,53 +2197,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 6.24
+          "price": 4.87
         },
         {
           "date": "2026-02",
-          "price": 5.83
-        },
-        {
-          "date": "2026-03",
-          "price": 5.81
-        },
-        {
-          "date": "2026-04",
-          "price": 5.64
-        },
-        {
-          "date": "2026-05",
-          "price": 5.16
-        },
-        {
-          "date": "2026-06",
           "price": 5.06
         },
         {
+          "date": "2026-03",
+          "price": 3.95
+        },
+        {
+          "date": "2026-04",
+          "price": 5.73
+        },
+        {
+          "date": "2026-05",
+          "price": 5.21
+        },
+        {
+          "date": "2026-06",
+          "price": 3.85
+        },
+        {
           "date": "2026-07",
-          "price": 4.91
+          "price": 2.87
         },
         {
           "date": "2026-08",
-          "price": 4.49
+          "price": 3.09
         },
         {
           "date": "2026-09",
-          "price": 4.13
+          "price": 2.63
         },
         {
           "date": "2026-10",
-          "price": 4.03
+          "price": 2.03
         },
         {
           "date": "2026-11",
-          "price": 3.71
+          "price": 1.41
         },
         {
           "date": "2026-12",
-          "price": 3.42
+          "price": 1.2
         }
-      ]
+      ],
+      "peRatio": 3.4
     },
     {
       "ticker": "SGML",
@@ -2251,15 +2254,15 @@
       "group": "Minería & Litio",
       "sector": "Litio",
       "isReference": true,
-      "priceUsd": 11.95,
-      "change1d": 3.12,
-      "change1m": 5.4,
-      "change1y": -52.3,
-      "marketCapB": 1.32,
-      "revenueB": 0.3,
-      "ebitdaB": 0.1,
+      "priceUsd": 3.97,
+      "change1d": 6.0,
+      "change1m": -9.77,
+      "change1y": -63.17,
+      "marketCapB": 0.45,
+      "revenueB": 0.13,
+      "ebitdaB": 0.03,
       "netDebtB": 0.1,
-      "freeCashFlowB": 0.02,
+      "freeCashFlowB": 0.06,
       "dividendYield": 0.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
@@ -2270,53 +2273,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 25.05
+          "price": 10.78
         },
         {
           "date": "2026-02",
-          "price": 23.26
+          "price": 14.41
         },
         {
           "date": "2026-03",
-          "price": 23.01
+          "price": 12.34
         },
         {
           "date": "2026-04",
-          "price": 22.12
+          "price": 22.07
         },
         {
           "date": "2026-05",
-          "price": 20.08
+          "price": 16.77
         },
         {
           "date": "2026-06",
-          "price": 19.48
+          "price": 12.65
         },
         {
           "date": "2026-07",
-          "price": 18.71
+          "price": 9.87
         },
         {
           "date": "2026-08",
-          "price": 16.88
+          "price": 12.64
         },
         {
           "date": "2026-09",
-          "price": 15.29
+          "price": 9.4
         },
         {
           "date": "2026-10",
-          "price": 14.69
+          "price": 7.0
         },
         {
           "date": "2026-11",
-          "price": 13.27
+          "price": 4.4
         },
         {
           "date": "2026-12",
-          "price": 11.95
+          "price": 3.97
         }
-      ]
+      ],
+      "peRatio": 4.6
     },
     {
       "ticker": "LIT",
@@ -2326,16 +2330,16 @@
       "group": "Minería & Litio",
       "sector": "Litio",
       "isReference": true,
-      "priceUsd": 41.35,
-      "change1d": -1.35,
-      "change1m": 4.2,
-      "change1y": -18.6,
+      "priceUsd": 55.3,
+      "change1d": 0.86,
+      "change1m": -1.53,
+      "change1y": -20.6,
       "marketCapB": 1.15,
       "revenueB": 0,
       "ebitdaB": 0,
       "netDebtB": 0,
       "freeCashFlowB": 0,
-      "dividendYield": 1.45,
+      "dividendYield": 89.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
       "liftingCostUsd": 0,
@@ -2345,53 +2349,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 50.8
+          "price": 69.65
         },
         {
           "date": "2026-02",
-          "price": 48.69
+          "price": 75.08
         },
         {
           "date": "2026-03",
-          "price": 49.82
+          "price": 74.03
         },
         {
           "date": "2026-04",
-          "price": 49.67
+          "price": 87.86
         },
         {
           "date": "2026-05",
-          "price": 46.89
+          "price": 86.78
         },
         {
           "date": "2026-06",
-          "price": 47.43
+          "price": 78.28
         },
         {
           "date": "2026-07",
-          "price": 47.7
+          "price": 69.22
         },
         {
           "date": "2026-08",
-          "price": 45.23
+          "price": 76.37
         },
         {
           "date": "2026-09",
-          "price": 43.27
+          "price": 68.42
         },
         {
           "date": "2026-10",
-          "price": 44.14
+          "price": 59.81
         },
         {
           "date": "2026-11",
-          "price": 42.63
+          "price": 56.16
         },
         {
           "date": "2026-12",
-          "price": 41.35
+          "price": 55.3
         }
-      ]
+      ],
+      "peRatio": 13.8
     },
     {
       "ticker": "FCX",
@@ -2401,16 +2406,16 @@
       "group": "Minería & Litio",
       "sector": "Cobre",
       "isReference": true,
-      "priceUsd": 41.6,
-      "change1d": 0.92,
-      "change1m": -3.4,
-      "change1y": 3.2,
-      "marketCapB": 59.8,
-      "revenueB": 25.2,
-      "ebitdaB": 9.8,
+      "priceUsd": 56.15,
+      "change1d": 12.22,
+      "change1m": 10.73,
+      "change1y": -6.14,
+      "marketCapB": 80.56,
+      "revenueB": 26.44,
+      "ebitdaB": 9.96,
       "netDebtB": 6.2,
-      "freeCashFlowB": 3.1,
-      "dividendYield": 1.44,
+      "freeCashFlowB": 1.87,
+      "dividendYield": 120.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
       "liftingCostUsd": 0,
@@ -2420,53 +2425,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 40.31
+          "price": 59.82
         },
         {
           "date": "2026-02",
-          "price": 39.42
+          "price": 67.62
         },
         {
           "date": "2026-03",
-          "price": 41.15
+          "price": 58.38
         },
         {
           "date": "2026-04",
-          "price": 41.88
+          "price": 57.52
         },
         {
           "date": "2026-05",
-          "price": 40.37
+          "price": 65.41
         },
         {
           "date": "2026-06",
-          "price": 41.71
+          "price": 62.6
         },
         {
           "date": "2026-07",
-          "price": 42.86
+          "price": 62.5
         },
         {
           "date": "2026-08",
-          "price": 41.54
+          "price": 75.58
         },
         {
           "date": "2026-09",
-          "price": 40.63
+          "price": 69.85
         },
         {
           "date": "2026-10",
-          "price": 42.4
+          "price": 62.47
         },
         {
           "date": "2026-11",
-          "price": 41.9
+          "price": 50.71
         },
         {
           "date": "2026-12",
-          "price": 41.6
+          "price": 56.15
         }
-      ]
+      ],
+      "peRatio": 23.6
     },
     {
       "ticker": "SCCO",
@@ -2476,16 +2482,16 @@
       "group": "Minería & Litio",
       "sector": "Cobre",
       "isReference": true,
-      "priceUsd": 98.3,
-      "change1d": 0.45,
-      "change1m": -1.8,
-      "change1y": 19.6,
-      "marketCapB": 76.2,
-      "revenueB": 11.4,
-      "ebitdaB": 6.1,
+      "priceUsd": 146.34,
+      "change1d": 4.83,
+      "change1m": 0.4,
+      "change1y": -18.73,
+      "marketCapB": 124.87,
+      "revenueB": 17.11,
+      "ebitdaB": 10.97,
       "netDebtB": 4.1,
-      "freeCashFlowB": 2.9,
-      "dividendYield": 2.85,
+      "freeCashFlowB": 5.58,
+      "dividendYield": 372.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
       "liftingCostUsd": 0,
@@ -2495,53 +2501,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 82.19
+          "price": 180.07
         },
         {
           "date": "2026-02",
-          "price": 81.56
+          "price": 209.2
         },
         {
           "date": "2026-03",
-          "price": 86.4
+          "price": 164.89
         },
         {
           "date": "2026-04",
-          "price": 89.18
+          "price": 164.53
         },
         {
           "date": "2026-05",
-          "price": 87.17
+          "price": 186.13
         },
         {
           "date": "2026-06",
-          "price": 91.3
+          "price": 169.55
         },
         {
           "date": "2026-07",
-          "price": 95.07
+          "price": 177.77
         },
         {
           "date": "2026-08",
-          "price": 93.37
+          "price": 206.8
         },
         {
           "date": "2026-09",
-          "price": 92.5
+          "price": 200.63
         },
         {
           "date": "2026-10",
-          "price": 97.76
+          "price": 175.77
         },
         {
           "date": "2026-11",
-          "price": 97.8
+          "price": 145.75
         },
         {
           "date": "2026-12",
-          "price": 98.3
+          "price": 146.34
         }
-      ]
+      ],
+      "peRatio": 19.5
     },
     {
       "ticker": "BHP",
@@ -2551,16 +2558,16 @@
       "group": "Minería & Litio",
       "sector": "Minería Diversificada",
       "isReference": true,
-      "priceUsd": 52.7,
-      "change1d": -0.38,
-      "change1m": -2.5,
-      "change1y": -17.4,
-      "marketCapB": 133.5,
-      "revenueB": 55.6,
-      "ebitdaB": 28.9,
+      "priceUsd": 75.75,
+      "change1d": 2.11,
+      "change1m": 3.44,
+      "change1y": 14.84,
+      "marketCapB": 192.53,
+      "revenueB": 58.76,
+      "ebitdaB": 29.9,
       "netDebtB": 9.1,
-      "freeCashFlowB": 11.9,
-      "dividendYield": 5.2,
+      "freeCashFlowB": 9.59,
+      "dividendYield": 534.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
       "liftingCostUsd": 0,
@@ -2570,53 +2577,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 63.8
+          "price": 65.96
         },
         {
           "date": "2026-02",
-          "price": 61.22
+          "price": 78.29
         },
         {
           "date": "2026-03",
-          "price": 62.71
+          "price": 71.19
         },
         {
           "date": "2026-04",
-          "price": 62.6
+          "price": 77.61
         },
         {
           "date": "2026-05",
-          "price": 59.17
+          "price": 87.01
         },
         {
           "date": "2026-06",
-          "price": 59.93
+          "price": 81.53
         },
         {
           "date": "2026-07",
-          "price": 60.34
+          "price": 82.69
         },
         {
           "date": "2026-08",
-          "price": 57.3
+          "price": 91.91
         },
         {
           "date": "2026-09",
-          "price": 54.89
+          "price": 84.84
         },
         {
           "date": "2026-10",
-          "price": 56.09
+          "price": 79.16
         },
         {
           "date": "2026-11",
-          "price": 54.25
+          "price": 73.23
         },
         {
           "date": "2026-12",
-          "price": 52.7
+          "price": 75.75
         }
-      ]
+      ],
+      "peRatio": 19.5
     },
     {
       "ticker": "RIO",
@@ -2626,16 +2634,16 @@
       "group": "Minería & Litio",
       "sector": "Minería Diversificada",
       "isReference": true,
-      "priceUsd": 61.9,
-      "change1d": 0.19,
-      "change1m": -1.2,
-      "change1y": -14.8,
-      "marketCapB": 100.4,
-      "revenueB": 53.8,
-      "ebitdaB": 23.4,
+      "priceUsd": 77.67,
+      "change1d": 1.73,
+      "change1m": 0.49,
+      "change1y": -10.36,
+      "marketCapB": 126.33,
+      "revenueB": 61.79,
+      "ebitdaB": 22.91,
       "netDebtB": 4.9,
-      "freeCashFlowB": 7.6,
-      "dividendYield": 6.35,
+      "freeCashFlowB": 3.6,
+      "dividendYield": 609.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
       "liftingCostUsd": 0,
@@ -2645,53 +2653,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 72.65
+          "price": 86.65
         },
         {
           "date": "2026-02",
-          "price": 69.88
+          "price": 94.56
         },
         {
           "date": "2026-03",
-          "price": 71.76
+          "price": 91.29
         },
         {
           "date": "2026-04",
-          "price": 71.81
+          "price": 98.32
         },
         {
           "date": "2026-05",
-          "price": 68.05
+          "price": 104.1
         },
         {
           "date": "2026-06",
-          "price": 69.12
+          "price": 92.89
         },
         {
           "date": "2026-07",
-          "price": 69.79
+          "price": 94.77
         },
         {
           "date": "2026-08",
-          "price": 66.47
+          "price": 102.5
         },
         {
           "date": "2026-09",
-          "price": 63.86
+          "price": 94.17
         },
         {
           "date": "2026-10",
-          "price": 65.45
+          "price": 81.89
         },
         {
           "date": "2026-11",
-          "price": 63.51
+          "price": 77.29
         },
         {
           "date": "2026-12",
-          "price": 61.9
+          "price": 77.67
         }
-      ]
+      ],
+      "peRatio": 10.5
     },
     {
       "ticker": "VALE",
@@ -2701,16 +2710,16 @@
       "group": "Minería & Litio",
       "sector": "Minería Diversificada",
       "isReference": true,
-      "priceUsd": 9.48,
-      "change1d": -1.15,
-      "change1m": -4.6,
-      "change1y": -34.1,
-      "marketCapB": 40.5,
-      "revenueB": 39.2,
-      "ebitdaB": 16.5,
+      "priceUsd": 9.53,
+      "change1d": 0.69,
+      "change1m": -7.74,
+      "change1y": -38.99,
+      "marketCapB": 40.58,
+      "revenueB": 215.83,
+      "ebitdaB": 70.05,
       "netDebtB": 11.4,
-      "freeCashFlowB": 5.2,
-      "dividendYield": 7.8,
+      "freeCashFlowB": 8.64,
+      "dividendYield": 890.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
       "liftingCostUsd": 0,
@@ -2720,53 +2729,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 14.39
+          "price": 15.62
         },
         {
           "date": "2026-02",
-          "price": 13.6
+          "price": 16.7
         },
         {
           "date": "2026-03",
-          "price": 13.7
+          "price": 15.47
         },
         {
           "date": "2026-04",
-          "price": 13.44
+          "price": 15.91
         },
         {
           "date": "2026-05",
-          "price": 12.48
+          "price": 15.8
         },
         {
           "date": "2026-06",
-          "price": 12.4
+          "price": 14.62
         },
         {
           "date": "2026-07",
-          "price": 12.24
+          "price": 14.64
         },
         {
           "date": "2026-08",
-          "price": 11.38
+          "price": 15.09
         },
         {
           "date": "2026-09",
-          "price": 10.66
+          "price": 13.41
         },
         {
           "date": "2026-10",
-          "price": 10.63
+          "price": 11.39
         },
         {
           "date": "2026-11",
-          "price": 10.03
+          "price": 10.33
         },
         {
           "date": "2026-12",
-          "price": 9.48
+          "price": 9.53
         }
-      ]
+      ],
+      "peRatio": 59.6
     },
     {
       "ticker": "TECK",
@@ -2776,16 +2786,16 @@
       "group": "Minería & Litio",
       "sector": "Cobre",
       "isReference": true,
-      "priceUsd": 44.1,
-      "change1d": 1.04,
-      "change1m": 2.3,
-      "change1y": 11.2,
-      "marketCapB": 22.8,
-      "revenueB": 6.8,
-      "ebitdaB": 2.4,
+      "priceUsd": 50.57,
+      "change1d": 4.63,
+      "change1m": -7.43,
+      "change1y": -5.35,
+      "marketCapB": 24.82,
+      "revenueB": 15.12,
+      "ebitdaB": 7.61,
       "netDebtB": 1.9,
-      "freeCashFlowB": 0.6,
-      "dividendYield": 0.85,
+      "freeCashFlowB": 2.32,
+      "dividendYield": 72.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
       "liftingCostUsd": 0,
@@ -2795,53 +2805,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 39.66
+          "price": 53.43
         },
         {
           "date": "2026-02",
-          "price": 39.06
+          "price": 58.52
         },
         {
           "date": "2026-03",
-          "price": 41.07
+          "price": 51.52
         },
         {
           "date": "2026-04",
-          "price": 42.1
+          "price": 58.17
         },
         {
           "date": "2026-05",
-          "price": 40.86
+          "price": 65.87
         },
         {
           "date": "2026-06",
-          "price": 42.51
+          "price": 59.28
         },
         {
           "date": "2026-07",
-          "price": 43.98
+          "price": 60.06
         },
         {
           "date": "2026-08",
-          "price": 42.91
+          "price": 67.91
         },
         {
           "date": "2026-09",
-          "price": 42.25
+          "price": 65.68
         },
         {
           "date": "2026-10",
-          "price": 44.38
+          "price": 60.51
         },
         {
           "date": "2026-11",
-          "price": 44.13
+          "price": 54.63
         },
         {
           "date": "2026-12",
-          "price": 44.1
+          "price": 50.57
         }
-      ]
+      ],
+      "peRatio": 9.1
     },
     {
       "ticker": "COPX",
@@ -2851,16 +2862,16 @@
       "group": "Minería & Litio",
       "sector": "Cobre",
       "isReference": true,
-      "priceUsd": 40.8,
-      "change1d": 0.64,
-      "change1m": -1.9,
-      "change1y": 9.8,
+      "priceUsd": 63.02,
+      "change1d": 7.54,
+      "change1m": 0.95,
+      "change1y": -25.44,
       "marketCapB": 2.4,
       "revenueB": 0,
       "ebitdaB": 0,
       "netDebtB": 0,
       "freeCashFlowB": 0,
-      "dividendYield": 1.92,
+      "dividendYield": 309.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
       "liftingCostUsd": 0,
@@ -2870,53 +2881,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 37.16
+          "price": 84.52
         },
         {
           "date": "2026-02",
-          "price": 36.55
+          "price": 95.38
         },
         {
           "date": "2026-03",
-          "price": 38.39
+          "price": 76.09
         },
         {
           "date": "2026-04",
-          "price": 39.3
+          "price": 79.34
         },
         {
           "date": "2026-05",
-          "price": 38.1
+          "price": 87.84
         },
         {
           "date": "2026-06",
-          "price": 39.59
+          "price": 76.97
         },
         {
           "date": "2026-07",
-          "price": 40.91
+          "price": 78.86
         },
         {
           "date": "2026-08",
-          "price": 39.87
+          "price": 92.86
         },
         {
           "date": "2026-09",
-          "price": 39.21
+          "price": 84.7
         },
         {
           "date": "2026-10",
-          "price": 41.14
+          "price": 71.96
         },
         {
           "date": "2026-11",
-          "price": 40.87
+          "price": 62.43
         },
         {
           "date": "2026-12",
-          "price": 40.8
+          "price": 63.02
         }
-      ]
+      ],
+      "peRatio": 11.1
     },
     {
       "ticker": "NEM",
@@ -2926,16 +2938,16 @@
       "group": "Minería & Litio",
       "sector": "Oro & Plata",
       "isReference": true,
-      "priceUsd": 40.25,
-      "change1d": 0.88,
-      "change1m": -5.2,
-      "change1y": 1.6,
-      "marketCapB": 46.1,
-      "revenueB": 17.8,
-      "ebitdaB": 7.4,
+      "priceUsd": 106.22,
+      "change1d": 1.38,
+      "change1m": 0.63,
+      "change1y": -4.6,
+      "marketCapB": 110.38,
+      "revenueB": 26.61,
+      "ebitdaB": 17.61,
       "netDebtB": 6.5,
-      "freeCashFlowB": 2.8,
-      "dividendYield": 2.48,
+      "freeCashFlowB": 9.15,
+      "dividendYield": 99.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
       "liftingCostUsd": 0,
@@ -2945,53 +2957,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 39.62
+          "price": 111.34
         },
         {
           "date": "2026-02",
-          "price": 38.69
+          "price": 128.83
         },
         {
           "date": "2026-03",
-          "price": 40.33
+          "price": 107.49
         },
         {
           "date": "2026-04",
-          "price": 40.99
+          "price": 110.31
         },
         {
           "date": "2026-05",
-          "price": 39.45
+          "price": 109.3
         },
         {
           "date": "2026-06",
-          "price": 40.7
+          "price": 92.96
         },
         {
           "date": "2026-07",
-          "price": 41.76
+          "price": 93.27
         },
         {
           "date": "2026-08",
-          "price": 40.42
+          "price": 125.47
         },
         {
           "date": "2026-09",
-          "price": 39.48
+          "price": 115.04
         },
         {
           "date": "2026-10",
-          "price": 41.14
+          "price": 106.33
         },
         {
           "date": "2026-11",
-          "price": 40.59
+          "price": 105.56
         },
         {
           "date": "2026-12",
-          "price": 40.25
+          "price": 106.22
         }
-      ]
+      ],
+      "peRatio": 12.3
     },
     {
       "ticker": "GOLD",
@@ -3001,16 +3014,16 @@
       "group": "Minería & Litio",
       "sector": "Oro & Plata",
       "isReference": true,
-      "priceUsd": 16.45,
-      "change1d": 0.61,
-      "change1m": -3.9,
-      "change1y": -5.3,
-      "marketCapB": 28.9,
-      "revenueB": 12.1,
-      "ebitdaB": 5.6,
+      "priceUsd": 34.59,
+      "change1d": 0.23,
+      "change1m": -12.39,
+      "change1y": -30.61,
+      "marketCapB": 1.01,
+      "revenueB": 25.1,
+      "ebitdaB": 0.18,
       "netDebtB": 0.6,
-      "freeCashFlowB": 1.5,
-      "dividendYield": 2.43,
+      "freeCashFlowB": -0.42,
+      "dividendYield": 232.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
       "liftingCostUsd": 0,
@@ -3020,53 +3033,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 17.37
+          "price": 49.85
         },
         {
           "date": "2026-02",
-          "price": 16.85
+          "price": 55.44
         },
         {
           "date": "2026-03",
-          "price": 17.46
+          "price": 38.67
         },
         {
           "date": "2026-04",
-          "price": 17.63
+          "price": 43.6
         },
         {
           "date": "2026-05",
-          "price": 16.87
+          "price": 41.03
         },
         {
           "date": "2026-06",
-          "price": 17.29
+          "price": 40.35
         },
         {
           "date": "2026-07",
-          "price": 17.63
+          "price": 40.1
         },
         {
           "date": "2026-08",
-          "price": 16.95
+          "price": 43.61
         },
         {
           "date": "2026-09",
-          "price": 16.45
+          "price": 42.34
         },
         {
           "date": "2026-10",
-          "price": 17.03
+          "price": 37.83
         },
         {
           "date": "2026-11",
-          "price": 16.7
+          "price": 39.48
         },
         {
           "date": "2026-12",
-          "price": 16.45
+          "price": 34.59
         }
-      ]
+      ],
+      "peRatio": 11.6
     },
     {
       "ticker": "PAAS",
@@ -3076,16 +3090,16 @@
       "group": "Minería & Litio",
       "sector": "Oro & Plata",
       "isReference": true,
-      "priceUsd": 21.3,
-      "change1d": 1.43,
-      "change1m": -2.1,
-      "change1y": 38.4,
-      "marketCapB": 7.75,
-      "revenueB": 2.7,
-      "ebitdaB": 0.9,
+      "priceUsd": 32.76,
+      "change1d": 2.76,
+      "change1m": -6.27,
+      "change1y": -39.13,
+      "marketCapB": 13.51,
+      "revenueB": 4.46,
+      "ebitdaB": 2.22,
       "netDebtB": 0.5,
-      "freeCashFlowB": 0.4,
-      "dividendYield": 1.88,
+      "freeCashFlowB": 1.36,
+      "dividendYield": 232.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
       "liftingCostUsd": 0,
@@ -3095,53 +3109,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 15.39
+          "price": 53.82
         },
         {
           "date": "2026-02",
-          "price": 15.53
+          "price": 67.72
         },
         {
           "date": "2026-03",
-          "price": 16.71
+          "price": 54.0
         },
         {
           "date": "2026-04",
-          "price": 17.51
+          "price": 51.68
         },
         {
           "date": "2026-05",
-          "price": 17.36
+          "price": 56.51
         },
         {
           "date": "2026-06",
-          "price": 18.44
+          "price": 44.41
         },
         {
           "date": "2026-07",
-          "price": 19.45
+          "price": 42.75
         },
         {
           "date": "2026-08",
-          "price": 19.34
+          "price": 51.66
         },
         {
           "date": "2026-09",
-          "price": 19.39
+          "price": 45.29
         },
         {
           "date": "2026-10",
-          "price": 20.73
+          "price": 37.79
         },
         {
           "date": "2026-11",
-          "price": 20.97
+          "price": 34.95
         },
         {
           "date": "2026-12",
-          "price": 21.3
+          "price": 32.76
         }
-      ]
+      ],
+      "peRatio": 8.6
     },
     {
       "ticker": "HL",
@@ -3151,16 +3166,16 @@
       "group": "Minería & Litio",
       "sector": "Oro & Plata",
       "isReference": true,
-      "priceUsd": 5.64,
-      "change1d": 1.8,
-      "change1m": 1.2,
-      "change1y": 22.9,
-      "marketCapB": 3.55,
-      "revenueB": 0.9,
-      "ebitdaB": 0.3,
+      "priceUsd": 11.35,
+      "change1d": 2.91,
+      "change1m": -7.57,
+      "change1y": -49.56,
+      "marketCapB": 7.63,
+      "revenueB": 1.82,
+      "ebitdaB": 1.02,
       "netDebtB": 0.5,
-      "freeCashFlowB": 0.1,
-      "dividendYield": 0.62,
+      "freeCashFlowB": 0.42,
+      "dividendYield": 14.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
       "liftingCostUsd": 0,
@@ -3170,53 +3185,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 4.59
+          "price": 22.5
         },
         {
           "date": "2026-02",
-          "price": 4.57
+          "price": 24.89
         },
         {
           "date": "2026-03",
-          "price": 4.85
+          "price": 18.62
         },
         {
           "date": "2026-04",
-          "price": 5.02
+          "price": 18.01
         },
         {
           "date": "2026-05",
-          "price": 4.92
+          "price": 17.76
         },
         {
           "date": "2026-06",
-          "price": 5.17
+          "price": 15.42
         },
         {
           "date": "2026-07",
-          "price": 5.4
+          "price": 14.11
         },
         {
           "date": "2026-08",
-          "price": 5.31
+          "price": 19.86
         },
         {
           "date": "2026-09",
-          "price": 5.27
+          "price": 17.02
         },
         {
           "date": "2026-10",
-          "price": 5.59
+          "price": 13.52
         },
         {
           "date": "2026-11",
-          "price": 5.6
+          "price": 12.28
         },
         {
           "date": "2026-12",
-          "price": 5.64
+          "price": 11.35
         }
-      ]
+      ],
+      "peRatio": 13.5
     },
     {
       "ticker": "CDE",
@@ -3226,16 +3242,16 @@
       "group": "Minería & Litio",
       "sector": "Oro & Plata",
       "isReference": true,
-      "priceUsd": 6.12,
-      "change1d": 2.15,
-      "change1m": 3.4,
-      "change1y": 88.2,
-      "marketCapB": 2.45,
-      "revenueB": 1.0,
-      "ebitdaB": 0.28,
+      "priceUsd": 11.61,
+      "change1d": 3.71,
+      "change1m": -9.51,
+      "change1y": -43.06,
+      "marketCapB": 11.87,
+      "revenueB": 3.6,
+      "ebitdaB": 1.8,
       "netDebtB": 0.6,
-      "freeCashFlowB": 0.08,
-      "dividendYield": 0.0,
+      "freeCashFlowB": 0.84,
+      "dividendYield": 36.0,
       "productionKboed": 0,
       "reservesMmboe": 0,
       "liftingCostUsd": 0,
@@ -3245,53 +3261,54 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 3.25
+          "price": 20.39
         },
         {
           "date": "2026-02",
-          "price": 3.42
+          "price": 27.08
         },
         {
           "date": "2026-03",
-          "price": 3.83
+          "price": 18.72
         },
         {
           "date": "2026-04",
-          "price": 4.15
+          "price": 17.92
         },
         {
           "date": "2026-05",
-          "price": 4.25
+          "price": 19.29
         },
         {
           "date": "2026-06",
-          "price": 4.65
+          "price": 16.29
         },
         {
           "date": "2026-07",
-          "price": 5.03
+          "price": 14.89
         },
         {
           "date": "2026-08",
-          "price": 5.13
+          "price": 20.75
         },
         {
           "date": "2026-09",
-          "price": 5.26
+          "price": 17.57
         },
         {
           "date": "2026-10",
-          "price": 5.74
+          "price": 13.08
         },
         {
           "date": "2026-11",
-          "price": 5.92
+          "price": 12.83
         },
         {
           "date": "2026-12",
-          "price": 6.12
+          "price": 11.61
         }
-      ]
+      ],
+      "peRatio": 13.5
     },
     {
       "ticker": "GLD",
@@ -3301,10 +3318,10 @@
       "group": "Minería & Litio",
       "sector": "Oro & Plata",
       "isReference": true,
-      "priceUsd": 244.8,
-      "change1d": 0.46,
-      "change1m": 3.1,
-      "change1y": 27.6,
+      "priceUsd": 327.35,
+      "change1d": 1.59,
+      "change1m": -1.45,
+      "change1y": -26.43,
       "marketCapB": 73.2,
       "revenueB": 0,
       "ebitdaB": 0,
@@ -3320,51 +3337,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 191.85
+          "price": 444.95
         },
         {
           "date": "2026-02",
-          "price": 191.75
+          "price": 483.75
         },
         {
           "date": "2026-03",
-          "price": 204.5
+          "price": 430.29
         },
         {
           "date": "2026-04",
-          "price": 212.48
+          "price": 423.66
         },
         {
           "date": "2026-05",
-          "price": 208.99
+          "price": 417.12
         },
         {
           "date": "2026-06",
-          "price": 220.24
+          "price": 368.38
         },
         {
           "date": "2026-07",
-          "price": 230.66
+          "price": 371.54
         },
         {
           "date": "2026-08",
-          "price": 227.8
+          "price": 408.42
         },
         {
           "date": "2026-09",
-          "price": 226.9
+          "price": 380.84
         },
         {
           "date": "2026-10",
-          "price": 241.05
+          "price": 355.78
         },
         {
           "date": "2026-11",
-          "price": 242.39
+          "price": 332.15
         },
         {
           "date": "2026-12",
-          "price": 244.8
+          "price": 327.35
         }
       ]
     },
@@ -3376,10 +3393,10 @@
       "group": "Minería & Litio",
       "sector": "Oro & Plata",
       "isReference": true,
-      "priceUsd": 28.15,
-      "change1d": 1.08,
-      "change1m": -0.9,
-      "change1y": 28.9,
+      "priceUsd": 38.19,
+      "change1d": 4.87,
+      "change1m": -1.57,
+      "change1y": -49.38,
       "marketCapB": 13.8,
       "revenueB": 0,
       "ebitdaB": 0,
@@ -3395,51 +3412,51 @@
       "history": [
         {
           "date": "2026-01",
-          "price": 21.84
+          "price": 75.44
         },
         {
           "date": "2026-02",
-          "price": 21.85
+          "price": 84.99
         },
         {
           "date": "2026-03",
-          "price": 23.33
+          "price": 68.14
         },
         {
           "date": "2026-04",
-          "price": 24.27
+          "price": 66.66
         },
         {
           "date": "2026-05",
-          "price": 23.89
+          "price": 68.33
         },
         {
           "date": "2026-06",
-          "price": 25.2
+          "price": 53.47
         },
         {
           "date": "2026-07",
-          "price": 26.42
+          "price": 52.36
         },
         {
           "date": "2026-08",
-          "price": 26.11
+          "price": 60.13
         },
         {
           "date": "2026-09",
-          "price": 26.03
+          "price": 54.51
         },
         {
           "date": "2026-10",
-          "price": 27.68
+          "price": 44.6
         },
         {
           "date": "2026-11",
-          "price": 27.85
+          "price": 38.8
         },
         {
           "date": "2026-12",
-          "price": 28.15
+          "price": 38.19
         }
       ]
     }
