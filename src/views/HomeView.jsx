@@ -92,6 +92,8 @@ export default function HomeView({
     const all = [
       ...(markets.benchmarks || []).map((b) => ({
         name: b.name,
+        commodityId: b.id,
+        category: b.category,
         ticker: null,
         tag: b.category,
         change1d: Number(b.change1d || 0),
@@ -574,13 +576,23 @@ export default function HomeView({
                       key={`g-${m.name}`}
                       type="button"
                       onClick={() => {
-                        if (m.ticker) onSelectCompany(m.ticker);
-                        onNavigate(m.target);
+                        if (m.ticker) {
+                          onSelectCompany(m.ticker);
+                          onNavigate(m.target);
+                        } else if (m.commodityId && onSelectCommodity) {
+                          onSelectCommodity(m.commodityId);
+                        } else {
+                          onNavigate(m.target);
+                        }
                       }}
                       className="w-full flex items-center justify-between gap-2 text-xs rounded-lg px-2.5 py-1.5 bg-lightBg/50 dark:bg-darkBg/50 hover:bg-lightBg dark:hover:bg-darkBg transition-colors"
                     >
                       <span className="flex items-center gap-2 min-w-0">
-                        {m.ticker && <CompanyLogo ticker={m.ticker} name={m.fullName} size="sm" />}
+                        {m.ticker ? (
+                          <CompanyLogo ticker={m.ticker} name={m.fullName} size="sm" />
+                        ) : (
+                          <CommodityIcon id={m.commodityId} name={m.name} category={m.category} size="sm" />
+                        )}
                         <span className="font-medium truncate">
                           {m.name}{' '}
                           <span className="text-lightMuted dark:text-darkMuted text-[10px]">
@@ -604,13 +616,23 @@ export default function HomeView({
                       key={`l-${m.name}`}
                       type="button"
                       onClick={() => {
-                        if (m.ticker) onSelectCompany(m.ticker);
-                        onNavigate(m.target);
+                        if (m.ticker) {
+                          onSelectCompany(m.ticker);
+                          onNavigate(m.target);
+                        } else if (m.commodityId && onSelectCommodity) {
+                          onSelectCommodity(m.commodityId);
+                        } else {
+                          onNavigate(m.target);
+                        }
                       }}
                       className="w-full flex items-center justify-between gap-2 text-xs rounded-lg px-2.5 py-1.5 bg-lightBg/50 dark:bg-darkBg/50 hover:bg-lightBg dark:hover:bg-darkBg transition-colors"
                     >
                       <span className="flex items-center gap-2 min-w-0">
-                        {m.ticker && <CompanyLogo ticker={m.ticker} name={m.fullName} size="sm" />}
+                        {m.ticker ? (
+                          <CompanyLogo ticker={m.ticker} name={m.fullName} size="sm" />
+                        ) : (
+                          <CommodityIcon id={m.commodityId} name={m.name} category={m.category} size="sm" />
+                        )}
                         <span className="font-medium truncate">
                           {m.name}{' '}
                           <span className="text-lightMuted dark:text-darkMuted text-[10px]">
