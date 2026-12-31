@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ExternalLink, Newspaper } from 'lucide-react';
 import { formatNewsDateAr, sortNewsDesc } from '../utils/format';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const AUTO_INTERVAL_MS = 5500;
 const SWIPE_THRESHOLD_PX = 40;
@@ -29,6 +30,7 @@ function getNewsSector(item) {
 }
 
 export default function NewsSpotlightBar({ news = [], onOpenNewsTab }) {
+  const { t } = useLanguage();
   const items = useMemo(() => sortNewsDesc(Array.isArray(news) ? news : []).slice(0, 12), [news]);
   const total = items.length;
 
@@ -130,7 +132,7 @@ export default function NewsSpotlightBar({ news = [], onOpenNewsTab }) {
         {/* Left label */}
         <div className="hidden md:inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-amberOil shrink-0 pr-2 border-r border-lightBorder dark:border-darkBorder">
           <Newspaper className="h-3.5 w-3.5 shrink-0" />
-          <span>Últimas</span>
+          <span>{t.home.latest}</span>
         </div>
 
         {/* Sliding headline viewport */}

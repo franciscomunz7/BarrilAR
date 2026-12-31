@@ -19,6 +19,7 @@ import MarketsProPanels from '../components/MarketsProPanels';
 import WorldOilRanking from '../components/WorldOilRanking';
 import WorldMineralRanking from '../components/WorldMineralRanking';
 import miningRankingsData from '../data/miningRankings.json';
+import { useLanguage } from '../i18n/LanguageContext';
 import {
   calcStats,
   convertFromUsd,
@@ -100,6 +101,7 @@ export default function MarketsView({
   initialCommodityId = null,
   onClearInitialCommodity,
 }) {
+  const { t } = useLanguage();
   const [category, setCategory] = useState('Todos');
   const [mode, setMode] = useState('cards');
   const [selectedId, setSelectedId] = useState('brent');
@@ -287,16 +289,23 @@ export default function MarketsView({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Mercados & Energía</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t.markets.title}</h1>
         <p className="text-sm text-lightMuted dark:text-darkMuted">
-          Referencias internacionales convertidas a {currency} · Seleccioná una referencia para ver su evolución
+          {t.markets.subtitle} {currency} {t.markets.subtitleEnd}
         </p>
       </div>
 
       {/* Filters */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-2 flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap max-w-full pb-0.5 sm:pb-0">
-          {CATEGORY_TABS.map((cat) => (
+          {[
+            { id: 'Todos', label: t.common.all },
+            { id: 'Energía', label: t.common.energy },
+            { id: 'Crudos', label: t.common.crudes },
+            { id: 'Gas', label: t.common.gasLng },
+            { id: 'Refinados', label: t.common.refined },
+            { id: 'Minería & Metales', label: t.common.miningMetals },
+          ].map((cat) => (
             <button
               key={cat.id}
               type="button"
@@ -844,10 +853,10 @@ export default function MarketsView({
         <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="space-y-1">
             <h2 className="text-sm sm:text-base font-semibold">
-              Empresas y acciones energéticas ({companyList.length})
+              {t.markets.companiesSummaryTitle} ({companyList.length})
             </h2>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
-              Consultá fichas completas, múltiplos y comparador lado a lado en la pestaña dedicada.
+              {t.markets.companiesSummarySub}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -873,7 +882,7 @@ export default function MarketsView({
               onClick={() => onNavigate && onNavigate('stocks')}
               className="inline-flex items-center gap-1.5 rounded-xl bg-amberOil hover:bg-amberOil-hover text-darkBg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap"
             >
-              Ver todas en Acciones & Comparador
+              {t.markets.seeAllStocks}
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>

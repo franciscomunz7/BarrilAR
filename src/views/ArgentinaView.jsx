@@ -17,6 +17,7 @@ import { formatInteger, formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 import CompanyLogo, { getOperatorTicker } from '../components/CompanyLogo';
 import VacaMuertaMap from '../components/VacaMuertaMap';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const KPI_DETAILS = {
   oil: {
@@ -71,6 +72,7 @@ const KPI_DETAILS = {
 };
 
 export default function ArgentinaView({ argentina, isDark, isSimple }) {
+  const { t } = useLanguage();
   const [seriesMode, setSeriesMode] = useState('oil');
   const [opMode, setOpMode] = useState('table');
   const [rankTab, setRankTab] = useState('oil'); // oil | gas | energy
@@ -141,22 +143,21 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
   }, [enrichedOperators, sortBy, sortDir]);
 
   const kpiItems = [
-    { key: 'oil', label: 'Petróleo', val: `${formatNumber(s.oilKbblD, 1)} kbbl/d`, change: s.oilChangeYoY },
-    { key: 'gas', label: 'Gas natural', val: `${formatNumber(s.gasMMm3D, 1)} MMm³/d`, change: s.gasChangeYoY },
-    { key: 'shale', label: 'No Convencional', val: `${formatNumber(s.vacaMuertaSharePct, 1)}%`, sub: 'Shale del total' },
-    { key: 'exports', label: 'Exportaciones', val: `${formatNumber(s.exportsKbblD, 1)} kbbl/d`, change: s.exportsChangeYoY },
-    { key: 'balance', label: 'Balanza est.', val: `US$ ${formatInteger(s.energyBalanceUsdM)}M`, sub: 'Saldo anual' },
-    { key: 'wells', label: 'Pozos activos', val: formatInteger(s.activeWells), sub: 'En extracción' },
-    { key: 'frac', label: 'Etapas fractura', val: formatInteger(s.fracStagesMonth), sub: 'Por mes' },
+    { key: 'oil', label: t.vacaMuerta.kpiOil, val: `${formatNumber(s.oilKbblD, 1)} kbbl/d`, change: s.oilChangeYoY },
+    { key: 'gas', label: t.vacaMuerta.kpiGas, val: `${formatNumber(s.gasMMm3D, 1)} MMm³/d`, change: s.gasChangeYoY },
+    { key: 'shale', label: t.vacaMuerta.kpiShale, val: `${formatNumber(s.vacaMuertaSharePct, 1)}%`, sub: t.vacaMuerta.kpiSubShale },
+    { key: 'exports', label: t.vacaMuerta.kpiExports, val: `${formatNumber(s.exportsKbblD, 1)} kbbl/d`, change: s.exportsChangeYoY },
+    { key: 'balance', label: t.vacaMuerta.kpiBalance, val: `US$ ${formatInteger(s.energyBalanceUsdM)}M`, sub: t.vacaMuerta.kpiSubBalance },
+    { key: 'wells', label: t.vacaMuerta.kpiWells, val: formatInteger(s.activeWells), sub: t.vacaMuerta.kpiSubWells },
+    { key: 'frac', label: t.vacaMuerta.kpiFrac, val: formatInteger(s.fracStagesMonth), sub: t.vacaMuerta.kpiSubFrac },
   ];
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Panorama Energético Nacional · Vaca Muerta</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t.vacaMuerta.title}</h1>
         <p className="text-sm text-lightMuted dark:text-darkMuted">
-          Cuenca Neuquina, producción nacional, operadoras, bloques clave e infraestructura exportadora · Fuente:{' '}
-          {argentina.source}
+          {t.vacaMuerta.subtitle} · {t.common.source}: {argentina.source}
         </p>
       </div>
 
@@ -169,11 +170,11 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
         <div className="flex items-center gap-2.5 min-w-0">
           <span className="h-2 w-2 rounded-full bg-amberOil shrink-0" aria-hidden="true" />
           <span className="text-xs sm:text-sm font-semibold text-amberOil truncate">
-            ¿Por qué importa Vaca Muerta para Argentina?
+            {t.vacaMuerta.whyBanner}
           </span>
         </div>
         <span className="text-xs font-semibold text-amberOil whitespace-nowrap shrink-0">
-          Ver resumen →
+          {t.vacaMuerta.seeSummary}
         </span>
       </button>
 

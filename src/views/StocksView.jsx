@@ -16,6 +16,7 @@ import { ChangePill, ViewToggle } from '../components/UI';
 import CompanyLogo from '../components/CompanyLogo';
 import { formatDateAr, formatMoney, formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const COMPARE_COLORS = ['#D4A14E', '#10B981', '#60A5FA', '#A78BFA'];
 
@@ -27,6 +28,7 @@ export default function StocksView({
   onSelectCompany,
   isDark,
 }) {
+  const { t } = useLanguage();
   const [query, setQuery] = useState('');
   const [groupFilter, setGroupFilter] = useState('Todo'); // Todo | Energía | Minería & Litio
   const [mode, setMode] = useState('cards');
@@ -159,9 +161,9 @@ export default function StocksView({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Acciones & Comparador ({list.length})</h1>
+          <h1 className="text-2xl font-bold tracking-tight">{t.stocks.title} ({list.length})</h1>
           <p className="text-sm text-lightMuted dark:text-darkMuted">
-            Seleccioná libremente hasta 4 empresas para comparar métricas y evolución lado a lado
+            {t.stocks.subtitle}
           </p>
         </div>
 
@@ -175,7 +177,7 @@ export default function StocksView({
                 : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
             }`}
           >
-            Directorio & Ficha
+            {t.stocks.directoryTab}
           </button>
           <button
             type="button"
@@ -186,7 +188,7 @@ export default function StocksView({
                 : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
             }`}
           >
-            Comparador ({compareTickers.length}/4)
+            {t.stocks.compareTab} ({compareTickers.length}/4)
           </button>
         </div>
       </div>
@@ -196,7 +198,7 @@ export default function StocksView({
         <div className="sticky top-16 z-30 rounded-xl border border-amberOil/50 bg-lightCard/95 dark:bg-darkCard/95 backdrop-blur-md px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-lg">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="font-semibold text-amberOil">
-              Comparando {compareTickers.length} empresas:
+              {t.stocks.comparing} {compareTickers.length} {t.stocks.companiesWord}:
             </span>
             {comparedCompanies.map((c) => (
               <span
@@ -214,14 +216,14 @@ export default function StocksView({
               onClick={() => setCompareTickers([])}
               className="rounded-lg border border-lightBorder dark:border-darkBorder px-3 py-1.5 text-xs font-medium text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText"
             >
-              Limpiar
+              {t.common.clear}
             </button>
             <button
               type="button"
               onClick={() => setCompareModalOpen(true)}
               className="rounded-lg bg-amberOil hover:bg-amberOil-hover px-3.5 py-1.5 text-xs font-semibold text-darkBg"
             >
-              Ver comparativa →
+              {t.stocks.seeComparison}
             </button>
           </div>
         </div>

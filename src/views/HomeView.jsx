@@ -17,6 +17,7 @@ import CompanyLogo from '../components/CompanyLogo';
 import CommodityIcon from '../components/CommodityIcon';
 import AutoScrollTicker from '../components/AutoScrollTicker';
 import NewsSpotlightBar from '../components/NewsSpotlightBar';
+import { useLanguage } from '../i18n/LanguageContext';
 import {
   convertFromUsd,
   formatDateShort,
@@ -52,6 +53,7 @@ export default function HomeView({
   onSelectCommodity,
   isDark,
 }) {
+  const { t } = useLanguage();
   const [range, setRange] = useState('1A');
   const [stocksMode, setStocksMode] = useState('cards');
   const [selectedMover, setSelectedMover] = useState(null);
@@ -197,14 +199,14 @@ export default function HomeView({
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3">
         <div className="flex items-center justify-between mb-2 px-1">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
-            Acciones Energía & Minería ({allCompanies.length})
+            {t.home.stocksStrip} ({allCompanies.length})
           </span>
           <button
             type="button"
             onClick={() => onNavigate('stocks')}
             className="text-[11px] font-medium text-amberOil hover:text-amberOil-hover"
           >
-            Ver comparador →
+            {t.home.seeStocks}
           </button>
         </div>
         <AutoScrollTicker speed={0.65} direction="left">
@@ -247,14 +249,14 @@ export default function HomeView({
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3">
         <div className="flex items-center justify-between mb-2 px-1">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
-            Commodities & Referencias ({currency})
+            {t.home.commoditiesStrip} ({currency})
           </span>
           <button
             type="button"
             onClick={() => onNavigate('markets')}
             className="text-[11px] font-medium text-amberOil hover:text-amberOil-hover"
           >
-            Ver mercados →
+            {t.home.seeMarkets}
           </button>
         </div>
         <AutoScrollTicker speed={0.55} direction="right">

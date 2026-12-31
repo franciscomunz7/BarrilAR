@@ -26,6 +26,7 @@ import CountryFlag from '../components/CountryFlag';
 import WorldOilRanking from '../components/WorldOilRanking';
 import { formatDateAr, formatNewsDateAr, formatNumber, sortNewsDesc } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const NEWS_BATCH = 12;
 
@@ -53,6 +54,7 @@ function getNewsSector(item) {
 }
 
 function EditorialNewsGrid({ news = [], emptyLabel }) {
+  const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [sectorFilter, setSectorFilter] = useState('Todas');
   const [topicFilter, setTopicFilter] = useState('Todos');
@@ -100,7 +102,7 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
               setSearchQuery(e.target.value);
               setVisibleCount(NEWS_BATCH);
             }}
-            placeholder="Buscar noticias..."
+            placeholder={t.common.searchNews}
             className="w-full rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard pl-8 pr-7 py-1.5 text-xs focus:outline-none focus:border-amberOil"
           />
           {searchQuery && (
@@ -111,7 +113,7 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
                 setVisibleCount(NEWS_BATCH);
               }}
               className="absolute right-2 top-1/2 -translate-y-1/2 text-lightMuted dark:text-darkMuted"
-              aria-label="Limpiar búsqueda"
+              aria-label={t.common.clear}
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -119,21 +121,26 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
         </div>
         <div className="max-w-full overflow-x-auto no-scrollbar self-start">
           <div className="inline-flex flex-nowrap rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-0.5">
-            {['Todas', 'Energía', 'Minería', 'Macro / Geopolítica'].map((sec) => (
+            {[
+              { id: 'Todas', label: t.common.allFem },
+              { id: 'Energía', label: t.common.energy },
+              { id: 'Minería', label: t.common.mining },
+              { id: 'Macro / Geopolítica', label: t.common.macroGeo },
+            ].map((sec) => (
               <button
-                key={sec}
+                key={sec.id}
                 type="button"
                 onClick={() => {
-                  setSectorFilter(sec);
+                  setSectorFilter(sec.id);
                   setVisibleCount(NEWS_BATCH);
                 }}
                 className={`rounded-md px-2.5 py-1.5 text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                  sectorFilter === sec
+                  sectorFilter === sec.id
                     ? 'bg-amberOil text-darkBg'
                     : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
                 }`}
               >
-                {sec}
+                {sec.label}
               </button>
             ))}
           </div>
@@ -148,7 +155,7 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
           aria-label="Cambiar orden cronológico de noticias"
         >
           <ArrowUpDown className="h-3.5 w-3.5 text-amberOil" />
-          {sortOrder === 'desc' ? 'Más recientes primero' : 'Más antiguas primero'}
+          {sortOrder === 'desc' ? t.noticias.newestFirst : t.noticias.oldestFirst}
         </button>
         <div className="flex flex-wrap gap-1.5">
           {topics.map((t) => (
@@ -275,6 +282,7 @@ export default function NoticiasView({
   isDark,
   initialSection = 'argentina',
 }) {
+  const { t } = useLanguage();
   const [section, setSection] = useState(initialSection);
   const [sortBy, setSortBy] = useState('mbblD');
   const [sortDir, setSortDir] = useState('desc');
@@ -339,12 +347,12 @@ export default function NoticiasView({
         <div>
           <div className="flex items-center gap-2 text-amberOil mb-1">
             <Newspaper className="h-4 w-4" />
-            <span className="text-xs font-semibold uppercase tracking-wider">Centro Editorial & Datos</span>
+            <span className="text-xs font-semibold uppercase tracking-wider">{t.noticias.badge}</span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">Noticias & Análisis</h1>
+          <h1 className="text-2xl font-bold tracking-tight">{t.noticias.title}</h1>
           {safeGlobal.lastUpdated && (
             <p className="text-[11px] text-lightMuted dark:text-darkMuted mt-0.5 tabular-nums">
-              Última actualización: {formatDateAr(safeGlobal.lastUpdated)} · Hora Argentina (ART) · Actualización automática horaria
+              {t.noticias.lastUpdatedPrefix} {formatDateAr(safeGlobal.lastUpdated)} {t.noticias.lastUpdatedSuffix}
             </p>
           )}
         </div>
@@ -361,7 +369,7 @@ export default function NoticiasView({
               }`}
             >
               <Flame className="h-3.5 w-3.5" />
-              Argentina & Vaca Muerta
+              {t.noticias.tabArgentina}
             </button>
             <button
               type="button"
@@ -373,7 +381,7 @@ export default function NoticiasView({
               }`}
             >
               <Globe2 className="h-3.5 w-3.5" />
-              Internacional & Global
+              {t.noticias.tabGlobal}
             </button>
           </div>
         </div>
@@ -381,7 +389,7 @@ export default function NoticiasView({
 
       {section === 'argentina' ? (
         <div className="space-y-3">
-          <h2 className="text-base font-semibold">Noticias de Argentina & Vaca Muerta ({argNews.length})</h2>
+          <h2 className="text-base font-semibold">{t.noticias.argHeading} ({argNews.length})</h2>
           <EditorialNewsGrid
             news={argNews}
             emptyLabel="No hay noticias locales que coincidan con el filtro."
@@ -390,7 +398,7 @@ export default function NoticiasView({
       ) : (
         <div className="space-y-8">
           <div className="space-y-3">
-            <h2 className="text-base font-semibold">Noticias Internacionales ({globalNews.length})</h2>
+            <h2 className="text-base font-semibold">{t.noticias.globalHeading} ({globalNews.length})</h2>
             <EditorialNewsGrid
               news={globalNews}
               emptyLabel="No hay noticias internacionales que coincidan con el filtro."

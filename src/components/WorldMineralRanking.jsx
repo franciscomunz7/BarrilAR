@@ -26,6 +26,7 @@ import {
 import CountryFlag from './CountryFlag';
 import { formatInteger, formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const INITIAL_VISIBLE = 12;
 const BRAND_BAR_COLOR = '#D4A14E';
@@ -38,6 +39,7 @@ function getMineralIcon(id) {
 }
 
 export default function WorldMineralRanking({ data, isDark = true }) {
+  const { t } = useLanguage();
   const [sortBy, setSortBy] = useState('production'); // 'production' | 'reserves' | 'rpYears' | 'prodShare' | 'resShare'
   const [sortDir, setSortDir] = useState('desc');
   const [query, setQuery] = useState('');
@@ -96,8 +98,8 @@ export default function WorldMineralRanking({ data, isDark = true }) {
 
   const isResView = sortBy === 'reserves' || sortBy === 'resShare';
   const isRpView = sortBy === 'rpYears';
-  const activeLabel = isRpView ? 'Ratio R/P' : isResView ? 'Reservas' : 'Producción';
-  const activeUnit = isRpView ? 'años' : sortBy === 'prodShare' || sortBy === 'resShare' ? '%' : unit;
+  const activeLabel = isRpView ? t.rankings.rpRatio : isResView ? t.rankings.reserves : t.rankings.production;
+  const activeUnit = isRpView ? t.rankings.years : sortBy === 'prodShare' || sortBy === 'resShare' ? '%' : unit;
 
   const visibleRows = showAll ? sorted : sorted.slice(0, INITIAL_VISIBLE);
   const chartData = useMemo(
@@ -165,7 +167,7 @@ export default function WorldMineralRanking({ data, isDark = true }) {
             <div className="flex items-center gap-2 mb-0.5">
               <MineralIcon className="h-4 w-4 text-amberOil" />
               <h2 className="text-base font-semibold">
-                {data.title} ({rawCountries.length} países)
+                {data.title} ({rawCountries.length} {t.rankings.countries})
               </h2>
             </div>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
@@ -180,7 +182,7 @@ export default function WorldMineralRanking({ data, isDark = true }) {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Buscar país..."
+                placeholder={t.common.searchCountry}
                 className="w-36 sm:w-44 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg pl-7 pr-6 py-1.5 text-[11px] focus:outline-none focus:border-amberOil"
               />
               {query && (
@@ -188,7 +190,7 @@ export default function WorldMineralRanking({ data, isDark = true }) {
                   type="button"
                   onClick={() => setQuery('')}
                   className="absolute right-2 top-1/2 -translate-y-1/2 text-lightMuted dark:text-darkMuted"
-                  aria-label="Limpiar búsqueda"
+                  aria-label={t.common.clear}
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -197,9 +199,9 @@ export default function WorldMineralRanking({ data, isDark = true }) {
 
             <div className="flex gap-1 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5">
               {[
-                { id: 'production', label: 'Producción' },
-                { id: 'reserves', label: 'Reservas' },
-                { id: 'rpYears', label: 'Ratio R/P' },
+                { id: 'production', label: t.rankings.production },
+                { id: 'reserves', label: t.rankings.reserves },
+                { id: 'rpYears', label: t.rankings.rpRatio },
               ].map((opt) => {
                 const active =
                   (opt.id === 'production' && !isResView && !isRpView) ||

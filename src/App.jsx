@@ -24,6 +24,8 @@ import GlossaryDrawer from './components/GlossaryDrawer';
 import GlobalSearchModal from './components/GlobalSearchModal';
 import ContactModal from './components/ContactModal';
 import LegalModal from './components/LegalModal';
+import { useLanguage } from './i18n/LanguageContext';
+import { LANG_OPTIONS } from './i18n/translations';
 import HomeView from './views/HomeView';
 import MarketsView from './views/MarketsView';
 import StocksView from './views/StocksView';
@@ -32,12 +34,12 @@ import ArgentinaView from './views/ArgentinaView';
 import NoticiasView from './views/NoticiasView';
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'Inicio', icon: Home },
-  { id: 'markets', label: 'Mercados & Energía', icon: BarChart3 },
-  { id: 'stocks', label: 'Acciones & Comparador', icon: TrendingUp },
-  { id: 'calculators', label: 'Calculadoras', icon: Calculator },
-  { id: 'vaca-muerta', label: 'Vaca Muerta', icon: Flame },
-  { id: 'noticias', label: 'Noticias', icon: Newspaper },
+  { id: 'home', labelKey: 'home', icon: Home },
+  { id: 'markets', labelKey: 'markets', icon: BarChart3 },
+  { id: 'stocks', labelKey: 'stocks', icon: TrendingUp },
+  { id: 'calculators', labelKey: 'calculators', icon: Calculator },
+  { id: 'vaca-muerta', labelKey: 'vacaMuerta', icon: Flame },
+  { id: 'noticias', labelKey: 'noticias', icon: Newspaper },
 ];
 
 const CURRENCY_OPTIONS = [
@@ -82,6 +84,7 @@ function readRouteFromHash() {
 }
 
 export default function App() {
+  const { lang, setLang, t } = useLanguage();
   const [activeTab, setActiveTab] = useState(() => readRouteFromHash().tab);
   const [noticiasSection, setNoticiasSection] = useState(() => readRouteFromHash().noticias);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -180,7 +183,7 @@ export default function App() {
             type="button"
             onClick={() => handleNavigate('home')}
             className="focus:outline-none shrink-0 min-w-0"
-            aria-label="Ir a inicio de BarrilAR"
+            aria-label={t.header.goHome}
           >
             <BarrilARLogo />
           </button>
@@ -202,33 +205,33 @@ export default function App() {
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
-                  {item.label}
+                  {t.nav[item.labelKey]}
                 </button>
               );
             })}
           </nav>
 
           {/* Right tools */}
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightMuted dark:text-darkMuted hover:text-amberOil hover:border-amberOil/50 transition-colors shrink-0"
-              aria-label="Buscar en BarrilAR"
-              title="Buscar"
+              aria-label={t.header.searchAria}
+              title={t.header.searchTitle}
             >
               <Search className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </button>
 
             <label className="sr-only" htmlFor="currency-select">
-              Seleccionar moneda
+              {t.header.currencyAria}
             </label>
             <div className="relative inline-flex items-center shrink-0">
               <select
                 id="currency-select"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="h-8 sm:h-9 appearance-none rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg pl-2 pr-6 sm:pl-3 sm:pr-8 text-[11px] sm:text-xs font-semibold text-lightText dark:text-darkText focus:outline-none focus:border-amberOil cursor-pointer"
+                className="h-8 sm:h-9 appearance-none rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg pl-2 pr-5 sm:pl-3 sm:pr-7 text-[11px] sm:text-xs font-semibold text-lightText dark:text-darkText focus:outline-none focus:border-amberOil cursor-pointer"
               >
                 {CURRENCY_OPTIONS.map((opt) => (
                   <option key={opt.code} value={opt.code}>
@@ -237,7 +240,30 @@ export default function App() {
                 ))}
               </select>
               <ChevronDown
-                className="pointer-events-none absolute right-1.5 sm:right-2.5 h-3 w-3 sm:h-3.5 sm:w-3.5 text-lightMuted dark:text-darkMuted"
+                className="pointer-events-none absolute right-1 sm:right-2 h-3 w-3 sm:h-3.5 sm:w-3.5 text-lightMuted dark:text-darkMuted"
+                aria-hidden="true"
+              />
+            </div>
+
+            <label className="sr-only" htmlFor="lang-select">
+              {t.header.langAria}
+            </label>
+            <div className="relative inline-flex items-center shrink-0">
+              <select
+                id="lang-select"
+                value={lang}
+                onChange={(e) => setLang(e.target.value)}
+                className="h-8 sm:h-9 appearance-none rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg pl-2 pr-5 sm:pl-2.5 sm:pr-7 text-[11px] sm:text-xs font-semibold text-lightText dark:text-darkText focus:outline-none focus:border-amberOil cursor-pointer"
+                aria-label={t.header.langAria}
+              >
+                {LANG_OPTIONS.map((opt) => (
+                  <option key={opt.code} value={opt.code}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute right-1 sm:right-2 h-3 w-3 sm:h-3.5 sm:w-3.5 text-lightMuted dark:text-darkMuted"
                 aria-hidden="true"
               />
             </div>
@@ -246,7 +272,7 @@ export default function App() {
               type="button"
               onClick={() => setIsDark((prev) => !prev)}
               className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightMuted dark:text-darkMuted hover:text-amberOil hover:border-amberOil/50 transition-colors shrink-0"
-              aria-label={isDark ? 'Activar modo claro' : 'Activar modo oscuro'}
+              aria-label={isDark ? t.header.lightMode : t.header.darkMode}
             >
               {isDark ? <Sun className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> : <Moon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
             </button>
@@ -254,8 +280,8 @@ export default function App() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightText dark:text-darkText"
-              aria-label="Abrir menú"
+              className="lg:hidden inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightText dark:text-darkText shrink-0"
+              aria-label={t.header.openMenu}
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -280,7 +306,7 @@ export default function App() {
                   }`}
                 >
                   <Icon className="h-4 w-4" />
-                  {item.label}
+                  {t.nav[item.labelKey]}
                 </button>
               );
             })}
@@ -359,7 +385,7 @@ export default function App() {
           {/* Fila 1 */}
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 pb-2 border-b border-lightBorder/60 dark:border-darkBorder/60">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="uppercase tracking-wider opacity-70">Fuentes:</span>
+              <span className="uppercase tracking-wider opacity-70">{t.footer.sources}</span>
               <a href="https://www.eia.gov/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
                 EIA
               </a>
@@ -391,32 +417,30 @@ export default function App() {
                 onClick={() => setGlossaryOpen(true)}
                 className="hover:text-amberOil transition-colors whitespace-nowrap"
               >
-                Glosario Técnico
+                {t.footer.glossary}
               </button>
               <button
                 type="button"
                 onClick={() => setLegalOpen(true)}
                 className="hover:text-amberOil transition-colors whitespace-nowrap"
               >
-                Uso de Datos y Aviso Legal
+                {t.footer.legal}
               </button>
               <button
                 type="button"
                 onClick={() => setContactOpen(true)}
                 className="hover:text-amberOil transition-colors whitespace-nowrap"
               >
-                Contacto
+                {t.footer.contact}
               </button>
             </div>
           </div>
 
           {/* Fila 2 */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 opacity-80">
-            <p>
-              Información de carácter orientativo basada en fuentes públicas. No constituye asesoramiento financiero ni recomendación de inversión.
-            </p>
+            <p>{t.footer.disclaimer}</p>
             <p className="shrink-0">
-              © 2026 <BrandWordmark size="xs" /> · Todos los derechos reservados.
+              © 2026 <BrandWordmark size="xs" /> · {t.footer.rights}
             </p>
           </div>
         </div>

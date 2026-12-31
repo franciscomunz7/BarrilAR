@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 function normalizeText(str) {
   return String(str ?? '')
@@ -31,6 +32,7 @@ export default function GlobalSearchModal({
   onOpenGlossary,
   onOpenContact,
 }) {
+  const { t } = useLanguage();
   const [query, setQuery] = useState('');
   const inputRef = useRef(null);
 
@@ -53,98 +55,106 @@ export default function GlobalSearchModal({
   const sectionsIndex = useMemo(
     () => [
       {
-        title: 'Inicio',
+        title: t.nav.home,
         sub: 'Resumen general, carruseles, slider de noticias y termómetro',
-        keywords: 'inicio home principal resumen brent wti henry hub noticias slider portada',
+        keywords: 'inicio home principal resumo resumen brent wti henry hub noticias slider portada',
         action: () => onNavigate('home'),
       },
       {
-        title: 'Termómetro del día',
+        title: t.home.thermometer,
         sub: 'Mayores subas y bajas diarias entre commodities, metales y acciones',
-        keywords: 'termometro subas bajas ganadores perdedores variaciones dia inicio',
+        keywords: 'termometro thermometer subas bajas ganadores perdedores variaciones dia inicio',
         action: () => onNavigate('home', 'termometro'),
       },
       {
-        title: 'Empresas destacadas · Top 5',
+        title: t.home.top5Title,
         sub: 'Top 5 dinámico diario de acciones de energía y minería',
-        keywords: 'top 5 empresas destacadas lideres acciones energia mineria inicio',
+        keywords: 'top 5 empresas destacadas lideres acciones stocks acoes energia mineria',
         action: () => onNavigate('home', 'top-5-destacadas'),
       },
       {
-        title: 'Mercados & Energía',
+        title: t.nav.markets,
         sub: 'Commodities, crudos, gas natural, refinados, metales y comparador',
-        keywords: 'mercados energia commodities crudo petroleo gas gasoil nafta refinados metales mineria spread',
+        keywords: 'mercados markets energia energy commodities crudo petroleo oil gas gasoil nafta refinados metales mineria spread',
         action: () => onNavigate('markets'),
       },
       {
-        title: 'Ranking Mundial de Petróleo',
+        title: t.rankings.oilTitle,
         sub: '30 países: producción, consumo, balance exportador, reservas y R/P',
-        keywords: 'ranking mundial petroleo paises produccion consumo balance reservas rp arabia rusia eeuu',
+        keywords: 'ranking mundial petroleo oil paises produccion consumo balance reservas rp arabia rusia eeuu',
         action: () => onNavigate('markets', 'ranking-mundial'),
       },
       {
         title: 'Ranking Mundial de Litio',
-        sub: 'Países reportados por USGS: producción, reservas, R/P y nota LCE',
-        keywords: 'ranking mundial litio li lce salares triangulo chile australia argentina reservas produccion usgs',
+        sub: 'USGS: producción, reservas, R/P y nota LCE',
+        keywords: 'ranking mundial litio lithium litio li lce salares triangulo chile australia argentina reservas produccion usgs',
         action: () => onNavigate('markets', 'ranking-lithium'),
       },
       {
         title: 'Ranking Mundial de Oro',
-        sub: 'Países reportados por USGS: producción, reservas y ratio R/P',
-        keywords: 'ranking mundial oro au onza reservas produccion china rusia australia usgs',
+        sub: 'USGS: producción, reservas y ratio R/P',
+        keywords: 'ranking mundial oro gold ouro au onza reservas produccion china rusia australia usgs',
         action: () => onNavigate('markets', 'ranking-gold'),
       },
       {
         title: 'Ranking Mundial de Cobre',
-        sub: 'Países reportados por USGS: producción, reservas y ratio R/P',
-        keywords: 'ranking mundial cobre cu kt reservas produccion chile peru congo usgs',
+        sub: 'USGS: producción, reservas y ratio R/P',
+        keywords: 'ranking mundial cobre copper cu kt reservas produccion chile peru congo usgs',
         action: () => onNavigate('markets', 'ranking-copper'),
       },
       {
-        title: 'Acciones & Comparador',
+        title: t.nav.stocks,
         sub: 'Directorio de empresas de energía, minería y litio + comparativa',
-        keywords: 'acciones comparador bolsa tickers directorio ficha equity empresas etf',
+        keywords: 'acciones stocks acoes comparador comparator bolsa tickers directorio ficha equity empresas etf',
         action: () => onNavigate('stocks'),
       },
       {
-        title: 'Calculadoras',
+        title: t.nav.calculators,
         sub: 'Conversor de unidades, Crack Spread 3-2-1 y simuladores',
-        keywords: 'calculadoras conversor unidades barril bbl crack spread simulador herramienta litio cobre',
+        keywords: 'simuladores simulators calculadoras conversor unidades barril bbl crack spread simulador herramienta litio cobre',
         action: () => onNavigate('calculators'),
       },
       {
-        title: 'Vaca Muerta · Panorama Energético Nacional',
+        title: t.vacaMuerta.title,
         sub: 'Indicadores nacionales, mapa interactivo, producción shale y bloques',
         keywords: 'vaca muerta argentina panorama energetico nacional neuquen rio negro mendoza la pampa shale mapa cuenca',
         action: () => onNavigate('vaca-muerta'),
       },
       {
-        title: 'Ranking de Operadoras (Vaca Muerta)',
+        title: `${t.vacaMuerta.operatorsRanking} (Vaca Muerta)`,
         sub: 'Operadoras por Petróleo, Gas Natural y Energía / General',
-        keywords: 'ranking operadoras ypf vista pan american tecpetrol total shell chevron vaca muerta',
+        keywords: 'ranking operadoras operators ypf vista pan american tecpetrol total shell chevron vaca muerta',
         action: () => onNavigate('vaca-muerta', 'ranking-operadoras'),
       },
       {
-        title: 'Noticias',
+        title: t.nav.noticias,
         sub: 'Actualidad energética, minería, macro y geopolítica',
-        keywords: 'noticias actualidad prensa argentina internacional global macro geopolitica',
+        keywords: 'noticias news actualidad prensa argentina internacional global macro geopolitica',
         action: () => onNavigate('noticias'),
       },
       {
-        title: 'Glosario Técnico',
+        title: t.footer.glossary,
         sub: 'Enciclopedia técnica de petróleo, gas, minería y finanzas',
-        keywords: 'glosario diccionario terminos definiciones api gor eur fracking lce',
+        keywords: 'glosario glossary glossario diccionario terminos definiciones api gor eur fracking lce',
         action: () => onOpenGlossary?.(),
       },
       {
-        title: 'Contacto',
+        title: t.footer.contact,
         sub: 'Formulario de contacto y sugerencias para BarrilAR',
-        keywords: 'contacto email soporte consultas formulario mensaje',
+        keywords: 'contacto contact contato email soporte consultas formulario mensaje',
         action: () => onOpenContact?.(),
       },
     ],
-    [onNavigate, onOpenGlossary, onOpenContact]
+    [t, onNavigate, onOpenGlossary, onOpenContact]
   );
+
+  const groupLabels = {
+    Secciones: t.search.groupSections,
+    'Mercados / Commodities': t.search.groupMarkets,
+    Acciones: t.search.groupStocks,
+    Noticias: t.search.groupNews,
+    Glosario: t.search.groupGlossary,
+  };
 
   const groupedResults = useMemo(() => {
     const q = normalizeText(query);
@@ -164,7 +174,7 @@ export default function GlobalSearchModal({
         buckets.Secciones.push({
           title: sec.title,
           sub: sec.sub,
-          badge: 'Sección',
+          badge: t.search.groupSections,
           action: sec.action,
         });
       }
@@ -191,7 +201,7 @@ export default function GlobalSearchModal({
         buckets.Acciones.push({
           title: `${c.ticker} · ${c.name}`,
           sub: `${c.sector} · ${c.country}`,
-          badge: c.group === 'Minería & Litio' ? 'Minería' : 'Acción',
+          badge: c.group === 'Minería & Litio' ? t.common.mining : t.nav.stocks,
           action: () => {
             onSelectCompany?.(c.ticker);
             onNavigate('stocks');
@@ -217,8 +227,8 @@ export default function GlobalSearchModal({
       if (hay.includes(q)) {
         buckets.Noticias.push({
           title: n.title,
-          sub: `${n.source || 'Fuente'} · ${n.topic || 'Noticia'}`,
-          badge: n.sector || 'Noticia',
+          sub: `${n.source || t.common.source} · ${n.topic || t.nav.noticias}`,
+          badge: n.sector || t.nav.noticias,
           action: () => {
             const origin = String(n?.origin || n?.region || '').toLowerCase();
             onNavigate(origin === 'argentina' ? 'noticias' : 'global');
@@ -227,13 +237,13 @@ export default function GlobalSearchModal({
       }
     });
 
-    (glossary?.terms || []).forEach((t) => {
-      const hay = normalizeText(`${t?.term} ${t?.acronym} ${t?.definition} ${t?.category}`);
+    (glossary?.terms || []).forEach((term) => {
+      const hay = normalizeText(`${term?.term} ${term?.acronym} ${term?.definition} ${term?.category}`);
       if (hay.includes(q)) {
         buckets.Glosario.push({
-          title: t.term,
-          sub: t.category,
-          badge: 'Glosario',
+          title: term.term,
+          sub: term.category,
+          badge: t.search.groupGlossary,
           action: () => onOpenGlossary?.(),
         });
       }
@@ -241,6 +251,7 @@ export default function GlobalSearchModal({
 
     return GROUP_ORDER.map((group) => ({
       group,
+      label: groupLabels[group] || group,
       items: buckets[group].slice(0, group === 'Secciones' ? 8 : 6),
     })).filter((g) => g.items.length > 0);
   }, [
@@ -255,6 +266,7 @@ export default function GlobalSearchModal({
     onSelectCompany,
     onSelectCommodity,
     onOpenGlossary,
+    t,
   ]);
 
   if (!open) return null;
@@ -277,7 +289,7 @@ export default function GlobalSearchModal({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar ranking, litio, YPF, vaca muerta, brent, noticias..."
+            placeholder={t.search.placeholder}
             className="flex-1 bg-transparent text-sm focus:outline-none"
           />
           {query && (
@@ -286,14 +298,14 @@ export default function GlobalSearchModal({
               onClick={() => setQuery('')}
               className="text-[11px] font-medium text-lightMuted dark:text-darkMuted hover:text-amberOil px-1"
             >
-              Limpiar
+              {t.common.clear}
             </button>
           )}
           <button
             type="button"
             onClick={onClose}
             className="text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText"
-            aria-label="Cerrar buscador"
+            aria-label={t.common.close}
           >
             <X className="h-4 w-4" />
           </button>
@@ -303,10 +315,10 @@ export default function GlobalSearchModal({
           {!query.trim() ? (
             <div className="py-6 px-3 text-center space-y-3">
               <p className="text-xs text-lightMuted dark:text-darkMuted">
-                Buscá cualquier sección, ranking, commodity, acción, noticia o término técnico.
+                {t.search.emptyHint}
               </p>
               <div className="flex flex-wrap justify-center gap-1.5">
-                {['ranking', 'litio', 'vaca muerta', 'YPF', 'brent', 'calculadoras'].map((chip) => (
+                {['ranking', 'litio', 'vaca muerta', 'YPF', 'brent', 'simuladores'].map((chip) => (
                   <button
                     key={chip}
                     type="button"
@@ -320,13 +332,13 @@ export default function GlobalSearchModal({
             </div>
           ) : totalMatches === 0 ? (
             <p className="text-xs text-lightMuted dark:text-darkMuted text-center py-8">
-              Sin resultados para &ldquo;{query}&rdquo;. Probá con &ldquo;ranking&rdquo;, &ldquo;petróleo&rdquo;, &ldquo;litio&rdquo; o &ldquo;YPF&rdquo;.
+              {t.search.noResults} &ldquo;{query}&rdquo;.
             </p>
           ) : (
-            groupedResults.map(({ group, items }) => (
+            groupedResults.map(({ group, label, items }) => (
               <div key={group} className="space-y-1">
                 <div className="px-3 pt-1 text-[10px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
-                  {group} ({items.length})
+                  {label} ({items.length})
                 </div>
                 {items.map((r, i) => (
                   <button

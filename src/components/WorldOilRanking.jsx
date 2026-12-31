@@ -13,6 +13,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronUp, Droplet, X } f
 import CountryFlag from './CountryFlag';
 import { formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const METRIC_META = {
   mbblD:            { label: 'Producción',      short: 'Prod.',    unit: 'Mb/d', color: '#D4A14E' },
@@ -44,6 +45,7 @@ export default function WorldOilRanking({
   initialShowAll = false,
   id = 'ranking-mundial',
 }) {
+  const { t } = useLanguage();
   const [sortBy, setSortBy] = useState('mbblD');
   const [sortDir, setSortDir] = useState('desc');
   const [showAllCountries, setShowAllCountries] = useState(initialShowAll);
@@ -51,6 +53,13 @@ export default function WorldOilRanking({
 
   const rawProducers = Array.isArray(producers) ? producers : [];
   const activeMeta = METRIC_META[sortBy] || METRIC_META.mbblD;
+  const localizedButtons = [
+    { id: 'mbblD', label: t.rankings.production },
+    { id: 'consumptionMbblD', label: t.rankings.consumption },
+    { id: 'exportMbblD', label: t.rankings.balance },
+    { id: 'reservesGbbl', label: t.rankings.reserves },
+    { id: 'rpYears', label: t.rankings.rpRatio },
+  ];
 
   const handleSort = (field) => {
     if (sortBy === field) {
@@ -99,7 +108,7 @@ export default function WorldOilRanking({
             <div className="flex items-center gap-2 mb-0.5">
               <Droplet className="h-4 w-4 text-amberOil" />
               <h2 className="text-base font-semibold">
-                Ranking Mundial de Petróleo · Producción y Reservas ({rawProducers.length} países)
+                {t.rankings.oilTitle} ({rawProducers.length} {t.rankings.countries})
               </h2>
             </div>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
@@ -107,7 +116,7 @@ export default function WorldOilRanking({
             </p>
           </div>
           <div className="flex flex-wrap gap-1 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5 self-start">
-            {CHART_BUTTONS.map((opt) => (
+            {localizedButtons.map((opt) => (
               <button
                 key={opt.id}
                 type="button"

@@ -21,6 +21,7 @@ import CommodityIcon from '../components/CommodityIcon';
 import CrackSpreadCalculator from '../components/CrackSpreadCalculator';
 import MiningToolsPanel from '../components/MiningToolsPanel';
 import WellEconomicSimulator from '../components/WellEconomicSimulator';
+import { useLanguage } from '../i18n/LanguageContext';
 
 // Conversion factors relative to 1 barrel of oil equivalent (BOE ~ 158.987 L, ~ 5.8 MMBtu, ~ 1.7 MWh, ~ 0.1364 t)
 const UNIT_FACTORS = {
@@ -36,6 +37,7 @@ const UNIT_FACTORS = {
 };
 
 export default function CalculatorsView({ markets, companies, currency, rates, isDark }) {
+  const { t } = useLanguage();
   const brent = markets.benchmarks.find((b) => b.id === 'brent');
   const wti = markets.benchmarks.find((b) => b.id === 'wti');
   const brentPriceUsd = brent?.priceUsd || 75;
@@ -127,9 +129,9 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Calculadoras & Herramientas</h1>
+        <h1 className="text-2xl font-bold tracking-tight">{t.calculators.title}</h1>
         <p className="text-sm text-lightMuted dark:text-darkMuted">
-          Simuladores interactivos que funcionan 100% en tu navegador usando precios de referencia en {currency}
+          {t.calculators.subtitle} ({currency})
         </p>
       </div>
 
