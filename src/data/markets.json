@@ -2514,15 +2514,15 @@
       "group": "Minería & Metales",
       "category": "Metales Preciosos",
       "unit": "oz t",
-      "priceUsd": 3584.8,
+      "priceUsd": 3588.9,
       "change1d": 0.48,
       "change1w": 1.32,
-      "change1m": -8.06,
+      "change1m": -7.95,
       "change3m": 6.4,
-      "changeYtd": -24.45,
-      "change1y": -24.45,
+      "changeYtd": -24.37,
+      "change1y": -24.37,
       "high52w": 4745.1,
-      "low52w": 3584.8,
+      "low52w": 3588.9,
       "source": "COMEX / Referencia Snapshot",
       "isReference": false,
       "referenceBadge": "Referencia",
@@ -2563,7 +2563,7 @@
         },
         {
           "date": "2026-12",
-          "price": 3584.8
+          "price": 3588.9
         }
       ]
     },
@@ -2574,15 +2574,15 @@
       "group": "Minería & Metales",
       "category": "Metales Preciosos",
       "unit": "oz t",
-      "priceUsd": 42.47,
+      "priceUsd": 42.54,
       "change1d": 1.12,
       "change1w": 2.04,
-      "change1m": -13.5,
+      "change1m": -13.36,
       "change3m": 4.9,
-      "changeYtd": -45.75,
-      "change1y": -45.75,
+      "changeYtd": -45.66,
+      "change1y": -45.66,
       "high52w": 78.29,
-      "low52w": 42.47,
+      "low52w": 42.54,
       "source": "COMEX / Referencia Snapshot",
       "isReference": false,
       "referenceBadge": "Referencia",
@@ -2623,7 +2623,7 @@
         },
         {
           "date": "2026-12",
-          "price": 42.47
+          "price": 42.54
         }
       ]
     },
@@ -2634,13 +2634,13 @@
       "group": "Minería & Metales",
       "category": "Metales Industriales",
       "unit": "lb",
-      "priceUsd": 6.02,
+      "priceUsd": 6.03,
       "change1d": -0.64,
       "change1w": 0.95,
-      "change1m": -6.81,
+      "change1m": -6.66,
       "change3m": -1.8,
-      "changeYtd": 2.03,
-      "change1y": 2.03,
+      "changeYtd": 2.2,
+      "change1y": 2.2,
       "high52w": 6.59,
       "low52w": 5.9,
       "source": "COMEX / Referencia Snapshot",
@@ -2683,7 +2683,7 @@
         },
         {
           "date": "2026-12",
-          "price": 6.02
+          "price": 6.03
         }
       ]
     },
@@ -2694,13 +2694,13 @@
       "group": "Minería & Metales",
       "category": "Metales Preciosos",
       "unit": "oz t",
-      "priceUsd": 1449.4,
+      "priceUsd": 1450.9,
       "change1d": 0.25,
       "change1w": -1.1,
-      "change1m": 0.79,
+      "change1m": 0.9,
       "change3m": 0.75,
-      "changeYtd": -31.07,
-      "change1y": -31.07,
+      "changeYtd": -31.0,
+      "change1y": -31.0,
       "high52w": 2102.8,
       "low52w": 1438.0,
       "source": "NYMEX / Referencia Snapshot",
@@ -2743,7 +2743,7 @@
         },
         {
           "date": "2026-12",
-          "price": 1449.4
+          "price": 1450.9
         }
       ]
     },
