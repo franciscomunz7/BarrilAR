@@ -23,12 +23,29 @@ import {
 
 const CATEGORIES = ['Todos', 'Crudos', 'Gas', 'Refinados'];
 const COMPARE_COLORS = ['#D4A14E', '#10B981', '#60A5FA'];
+const RANGE_OPTS = [
+  { id: '1S', slice: 2 },
+  { id: '1M', slice: 3 },
+  { id: '3M', slice: 4 },
+  { id: '6M', slice: 6 },
+  { id: '1A', slice: 12 },
+];
 
-export default function MarketsView({ markets, currency, rates, isDark, isSimple }) {
+function safeNum(val, fallback = 0) {
+  const n = Number(val);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+export default function MarketsView({ markets, currency, rates, isDark }) {
   const [category, setCategory] = useState('Todos');
   const [mode, setMode] = useState('cards');
   const [selectedId, setSelectedId] = useState('brent');
+  const [historyRange, setHistoryRange] = useState('1A');
   const [compareIds, setCompareIds] = useState(['brent', 'wti', 'henry-hub']);
+
+  const safeMarkets = markets && typeof markets === 'object' ? markets : {};
+  const benchmarks = Array.isArray(safeMarkets.benchmarks) ? safeMarkets.benchmarks : [];
+  const spreadHistory = Array.isArray(safeMarkets.spreadHistory) ? safeMarkets.spreadHistory : [];
 
   const gridColor = isDark ? '#232833' : '#E3E6EC';
   const tickColor = isDark ? '#9AA2B1' : '#5B6474';
@@ -36,24 +53,33 @@ export default function MarketsView({ markets, currency, rates, isDark, isSimple
   const tooltipBorder = isDark ? '#2D3545' : '#D8DEE8';
 
   const filtered = useMemo(() => {
-    if (category === 'Todos') return markets.benchmarks;
-    return markets.benchmarks.filter((b) => b.category === category);
-  }, [markets.benchmarks, category]);
+    if (category === 'Todos') return benchmarks;
+    return benchmarks.filter((b) => b?.category === category);
+  }, [benchmarks, category]);
 
   const activeBenchmark =
-    markets.benchmarks.find((b) => b.id === selectedId) || markets.benchmarks[0];
+    benchmarks.find((b) => b?.id === selectedId) || benchmarks[0] || null;
 
   const activeStats = useMemo(
-    () => calcStats(activeBenchmark?.history || []),
+    () => calcStats(Array.isArray(activeBenchmark?.history) ? activeBenchmark.history : []),
     [activeBenchmark]
   );
 
   const historyData = useMemo(() => {
-    return (activeBenchmark?.history || []).map((pt) => ({
-      date: formatDateShort(pt.date),
-      price: Number((convertFromUsd(pt.price, currency, rates) || 0).toFixed(currency === 'ARS' ? 0 : 2)),
-    }));
-  }, [activeBenchmark, currency, rates]);
+    const opt = RANGE_OPTS.find((r) => r.id === historyRange) || RANGE_OPTS[4];
+    const full = Array.isArray(activeBenchmark?.history) ? activeBenchmark.history : [];
+    const sliced = full.length > opt.slice ? full.slice(-opt.slice) : full;
+    return sliced
+      .filter((pt) => pt && pt.date != null)
+      .map((pt) => {
+        const converted = convertFromUsd(safeNum(pt.price), currency, rates);
+        const val = safeNum(converted, 0);
+        return {
+          date: formatDateShort(pt.date),
+          price: Number(val.toFixed(currency === 'ARS' ? 0 : 2)),
+        };
+      });
+  }, [activeBenchmark, currency, rates, historyRange]);
 
   const toggleCompareId = (id) => {
     setCompareIds((prev) => {
@@ -68,18 +94,20 @@ export default function MarketsView({ markets, currency, rates, isDark, isSimple
   };
 
   const comparedItems = useMemo(
-    () => compareIds.map((id) => markets.benchmarks.find((b) => b.id === id)).filter(Boolean),
-    [compareIds, markets.benchmarks]
+    () => compareIds.map((id) => benchmarks.find((b) => b?.id === id)).filter(Boolean),
+    [compareIds, benchmarks]
   );
 
   const compareChartData = useMemo(() => {
-    if (!comparedItems.length) return [];
-    const baseDates = comparedItems[0].history.map((h) => h.date);
+    const firstHist = Array.isArray(comparedItems[0]?.history) ? comparedItems[0].history : [];
+    if (!comparedItems.length || !firstHist.length) return [];
+    const baseDates = firstHist.map((h) => h?.date).filter(Boolean);
     return baseDates.map((d, idx) => {
       const row = { date: formatDateShort(d) };
       comparedItems.forEach((b) => {
-        const first = b.history[0]?.price || 1;
-        const curr = b.history[idx]?.price || first;
+        const hist = Array.isArray(b?.history) ? b.history : [];
+        const first = safeNum(hist[0]?.price, 1) || 1;
+        const curr = safeNum(hist[idx]?.price, first);
         row[b.id] = Number(((curr / first) * 100).toFixed(1));
       });
       return row;
@@ -87,25 +115,30 @@ export default function MarketsView({ markets, currency, rates, isDark, isSimple
   }, [comparedItems]);
 
   const spreadData = useMemo(() => {
-    return (markets.spreadHistory || []).map((pt) => ({
-      date: formatDateShort(pt.date),
-      spread: Number((convertFromUsd(pt.spread, currency, rates) || 0).toFixed(currency === 'ARS' ? 0 : 2)),
-    }));
-  }, [markets.spreadHistory, currency, rates]);
+    return spreadHistory
+      .filter((pt) => pt && pt.date != null)
+      .map((pt) => {
+        const converted = convertFromUsd(safeNum(pt.spread), currency, rates);
+        return {
+          date: formatDateShort(pt.date),
+          spread: Number(safeNum(converted, 0).toFixed(currency === 'ARS' ? 0 : 2)),
+        };
+      });
+  }, [spreadHistory, currency, rates]);
 
   const spreadAvgUsd = useMemo(() => {
-    const arr = markets.spreadHistory || [];
-    if (!arr.length) return 0;
-    return arr.reduce((a, b) => a + Number(b.spread || 0), 0) / arr.length;
-  }, [markets.spreadHistory]);
+    if (!spreadHistory.length) return 0;
+    const sum = spreadHistory.reduce((acc, pt) => acc + safeNum(pt?.spread, 0), 0);
+    return sum / spreadHistory.length;
+  }, [spreadHistory]);
 
-  const latestSpread = markets.spreadHistory?.[markets.spreadHistory.length - 1];
+  const latestSpread = spreadHistory.length ? spreadHistory[spreadHistory.length - 1] : null;
 
   const getRangePct = (item) => {
-    const min = Number(item.low52w || 0);
-    const max = Number(item.high52w || 1);
+    const min = safeNum(item?.low52w, 0);
+    const max = safeNum(item?.high52w, 1);
     if (max <= min) return 50;
-    return Math.max(0, Math.min(100, ((Number(item.priceUsd) - min) / (max - min)) * 100));
+    return Math.max(0, Math.min(100, ((safeNum(item?.priceUsd, min) - min) / (max - min)) * 100));
   };
 
   return (

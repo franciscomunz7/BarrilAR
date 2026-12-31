@@ -87,6 +87,14 @@ export default function ContactModal({ open, onClose }) {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3">
+            <input
+              type="checkbox"
+              name="botcheck"
+              className="hidden"
+              style={{ display: 'none' }}
+              tabIndex={-1}
+              autoComplete="off"
+            />
             <div>
               <label className="block text-[11px] font-medium mb-1">Nombre</label>
               <input

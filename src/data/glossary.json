@@ -3,134 +3,2116 @@
   "lastUpdated": "2026-12-31",
   "terms": [
     {
-      "term": "Gravedad API",
-      "category": "Producción y Crudo",
-      "definition": "Escala del American Petroleum Institute que mide qué tan liviano o pesado es un crudo respecto del agua. A mayor °API (ej. >31,1°), el crudo es más liviano, rinde más naftas y gasoil en refinería y suele cotizar con premio."
+      "id": "api-standards",
+      "term": "API Standards",
+      "acronym": "API",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Normas técnicas del American Petroleum Institute que regulan equipos, tuberías, cemento y procedimientos en la industria.",
+      "context": "Garantizan interoperabilidad y seguridad en taladros y pozos."
     },
     {
-      "term": "Contenido de azufre (Sweet vs. Sour)",
-      "category": "Producción y Crudo",
-      "definition": "Clasifica el crudo según su porcentaje de azufre: dulce (Sweet, <0,5%) o ácido (Sour, >0,5%). El crudo ácido requiere procesos más complejos de desulfuración en refinería, por lo que normalmente cotiza con descuento."
+      "id": "bottom-hole-assembly",
+      "term": "Bottom Hole Assembly",
+      "acronym": "BHA",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Conjunto inferior de la sarta de perforación: trépano, motores de fondo, estabilizadores y herramientas de medición.",
+      "context": "Controla la trayectoria y estabilidad del pozo."
     },
     {
-      "term": "Crudo Medanito",
-      "category": "Producción y Crudo",
-      "definition": "Principal crudo de referencia de la Cuenca Neuquina (Argentina). Es liviano y dulce (~35° API y <0,5% azufre), muy valorado para producir combustibles livianos y con creciente salida exportadora desde Vaca Muerta."
+      "id": "blowout-preventer",
+      "term": "Blowout Preventer",
+      "acronym": "BOP",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Conjunto de válvulas de alta presión instalado en boca de pozo para cerrarlo de emergencia ante surgencias.",
+      "context": "Barrera primaria de control de pozo en perforación."
     },
     {
-      "term": "Crudo Escalante",
-      "category": "Producción y Crudo",
-      "definition": "Crudo típico de la Cuenca del Golfo San Jorge (Chubut y Santa Cruz). Es más pesado (~24° API) y con muy bajo azufre, ideal para exportación como crudo de mezcla o alimentación de refinerías complejas."
+      "id": "casing",
+      "term": "Casing",
+      "acronym": "CSG",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Tubería de acero de gran diámetro cementada contra las paredes del pozo para aislar formaciones y sostener el agujero.",
+      "context": "Evita contaminación de acuíferos y colapso del pozo."
     },
     {
-      "term": "Shale Oil / Tight Gas",
-      "category": "Reservorios y Perforación",
-      "definition": "Hidrocarburos no convencionales alojados en rocas de muy baja permeabilidad (lutitas o arenas compactas). Requieren perforación horizontal y estimulación hidráulica para fluir comercialmente."
+      "id": "cementacion",
+      "term": "Cementación",
+      "acronym": "CMT",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Bombeo de lechada de cemento entre el casing y la roca para lograr aislación zonal hidráulica.",
+      "context": "Crítica para soportar las presiones de fractura."
     },
     {
-      "term": "Upstream / Midstream / Downstream",
-      "category": "Producción y Crudo",
-      "definition": "Upstream es exploración y producción en boca de pozo; Midstream cubre el transporte, oleoductos, gasoductos y almacenamiento; Downstream comprende la refinación y venta de combustibles al público."
+      "id": "coiled-tubing",
+      "term": "Coiled Tubing",
+      "acronym": "CT",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Tubería flexible continua enrollada en un carrete usada para intervenciones, limpieza y fresado de tapones sin sacar producción.",
+      "context": "Muy común tras etapas de Plug & Perf en shale."
     },
     {
-      "term": "Lifting Cost",
-      "category": "Finanzas O&G",
-      "definition": "Costo operativo directo (OPEX) necesario para extraer un barril de petróleo equivalente una vez que el pozo está en producción. No incluye la inversión inicial de perforación ni regalías/impuestos."
+      "id": "completacion-de-pozo",
+      "term": "Completación de pozo",
+      "acronym": "COMP",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Conjunto de operaciones posteriores a la perforación para dejar el pozo listo para producir (punzado, fractura, tubing).",
+      "context": "Define la productividad inicial y costo total del pozo."
     },
     {
-      "term": "Cash Cost / Full-Cycle Breakeven",
-      "category": "Finanzas O&G",
-      "definition": "Precio mínimo del barril que necesita una petrolera para cubrir costos operativos, inversiones de mantenimiento (CAPEX), intereses y dividendos sin destruir caja."
+      "id": "perforacion-direccional",
+      "term": "Perforación direccional",
+      "acronym": "DD",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Técnica que desvía el pozo en inclinación y acimut para alcanzar objetivos geológicos lejos de la vertical.",
+      "context": "Permite perforar varios pozos desde un mismo pad."
     },
     {
-      "term": "Etapas de fractura (Frac Stages)",
-      "category": "Reservorios y Perforación",
-      "definition": "Cada una de las secciones a lo largo de la rama horizontal de un pozo donde se inyecta fluido a alta presión para abrir microfisuras en la roca madre. A más etapas efectivas, mayor productividad inicial."
+      "id": "etapas-de-fractura",
+      "term": "Etapas de fractura",
+      "acronym": "Frac Stages",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Secciones discretas a lo largo de la rama lateral donde se realiza estimulación hidráulica para abrir microfisuras.",
+      "context": "En Vaca Muerta se promedian 40 a 55 etapas por pozo."
     },
     {
-      "term": "Rama lateral (Lateral Length)",
-      "category": "Reservorios y Perforación",
-      "definition": "Longitud del tramo horizontal perforado dentro de la formación productiva (en Vaca Muerta suele ir de 2.500 m a más de 3.200 m). Permite contactar mayor volumen de reservorio desde un solo pozo."
+      "id": "rama-lateral",
+      "term": "Rama lateral",
+      "acronym": "Lateral Length",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Longitud del tramo horizontal perforado dentro del reservorio objetivo.",
+      "context": "En shale suele ir de 2.500 m a más de 3.200 m."
     },
     {
+      "id": "kelly",
+      "term": "Kelly",
+      "acronym": "KLY",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Vástago cuadrado o hexagonal tradicional que transmite rotación de la mesa rotaria a la sarta de perforación.",
+      "context": "En equipos modernos suele reemplazarse por Top Drive."
+    },
+    {
+      "id": "top-drive",
+      "term": "Top Drive",
+      "acronym": "TD",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Sistema motorizado suspendido en la torre que gira la sarta de perforación directamente desde arriba.",
+      "context": "Acelera las maniobras y mejora el control direccional."
+    },
+    {
+      "id": "mud-logging",
+      "term": "Mud Logging",
+      "acronym": "ML",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Análisis continuo de recortes de roca (cuttings) y gases arrastrados por el lodo de perforación.",
+      "context": "Permite identificar capas productivas en tiempo real."
+    },
+    {
+      "id": "lodo-de-perforacion",
+      "term": "Lodo de perforación",
+      "acronym": "Drilling Mud",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Fluido recirculado por el pozo para enfriar el trépano, acarrear recortes y controlar la presión de formación.",
+      "context": "Puede ser base agua (WBM) o base aceite (OBM)."
+    },
+    {
+      "id": "punzado-perforation",
+      "term": "Punzado (Perforation)",
+      "acronym": "PERF",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Disparo de cargas huecas a través del casing y cemento para conectar el reservorio con el interior del pozo.",
+      "context": "Paso previo a cada etapa de fractura hidráulica."
+    },
+    {
+      "id": "plug-and-perf",
+      "term": "Plug and Perf",
+      "acronym": "P&P",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Método de completación multietapa que aísla cada zona con un tapón puente antes de punzar y fracturar.",
+      "context": "Estándar dominante en Vaca Muerta y el Pérmico."
+    },
+    {
+      "id": "apuntalante-proppant",
       "term": "Apuntalante (Proppant)",
-      "category": "Reservorios y Perforación",
-      "definition": "Arena silícea o material cerámico bombeado durante la fractura hidráulica para mantener abiertas las fisuras en la roca y permitir el flujo continuo de petróleo y gas hacia el pozo."
+      "acronym": "PROP",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Arena silícea o material cerámico bombeado en la fractura para mantener abiertas las fisuras en la roca.",
+      "context": "En Argentina se usa mayormente arena de cercanía."
     },
     {
-      "term": "GOR (Gas-Oil Ratio)",
-      "category": "Producción y Crudo",
-      "definition": "Relación entre el volumen de gas producido y el volumen de petróleo. Un GOR creciente en un pozo de shale oil suele indicar caída de presión en el reservorio y mayor participación de gas asociado."
+      "id": "rig-count",
+      "term": "Rig Count",
+      "acronym": "RC",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Cantidad de equipos de perforación activos en una cuenca o país.",
+      "context": "Indicador adelantado de inversión y futura producción."
     },
     {
-      "term": "Corte de agua (Water Cut)",
-      "category": "Producción y Crudo",
-      "definition": "Porcentaje de agua respecto del líquido total extraído por un pozo. En yacimientos convencionales maduros aumenta con el tiempo y eleva el costo de tratamiento y energía de bombeo."
+      "id": "slickwater",
+      "term": "Slickwater",
+      "acronym": "SW",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Fluido de fractura base agua con reductores de fricción diseñado para bombear altos caudales a gran presión.",
+      "context": "Favorece redes de fractura complejas en shale."
     },
     {
-      "term": "EUR (Estimated Ultimate Recovery)",
-      "category": "Reservorios y Perforación",
-      "definition": "Volumen total acumulado de petróleo y gas que se estima recuperará un pozo a lo largo de toda su vida útil. Es una métrica clave para evaluar la rentabilidad de cada bloque en Vaca Muerta."
+      "id": "spud",
+      "term": "Spud",
+      "acronym": "SPUD",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Inicio oficial de la perforación de un pozo cuando el trépano penetra por primera vez el suelo.",
+      "context": "Marca el arranque del cronograma del pozo."
     },
     {
-      "term": "Curva de declinación (Decline Curve)",
-      "category": "Reservorios y Perforación",
-      "definition": "Gráfico que muestra cómo cae la producción de un pozo con el paso del tiempo. Los pozos de shale tienen un pico inicial muy alto y una declinación más rápida que los convencionales."
+      "id": "tubing",
+      "term": "Tubing",
+      "acronym": "TBG",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Tubería de producción de menor diámetro instalada dentro del casing por donde ascienden los hidrocarburos.",
+      "context": "Optimiza la velocidad de flujo y facilita el mantenimiento."
     },
     {
-      "term": "Reservas 1P / 2P / 3P",
-      "category": "Reservorios y Perforación",
-      "definition": "Clasificación por certeza geológica y económica: 1P (probadas, ≥90% probabilidad), 2P (probadas + probables, ≥50%) y 3P (probadas + probables + posibles, ≥10%)."
+      "id": "cabeza-de-pozo-wellhead",
+      "term": "Cabeza de pozo (Wellhead)",
+      "acronym": "WH",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Conjunto mecánico en superficie que sostiene las cañerías de revestimiento y soporta el árbol de Navidad.",
+      "context": "Punto de control de presión en superficie."
     },
     {
-      "term": "Ratio R/P (Años de reservas)",
-      "category": "Finanzas O&G",
-      "definition": "Cociente entre las reservas probadas (1P) y la producción anual actual. Indica cuántos años podría sostenerse el ritmo de extracción actual si no se incorporaran nuevas reservas."
+      "id": "arbol-de-navidad",
+      "term": "Árbol de Navidad",
+      "acronym": "X-Mas Tree",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Conjunto de válvulas sobre el wellhead que regula o cierra el flujo de producción del pozo.",
+      "context": "Permite aislar el pozo de la línea de conducción."
     },
     {
-      "term": "BOE / kbboed",
-      "category": "Producción y Crudo",
-      "definition": "Barril de petróleo equivalente (BOE): unidad que suma petróleo y gas según su poder calorífico (~6.000 pies³ de gas = 1 BOE). kbboed significa miles de barriles equivalentes por día."
+      "id": "wireline",
+      "term": "Wireline",
+      "acronym": "WL",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Cable metálico con conductor eléctrico empleado para bajar herramientas de perfilaje, tapones y cañones de punzado.",
+      "context": "Alternativa rápida y precisa al coiled tubing."
     },
     {
-      "term": "Spread Brent–WTI",
-      "category": "Mercados y Refinación",
-      "definition": "Diferencial de precio entre el Brent (referencia internacional marítima) y el WTI (referencia interior de EE.UU.). Refleja costos logísticos, capacidad de exportación y arbitraje entre cuencas."
+      "id": "pad-de-perforacion",
+      "term": "Pad de perforación",
+      "acronym": "PAD",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Locación única desde donde se perforan múltiples pozos horizontales paralelos en abanico.",
+      "context": "Reduce huella ambiental y costos logísticos."
     },
     {
+      "id": "fractura-simultanea-simul-frac",
+      "term": "Fractura simultánea (Simul-Frac)",
+      "acronym": "SF",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Técnica que fractura dos pozos adyacentes en forma simultánea desde una misma flota de bombas.",
+      "context": "Acelera el ritmo de etapas completadas por mes."
+    },
+    {
+      "id": "frac-hit",
+      "term": "Frac Hit",
+      "acronym": "FH",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Interferencia hidráulica cuando la fractura de un pozo nuevo comunica con un pozo vecino ya en producción.",
+      "context": "Puede reducir temporalmente el rinde del pozo padre."
+    },
+    {
+      "id": "mwd-lwd",
+      "term": "MWD / LWD",
+      "acronym": "MWD",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Medición y perfilaje durante la perforación que envía datos de trayectoria y roca en tiempo real.",
+      "context": "Clave para navegar dentro de la ventana de Vaca Muerta."
+    },
+    {
+      "id": "geonavegacion",
+      "term": "Geonavegación",
+      "acronym": "Geo-Steering",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Ajuste continuo de la trayectoria horizontal usando datos geológicos para permanecer en la zona de mayor calidad.",
+      "context": "Maximiza el contacto neto con la roca madre."
+    },
+    {
+      "id": "trepano-pdc",
+      "term": "Trépano PDC",
+      "acronym": "PDC",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Broca de cortadores de diamante policristalino compacto usada para perforar rocas duras a alta velocidad.",
+      "context": "Estándar en pozos de shale modernos."
+    },
+    {
+      "id": "workover",
+      "term": "Workover",
+      "acronym": "WO",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Intervención mayor en un pozo existente para reparar averías, estimular zonas o cambiar el sistema de extracción.",
+      "context": "Extiende la vida útil de pozos maduros."
+    },
+    {
+      "id": "artificial-lift",
+      "term": "Artificial Lift",
+      "acronym": "AL",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Sistemas mecánicos o hidráulicos (bombeo mecánico, ESP, gas lift) usados cuando la presión natural no alcanza.",
+      "context": "Esencial en yacimientos convencionales y shale declinados."
+    },
+    {
+      "id": "gas-lift",
+      "term": "Gas Lift",
+      "acronym": "GL",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Inyección de gas a presión en el espacio anular para aligerar la columna de líquido y facilitar su surgencia.",
+      "context": "Muy empleado en pozos de petróleo con alto corte de líquido."
+    },
+    {
+      "id": "bomba-electrosumergible",
+      "term": "Bomba electrosumergible",
+      "acronym": "ESP",
+      "category": "Upstream, Perforación & Fractura",
+      "definition": "Bomba centrífuga multietapa accionada por un motor eléctrico en el fondo del pozo.",
+      "context": "Permite manejar altos caudales de fluido."
+    },
+    {
+      "id": "gravedad-api",
+      "term": "Gravedad API",
+      "acronym": "API°",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Escala que mide la densidad relativa del petróleo frente al agua. Mayor °API significa crudo más liviano.",
+      "context": "Medanito ronda 35° API (liviano); Escalante 24° API."
+    },
+    {
+      "id": "barriles-diarios",
+      "term": "Barriles diarios",
+      "acronym": "bbl/d",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Tasa de producción o consumo medida en barriles de 158,987 litros por día.",
+      "context": "Unidad básica en reportes de producción petrolera."
+    },
+    {
+      "id": "barril-equivalente-de-petroleo",
+      "term": "Barril equivalente de petróleo",
+      "acronym": "BOE",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Unidad energética que unifica petróleo y gas según su poder calorífico (~5,8 MMBtu o ~6.000 pies³ de gas).",
+      "context": "Permite comparar empresas gasíferas y petroleras."
+    },
+    {
+      "id": "miles-de-boe-diarios",
+      "term": "Miles de BOE diarios",
+      "acronym": "kboed",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Tasa de producción total combinada de petróleo y gas expresada en miles de barriles equivalentes por día.",
+      "context": "Métrica estándar de escala en petroleras listadas."
+    },
+    {
+      "id": "orificio-choke",
+      "term": "Orificio (Choke)",
+      "acronym": "CHK",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Restricción calibrada en boca de pozo que regula el caudal y caída de presión de producción.",
+      "context": "Evita dañar el reservorio o acelerar la declinación."
+    },
+    {
+      "id": "curva-de-declinacion",
+      "term": "Curva de declinación",
+      "acronym": "DCA",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Modelo matemático que describe la caída de la tasa de producción de un pozo a lo largo del tiempo.",
+      "context": "Los pozos shale declinan 60–75% en el primer año."
+    },
+    {
+      "id": "estimated-ultimate-recovery",
+      "term": "Estimated Ultimate Recovery",
+      "acronym": "EUR",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Volumen total acumulado de hidrocarburos que se estima recuperará un pozo durante toda su vida útil.",
+      "context": "Métrica central para valorar bloques en Vaca Muerta."
+    },
+    {
+      "id": "gas-oil-ratio",
+      "term": "Gas-Oil Ratio",
+      "acronym": "GOR",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Relación entre el gas producido y el petróleo producido en un pozo o yacimiento.",
+      "context": "Un GOR creciente indica caída de presión en el reservorio."
+    },
+    {
+      "id": "ip30-ip90",
+      "term": "IP30 / IP90",
+      "acronym": "IP30",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Producción promedio diaria inicial durante los primeros 30 o 90 días de vida de un pozo.",
+      "context": "Sirve para comparar productividad entre operadoras y bloques."
+    },
+    {
+      "id": "querogeno",
+      "term": "Querógeno",
+      "acronym": "KER",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Materia orgánica sólida contenida en la roca madre que, por presión y temperatura, genera petróleo y gas.",
+      "context": "Vaca Muerta posee querógeno marino de alta calidad."
+    },
+    {
+      "id": "permeabilidad",
+      "term": "Permeabilidad",
+      "acronym": "k",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Capacidad de una roca para permitir el paso de fluidos a través de sus poros conectados (medida en milidarcys).",
+      "context": "En shale es del orden de nanodarcys."
+    },
+    {
+      "id": "porosidad",
+      "term": "Porosidad",
+      "acronym": "φ",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Porcentaje del volumen total de una roca ocupado por espacios vacíos capaces de almacenar fluidos.",
+      "context": "Determina cuánto hidrocarburo puede contener el reservorio."
+    },
+    {
+      "id": "gradiente-de-presion",
+      "term": "Gradiente de presión",
+      "acronym": "PG",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Variación de la presión del reservorio con la profundidad (psi/pie o bar/10 m).",
+      "context": "Vaca Muerta presenta sobrepresión favorable para producir."
+    },
+    {
+      "id": "factor-de-recuperacion",
+      "term": "Factor de recuperación",
+      "acronym": "RF",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Fracción del hidrocarburo original en sitio (OOIP/OGIP) que logra extraerse comercialmente.",
+      "context": "En shale oil suele ser 5–12%; en convencional 20–45%."
+    },
+    {
+      "id": "reservas-probadas",
+      "term": "Reservas Probadas",
+      "acronym": "1P",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Volumen recuperable con al menos 90% de certeza geológica y viabilidad económica actual.",
+      "context": "Base contable exigida por la SEC y bolsas internacionales."
+    },
+    {
+      "id": "reservas-2p",
+      "term": "Reservas 2P",
+      "acronym": "2P",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Suma de reservas probadas más probables (al menos 50% de probabilidad de recuperación).",
+      "context": "Frecuente en presentaciones técnicas y valoraciones M&A."
+    },
+    {
+      "id": "reservas-3p",
+      "term": "Reservas 3P",
+      "acronym": "3P",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Suma de reservas probadas, probables y posibles (al menos 10% de probabilidad).",
+      "context": "Refleja el potencial total de un área en exploración."
+    },
+    {
+      "id": "ratio-r-p",
+      "term": "Ratio R/P",
+      "acronym": "R/P",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Cociente entre reservas probadas y producción anual actual; mide años de vida de las reservas.",
+      "context": "Ayuda a evaluar la sostenibilidad de una compañía."
+    },
+    {
+      "id": "crudo-dulce-vs-acido",
+      "term": "Crudo dulce vs. ácido",
+      "acronym": "Sweet/Sour",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Dulce (Sweet): <0,5% de azufre. Ácido (Sour): >0,5% de azufre.",
+      "context": "El crudo ácido cotiza con descuento por costo de desulfuración."
+    },
+    {
+      "id": "corte-de-agua",
+      "term": "Corte de agua",
+      "acronym": "Water Cut",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Porcentaje de agua respecto del líquido total producido por un pozo.",
+      "context": "Aumenta en campos maduros y eleva el lifting cost."
+    },
+    {
+      "id": "ooip-ogip",
+      "term": "OOIP / OGIP",
+      "acronym": "OOIP",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Petróleo o gas original en sitio estimado antes de iniciar la extracción comercial.",
+      "context": "Techo físico sobre el cual se aplica el factor de recuperación."
+    },
+    {
+      "id": "roca-madre",
+      "term": "Roca madre",
+      "acronym": "Source Rock",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Formación geológica rica en materia orgánica donde se originaron los hidrocarburos.",
+      "context": "Vaca Muerta es a la vez roca madre y reservorio."
+    },
+    {
+      "id": "sello-geologico",
+      "term": "Sello geológico",
+      "acronym": "Caprock",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Capa impermeable que impide que el petróleo y gas migren hacia la superficie.",
+      "context": "Requisito esencial en trampas convencionales."
+    },
+    {
+      "id": "ventana-de-petroleo-gas",
+      "term": "Ventana de petróleo / gas",
+      "acronym": "Window",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Rango de madurez térmica donde la roca madre genera principalmente petróleo, condensado o gas seco.",
+      "context": "Define la distribución de bloques en Neuquén."
+    },
+    {
+      "id": "condensado",
+      "term": "Condensado",
+      "acronym": "C5+",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Hidrocarburo liviano que se encuentra en estado gaseoso en el reservorio y condensa líquido en superficie.",
+      "context": "Abundante en bloques de transición como La Calera."
+    },
+    {
+      "id": "recuperacion-secundaria",
+      "term": "Recuperación secundaria",
+      "acronym": "EOR-2",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Inyección de agua o gas para mantener la presión del reservorio y barrer petróleo remanente.",
+      "context": "Extensamente aplicada en Golfo San Jorge."
+    },
+    {
+      "id": "recuperacion-terciaria-polimeros",
+      "term": "Recuperación terciaria (Polímeros)",
+      "acronym": "EOR-3",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Inyección de químicos, polímeros o vapor para movilizar crudo pesado atrapado en la roca.",
+      "context": "Clave para frenar declino en yacimientos convencionales."
+    },
+    {
+      "id": "toc-carbono-organico-total",
+      "term": "TOC (Carbono Orgánico Total)",
+      "acronym": "TOC",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Porcentaje en peso de carbono orgánico presente en la roca madre.",
+      "context": "En Vaca Muerta suele ubicarse entre 3% y 8%."
+    },
+    {
+      "id": "espesor-neto-net-pay",
+      "term": "Espesor neto (Net Pay)",
+      "acronym": "h",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Espesor de la sección de roca que cumple criterios mínimos de porosidad, saturación y madurez.",
+      "context": "Variable directa en el cálculo de reservas."
+    },
+    {
+      "id": "saturacion-de-agua",
+      "term": "Saturación de agua",
+      "acronym": "Sw",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Fracción del espacio poroso ocupada por agua en lugar de hidrocarburos.",
+      "context": "Menor Sw implica mayor volumen de petróleo o gas."
+    },
+    {
+      "id": "prueba-de-produccion",
+      "term": "Prueba de producción",
+      "acronym": "Well Test",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Medición controlada de caudales, presiones y composición tras completar o intervenir un pozo.",
+      "context": "Permite certificar potencial del reservorio."
+    },
+    {
+      "id": "downspacing",
+      "term": "Downspacing",
+      "acronym": "DS",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Reducción de la distancia entre pozos paralelos para aumentar el drenaje de un bloque.",
+      "context": "Equilibra mayor volumen total contra riesgo de frac hits."
+    },
+    {
+      "id": "pozo-exploratorio",
+      "term": "Pozo exploratorio",
+      "acronym": "Wildcat",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Perforación en un área sin producción probada para evaluar nuevas acumulaciones.",
+      "context": "Implica el mayor riesgo geológico de la industria."
+    },
+    {
+      "id": "pozo-de-desarrollo",
+      "term": "Pozo de desarrollo",
+      "acronym": "Dev Well",
+      "category": "Reservorios, Geología & Producción",
+      "definition": "Pozo perforado dentro de un yacimiento ya descubierto para poner reservas en producción.",
+      "context": "Base de la curva de crecimiento en Vaca Muerta."
+    },
+    {
+      "id": "blending",
+      "term": "Blending",
+      "acronym": "BLD",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Mezcla controlada de distintos crudos o cortes refinados para cumplir especificaciones de calidad.",
+      "context": "Común al combinar crudo Medanito y Escalante."
+    },
+    {
+      "id": "cracking-catalitico-fluidizado",
+      "term": "Cracking catalítico fluidizado",
+      "acronym": "FCC",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Proceso de refinería que rompe moléculas pesadas en naftas y gases de mayor valor usando catalizador.",
+      "context": "Determina el rinde de combustibles livianos."
+    },
+    {
+      "id": "coqueo-retardado",
+      "term": "Coqueo retardado",
+      "acronym": "Coker",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Unidad de conversión profunda que transforma residuos pesados en gasoil, nafta y coque de petróleo.",
+      "context": "Permite procesar crudos pesados y ácidos."
+    },
+    {
+      "id": "destilacion-fraccionada",
+      "term": "Destilación fraccionada",
+      "acronym": "CDU",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Primera etapa de una refinería que separa el crudo según sus puntos de ebullición.",
+      "context": "Genera nafta, queroseno, gasoil y residuo atmosférico."
+    },
+    {
+      "id": "oleoducto",
+      "term": "Oleoducto",
+      "acronym": "Pipeline",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Tubería de acero de gran diámetro dedicada al transporte continuo de petróleo crudo.",
+      "context": "Medio más eficiente y seguro para largas distancias."
+    },
+    {
+      "id": "poliducto",
+      "term": "Poliducto",
+      "acronym": "Product Pipe",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Ducto multipropósito que transporta distintos combustibles refinados en baches sucesivos.",
+      "context": "Conecta refinerías con terminales de despacho."
+    },
+    {
+      "id": "hidrotratamiento",
+      "term": "Hidrotratamiento",
+      "acronym": "HDT",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Proceso con hidrógeno y catalizador para remover azufre y nitrógeno de los combustibles.",
+      "context": "Exigido para producir diésel ULSD."
+    },
+    {
+      "id": "line-pack",
+      "term": "Line Pack",
+      "acronym": "LP",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Volumen de gas o líquido almacenado bajo presión dentro de un gasoducto u oleoducto.",
+      "context": "Actúa como amortiguador operativo ante picos de demanda."
+    },
+    {
+      "id": "gas-natural-licuado",
+      "term": "Gas Natural Licuado",
+      "acronym": "GNL",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Gas natural enfriado a -162 °C para reducir su volumen ~600 veces y transportarlo en buques.",
+      "context": "Clave para exportar el gas de Vaca Muerta al mundo."
+    },
+    {
+      "id": "liquidos-de-gas-natural",
+      "term": "Líquidos de Gas Natural",
+      "acronym": "NGLs",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Fracciones más pesadas separadas del gas natural: etano, propano, butano y gasolina natural.",
+      "context": "Insumos estratégicos para petroquímica."
+    },
+    {
+      "id": "margen-de-refinacion",
+      "term": "Margen de refinación",
+      "acronym": "RM",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Diferencia entre el valor de los productos refinados vendidos y el costo del crudo + operación.",
+      "context": "Suele monitorearse con el Crack Spread 3-2-1."
+    },
+    {
+      "id": "parque-de-tanques",
+      "term": "Parque de tanques",
+      "acronym": "Tank Farm",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Instalación de almacenamiento de crudo o derivados en terminales, refinerías o nodos de ductos.",
+      "context": "Vital para absorber variaciones logísticas."
+    },
+    {
+      "id": "throughput",
+      "term": "Throughput",
+      "acronym": "THP",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Volumen efectivo de crudo procesado por una refinería o transportado por un ducto.",
+      "context": "Mide el nivel de utilización de la infraestructura."
+    },
+    {
+      "id": "topping",
+      "term": "Topping",
+      "acronym": "TOP",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Torre de destilación atmosférica que fracciona el crudo a presión cercana a la ambiental.",
+      "context": "Sinónimo operativo de CDU en Argentina."
+    },
+    {
+      "id": "upgrading",
+      "term": "Upgrading",
+      "acronym": "UPG",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Conversión de crudos extrapesados o bitúmenes en crudo sintético más liviano.",
+      "context": "Usado en arenas bituminosas de Canadá y faja del Orinoco."
+    },
+    {
+      "id": "factor-de-complejidad-nelson",
+      "term": "Factor de complejidad Nelson",
+      "acronym": "NCI",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Índice que mide la sofisticación tecnológica de una refinería frente a una destilación simple.",
+      "context": "Mayor NCI permite procesar crudos más baratos."
+    },
+    {
+      "id": "unidad-de-vacio",
+      "term": "Unidad de vacío",
+      "acronym": "VDU",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Torre que destila el residuo atmosférico a baja presión para obtener gasóleo de vacío y asfalto.",
+      "context": "Alimenta unidades de cracking y coqueo."
+    },
+    {
+      "id": "reforming-catalitico",
+      "term": "Reforming catalítico",
+      "acronym": "REF",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Proceso que eleva el octanaje de la nafta virgen y produce hidrógeno y aromáticos.",
+      "context": "Clave para cumplir especificaciones de nafta premium."
+    },
+    {
+      "id": "alquilacion",
+      "term": "Alquilación",
+      "acronym": "ALK",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Unión de olefinas e isobutano para producir alquilato de muy alto octanaje y bajo azufre.",
+      "context": "Componente valioso para naftas limpias."
+    },
+    {
+      "id": "buque-vlcc",
+      "term": "Buque VLCC",
+      "acronym": "VLCC",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Superpetrolero capaz de transportar ~2 millones de barriles de crudo en un solo viaje.",
+      "context": "Objetivo logístico del puerto VMOS en Punta Colorada."
+    },
+    {
+      "id": "buque-suezmax-aframax",
+      "term": "Buque Suezmax / Aframax",
+      "acronym": "AFRA",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Buques tanque medianos (~600k a 1M bbl) habituales en rutas regionales y puertos costeros.",
+      "context": "Utilizados para exportar desde Puerto Rosales."
+    },
+    {
+      "id": "estacion-de-bombeo",
+      "term": "Estación de bombeo",
+      "acronym": "Pump Station",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Instalación a lo largo de un oleoducto que restituye la presión necesaria para sostener el flujo.",
+      "context": "Determina la capacidad máxima del ducto."
+    },
+    {
+      "id": "planta-compresora",
+      "term": "Planta compresora",
+      "acronym": "Comp Station",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Equipos instalados cada ciertos kilómetros en un gasoducto para recomprimir el gas natural.",
+      "context": "Amplían la capacidad de transporte sin tender nuevo caño."
+    },
+    {
+      "id": "planta-de-acondicionamiento",
+      "term": "Planta de acondicionamiento",
+      "acronym": "Gas Plant",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Instalación que remueve agua, CO2, H2S y líquidos del gas antes de inyectarlo al gasoducto.",
+      "context": "Ejemplos clave en Tratayén y El Trapial."
+    },
+    {
+      "id": "fraccionamiento",
+      "term": "Fraccionamiento",
+      "acronym": "FRAC-P",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Separación de la mezcla de NGLs en corrientes puras de etano, propano, butano y gasolina.",
+      "context": "Negocio central de compañías como TGS."
+    },
+    {
+      "id": "monoboya-spm",
+      "term": "Monoboya (SPM)",
+      "acronym": "SPM",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Boya flotante offshore conectada por tubería submarina para cargar o descargar buques tanque.",
+      "context": "Permite operar sin muelle rígido de aguas profundas."
+    },
+    {
+      "id": "cuello-de-botella-bottleneck",
+      "term": "Cuello de botella (Bottleneck)",
+      "acronym": "BNK",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Restricción física en ductos, plantas o puertos que frena el crecimiento de producción.",
+      "context": "Principal desafío histórico de Vaca Muerta."
+    },
+    {
+      "id": "demurrage",
+      "term": "Demurrage",
+      "acronym": "DEM",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Cargo financiero pagado al armador cuando un buque excede el tiempo pactado de carga o descarga.",
+      "context": "Impacta los costos netos de exportación."
+    },
+    {
+      "id": "bunker-fuel",
+      "term": "Bunker Fuel",
+      "acronym": "VLSFO",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Combustible residual utilizado por el transporte marítimo internacional.",
+      "context": "Regulado por normas IMO de bajo azufre (0,5%)."
+    },
+    {
+      "id": "coque-de-petroleo",
+      "term": "Coque de petróleo",
+      "acronym": "Petcoke",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Subproducto sólido rico en carbono obtenido del coqueo retardado.",
+      "context": "Se emplea como combustible industrial o en cementeras."
+    },
+    {
+      "id": "etileno-propileno",
+      "term": "Etileno / Propileno",
+      "acronym": "OLEF",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Bloques básicos de la petroquímica derivados de etano o nafta para fabricar plásticos y resinas.",
+      "context": "Polos clave en Bahía Blanca y Ensenada."
+    },
+    {
+      "id": "storage-almacenamiento",
+      "term": "Storage / Almacenamiento",
+      "acronym": "STRG",
+      "category": "Midstream, Refino & Petroquímica",
+      "definition": "Capacidad de resguardo de crudo en tanques o gas en cavernas/yacimientos depletados.",
+      "context": "Amortigua desbalances estacionales de demanda."
+    },
+    {
+      "id": "backwardation",
+      "term": "Backwardation",
+      "acronym": "BKW",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Estructura donde el precio spot o cercano supera a los contratos futuros lejanos.",
+      "context": "Suele señalar mercado físico ajustado o escasez."
+    },
+    {
+      "id": "contango",
+      "term": "Contango",
+      "acronym": "CTG",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Estructura donde los futuros lejanos cotizan más caros que el precio spot.",
+      "context": "Refleja abundancia de oferta y costos de almacenamiento."
+    },
+    {
+      "id": "benchmark",
+      "term": "Benchmark",
+      "acronym": "BMK",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Precio de referencia internacional utilizado para fijar contratos físicos y derivados.",
+      "context": "Ejemplos: Brent, WTI, Dubai, Henry Hub, TTF."
+    },
+    {
+      "id": "brent-crude",
+      "term": "Brent Crude",
+      "acronym": "BRENT",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Crudo liviano dulce del Mar del Norte, referencia global para más del 60% del comercio marítimo.",
+      "context": "Principal guía para exportaciones de Argentina."
+    },
+    {
+      "id": "west-texas-intermediate",
+      "term": "West Texas Intermediate",
+      "acronym": "WTI",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Crudo liviano dulce de EE.UU. entregado en Cushing (Oklahoma).",
+      "context": "Referencia base en contratos de futuros NYMEX."
+    },
+    {
+      "id": "dubai-oman",
+      "term": "Dubai / Oman",
+      "acronym": "D/O",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Canasta de crudos medianos ácidos de Medio Oriente usada como referencia en Asia.",
+      "context": "Fija el precio de exportaciones del Golfo Pérsico."
+    },
+    {
+      "id": "crudo-medanito",
+      "term": "Crudo Medanito",
+      "acronym": "MED",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Crudo liviano dulce (~35° API) característico de la Cuenca Neuquina.",
+      "context": "Referencia de calidad para Vaca Muerta."
+    },
+    {
+      "id": "crudo-escalante",
+      "term": "Crudo Escalante",
+      "acronym": "ESC",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Crudo mediano (~24° API) de muy bajo azufre producido en el Golfo San Jorge.",
+      "context": "Clásico crudo de exportación desde Comodoro Rivadavia."
+    },
+    {
+      "id": "calendar-spread",
+      "term": "Calendar Spread",
+      "acronym": "CS",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Diferencia de precio entre dos vencimientos distintos de un mismo contrato de futuros.",
+      "context": "Usado para operar contango y backwardation."
+    },
+    {
+      "id": "contrato-por-diferencia",
+      "term": "Contrato por Diferencia",
+      "acronym": "CFD",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Derivado financiero que liquida la variación de precio de un activo sin entrega física.",
+      "context": "Utilizado tanto en trading minorista como en físico."
+    },
+    {
+      "id": "crack-spread-3-2-1",
       "term": "Crack Spread 3-2-1",
-      "category": "Mercados y Refinación",
-      "definition": "Margen bruto teórico de una refinería: el valor de 2 barriles de gasolina + 1 barril de diésel menos el costo de 3 barriles de crudo. Anticipa la rentabilidad del negocio de refinación."
+      "acronym": "3-2-1",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Margen teórico de refinación: 2 bbl gasolina + 1 bbl diésel menos 3 bbl crudo.",
+      "context": "Indicador clave para empresas integradas y refinadoras."
     },
     {
-      "term": "Contango / Backwardation",
-      "category": "Mercados y Refinación",
-      "definition": "Estructura de precios de futuros: en Contango los contratos lejanos valen más que el spot (suele indicar exceso de oferta); en Backwardation el spot vale más (mercado ajustado o escasez)."
+      "id": "diferencial-de-precio",
+      "term": "Diferencial de precio",
+      "acronym": "Diff",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Premio o descuento que paga un crudo específico respecto de su benchmark.",
+      "context": "Refleja calidad (°API, azufre), flete y liquidez."
     },
     {
-      "term": "EV/EBITDAX",
-      "category": "Finanzas O&G",
-      "definition": "Múltiplo de valuación específico de petroleras: Valor Empresa (EV) dividido el EBITDA antes de gastos de exploración (X). Permite comparar compañías independientemente de su método contable."
+      "id": "hedging-cobertura",
+      "term": "Hedging (Cobertura)",
+      "acronym": "HDG",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Estrategia con futuros, opciones o swaps para proteger ingresos ante caídas de precio.",
+      "context": "Reduce volatilidad del flujo de caja en productores."
     },
     {
-      "term": "Free Cash Flow Yield",
-      "category": "Finanzas O&G",
-      "definition": "Flujo de caja libre dividido la capitalización bursátil. Mide cuánta caja disponible genera una petrolera respecto de su valor de mercado para pagar dividendos, recomprar acciones o bajar deuda."
+      "id": "henry-hub",
+      "term": "Henry Hub",
+      "acronym": "HH",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Nodo de gasoductos en Luisiana que fija el precio de referencia del gas en EE.UU.",
+      "context": "Influye en el costo de exportación de GNL estadounidense."
     },
     {
-      "term": "Regalías (Royalties)",
-      "category": "Finanzas O&G",
-      "definition": "Porcentaje del valor de la producción (generalmente 12% base en Argentina, con posibles variaciones por prórroga o licitación) que la operadora paga a la provincia dueña del recurso."
+      "id": "jkm-japan-korea-marker",
+      "term": "JKM (Japan Korea Marker)",
+      "acronym": "JKM",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Referencia spot de precios de GNL entregado en el noreste asiático.",
+      "context": "Muestra el valor premium del gas en mercados importadores."
     },
     {
-      "term": "Take-or-pay",
-      "category": "Mercados y Refinación",
-      "definition": "Cláusula contractual de gas y oleoductos donde el comprador o usuario se compromete a pagar por la capacidad contratada aunque no la utilice completamente, asegurando el repago de la obra."
+      "id": "ttf-title-transfer-facility",
+      "term": "TTF (Title Transfer Facility)",
+      "acronym": "TTF",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Hub virtual de negociación de gas natural en Países Bajos, referencia en Europa.",
+      "context": "Altamente sensible a inventarios y clima invernal."
     },
     {
-      "term": "Midstream / Capacidad de evacuación",
-      "category": "Producción y Crudo",
-      "definition": "Conjunto de ductos, plantas de tratamiento y puertos que sacan la producción de la cuenca hacia refinerías o mercados externos. Su saturación genera cuellos de botella en Vaca Muerta."
+      "id": "netback",
+      "term": "Netback",
+      "acronym": "NB",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Precio efectivo recibido en boca de pozo tras restar transporte, flete, impuestos y descuentos.",
+      "context": "Permite comparar mercados locales vs. exportación."
+    },
+    {
+      "id": "opep",
+      "term": "OPEP+",
+      "acronym": "OPEC+",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Alianza entre miembros de la OPEP y grandes productores no-OPEP (como Rusia).",
+      "context": "Coordina cuotas para estabilizar oferta mundial."
+    },
+    {
+      "id": "precio-spot",
+      "term": "Precio Spot",
+      "acronym": "Spot",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Cotización de mercado para compra o venta con entrega física inmediata.",
+      "context": "Base para liquidar diferenciales físicos."
+    },
+    {
+      "id": "contrato-de-futuros",
+      "term": "Contrato de Futuros",
+      "acronym": "Futures",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Acuerdo estandarizado en bolsa para comprar o vender un volumen en una fecha futura.",
+      "context": "Principal vehículo de descubrimiento de precios."
+    },
+    {
+      "id": "swap-financiero",
+      "term": "Swap financiero",
+      "acronym": "SWAP",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Contrato bilateral que intercambia un precio flotante por un precio fijo durante un período.",
+      "context": "Frecuente en programas de cobertura corporativos."
+    },
+    {
+      "id": "collar-de-precios",
+      "term": "Collar de precios",
+      "acronym": "Collar",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Estrategia de opciones: compra de put (piso) financiada con venta de call (techo).",
+      "context": "Protege contra bajas sin desembolso inicial."
+    },
+    {
+      "id": "arbitraje",
+      "term": "Arbitraje",
+      "acronym": "ARB",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Aprovechamiento de diferencias de precio entre dos regiones descontando flete y logística.",
+      "context": "Define flujos atlánticos de crudo y GNL."
+    },
+    {
+      "id": "vwap",
+      "term": "VWAP",
+      "acronym": "VWAP",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Precio promedio ponderado por volumen negociado en una sesión.",
+      "context": "Referencia de ejecución institucional."
+    },
+    {
+      "id": "canasta-opep",
+      "term": "Canasta OPEP",
+      "acronym": "ORB",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Promedio ponderado de los crudos de exportación de los países miembros de la OPEP.",
+      "context": "Monitorea la competitividad del bloque."
+    },
+    {
+      "id": "open-interest",
+      "term": "Open Interest",
+      "acronym": "OI",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Cantidad total de contratos de futuros u opciones abiertos sin cerrar al final del día.",
+      "context": "Mide liquidez y convicción del mercado."
+    },
+    {
+      "id": "gasolina-rbob",
+      "term": "Gasolina RBOB",
+      "acronym": "RBOB",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Contrato de referencia mayorista de gasolina reformulada en la costa este de EE.UU.",
+      "context": "Componente principal del crack spread."
+    },
+    {
+      "id": "diesel-ulsd",
+      "term": "Diésel ULSD",
+      "acronym": "ULSD",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Gasoil ultra bajo en azufre (<15 ppm), clave para transporte y agro.",
+      "context": "Referencia de márgenes destilados medios."
+    },
+    {
+      "id": "jet-fuel",
+      "term": "Jet Fuel",
+      "acronym": "JET",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Combustible de aviación comercial; altamente correlacionado con tráfico aéreo global.",
+      "context": "Suele cotizar cerca del gasoil."
+    },
+    {
+      "id": "nafta-petroquimica",
+      "term": "Nafta petroquímica",
+      "acronym": "NAP",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Derivado liviano transado globalmente como insumo para cracking de etileno.",
+      "context": "Referencia importante en Europa y Asia."
+    },
+    {
+      "id": "glp-propano-butano",
+      "term": "GLP (Propano / Butano)",
+      "acronym": "LPG",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Gases licuados a presión moderada usados en calefacción, cocina y petroquímica.",
+      "context": "Referencia en Mont Belvieu (EE.UU.)."
+    },
+    {
+      "id": "freight-flete-maritimo",
+      "term": "Freight / Flete marítimo",
+      "acronym": "FRT",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Costo de contratar un buque tanque para trasladar crudo entre puertos.",
+      "context": "Impacta directamente en el spread Brent–WTI."
+    },
+    {
+      "id": "datado-brent-dated-brent",
+      "term": "Datado Brent (Dated Brent)",
+      "acronym": "DBR",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Precio físico de cargamentos de Brent con fecha de carga asignada en las próximas semanas.",
+      "context": "Corazón del pricing físico internacional."
+    },
+    {
+      "id": "roll-yield",
+      "term": "Roll Yield",
+      "acronym": "RY",
+      "category": "Mercados, Pricing & Derivados",
+      "definition": "Ganancia o pérdida al renovar un contrato de futuros próximo a vencer por el siguiente.",
+      "context": "Positivo en backwardation; negativo en contango."
+    },
+    {
+      "id": "breakeven",
+      "term": "Breakeven",
+      "acronym": "BE",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Precio mínimo del barril para cubrir costos operativos, inversión y/o dividendos.",
+      "context": "Define la resiliencia de cada compañía en ciclos bajos."
+    },
+    {
+      "id": "capex",
+      "term": "CAPEX",
+      "acronym": "CAPEX",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Inversiones de capital destinadas a perforar pozos, ampliar ductos y construir plantas.",
+      "context": "Motor de crecimiento futuro de producción."
+    },
+    {
+      "id": "opex",
+      "term": "OPEX",
+      "acronym": "OPEX",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Gastos operativos recurrentes necesarios para sostener la producción diaria.",
+      "context": "Incluye energía, mantenimiento, personal y tratamiento."
+    },
+    {
+      "id": "lifting-cost",
+      "term": "Lifting Cost",
+      "acronym": "LC",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Costo operativo directo de extracción por barril equivalente producido (USD/boe).",
+      "context": "Vista Energy destaca por niveles cercanos a USD 4,6/boe."
+    },
+    {
+      "id": "dd-a",
+      "term": "DD&A",
+      "acronym": "DD&A",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Depreciación, agotamiento de reservas y amortización contable de activos petroleros.",
+      "context": "Partida no monetaria clave al analizar resultados."
+    },
+    {
+      "id": "deuda-neta-ebitda",
+      "term": "Deuda Neta / EBITDA",
+      "acronym": "ND/EBITDA",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Múltiplo que indica cuántos años de EBITDA operativo se necesitan para pagar la deuda neta.",
+      "context": "Debajo de 1,5x suele considerarse balance sólido."
+    },
+    {
+      "id": "dividend-yield",
+      "term": "Dividend Yield",
+      "acronym": "DY",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Dividendo anual por acción dividido el precio actual de la acción (%).",
+      "context": "Clave en supermajors y Petrobras."
+    },
+    {
+      "id": "ev-ebitdax",
+      "term": "EV / EBITDAX",
+      "acronym": "EV/X",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Valor Empresa dividido EBITDA antes de gastos de exploración.",
+      "context": "Múltiplo preferido para comparar petroleras."
+    },
+    {
+      "id": "ev-1p",
+      "term": "EV / 1P",
+      "acronym": "EV/1P",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Valor Empresa dividido las reservas probadas totales en barriles equivalentes.",
+      "context": "Mide cuánto paga el mercado por cada barril bajo tierra."
+    },
+    {
+      "id": "ev-boed",
+      "term": "EV / boed",
+      "acronym": "EV/boed",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Valor Empresa dividido la producción diaria en barriles equivalentes.",
+      "context": "Estándar rápido en transacciones M&A upstream."
+    },
+    {
+      "id": "free-cash-flow",
+      "term": "Free Cash Flow",
+      "acronym": "FCF",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Flujo de caja operativo menos CAPEX total; caja libre disponible para deuda o accionistas.",
+      "context": "Foco central de inversores desde 2020."
+    },
+    {
+      "id": "fcf-yield",
+      "term": "FCF Yield",
+      "acronym": "FCF Yld",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Flujo de caja libre dividido la capitalización bursátil (%).",
+      "context": "Evalúa capacidad real de pagar dividendos y recompras."
+    },
+    {
+      "id": "finding-development-cost",
+      "term": "Finding & Development Cost",
+      "acronym": "F&D",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Costo promedio de encontrar y desarrollar un nuevo barril de reservas probadas.",
+      "context": "Evalúa la eficiencia del CAPEX exploratorio."
+    },
+    {
+      "id": "tasa-interna-de-retorno",
+      "term": "Tasa Interna de Retorno",
+      "acronym": "TIR/IRR",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Tasa de descuento que iguala a cero el valor actual neto de un pozo o proyecto.",
+      "context": "Las operadoras suelen exigir >20–25% en shale."
+    },
+    {
+      "id": "valor-actual-neto",
+      "term": "Valor Actual Neto",
+      "acronym": "VAN/NPV",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Suma de flujos de caja futuros descontados menos la inversión inicial.",
+      "context": "Herramienta central para aprobar planes de desarrollo."
+    },
+    {
+      "id": "net-asset-value",
+      "term": "Net Asset Value",
+      "acronym": "NAV",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Valor neto de todos los activos/reservas de una petrolera menos su deuda neta.",
+      "context": "Muy usado en valuación sum-of-the-parts."
+    },
+    {
+      "id": "operating-cash-flow",
+      "term": "Operating Cash Flow",
+      "acronym": "OCF",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Caja generada por las operaciones antes de descontar inversiones de capital.",
+      "context": "Sensible al precio realizado de petróleo y gas."
+    },
+    {
+      "id": "payback",
+      "term": "Payback",
+      "acronym": "PB",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Tiempo requerido para recuperar la inversión inicial de perforar y completar un pozo.",
+      "context": "En los mejores bloques de shale ronda 12–18 meses."
+    },
+    {
+      "id": "ratio-precio-ganancias",
+      "term": "Ratio Precio / Ganancias",
+      "acronym": "P/E",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Precio de la acción dividido la ganancia neta anual por acción.",
+      "context": "Suele ser más bajo en petroleras cíclicas que en tech."
+    },
+    {
+      "id": "recycle-ratio",
+      "term": "Recycle Ratio",
+      "acronym": "RR",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Netback por barril dividido el costo F&D de incorporar un barril nuevo.",
+      "context": "Superior a 1,5x indica creación sólida de valor."
+    },
+    {
+      "id": "reserve-replacement-ratio",
+      "term": "Reserve Replacement Ratio",
+      "acronym": "RRR",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Reservas incorporadas en el año divididas la producción anual (%).",
+      "context": "Por encima de 100% significa que la empresa crece reservas."
+    },
+    {
+      "id": "roce",
+      "term": "ROCE",
+      "acronym": "ROCE",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Retorno sobre el capital empleado (EBIT / Capital Empleado).",
+      "context": "Mide eficiencia global de la inversión en activos pesados."
+    },
+    {
+      "id": "roe",
+      "term": "ROE",
+      "acronym": "ROE",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Retorno sobre el patrimonio neto (Ganancia Neta / Patrimonio).",
+      "context": "Afectado por el nivel de apalancamiento financiero."
+    },
+    {
+      "id": "capital-de-trabajo",
+      "term": "Capital de trabajo",
+      "acronym": "WC",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Diferencia entre activos corrientes (cuentas por cobrar, inventarios) y pasivos corrientes.",
+      "context": "Oscila fuerte con los precios del crudo."
+    },
+    {
+      "id": "ebitdax",
+      "term": "EBITDAX",
+      "acronym": "EBITDAX",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "EBITDA ajustado sumando gastos de exploración para equiparar criterios contables.",
+      "context": "Usado por analistas especializados en O&G."
+    },
+    {
+      "id": "recompra-de-acciones",
+      "term": "Recompra de acciones",
+      "acronym": "Buyback",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Adquisición de acciones propias en mercado para reducir acciones circulantes.",
+      "context": "Complementa al dividendo en supermajors."
+    },
+    {
+      "id": "capitalizacion-bursatil",
+      "term": "Capitalización bursátil",
+      "acronym": "Mkt Cap",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Valor total en bolsa de las acciones en circulación de una compañía.",
+      "context": "No incluye deuda neta (a diferencia del EV)."
+    },
+    {
+      "id": "valor-empresa",
+      "term": "Valor Empresa",
+      "acronym": "EV",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Capitalización bursátil + deuda financiera total − caja e inversiones líquidas.",
+      "context": "Valor real de compra del negocio operativo."
+    },
+    {
+      "id": "capex-de-mantenimiento",
+      "term": "CAPEX de mantenimiento",
+      "acronym": "Maint Capex",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Inversión mínima necesaria para sostener el nivel de producción actual.",
+      "context": "Se descuenta primero al calcular FCF sostenible."
+    },
+    {
+      "id": "guidance",
+      "term": "Guidance",
+      "acronym": "GUID",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Proyección anual oficial de producción, CAPEX y costos publicada por la gerencia.",
+      "context": "Mueve acciones cuando se ajusta en balances."
+    },
+    {
+      "id": "m-a-fusiones-y-adquisiciones",
+      "term": "M&A (Fusiones y Adquisiciones)",
+      "acronym": "M&A",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Compra, venta o fusión de bloques, activos o compañías energéticas.",
+      "context": "Acelera escala y eficiencia en Vaca Muerta."
+    },
+    {
+      "id": "farm-in-farm-out",
+      "term": "Farm-in / Farm-out",
+      "acronym": "FO",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Acuerdo donde una empresa cede participación en un bloque a cambio de que un socio invierta.",
+      "context": "Reduce riesgo exploratorio y requerimiento de caja."
+    },
+    {
+      "id": "joint-venture",
+      "term": "Joint Venture",
+      "acronym": "JV",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Asociación estratégica entre dos o más empresas para operar conjuntamente un yacimiento.",
+      "context": "Ejemplo: YPF + Chevron en Loma Campana."
+    },
+    {
+      "id": "wacc",
+      "term": "WACC",
+      "acronym": "WACC",
+      "category": "Finanzas Corporativas & Valuación",
+      "definition": "Costo promedio ponderado de capital (deuda y patrimonio) usado para descontar flujos.",
+      "context": "Sube con mayor riesgo país o tasas de interés."
+    },
+    {
+      "id": "gas-asociado",
+      "term": "Gas asociado",
+      "acronym": "AG",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Gas natural que se produce conjuntamente con petróleo crudo en el mismo pozo.",
+      "context": "Requiere captación o reinyección para evitar quema."
+    },
+    {
+      "id": "boil-off-gas",
+      "term": "Boil-off Gas",
+      "acronym": "BOG",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Pequeña fracción de GNL que se evapora durante el transporte o almacenamiento criogénico.",
+      "context": "Suele reutilizarse como combustible del buque."
+    },
+    {
+      "id": "british-thermal-unit",
+      "term": "British Thermal Unit",
+      "acronym": "BTU",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Unidad térmica estándar que mide contenido energético del gas natural.",
+      "context": "Base para precios internacionales en USD/MMBtu."
+    },
+    {
+      "id": "mmbtu",
+      "term": "MMBtu",
+      "acronym": "MMBtu",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Un millón de BTU; unidad comercial estándar para gas natural y GNL.",
+      "context": "1 MMm³ de gas equivale aprox. a 35.300 MMBtu."
+    },
+    {
+      "id": "millones-de-m3-dia",
+      "term": "Millones de m³/día",
+      "acronym": "MMm³/d",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Unidad de volumen diario estándar usada en Argentina para reportar producción de gas.",
+      "context": "La producción argentina oscila entre 130 y 155 MMm³/d."
+    },
+    {
+      "id": "city-gate",
+      "term": "City Gate",
+      "acronym": "CG",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Punto de entrega donde el gasoducto troncal transfiere el gas a la red de distribución urbana.",
+      "context": "Base para tarifas residenciales e industriales."
+    },
+    {
+      "id": "gas-seco",
+      "term": "Gas seco",
+      "acronym": "Dry Gas",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Gas natural compuesto casi exclusivamente por metano, con mínimos líquidos.",
+      "context": "Típico de reservorios profundos de alta temperatura."
+    },
+    {
+      "id": "gas-humedo",
+      "term": "Gas húmedo",
+      "acronym": "Wet Gas",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Gas natural con alto contenido de etano, propano, butano y condensados.",
+      "context": "Mayor valor económico por venta de líquidos."
+    },
+    {
+      "id": "quema-en-antorcha-flaring",
+      "term": "Quema en antorcha (Flaring)",
+      "acronym": "FLR",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Combustión controlada de gas excedente cuando no existe capacidad de evacuación o mercado.",
+      "context": "Fuertemente monitoreado por metas climáticas."
+    },
+    {
+      "id": "venteo-venting",
+      "term": "Venteo (Venting)",
+      "acronym": "VNT",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Liberación directa de metano a la atmósfera sin quemarlo.",
+      "context": "Tiene impacto de efecto invernadero mucho mayor al CO2."
+    },
+    {
+      "id": "licuefaccion",
+      "term": "Licuefacción",
+      "acronym": "LIQ",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Proceso industrial de enfriamiento del gas natural hasta -162 °C para transformarlo en GNL.",
+      "context": "Es la etapa más intensiva en capital de la cadena GNL."
+    },
+    {
+      "id": "regasificacion",
+      "term": "Regasificación",
+      "acronym": "REGAS",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Reconversión de GNL líquido nuevamente a estado gaseoso para inyectarlo en red.",
+      "context": "Argentina operó buques regasificadores en Escobar y Bahía."
+    },
+    {
+      "id": "flng",
+      "term": "FLNG",
+      "acronym": "FLNG",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Planta flotante de licuefacción instalada en un buque offshore para producir GNL.",
+      "context": "Opción clave para exportaciones rápidas desde Río Negro."
+    },
+    {
+      "id": "take-or-pay",
+      "term": "Take-or-Pay",
+      "acronym": "ToP",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Cláusula que obliga a pagar un volumen mínimo contratado de gas o transporte aunque no se use.",
+      "context": "Asegura bancabilidad de gasoductos y contratos GNL."
+    },
+    {
+      "id": "ship-or-pay",
+      "term": "Ship-or-Pay",
+      "acronym": "SoP",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Compromiso firme de abonar la capacidad reservada en un ducto independientemente del flujo.",
+      "context": "Estabiliza ingresos de empresas midstream."
+    },
+    {
+      "id": "biogas-biometano",
+      "term": "Biogás / Biometano",
+      "acronym": "BIO",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Gas renovable obtenido por digestión anaeróbica de residuos orgánicos.",
+      "context": "Complementa gradualmente la red de gas natural."
+    },
+    {
+      "id": "hidrogeno-verde-azul",
+      "term": "Hidrógeno verde / azul",
+      "acronym": "H2",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Vector energético limpio producido por electrólisis renovable (verde) o gas con captura (azul).",
+      "context": "Alternativa en descarbonización industrial."
+    },
+    {
+      "id": "captura-y-almacenamiento-de-carbono",
+      "term": "Captura y almacenamiento de carbono",
+      "acronym": "CCUS",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Tecnología que captura CO2 industrial y lo inyecta en formaciones geológicas profundas.",
+      "context": "Clave para proyectos de bajas emisiones."
+    },
+    {
+      "id": "gas-natural-comprimido",
+      "term": "Gas natural comprimido",
+      "acronym": "GNC",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Gas comprimido a alta presión (200–250 bar) usado ampliamente como combustible vehicular.",
+      "context": "Argentina posee una de las flotas más grandes del mundo."
+    },
+    {
+      "id": "poder-calorifico-superior",
+      "term": "Poder calorífico superior",
+      "acronym": "PCS",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Energía total liberada al quemar una unidad de gas incluyendo el calor de condensación.",
+      "context": "Referencia de facturación en gasoductos."
+    },
+    {
+      "id": "generacion-de-ciclo-combinado",
+      "term": "Generación de ciclo combinado",
+      "acronym": "CCGT",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Central térmica que combina turbina de gas y vapor para lograr eficiencias cercanas al 60%.",
+      "context": "Principal demandante industrial de gas natural."
+    },
+    {
+      "id": "intensidad-de-carbono",
+      "term": "Intensidad de carbono",
+      "acronym": "CI",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Gramos de CO2 equivalente emitidos por unidad de energía producida.",
+      "context": "Atributo cada vez más exigido por compradores europeos."
+    },
+    {
+      "id": "gas-estacional",
+      "term": "Gas estacional",
+      "acronym": "Seasonal",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Variación de demanda de gas entre invierno (calefacción) y verano (exportación/industria).",
+      "context": "Define los picos de precio en Argentina y EE.UU."
+    },
+    {
+      "id": "almacenamiento-subterraneo",
+      "term": "Almacenamiento subterráneo",
+      "acronym": "UGS",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Yacimientos depletados o cavernas salinas donde se guarda gas para atender picos invernales.",
+      "context": "Indicador semanal clave en EE.UU. y Europa."
+    },
+    {
+      "id": "metano",
+      "term": "Metano",
+      "acronym": "CH4",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Principal componente químico del gas natural (habitualmente 85–95% del volumen).",
+      "context": "Gas de combustión más limpia que el carbón o fuel oil."
+    },
+    {
+      "id": "gasoducto-troncal",
+      "term": "Gasoducto troncal",
+      "acronym": "Trunkline",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Tubería de alta presión que conecta cuencas productoras con centros de consumo o exportación.",
+      "context": "Ejemplos: Perito Moreno, Norte, Neuba II."
+    },
+    {
+      "id": "fuga-fugitiva",
+      "term": "Fuga fugitiva",
+      "acronym": "FE",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Emisiones no intencionales de gas desde válvulas, bridas o sellos de equipos.",
+      "context": "Se detectan con cámaras infrarrojas OGI."
+    },
+    {
+      "id": "energia-firme-vs-interrumpible",
+      "term": "Energía firme vs. interrumpible",
+      "acronym": "Firm/Int",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Servicio firme garantiza suministro continuo; el interrumpible puede cortarse en picos.",
+      "context": "Afecta contratos industriales de invierno."
+    },
+    {
+      "id": "spot-lng-cargo",
+      "term": "Spot LNG Cargo",
+      "acronym": "LNG-S",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Embarque individual de GNL comprado fuera de contratos de largo plazo.",
+      "context": "Atiende desbalances súbitos de temperatura."
+    },
+    {
+      "id": "spa-sales-purchase-agreement",
+      "term": "SPA (Sales & Purchase Agreement)",
+      "acronym": "SPA",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Contrato comercial de largo plazo para compraventa de GNL con destino y fórmula indexada.",
+      "context": "Requisito para financiar terminales de licuefacción."
+    },
+    {
+      "id": "mtpa",
+      "term": "MTPA",
+      "acronym": "MTPA",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Millones de toneladas anuales; unidad estándar para medir capacidad de plantas de GNL.",
+      "context": "1 MTPA equivale aprox. a 3,7 MMm³/d de gas."
+    },
+    {
+      "id": "factor-de-carga",
+      "term": "Factor de carga",
+      "acronym": "LF",
+      "category": "Gas Natural, GNL & Energía",
+      "definition": "Porcentaje de utilización promedio de un gasoducto o central frente a su máxima capacidad.",
+      "context": "Mayor LF reduce el costo unitario fijo."
+    },
+    {
+      "id": "acuerdo-de-concesion",
+      "term": "Acuerdo de Concesión",
+      "acronym": "CENCH",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Concesión no convencional de explotación que otorga derechos por 35 años prorrogables.",
+      "context": "Marco jurídico central de los bloques en Vaca Muerta."
+    },
+    {
+      "id": "barril-criollo",
+      "term": "Barril Criollo",
+      "acronym": "BC",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Precio sostén o desacoplado fijado en el mercado interno argentino en ciertos contextos.",
+      "context": "Busca amortiguar shocks extremos globales."
+    },
+    {
+      "id": "cuenca-neuquina",
+      "term": "Cuenca Neuquina",
+      "acronym": "CNQ",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Principal cuenca hidrocarburífera de Argentina (Neuquén, Río Negro, La Pampa y Mendoza).",
+      "context": "Concentra más de dos tercios del petróleo y gas nacional."
+    },
+    {
+      "id": "cuenca-golfo-san-jorge",
+      "term": "Cuenca Golfo San Jorge",
+      "acronym": "GSJ",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Mayor cuenca convencional del país (Chubut y Santa Cruz), productora de crudo Escalante.",
+      "context": "Aporta estabilidad en recuperación secundaria."
+    },
+    {
+      "id": "cuenca-austral",
+      "term": "Cuenca Austral",
+      "acronym": "CA",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Cuenca del extremo sur (Santa Cruz y Tierra del Fuego) relevante en gas y offshore.",
+      "context": "Sede del proyecto offshore Fénix."
+    },
+    {
+      "id": "cuenca-cuyana",
+      "term": "Cuenca Cuyana",
+      "acronym": "CC",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Cuenca madura de Mendoza con larga trayectoria petrolera convencional.",
+      "context": "En proceso de optimización y traspaso a pymes."
+    },
+    {
+      "id": "cuenca-noroeste",
+      "term": "Cuenca Noroeste",
+      "acronym": "CNO",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Histórico corredor gasífero de Salta, Jujuy y Formosa.",
+      "context": "Beneficiada por la reversión del Gasoducto Norte."
+    },
+    {
+      "id": "oldelval-duplicar-plus",
+      "term": "Oldelval Duplicar Plus",
+      "acronym": "DUP+",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Proyecto de expansión del oleoducto troncal que une Neuquén con Puerto Rosales.",
+      "context": "Lleva la capacidad de evacuación a ~540 kbbl/d."
+    },
+    {
+      "id": "oldelval-duplicar-norte",
+      "term": "Oldelval Duplicar Norte",
+      "acronym": "DUP-N",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Ampliación complementaria para evacuar crudo del norte de Vaca Muerta.",
+      "context": "Suma flexibilidad hacia Allen y la costa atlántica."
+    },
+    {
+      "id": "vaca-muerta-oil-sur",
+      "term": "Vaca Muerta Oil Sur",
+      "acronym": "VMOS",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Nuevo oleoducto y terminal exportadora en Punta Colorada (Río Negro) para buques VLCC.",
+      "context": "Proyecto transformador con capacidad de 550–700 kbbl/d."
+    },
+    {
+      "id": "otasa-oleoducto-trasandino",
+      "term": "OTASA (Oleoducto Trasandino)",
+      "acronym": "OTASA",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Ducto que exporta crudo liviano Medanito desde Neuquén hacia la refinería de ENAP en Chile.",
+      "context": "Reactivado con capacidad cercana a 110 kbbl/d."
+    },
+    {
+      "id": "puerto-rosales-otamerica",
+      "term": "Puerto Rosales / Otamerica",
+      "acronym": "PTR",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Principal terminal portuaria atlántica para despacho de crudo de la Cuenca Neuquina.",
+      "context": "En expansión de muelles y tanques."
+    },
+    {
+      "id": "gasoducto-perito-moreno",
+      "term": "Gasoducto Perito Moreno",
+      "acronym": "GPM",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Gasoducto troncal (ex GPNK) que evacua shale gas de Vaca Muerta hacia Buenos Aires.",
+      "context": "Reduce importaciones invernales de GNL."
+    },
+    {
+      "id": "reversion-gasoducto-norte",
+      "term": "Reversión Gasoducto Norte",
+      "acronym": "RGN",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Obra que invierte el sentido del flujo para abastecer el norte argentino con gas neuquino.",
+      "context": "Sustituye gas declinante de Bolivia."
+    },
+    {
+      "id": "enargas",
+      "term": "ENARGAS",
+      "acronym": "ENARGAS",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Ente Nacional Regulador del Gas encargado de regular transporte y distribución en Argentina.",
+      "context": "Supervisa tarifas, seguridad y expansión de redes."
+    },
+    {
+      "id": "secretaria-de-energia",
+      "term": "Secretaría de Energía",
+      "acronym": "SEN",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Organismo nacional que define políticas, estadísticas oficiales y permisos energéticos.",
+      "context": "Publica mensualmente datos de producción por pozo."
+    },
+    {
+      "id": "iapg",
+      "term": "IAPG",
+      "acronym": "IAPG",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Instituto Argentino del Petróleo y del Gas; entidad técnica referente del sector.",
+      "context": "Elabora estándares, capacitaciones e informes mensuales."
+    },
+    {
+      "id": "ley-de-hidrocarburos-17-319",
+      "term": "Ley de Hidrocarburos 17.319",
+      "acronym": "L17319",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Norma madre que rige exploración, explotación, concesiones y regalías en Argentina.",
+      "context": "Actualizada por reformas recientes (Ley Bases)."
+    },
+    {
+      "id": "ley-corta-26-197",
+      "term": "Ley Corta (26.197)",
+      "acronym": "L26197",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Ley que transfirió el dominio originario de los hidrocarburos a las provincias productoras.",
+      "context": "Las provincias perciben regalías y otorgan concesiones."
+    },
+    {
+      "id": "rigi",
+      "term": "RIGI",
+      "acronym": "RIGI",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Régimen de Incentivo para Grandes Inversiones que ofrece estabilidad fiscal y cambiaria.",
+      "context": "Clave para VMOS y proyectos de Argentina LNG."
+    },
+    {
+      "id": "plan-gas-ar",
+      "term": "Plan Gas.Ar",
+      "acronym": "PGA",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Programa plurianual de contratos de gas que brindó previsibilidad de precios y producción.",
+      "context": "Impulsó el desarrollo de Fortín de Piedra y El Mangrullo."
+    },
+    {
+      "id": "regalias-provinciales",
+      "term": "Regalías provinciales",
+      "acronym": "ROY",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Porcentaje del valor de boca de pozo abonado por la operadora a la provincia dueña del recurso.",
+      "context": "Base legal estándar del 12% en Argentina."
+    },
+    {
+      "id": "derechos-de-exportacion",
+      "term": "Derechos de exportación",
+      "acronym": "DEX",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Retención aduanera aplicada a las ventas externas de petróleo crudo y derivados.",
+      "context": "Afecta directamente el netback de exportación."
+    },
+    {
+      "id": "balanza-comercial-energetica",
+      "term": "Balanza comercial energética",
+      "acronym": "BCE",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Diferencia entre exportaciones e importaciones de combustibles y energía.",
+      "context": "Pasó de déficit a superávit récord gracias a Vaca Muerta."
+    },
+    {
+      "id": "proyecto-fenix",
+      "term": "Proyecto Fénix",
+      "acronym": "FNX",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Desarrollo de gas offshore en Cuenca Austral operado por TotalEnergies y socios.",
+      "context": "Aporta producción de gas a largo plazo."
+    },
+    {
+      "id": "proyecto-andes",
+      "term": "Proyecto Andes",
+      "acronym": "ANDES",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Iniciativa de YPF para desinvertir áreas maduras convencionales y enfocar CAPEX en shale.",
+      "context": "Reconfigura el mapa de operadoras en provincias maduras."
+    },
+    {
+      "id": "gyp-gas-y-petroleo-del-neuquen",
+      "term": "GyP (Gas y Petróleo del Neuquén)",
+      "acronym": "GyP",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Empresa energética provincial que participa como socia minoritaria en múltiples bloques.",
+      "context": "Facilita licitaciones bajo modalidad carry."
+    },
+    {
+      "id": "permiso-de-exportacion-en-firme",
+      "term": "Permiso de exportación en firme",
+      "acronym": "PEF",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Autorización oficial que garantiza salida exportadora continua sin interrupciones estacionales.",
+      "context": "Aporta certidumbre comercial a compradores externos."
+    },
+    {
+      "id": "paridad-de-exportacion",
+      "term": "Paridad de exportación",
+      "acronym": "EPP",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Precio doméstico equivalente al valor internacional descontando retenciones y fletes.",
+      "context": "Referencia de convergencia de precios locales."
+    },
+    {
+      "id": "paridad-de-importacion",
+      "term": "Paridad de importación",
+      "acronym": "IPP",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Costo teórico de traer combustible importado hasta el mercado local.",
+      "context": "Techo económico de referencia para refinados."
+    },
+    {
+      "id": "arena-de-fractura-de-cercania",
+      "term": "Arena de fractura de cercanía",
+      "acronym": "A-Cerc",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Arenas silíceas extraídas en Río Negro o Chubut para abastecer pozos neuquinos.",
+      "context": "Reduce drásticamente costos frente a arenas importadas."
+    },
+    {
+      "id": "agua-de-retorno-flowback",
+      "term": "Agua de retorno (Flowback)",
+      "acronym": "FB",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Fracción del fluido de fractura que vuelve a superficie tras la puesta en producción.",
+      "context": "Requiere plantas de tratamiento y disposición segura."
+    },
+    {
+      "id": "camara-de-exploracion-y-prod",
+      "term": "Cámara de Exploración y Prod.",
+      "acronym": "CEPH",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Entidad empresaria que agrupa a las principales compañías productoras de Argentina.",
+      "context": "Interlocutor sectorial en temas regulatorios y laborales."
+    },
+    {
+      "id": "argentina-lng",
+      "term": "Argentina LNG",
+      "acronym": "AR-LNG",
+      "category": "Vaca Muerta, Argentina & Regulación",
+      "definition": "Conjunto de proyectos para licuar y exportar gas natural de Vaca Muerta hacia el mundo.",
+      "context": "Meta estratégica de largo plazo para el país."
+    },
+    {
+      "id": "api-rp",
+      "term": "API RP",
+      "acronym": "API-RP",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Prácticas recomendadas del API que fijan lineamientos de ingeniería y seguridad operativa.",
+      "context": "Referencia mundial en integridad de pozos."
+    },
+    {
+      "id": "blowout-reventon",
+      "term": "Blowout (Reventón)",
+      "acronym": "BO",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Flujo incontrolado de petróleo, gas o agua hacia la superficie durante perforación o producción.",
+      "context": "Evento crítico que previenen el lodo y el BOP."
+    },
+    {
+      "id": "sulfuro-de-hidrogeno",
+      "term": "Sulfuro de Hidrógeno",
+      "acronym": "H2S",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Gas tóxico, inflamable y corrosivo con olor característico a huevo podrido presente en crudo ácido.",
+      "context": "Exige detectores fijos y protocolos de evacuación."
+    },
+    {
+      "id": "iso-14001",
+      "term": "ISO 14001",
+      "acronym": "ISO14k",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Norma internacional para sistemas de gestión ambiental en operaciones industriales.",
+      "context": "Certificación estándar en yacimientos y refinerías."
+    },
+    {
+      "id": "iso-45001",
+      "term": "ISO 45001",
+      "acronym": "ISO45k",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Estándar internacional de gestión de seguridad y salud ocupacional.",
+      "context": "Complementa métricas internas HSE."
+    },
+    {
+      "id": "lost-time-injury",
+      "term": "Lost Time Injury",
+      "acronym": "LTI",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Lesión laboral que impide al trabajador retomar sus tareas en el siguiente turno.",
+      "context": "Indicador clave de seguridad en campo."
+    },
+    {
+      "id": "trir",
+      "term": "TRIR",
+      "acronym": "TRIR",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Tasa total de incidentes registrables cada 200.000 horas-hombre trabajadas.",
+      "context": "Estándar global para comparar desempeño HSE."
+    },
+    {
+      "id": "intensidad-de-metano",
+      "term": "Intensidad de metano",
+      "acronym": "MI",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Porcentaje de metano emitido respecto del gas natural comercializado.",
+      "context": "Meta global típica <0,2% para productores líderes."
+    },
+    {
+      "id": "norma-asme",
+      "term": "Norma ASME",
+      "acronym": "ASME",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Códigos de diseño y fabricación de recipientes a presión, calderas y cañerías industriales.",
+      "context": "Obligatoria en plantas de gas y refinerías."
+    },
+    {
+      "id": "diagrama-p-id",
+      "term": "Diagrama P&ID",
+      "acronym": "P&ID",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Plano de tuberías e instrumentación que detalla válvulas, bombas, lazos de control y seguridad.",
+      "context": "Documento maestro en ingeniería de procesos."
+    },
+    {
+      "id": "scada",
+      "term": "SCADA",
+      "acronym": "SCADA",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Sistema de supervisión, control y adquisición de datos para monitorear pozos y ductos a distancia.",
+      "context": "Permite operación remota y respuesta ante alarmas."
+    },
+    {
+      "id": "contencion-de-derrames",
+      "term": "Contención de derrames",
+      "acronym": "Spill",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Barreras, membranas y bermas diseñadas para evitar que fugas lleguen al suelo o agua.",
+      "context": "Requisito básico en locaciones y parques de tanques."
+    },
+    {
+      "id": "hazop",
+      "term": "HAZOP",
+      "acronym": "HAZOP",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Análisis sistemático de peligros y operabilidad para identificar riesgos en plantas de proceso.",
+      "context": "Se ejecuta antes de construir o modificar instalaciones."
+    },
+    {
+      "id": "permiso-de-trabajo-ptw",
+      "term": "Permiso de Trabajo (PTW)",
+      "acronym": "PTW",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Autorización formal escrita que habilita tareas de riesgo (caliente, altura, espacio confinado).",
+      "context": "Control operativo esencial en campo."
+    },
+    {
+      "id": "lockout-tagout",
+      "term": "Lockout / Tagout",
+      "acronym": "LOTO",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Procedimiento de bloqueo y etiquetado de fuentes de energía antes de realizar mantenimiento.",
+      "context": "Previene arranques accidentales de equipos."
+    },
+    {
+      "id": "valvula-de-seguridad-de-subsuelo",
+      "term": "Válvula de seguridad de subsuelo",
+      "acronym": "SCSSV",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Válvula controlada desde superficie ubicada dentro del pozo para cerrarlo ante emergencia.",
+      "context": "Obligatoria en pozos offshore y de alta presión."
+    },
+    {
+      "id": "detector-lel",
+      "term": "Detector LEL",
+      "acronym": "LEL",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Sensor que mide la concentración de gases inflamables respecto de su límite inferior de explosividad.",
+      "context": "Protege instalaciones cerradas y plataformas."
+    },
+    {
+      "id": "equipo-de-respiracion-autonomo",
+      "term": "Equipo de respiración autónomo",
+      "acronym": "SCBA",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Protección respiratoria de aire comprimido exigida en zonas con potencial presencia de H2S.",
+      "context": "Fundamental en brigadas de emergencia."
+    },
+    {
+      "id": "estudio-de-impacto-ambiental",
+      "term": "Estudio de Impacto Ambiental",
+      "acronym": "EIA-Amb",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Evaluación técnica previa exigida por la autoridad provincial antes de perforar o tender ductos.",
+      "context": "Define planes de mitigación y remediación."
+    },
+    {
+      "id": "pasivo-ambiental",
+      "term": "Pasivo ambiental",
+      "acronym": "PA",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Impacto histórico acumulado (suelos empetrolados, pozos viejos) que requiere saneamiento.",
+      "context": "Cláusula clave en compra-venta de áreas maduras."
+    },
+    {
+      "id": "abandono-de-pozos-p-a",
+      "term": "Abandono de pozos (P&A)",
+      "acronym": "P&A",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Sellado definitivo con tapones de cemento de un pozo improductivo para proteger acuíferos.",
+      "context": "Obligación regulatoria al cierre de vida útil."
+    },
+    {
+      "id": "pozo-inyector",
+      "term": "Pozo inyector",
+      "acronym": "IW",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Pozo destinado a reinyectar agua de producción tratada o CO2 en formaciones profundas.",
+      "context": "Manejo responsable del agua en yacimientos."
+    },
+    {
+      "id": "monitoreo-sismico-inducido",
+      "term": "Monitoreo sísmico inducido",
+      "acronym": "ISM",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Red de sismógrafos que registra micro-sismos durante operaciones de fractura hidráulica.",
+      "context": "Operado con protocolo de semáforo en Vaca Muerta."
+    },
+    {
+      "id": "proteccion-catodica",
+      "term": "Protección catódica",
+      "acronym": "CP",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Técnica electroquímica que previene la corrosión externa de oleoductos y gasoductos enterrados.",
+      "context": "Prolonga la vida útil de los ductos."
+    },
+    {
+      "id": "pig-scraper-inteligente",
+      "term": "Pig / Scraper inteligente",
+      "acronym": "ILI",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Herramienta robotizada que recorre el interior de un ducto para limpiarlo e inspeccionar espesores.",
+      "context": "Detecta corrosión o abolladuras antes de una falla."
+    },
+    {
+      "id": "simulacro-de-emergencia",
+      "term": "Simulacro de emergencia",
+      "acronym": "Drill",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Ejercicio periódico que entrena al personal en evacuación, combate de incendios y contención.",
+      "context": "Evalúa tiempos de respuesta real."
+    },
+    {
+      "id": "camara-infrarroja-ogi",
+      "term": "Cámara infrarroja OGI",
+      "acronym": "OGI",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Equipo óptico que visualiza fugas invisibles de metano e hidrocarburos livianos.",
+      "context": "Estándar en campañas de detección LDAR."
+    },
+    {
+      "id": "programa-ldar",
+      "term": "Programa LDAR",
+      "acronym": "LDAR",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Inspección y reparación periódica de fugas fugitivas en válvulas y compresores.",
+      "context": "Reduce emisiones y pérdidas de producto."
+    },
+    {
+      "id": "seguridad-de-procesos-psm",
+      "term": "Seguridad de procesos (PSM)",
+      "acronym": "PSM",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Marco de gestión orientado a prevenir liberaciones catastróficas de sustancias peligrosas.",
+      "context": "Complementa la seguridad personal tradicional."
+    },
+    {
+      "id": "licencia-social",
+      "term": "Licencia social",
+      "acronym": "SLO",
+      "category": "Seguridad, Ambiente & Operaciones (HSE)",
+      "definition": "Aceptación y confianza de las comunidades locales respecto de la operación energética.",
+      "context": "Factor crítico para la continuidad de proyectos."
     }
   ]
 }
