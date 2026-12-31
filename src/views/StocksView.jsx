@@ -28,6 +28,7 @@ export default function StocksView({
   isDark,
 }) {
   const [query, setQuery] = useState('');
+  const [groupFilter, setGroupFilter] = useState('Todo'); // Todo | Energía | Minería & Litio
   const [mode, setMode] = useState('cards');
   const [subTab, setSubTab] = useState('directory'); // directory | compare
   const [compareTickers, setCompareTickers] = useState([]);
@@ -48,15 +49,19 @@ export default function StocksView({
   const list = Array.isArray(companies?.companies) ? companies.companies : [];
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return list;
-    return list.filter(
-      (c) =>
+    return list.filter((c) => {
+      const isMining = c?.group === 'Minería & Litio';
+      if (groupFilter === 'Energía' && isMining) return false;
+      if (groupFilter === 'Minería & Litio' && !isMining) return false;
+      if (!q) return true;
+      return (
         String(c.ticker ?? '').toLowerCase().includes(q) ||
         String(c.name ?? '').toLowerCase().includes(q) ||
         String(c.country ?? '').toLowerCase().includes(q) ||
         String(c.sector ?? '').toLowerCase().includes(q)
-    );
-  }, [list, query]);
+      );
+    });
+  }, [list, query, groupFilter]);
 
   const activeCompany = list.find((c) => c.ticker === selectedTicker) || list[0];
 
@@ -183,8 +188,8 @@ export default function StocksView({
         </div>
       )}
 
-      {/* Search & view toggle */}
-      <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+      {/* Search, group filter & view toggle */}
+      <div className="flex flex-col lg:flex-row lg:items-center gap-3">
         <div className="relative flex-1 max-w-md">
           <Search className="h-4 w-4 text-lightMuted dark:text-darkMuted absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -205,7 +210,25 @@ export default function StocksView({
             </button>
           )}
         </div>
-        <ViewToggle mode={mode} onChange={setMode} />
+        <div className="flex flex-wrap items-center gap-1.5">
+          {['Todo', 'Energía', 'Minería & Litio'].map((grp) => (
+            <button
+              key={grp}
+              type="button"
+              onClick={() => setGroupFilter(grp)}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors whitespace-nowrap ${
+                groupFilter === grp
+                  ? 'bg-amberOil text-darkBg border-amberOil'
+                  : 'border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+              }`}
+            >
+              {grp}
+            </button>
+          ))}
+        </div>
+        <div className="lg:ml-auto">
+          <ViewToggle mode={mode} onChange={setMode} />
+        </div>
       </div>
 
       {/* Directory */}

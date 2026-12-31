@@ -27,9 +27,11 @@ import {
 
 const CATEGORY_TABS = [
   { id: 'Todos', label: 'Todos' },
+  { id: 'Energía', label: 'Energía' },
   { id: 'Crudos', label: 'Petróleo Crudo' },
   { id: 'Gas', label: 'Gas Natural & GNL' },
   { id: 'Refinados', label: 'Gasoil & Refinados' },
+  { id: 'Minería & Metales', label: 'Minería & Metales' },
 ];
 const REFINED_UNITS = [
   { id: 'orig', label: 'Original' },
@@ -128,6 +130,12 @@ export default function MarketsView({
 
   const filtered = useMemo(() => {
     if (category === 'Todos') return benchmarks;
+    if (category === 'Energía') {
+      return benchmarks.filter((b) => b?.group !== 'Minería & Metales');
+    }
+    if (category === 'Minería & Metales') {
+      return benchmarks.filter((b) => b?.group === 'Minería & Metales');
+    }
     if (category === 'Refinados') {
       return benchmarks.filter((b) => b?.category === 'Refinados' || b?.id === 'glp');
     }
@@ -152,7 +160,7 @@ export default function MarketsView({
   );
 
   const historyData = useMemo(() => {
-    const opt = RANGE_OPTS.find((r) => r.id === historyRange) || RANGE_OPTS[4];
+    const opt = RANGE_OPTS.find((r) => r.id === historyRange) || RANGE_OPTS[5];
     const full = Array.isArray(activeBenchmark?.history) ? activeBenchmark.history : [];
     const sliced = full.length > opt.slice ? full.slice(-opt.slice) : full;
     return sliced
@@ -188,7 +196,7 @@ export default function MarketsView({
         const hist = Array.isArray(b?.history) ? b.history : [];
         const first = safeNum(hist[0]?.price, 1) || 1;
         const curr = safeNum(hist[idx]?.price, first);
-        row[b.id] = Number(((curr / first) * 100).toFixed(1));
+        row[b.id] = Number((((curr / first) - 1) * 100).toFixed(2));
       });
       return row;
     });
@@ -300,8 +308,13 @@ export default function MarketsView({
                     <CommodityIcon id={item.id} name={item.name} category={item.category} size="md" />
                     <div className="min-w-0">
                       <div className="text-sm font-bold truncate">{item.name ?? '—'}</div>
-                      <div className="text-[11px] text-lightMuted dark:text-darkMuted">
-                        {item.category ?? 'Mercado'} · {disp.unit ?? ''}
+                      <div className="text-[11px] text-lightMuted dark:text-darkMuted flex flex-wrap items-center gap-1">
+                        <span>{item.category ?? 'Mercado'} · {disp.unit ?? ''}</span>
+                        {item.referenceBadge && (
+                          <span className="rounded px-1.5 py-0.2 bg-violet-500/15 text-violet-700 dark:text-violet-300 text-[9px] font-semibold">
+                            {item.referenceBadge}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -523,9 +536,9 @@ export default function MarketsView({
         <section className="lg:col-span-2 rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
             <div>
-              <h2 className="text-base font-semibold">Comparador multi-línea (Base 100)</h2>
+              <h2 className="text-base font-semibold">Comparador multi-línea (Variación %)</h2>
               <p className="text-xs text-lightMuted dark:text-darkMuted">
-                Activá o desactivá cualquier commodity libremente ({compareIds.length} seleccionados)
+                Rendimiento porcentual comparado sin mezclar escalas ({compareIds.length} seleccionados)
               </p>
             </div>
             <div className="flex items-center gap-2 shrink-0">
@@ -567,7 +580,7 @@ export default function MarketsView({
 
           {comparedItems.length === 0 ? (
             <div className="h-80 flex items-center justify-center rounded-xl border border-dashed border-lightBorder dark:border-darkBorder text-xs text-lightMuted dark:text-darkMuted">
-              Seleccioná uno o más commodities arriba para comparar su rendimiento en Base 100.
+              Seleccioná uno o más activos arriba para comparar su variación porcentual (%).
             </div>
           ) : (
             <div className="overflow-x-auto">
@@ -590,9 +603,9 @@ export default function MarketsView({
                         axisLine={false}
                         tickLine={false}
                         tickMargin={6}
-                        width={54}
+                        width={56}
                         domain={['auto', 'auto']}
-                        tickFormatter={(v) => formatNumber(v, 0)}
+                        tickFormatter={(v) => `${Number(v) > 0 ? '+' : ''}${formatNumber(v, 0)}%`}
                       />
                       <Tooltip
                         contentStyle={{
@@ -604,7 +617,7 @@ export default function MarketsView({
                         labelStyle={{ color: isDark ? '#F4F5F7' : '#0F172A', fontWeight: 600, marginBottom: '4px' }}
                         itemStyle={{ color: isDark ? '#E5E7EB' : '#1E293B' }}
                         cursor={{ fill: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)', stroke: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)' }}
-                        formatter={(val, name) => [`${formatNumber(val, 1)} pts`, name]}
+                        formatter={(val, name) => [`${Number(val) > 0 ? '+' : ''}${formatNumber(val, 2)}%`, name]}
                       />
                       <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '6px' }} />
                       {comparedItems.map((b, idx) => (

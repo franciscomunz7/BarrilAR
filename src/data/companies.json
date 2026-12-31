@@ -2017,6 +2017,1431 @@
           "price": 42.15
         }
       ]
+    },
+    {
+      "ticker": "ALB",
+      "name": "Albemarle Corp.",
+      "country": "EE.UU.",
+      "exchange": "NYSE",
+      "group": "Minería & Litio",
+      "sector": "Litio",
+      "isReference": true,
+      "priceUsd": 89.4,
+      "change1d": 1.85,
+      "change1m": 6.2,
+      "change1y": -34.5,
+      "marketCapB": 10.5,
+      "revenueB": 5.8,
+      "ebitdaB": 1.1,
+      "netDebtB": 3.2,
+      "freeCashFlowB": -0.4,
+      "dividendYield": 1.81,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 1.7,
+      "nextEarnings": "2027-02-20",
+      "summary": "Mayor productor occidental de litio con operaciones clave en salares de Chile (Atacama) y roca dura en Australia.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 136.49
+        },
+        {
+          "date": "2026-02",
+          "price": 128.9
+        },
+        {
+          "date": "2026-03",
+          "price": 129.85
+        },
+        {
+          "date": "2026-04",
+          "price": 127.36
+        },
+        {
+          "date": "2026-05",
+          "price": 118.17
+        },
+        {
+          "date": "2026-06",
+          "price": 117.39
+        },
+        {
+          "date": "2026-07",
+          "price": 115.79
+        },
+        {
+          "date": "2026-08",
+          "price": 107.59
+        },
+        {
+          "date": "2026-09",
+          "price": 100.71
+        },
+        {
+          "date": "2026-10",
+          "price": 100.41
+        },
+        {
+          "date": "2026-11",
+          "price": 94.62
+        },
+        {
+          "date": "2026-12",
+          "price": 89.4
+        }
+      ]
+    },
+    {
+      "ticker": "SQM",
+      "name": "SQM",
+      "country": "Chile",
+      "exchange": "NYSE",
+      "group": "Minería & Litio",
+      "sector": "Litio",
+      "isReference": true,
+      "priceUsd": 37.8,
+      "change1d": -0.74,
+      "change1m": -2.1,
+      "change1y": -36.8,
+      "marketCapB": 10.8,
+      "revenueB": 4.6,
+      "ebitdaB": 1.5,
+      "netDebtB": 2.4,
+      "freeCashFlowB": 0.3,
+      "dividendYield": 4.1,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 1.2,
+      "nextEarnings": "2027-02-20",
+      "summary": "Productor líder de carbonato de litio en el Salar de Atacama, yodo y nutrientes de especialidad.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 59.81
+        },
+        {
+          "date": "2026-02",
+          "price": 56.36
+        },
+        {
+          "date": "2026-03",
+          "price": 56.65
+        },
+        {
+          "date": "2026-04",
+          "price": 55.42
+        },
+        {
+          "date": "2026-05",
+          "price": 51.29
+        },
+        {
+          "date": "2026-06",
+          "price": 50.8
+        },
+        {
+          "date": "2026-07",
+          "price": 49.96
+        },
+        {
+          "date": "2026-08",
+          "price": 46.26
+        },
+        {
+          "date": "2026-09",
+          "price": 43.15
+        },
+        {
+          "date": "2026-10",
+          "price": 42.85
+        },
+        {
+          "date": "2026-11",
+          "price": 40.2
+        },
+        {
+          "date": "2026-12",
+          "price": 37.8
+        }
+      ]
+    },
+    {
+      "ticker": "LAC",
+      "name": "Lithium Americas",
+      "country": "Canadá",
+      "exchange": "NYSE",
+      "group": "Minería & Litio",
+      "sector": "Litio",
+      "isReference": true,
+      "priceUsd": 3.42,
+      "change1d": 2.4,
+      "change1m": 8.9,
+      "change1y": -45.2,
+      "marketCapB": 0.75,
+      "revenueB": 0.0,
+      "ebitdaB": -0.1,
+      "netDebtB": -0.2,
+      "freeCashFlowB": -0.2,
+      "dividendYield": 0.0,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 0.5,
+      "nextEarnings": "2027-02-20",
+      "summary": "Desarrolladora de Thacker Pass en Nevada, uno de los proyectos de litio en arcilla más grandes de Norteamérica.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 6.24
+        },
+        {
+          "date": "2026-02",
+          "price": 5.83
+        },
+        {
+          "date": "2026-03",
+          "price": 5.81
+        },
+        {
+          "date": "2026-04",
+          "price": 5.64
+        },
+        {
+          "date": "2026-05",
+          "price": 5.16
+        },
+        {
+          "date": "2026-06",
+          "price": 5.06
+        },
+        {
+          "date": "2026-07",
+          "price": 4.91
+        },
+        {
+          "date": "2026-08",
+          "price": 4.49
+        },
+        {
+          "date": "2026-09",
+          "price": 4.13
+        },
+        {
+          "date": "2026-10",
+          "price": 4.03
+        },
+        {
+          "date": "2026-11",
+          "price": 3.71
+        },
+        {
+          "date": "2026-12",
+          "price": 3.42
+        }
+      ]
+    },
+    {
+      "ticker": "SGML",
+      "name": "Sigma Lithium",
+      "country": "Brasil",
+      "exchange": "NASDAQ",
+      "group": "Minería & Litio",
+      "sector": "Litio",
+      "isReference": true,
+      "priceUsd": 11.95,
+      "change1d": 3.12,
+      "change1m": 5.4,
+      "change1y": -52.3,
+      "marketCapB": 1.32,
+      "revenueB": 0.3,
+      "ebitdaB": 0.1,
+      "netDebtB": 0.1,
+      "freeCashFlowB": 0.02,
+      "dividendYield": 0.0,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 0.1,
+      "nextEarnings": "2027-02-20",
+      "summary": "Productora de concentrado de espodumeno de alta pureza en Minas Gerais, Brasil, con foco en bajo costo y sustentabilidad.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 25.05
+        },
+        {
+          "date": "2026-02",
+          "price": 23.26
+        },
+        {
+          "date": "2026-03",
+          "price": 23.01
+        },
+        {
+          "date": "2026-04",
+          "price": 22.12
+        },
+        {
+          "date": "2026-05",
+          "price": 20.08
+        },
+        {
+          "date": "2026-06",
+          "price": 19.48
+        },
+        {
+          "date": "2026-07",
+          "price": 18.71
+        },
+        {
+          "date": "2026-08",
+          "price": 16.88
+        },
+        {
+          "date": "2026-09",
+          "price": 15.29
+        },
+        {
+          "date": "2026-10",
+          "price": 14.69
+        },
+        {
+          "date": "2026-11",
+          "price": 13.27
+        },
+        {
+          "date": "2026-12",
+          "price": 11.95
+        }
+      ]
+    },
+    {
+      "ticker": "LIT",
+      "name": "Global X Lithium & Battery ETF",
+      "country": "Global",
+      "exchange": "NYSE Arca",
+      "group": "Minería & Litio",
+      "sector": "Litio",
+      "isReference": true,
+      "priceUsd": 41.35,
+      "change1d": -1.35,
+      "change1m": 4.2,
+      "change1y": -18.6,
+      "marketCapB": 1.15,
+      "revenueB": 0,
+      "ebitdaB": 0,
+      "netDebtB": 0,
+      "freeCashFlowB": 0,
+      "dividendYield": 1.45,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 0,
+      "nextEarnings": "2027-02-20",
+      "summary": "ETF de referencia que agrupa mineras de litio y fabricantes globales de baterías.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 50.8
+        },
+        {
+          "date": "2026-02",
+          "price": 48.69
+        },
+        {
+          "date": "2026-03",
+          "price": 49.82
+        },
+        {
+          "date": "2026-04",
+          "price": 49.67
+        },
+        {
+          "date": "2026-05",
+          "price": 46.89
+        },
+        {
+          "date": "2026-06",
+          "price": 47.43
+        },
+        {
+          "date": "2026-07",
+          "price": 47.7
+        },
+        {
+          "date": "2026-08",
+          "price": 45.23
+        },
+        {
+          "date": "2026-09",
+          "price": 43.27
+        },
+        {
+          "date": "2026-10",
+          "price": 44.14
+        },
+        {
+          "date": "2026-11",
+          "price": 42.63
+        },
+        {
+          "date": "2026-12",
+          "price": 41.35
+        }
+      ]
+    },
+    {
+      "ticker": "FCX",
+      "name": "Freeport-McMoRan",
+      "country": "EE.UU.",
+      "exchange": "NYSE",
+      "group": "Minería & Litio",
+      "sector": "Cobre",
+      "isReference": true,
+      "priceUsd": 41.6,
+      "change1d": 0.92,
+      "change1m": -3.4,
+      "change1y": 3.2,
+      "marketCapB": 59.8,
+      "revenueB": 25.2,
+      "ebitdaB": 9.8,
+      "netDebtB": 6.2,
+      "freeCashFlowB": 3.1,
+      "dividendYield": 1.44,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 3.6,
+      "nextEarnings": "2027-02-20",
+      "summary": "Uno de los mayores productores mundiales de cobre, oro y molibdeno con operaciones en América e Indonesia.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 40.31
+        },
+        {
+          "date": "2026-02",
+          "price": 39.42
+        },
+        {
+          "date": "2026-03",
+          "price": 41.15
+        },
+        {
+          "date": "2026-04",
+          "price": 41.88
+        },
+        {
+          "date": "2026-05",
+          "price": 40.37
+        },
+        {
+          "date": "2026-06",
+          "price": 41.71
+        },
+        {
+          "date": "2026-07",
+          "price": 42.86
+        },
+        {
+          "date": "2026-08",
+          "price": 41.54
+        },
+        {
+          "date": "2026-09",
+          "price": 40.63
+        },
+        {
+          "date": "2026-10",
+          "price": 42.4
+        },
+        {
+          "date": "2026-11",
+          "price": 41.9
+        },
+        {
+          "date": "2026-12",
+          "price": 41.6
+        }
+      ]
+    },
+    {
+      "ticker": "SCCO",
+      "name": "Southern Copper",
+      "country": "EE.UU. / Perú",
+      "exchange": "NYSE",
+      "group": "Minería & Litio",
+      "sector": "Cobre",
+      "isReference": true,
+      "priceUsd": 98.3,
+      "change1d": 0.45,
+      "change1m": -1.8,
+      "change1y": 19.6,
+      "marketCapB": 76.2,
+      "revenueB": 11.4,
+      "ebitdaB": 6.1,
+      "netDebtB": 4.1,
+      "freeCashFlowB": 2.9,
+      "dividendYield": 2.85,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 1.6,
+      "nextEarnings": "2027-02-20",
+      "summary": "Productor de cobre de muy bajo costo con reservas masivas en Perú y México.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 82.19
+        },
+        {
+          "date": "2026-02",
+          "price": 81.56
+        },
+        {
+          "date": "2026-03",
+          "price": 86.4
+        },
+        {
+          "date": "2026-04",
+          "price": 89.18
+        },
+        {
+          "date": "2026-05",
+          "price": 87.17
+        },
+        {
+          "date": "2026-06",
+          "price": 91.3
+        },
+        {
+          "date": "2026-07",
+          "price": 95.07
+        },
+        {
+          "date": "2026-08",
+          "price": 93.37
+        },
+        {
+          "date": "2026-09",
+          "price": 92.5
+        },
+        {
+          "date": "2026-10",
+          "price": 97.76
+        },
+        {
+          "date": "2026-11",
+          "price": 97.8
+        },
+        {
+          "date": "2026-12",
+          "price": 98.3
+        }
+      ]
+    },
+    {
+      "ticker": "BHP",
+      "name": "BHP Group",
+      "country": "Australia",
+      "exchange": "NYSE",
+      "group": "Minería & Litio",
+      "sector": "Minería Diversificada",
+      "isReference": true,
+      "priceUsd": 52.7,
+      "change1d": -0.38,
+      "change1m": -2.5,
+      "change1y": -17.4,
+      "marketCapB": 133.5,
+      "revenueB": 55.6,
+      "ebitdaB": 28.9,
+      "netDebtB": 9.1,
+      "freeCashFlowB": 11.9,
+      "dividendYield": 5.2,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 9.2,
+      "nextEarnings": "2027-02-20",
+      "summary": "Mayor minera global por capitalización; presencia en mineral de hierro, cobre, potasa y carbón metalúrgico. Socia en proyectos de cobre en San Juan.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 63.8
+        },
+        {
+          "date": "2026-02",
+          "price": 61.22
+        },
+        {
+          "date": "2026-03",
+          "price": 62.71
+        },
+        {
+          "date": "2026-04",
+          "price": 62.6
+        },
+        {
+          "date": "2026-05",
+          "price": 59.17
+        },
+        {
+          "date": "2026-06",
+          "price": 59.93
+        },
+        {
+          "date": "2026-07",
+          "price": 60.34
+        },
+        {
+          "date": "2026-08",
+          "price": 57.3
+        },
+        {
+          "date": "2026-09",
+          "price": 54.89
+        },
+        {
+          "date": "2026-10",
+          "price": 56.09
+        },
+        {
+          "date": "2026-11",
+          "price": 54.25
+        },
+        {
+          "date": "2026-12",
+          "price": 52.7
+        }
+      ]
+    },
+    {
+      "ticker": "RIO",
+      "name": "Rio Tinto",
+      "country": "Reino Unido / Australia",
+      "exchange": "NYSE",
+      "group": "Minería & Litio",
+      "sector": "Minería Diversificada",
+      "isReference": true,
+      "priceUsd": 61.9,
+      "change1d": 0.19,
+      "change1m": -1.2,
+      "change1y": -14.8,
+      "marketCapB": 100.4,
+      "revenueB": 53.8,
+      "ebitdaB": 23.4,
+      "netDebtB": 4.9,
+      "freeCashFlowB": 7.6,
+      "dividendYield": 6.35,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 7.5,
+      "nextEarnings": "2027-02-20",
+      "summary": "Gigante minero global diversificado; opera el proyecto de litio Rincón en Salta y expande su cartera en Argentina.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 72.65
+        },
+        {
+          "date": "2026-02",
+          "price": 69.88
+        },
+        {
+          "date": "2026-03",
+          "price": 71.76
+        },
+        {
+          "date": "2026-04",
+          "price": 71.81
+        },
+        {
+          "date": "2026-05",
+          "price": 68.05
+        },
+        {
+          "date": "2026-06",
+          "price": 69.12
+        },
+        {
+          "date": "2026-07",
+          "price": 69.79
+        },
+        {
+          "date": "2026-08",
+          "price": 66.47
+        },
+        {
+          "date": "2026-09",
+          "price": 63.86
+        },
+        {
+          "date": "2026-10",
+          "price": 65.45
+        },
+        {
+          "date": "2026-11",
+          "price": 63.51
+        },
+        {
+          "date": "2026-12",
+          "price": 61.9
+        }
+      ]
+    },
+    {
+      "ticker": "VALE",
+      "name": "Vale S.A.",
+      "country": "Brasil",
+      "exchange": "NYSE",
+      "group": "Minería & Litio",
+      "sector": "Minería Diversificada",
+      "isReference": true,
+      "priceUsd": 9.48,
+      "change1d": -1.15,
+      "change1m": -4.6,
+      "change1y": -34.1,
+      "marketCapB": 40.5,
+      "revenueB": 39.2,
+      "ebitdaB": 16.5,
+      "netDebtB": 11.4,
+      "freeCashFlowB": 5.2,
+      "dividendYield": 7.8,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 6.1,
+      "nextEarnings": "2027-02-20",
+      "summary": "Líder mundial en mineral de hierro y níquel, con creciente exposición a cobre para la transición energética.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 14.39
+        },
+        {
+          "date": "2026-02",
+          "price": 13.6
+        },
+        {
+          "date": "2026-03",
+          "price": 13.7
+        },
+        {
+          "date": "2026-04",
+          "price": 13.44
+        },
+        {
+          "date": "2026-05",
+          "price": 12.48
+        },
+        {
+          "date": "2026-06",
+          "price": 12.4
+        },
+        {
+          "date": "2026-07",
+          "price": 12.24
+        },
+        {
+          "date": "2026-08",
+          "price": 11.38
+        },
+        {
+          "date": "2026-09",
+          "price": 10.66
+        },
+        {
+          "date": "2026-10",
+          "price": 10.63
+        },
+        {
+          "date": "2026-11",
+          "price": 10.03
+        },
+        {
+          "date": "2026-12",
+          "price": 9.48
+        }
+      ]
+    },
+    {
+      "ticker": "TECK",
+      "name": "Teck Resources",
+      "country": "Canadá",
+      "exchange": "NYSE",
+      "group": "Minería & Litio",
+      "sector": "Cobre",
+      "isReference": true,
+      "priceUsd": 44.1,
+      "change1d": 1.04,
+      "change1m": 2.3,
+      "change1y": 11.2,
+      "marketCapB": 22.8,
+      "revenueB": 6.8,
+      "ebitdaB": 2.4,
+      "netDebtB": 1.9,
+      "freeCashFlowB": 0.6,
+      "dividendYield": 0.85,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 1.8,
+      "nextEarnings": "2027-02-20",
+      "summary": "Minera canadiense enfocada en cobre y zinc tras desinvertir su negocio de carbón siderúrgico.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 39.66
+        },
+        {
+          "date": "2026-02",
+          "price": 39.06
+        },
+        {
+          "date": "2026-03",
+          "price": 41.07
+        },
+        {
+          "date": "2026-04",
+          "price": 42.1
+        },
+        {
+          "date": "2026-05",
+          "price": 40.86
+        },
+        {
+          "date": "2026-06",
+          "price": 42.51
+        },
+        {
+          "date": "2026-07",
+          "price": 43.98
+        },
+        {
+          "date": "2026-08",
+          "price": 42.91
+        },
+        {
+          "date": "2026-09",
+          "price": 42.25
+        },
+        {
+          "date": "2026-10",
+          "price": 44.38
+        },
+        {
+          "date": "2026-11",
+          "price": 44.13
+        },
+        {
+          "date": "2026-12",
+          "price": 44.1
+        }
+      ]
+    },
+    {
+      "ticker": "COPX",
+      "name": "Global X Copper Miners ETF",
+      "country": "Global",
+      "exchange": "NYSE Arca",
+      "group": "Minería & Litio",
+      "sector": "Cobre",
+      "isReference": true,
+      "priceUsd": 40.8,
+      "change1d": 0.64,
+      "change1m": -1.9,
+      "change1y": 9.8,
+      "marketCapB": 2.4,
+      "revenueB": 0,
+      "ebitdaB": 0,
+      "netDebtB": 0,
+      "freeCashFlowB": 0,
+      "dividendYield": 1.92,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 0,
+      "nextEarnings": "2027-02-20",
+      "summary": "ETF sectorial que sigue a las principales compañías mineras de cobre del mundo.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 37.16
+        },
+        {
+          "date": "2026-02",
+          "price": 36.55
+        },
+        {
+          "date": "2026-03",
+          "price": 38.39
+        },
+        {
+          "date": "2026-04",
+          "price": 39.3
+        },
+        {
+          "date": "2026-05",
+          "price": 38.1
+        },
+        {
+          "date": "2026-06",
+          "price": 39.59
+        },
+        {
+          "date": "2026-07",
+          "price": 40.91
+        },
+        {
+          "date": "2026-08",
+          "price": 39.87
+        },
+        {
+          "date": "2026-09",
+          "price": 39.21
+        },
+        {
+          "date": "2026-10",
+          "price": 41.14
+        },
+        {
+          "date": "2026-11",
+          "price": 40.87
+        },
+        {
+          "date": "2026-12",
+          "price": 40.8
+        }
+      ]
+    },
+    {
+      "ticker": "NEM",
+      "name": "Newmont Corp.",
+      "country": "EE.UU.",
+      "exchange": "NYSE",
+      "group": "Minería & Litio",
+      "sector": "Oro & Plata",
+      "isReference": true,
+      "priceUsd": 40.25,
+      "change1d": 0.88,
+      "change1m": -5.2,
+      "change1y": 1.6,
+      "marketCapB": 46.1,
+      "revenueB": 17.8,
+      "ebitdaB": 7.4,
+      "netDebtB": 6.5,
+      "freeCashFlowB": 2.8,
+      "dividendYield": 2.48,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 3.2,
+      "nextEarnings": "2027-02-20",
+      "summary": "Mayor productora de oro del mundo; opera Cerro Negro en Santa Cruz, Argentina.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 39.62
+        },
+        {
+          "date": "2026-02",
+          "price": 38.69
+        },
+        {
+          "date": "2026-03",
+          "price": 40.33
+        },
+        {
+          "date": "2026-04",
+          "price": 40.99
+        },
+        {
+          "date": "2026-05",
+          "price": 39.45
+        },
+        {
+          "date": "2026-06",
+          "price": 40.7
+        },
+        {
+          "date": "2026-07",
+          "price": 41.76
+        },
+        {
+          "date": "2026-08",
+          "price": 40.42
+        },
+        {
+          "date": "2026-09",
+          "price": 39.48
+        },
+        {
+          "date": "2026-10",
+          "price": 41.14
+        },
+        {
+          "date": "2026-11",
+          "price": 40.59
+        },
+        {
+          "date": "2026-12",
+          "price": 40.25
+        }
+      ]
+    },
+    {
+      "ticker": "GOLD",
+      "name": "Barrick Gold",
+      "country": "Canadá",
+      "exchange": "NYSE",
+      "group": "Minería & Litio",
+      "sector": "Oro & Plata",
+      "isReference": true,
+      "priceUsd": 16.45,
+      "change1d": 0.61,
+      "change1m": -3.9,
+      "change1y": -5.3,
+      "marketCapB": 28.9,
+      "revenueB": 12.1,
+      "ebitdaB": 5.6,
+      "netDebtB": 0.6,
+      "freeCashFlowB": 1.5,
+      "dividendYield": 2.43,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 2.7,
+      "nextEarnings": "2027-02-20",
+      "summary": "Referente global en oro y cobre; opera Veladero en San Juan, Argentina.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 17.37
+        },
+        {
+          "date": "2026-02",
+          "price": 16.85
+        },
+        {
+          "date": "2026-03",
+          "price": 17.46
+        },
+        {
+          "date": "2026-04",
+          "price": 17.63
+        },
+        {
+          "date": "2026-05",
+          "price": 16.87
+        },
+        {
+          "date": "2026-06",
+          "price": 17.29
+        },
+        {
+          "date": "2026-07",
+          "price": 17.63
+        },
+        {
+          "date": "2026-08",
+          "price": 16.95
+        },
+        {
+          "date": "2026-09",
+          "price": 16.45
+        },
+        {
+          "date": "2026-10",
+          "price": 17.03
+        },
+        {
+          "date": "2026-11",
+          "price": 16.7
+        },
+        {
+          "date": "2026-12",
+          "price": 16.45
+        }
+      ]
+    },
+    {
+      "ticker": "PAAS",
+      "name": "Pan American Silver",
+      "country": "Canadá",
+      "exchange": "NYSE",
+      "group": "Minería & Litio",
+      "sector": "Oro & Plata",
+      "isReference": true,
+      "priceUsd": 21.3,
+      "change1d": 1.43,
+      "change1m": -2.1,
+      "change1y": 38.4,
+      "marketCapB": 7.75,
+      "revenueB": 2.7,
+      "ebitdaB": 0.9,
+      "netDebtB": 0.5,
+      "freeCashFlowB": 0.4,
+      "dividendYield": 1.88,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 0.35,
+      "nextEarnings": "2027-02-20",
+      "summary": "Productor líder de plata y oro en América; posee operaciones y activos en Argentina (Manantial Espejo, Navidad).",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 15.39
+        },
+        {
+          "date": "2026-02",
+          "price": 15.53
+        },
+        {
+          "date": "2026-03",
+          "price": 16.71
+        },
+        {
+          "date": "2026-04",
+          "price": 17.51
+        },
+        {
+          "date": "2026-05",
+          "price": 17.36
+        },
+        {
+          "date": "2026-06",
+          "price": 18.44
+        },
+        {
+          "date": "2026-07",
+          "price": 19.45
+        },
+        {
+          "date": "2026-08",
+          "price": 19.34
+        },
+        {
+          "date": "2026-09",
+          "price": 19.39
+        },
+        {
+          "date": "2026-10",
+          "price": 20.73
+        },
+        {
+          "date": "2026-11",
+          "price": 20.97
+        },
+        {
+          "date": "2026-12",
+          "price": 21.3
+        }
+      ]
+    },
+    {
+      "ticker": "HL",
+      "name": "Hecla Mining",
+      "country": "EE.UU.",
+      "exchange": "NYSE",
+      "group": "Minería & Litio",
+      "sector": "Oro & Plata",
+      "isReference": true,
+      "priceUsd": 5.64,
+      "change1d": 1.8,
+      "change1m": 1.2,
+      "change1y": 22.9,
+      "marketCapB": 3.55,
+      "revenueB": 0.9,
+      "ebitdaB": 0.3,
+      "netDebtB": 0.5,
+      "freeCashFlowB": 0.1,
+      "dividendYield": 0.62,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 0.2,
+      "nextEarnings": "2027-02-20",
+      "summary": "Mayor productora de plata de Estados Unidos con activos en Idaho, Alaska y Canadá.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 4.59
+        },
+        {
+          "date": "2026-02",
+          "price": 4.57
+        },
+        {
+          "date": "2026-03",
+          "price": 4.85
+        },
+        {
+          "date": "2026-04",
+          "price": 5.02
+        },
+        {
+          "date": "2026-05",
+          "price": 4.92
+        },
+        {
+          "date": "2026-06",
+          "price": 5.17
+        },
+        {
+          "date": "2026-07",
+          "price": 5.4
+        },
+        {
+          "date": "2026-08",
+          "price": 5.31
+        },
+        {
+          "date": "2026-09",
+          "price": 5.27
+        },
+        {
+          "date": "2026-10",
+          "price": 5.59
+        },
+        {
+          "date": "2026-11",
+          "price": 5.6
+        },
+        {
+          "date": "2026-12",
+          "price": 5.64
+        }
+      ]
+    },
+    {
+      "ticker": "CDE",
+      "name": "Coeur Mining",
+      "country": "EE.UU.",
+      "exchange": "NYSE",
+      "group": "Minería & Litio",
+      "sector": "Oro & Plata",
+      "isReference": true,
+      "priceUsd": 6.12,
+      "change1d": 2.15,
+      "change1m": 3.4,
+      "change1y": 88.2,
+      "marketCapB": 2.45,
+      "revenueB": 1.0,
+      "ebitdaB": 0.28,
+      "netDebtB": 0.6,
+      "freeCashFlowB": 0.08,
+      "dividendYield": 0.0,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 0.18,
+      "nextEarnings": "2027-02-20",
+      "summary": "Minera de plata y oro enfocada en Norteamérica con expansión reciente en Rochester.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 3.25
+        },
+        {
+          "date": "2026-02",
+          "price": 3.42
+        },
+        {
+          "date": "2026-03",
+          "price": 3.83
+        },
+        {
+          "date": "2026-04",
+          "price": 4.15
+        },
+        {
+          "date": "2026-05",
+          "price": 4.25
+        },
+        {
+          "date": "2026-06",
+          "price": 4.65
+        },
+        {
+          "date": "2026-07",
+          "price": 5.03
+        },
+        {
+          "date": "2026-08",
+          "price": 5.13
+        },
+        {
+          "date": "2026-09",
+          "price": 5.26
+        },
+        {
+          "date": "2026-10",
+          "price": 5.74
+        },
+        {
+          "date": "2026-11",
+          "price": 5.92
+        },
+        {
+          "date": "2026-12",
+          "price": 6.12
+        }
+      ]
+    },
+    {
+      "ticker": "GLD",
+      "name": "SPDR Gold Shares ETF",
+      "country": "Global",
+      "exchange": "NYSE Arca",
+      "group": "Minería & Litio",
+      "sector": "Oro & Plata",
+      "isReference": true,
+      "priceUsd": 244.8,
+      "change1d": 0.46,
+      "change1m": 3.1,
+      "change1y": 27.6,
+      "marketCapB": 73.2,
+      "revenueB": 0,
+      "ebitdaB": 0,
+      "netDebtB": 0,
+      "freeCashFlowB": 0,
+      "dividendYield": 0.0,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 0,
+      "nextEarnings": "2027-02-20",
+      "summary": "ETF respaldado físicamente por lingotes de oro; proxy líquido del precio spot XAU.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 191.85
+        },
+        {
+          "date": "2026-02",
+          "price": 191.75
+        },
+        {
+          "date": "2026-03",
+          "price": 204.5
+        },
+        {
+          "date": "2026-04",
+          "price": 212.48
+        },
+        {
+          "date": "2026-05",
+          "price": 208.99
+        },
+        {
+          "date": "2026-06",
+          "price": 220.24
+        },
+        {
+          "date": "2026-07",
+          "price": 230.66
+        },
+        {
+          "date": "2026-08",
+          "price": 227.8
+        },
+        {
+          "date": "2026-09",
+          "price": 226.9
+        },
+        {
+          "date": "2026-10",
+          "price": 241.05
+        },
+        {
+          "date": "2026-11",
+          "price": 242.39
+        },
+        {
+          "date": "2026-12",
+          "price": 244.8
+        }
+      ]
+    },
+    {
+      "ticker": "SLV",
+      "name": "iShares Silver Trust ETF",
+      "country": "Global",
+      "exchange": "NYSE Arca",
+      "group": "Minería & Litio",
+      "sector": "Oro & Plata",
+      "isReference": true,
+      "priceUsd": 28.15,
+      "change1d": 1.08,
+      "change1m": -0.9,
+      "change1y": 28.9,
+      "marketCapB": 13.8,
+      "revenueB": 0,
+      "ebitdaB": 0,
+      "netDebtB": 0,
+      "freeCashFlowB": 0,
+      "dividendYield": 0.0,
+      "productionKboed": 0,
+      "reservesMmboe": 0,
+      "liftingCostUsd": 0,
+      "capexB": 0,
+      "nextEarnings": "2027-02-20",
+      "summary": "ETF respaldado por plata física; referencia líquida del precio spot XAG.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 21.84
+        },
+        {
+          "date": "2026-02",
+          "price": 21.85
+        },
+        {
+          "date": "2026-03",
+          "price": 23.33
+        },
+        {
+          "date": "2026-04",
+          "price": 24.27
+        },
+        {
+          "date": "2026-05",
+          "price": 23.89
+        },
+        {
+          "date": "2026-06",
+          "price": 25.2
+        },
+        {
+          "date": "2026-07",
+          "price": 26.42
+        },
+        {
+          "date": "2026-08",
+          "price": 26.11
+        },
+        {
+          "date": "2026-09",
+          "price": 26.03
+        },
+        {
+          "date": "2026-10",
+          "price": 27.68
+        },
+        {
+          "date": "2026-11",
+          "price": 27.85
+        },
+        {
+          "date": "2026-12",
+          "price": 28.15
+        }
+      ]
     }
   ]
 }

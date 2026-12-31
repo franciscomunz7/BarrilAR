@@ -677,9 +677,14 @@ export default function HomeView({
                       </div>
                       <ChangePill value={c.change1d} compact />
                     </div>
-                    <span className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${badgeCls}`}>
-                      {c.highlightReason}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${badgeCls}`}>
+                        {c.highlightReason}
+                      </span>
+                      <span className="inline-block rounded-full px-2 py-0.5 text-[9px] font-semibold border border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted">
+                        {c.group === 'Minería & Litio' ? c.sector : 'Energía'}
+                      </span>
+                    </div>
                   </div>
                   <div className="flex items-baseline justify-between pt-2 border-t border-lightBorder/60 dark:border-darkBorder/60">
                     <span className="text-base font-bold tabular-nums">

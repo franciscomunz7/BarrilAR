@@ -34,6 +34,7 @@ function isSafeUrl(url) {
 
 function EditorialNewsGrid({ news = [], emptyLabel }) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [sectorFilter, setSectorFilter] = useState('Todas');
   const [topicFilter, setTopicFilter] = useState('Todos');
   const [showAll, setShowAll] = useState(false);
 
@@ -48,15 +49,17 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
     const q = searchQuery.trim().toLowerCase();
     return safeList.filter((n) => {
       if (!n || typeof n !== 'object') return false;
+      const itemSector = String(n.sector || '').toLowerCase() === 'minería' ? 'Minería' : 'Energía';
+      const okSector = sectorFilter === 'Todas' || itemSector === sectorFilter;
       const okTopic = topicFilter === 'Todos' || n.topic === topicFilter;
       const okQ =
         !q ||
         String(n.title ?? '').toLowerCase().includes(q) ||
         String(n.summary ?? '').toLowerCase().includes(q) ||
         String(n.source ?? '').toLowerCase().includes(q);
-      return okTopic && okQ;
+      return okSector && okTopic && okQ;
     });
-  }, [safeList, topicFilter, searchQuery]);
+  }, [safeList, sectorFilter, topicFilter, searchQuery]);
 
   const visible = showAll ? filtered : filtered.slice(0, 15);
 
@@ -82,6 +85,25 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
               <X className="h-3.5 w-3.5" />
             </button>
           )}
+        </div>
+        <div className="inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-0.5 self-start">
+          {['Todas', 'Energía', 'Minería'].map((sec) => (
+            <button
+              key={sec}
+              type="button"
+              onClick={() => {
+                setSectorFilter(sec);
+                setShowAll(false);
+              }}
+              className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                sectorFilter === sec
+                  ? 'bg-amberOil text-darkBg'
+                  : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+              }`}
+            >
+              {sec}
+            </button>
+          ))}
         </div>
         <div className="flex flex-wrap gap-1.5">
           {topics.map((t) => (
@@ -112,6 +134,7 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {visible.map((item, idx) => {
             const safeUrl = isSafeUrl(item?.url) ? item.url : null;
+            const isMining = String(item?.sector || '').toLowerCase() === 'minería';
             return (
               <article
                 key={item?.id ?? `news-${idx}`}
@@ -119,9 +142,20 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
               >
                 <div className="space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                    <span className="font-semibold px-2 py-0.5 rounded-full bg-amberOil/15 text-amberOil">
-                      {item?.topic || 'Energía'}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className={`font-semibold px-2 py-0.5 rounded-full text-[10px] ${
+                          isMining
+                            ? 'bg-violet-500/15 text-violet-700 dark:text-violet-300'
+                            : 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
+                        }`}
+                      >
+                        {isMining ? 'Minería' : 'Energía'}
+                      </span>
+                      <span className="font-semibold px-2 py-0.5 rounded-full bg-amberOil/15 text-amberOil">
+                        {item?.topic || 'Energía'}
+                      </span>
+                    </div>
                     <span className="text-lightMuted dark:text-darkMuted">
                       {formatDateAr(item?.date)}
                     </span>

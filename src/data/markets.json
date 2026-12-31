@@ -2506,6 +2506,438 @@
           "price": 3.56
         }
       ]
+    },
+    {
+      "id": "gold",
+      "name": "Oro (XAU)",
+      "symbol": "XAU",
+      "group": "Minería & Metales",
+      "category": "Metales Preciosos",
+      "unit": "oz t",
+      "priceUsd": 2648.5,
+      "change1d": 0.48,
+      "change1w": 1.32,
+      "change1m": 3.15,
+      "change3m": 6.4,
+      "changeYtd": 27.8,
+      "change1y": 27.8,
+      "high52w": 2790.1,
+      "low52w": 2015.4,
+      "source": "COMEX / Referencia Snapshot",
+      "isReference": true,
+      "referenceBadge": "Referencia",
+      "yfTicker": "GC=F",
+      "description": "Metal precioso de referencia global como reserva de valor y cobertura ante inflación y tasas reales.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 2072.0
+        },
+        {
+          "date": "2026-02",
+          "price": 2071.3
+        },
+        {
+          "date": "2026-03",
+          "price": 2209.47
+        },
+        {
+          "date": "2026-04",
+          "price": 2296.1
+        },
+        {
+          "date": "2026-05",
+          "price": 2258.82
+        },
+        {
+          "date": "2026-06",
+          "price": 2380.73
+        },
+        {
+          "date": "2026-07",
+          "price": 2493.84
+        },
+        {
+          "date": "2026-08",
+          "price": 2463.25
+        },
+        {
+          "date": "2026-09",
+          "price": 2453.9
+        },
+        {
+          "date": "2026-10",
+          "price": 2607.27
+        },
+        {
+          "date": "2026-11",
+          "price": 2622.05
+        },
+        {
+          "date": "2026-12",
+          "price": 2648.5
+        }
+      ]
+    },
+    {
+      "id": "silver",
+      "name": "Plata (XAG)",
+      "symbol": "XAG",
+      "group": "Minería & Metales",
+      "category": "Metales Preciosos",
+      "unit": "oz t",
+      "priceUsd": 30.84,
+      "change1d": 1.12,
+      "change1w": 2.04,
+      "change1m": -0.85,
+      "change3m": 4.9,
+      "changeYtd": 29.4,
+      "change1y": 29.4,
+      "high52w": 34.85,
+      "low52w": 22.1,
+      "source": "COMEX / Referencia Snapshot",
+      "isReference": true,
+      "referenceBadge": "Referencia",
+      "yfTicker": "SI=F",
+      "description": "Metal precioso e industrial clave para paneles solares, electrónica y transición energética.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 23.83
+        },
+        {
+          "date": "2026-02",
+          "price": 23.86
+        },
+        {
+          "date": "2026-03",
+          "price": 25.48
+        },
+        {
+          "date": "2026-04",
+          "price": 26.51
+        },
+        {
+          "date": "2026-05",
+          "price": 26.12
+        },
+        {
+          "date": "2026-06",
+          "price": 27.56
+        },
+        {
+          "date": "2026-07",
+          "price": 28.9
+        },
+        {
+          "date": "2026-08",
+          "price": 28.57
+        },
+        {
+          "date": "2026-09",
+          "price": 28.49
+        },
+        {
+          "date": "2026-10",
+          "price": 30.3
+        },
+        {
+          "date": "2026-11",
+          "price": 30.5
+        },
+        {
+          "date": "2026-12",
+          "price": 30.84
+        }
+      ]
+    },
+    {
+      "id": "copper",
+      "name": "Cobre (HG)",
+      "symbol": "HG",
+      "group": "Minería & Metales",
+      "category": "Metales Industriales",
+      "unit": "lb",
+      "priceUsd": 4.18,
+      "change1d": -0.64,
+      "change1w": 0.95,
+      "change1m": 2.4,
+      "change3m": -1.8,
+      "changeYtd": 7.45,
+      "change1y": 7.45,
+      "high52w": 5.19,
+      "low52w": 3.68,
+      "source": "COMEX / Referencia Snapshot",
+      "isReference": true,
+      "referenceBadge": "Referencia",
+      "yfTicker": "HG=F",
+      "description": "Metal base crítico para redes eléctricas, vehículos eléctricos e infraestructura. Fuerte cartera de proyectos en Argentina (San Juan, Salta, Catamarca).",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 3.89
+        },
+        {
+          "date": "2026-02",
+          "price": 3.82
+        },
+        {
+          "date": "2026-03",
+          "price": 4.0
+        },
+        {
+          "date": "2026-04",
+          "price": 4.09
+        },
+        {
+          "date": "2026-05",
+          "price": 3.96
+        },
+        {
+          "date": "2026-06",
+          "price": 4.1
+        },
+        {
+          "date": "2026-07",
+          "price": 4.23
+        },
+        {
+          "date": "2026-08",
+          "price": 4.12
+        },
+        {
+          "date": "2026-09",
+          "price": 4.04
+        },
+        {
+          "date": "2026-10",
+          "price": 4.23
+        },
+        {
+          "date": "2026-11",
+          "price": 4.2
+        },
+        {
+          "date": "2026-12",
+          "price": 4.18
+        }
+      ]
+    },
+    {
+      "id": "platinum",
+      "name": "Platino (XPT)",
+      "symbol": "XPT",
+      "group": "Minería & Metales",
+      "category": "Metales Preciosos",
+      "unit": "oz t",
+      "priceUsd": 946.2,
+      "change1d": 0.25,
+      "change1w": -1.1,
+      "change1m": -2.35,
+      "change3m": 0.75,
+      "changeYtd": -4.6,
+      "change1y": -4.6,
+      "high52w": 1095.0,
+      "low52w": 872.0,
+      "source": "NYMEX / Referencia Snapshot",
+      "isReference": true,
+      "referenceBadge": "Referencia",
+      "yfTicker": "PL=F",
+      "description": "Metal del grupo del platino empleado en catalizadores automotrices, electrolizadores de hidrógeno y joyería.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 991.8
+        },
+        {
+          "date": "2026-02",
+          "price": 962.96
+        },
+        {
+          "date": "2026-03",
+          "price": 998.26
+        },
+        {
+          "date": "2026-04",
+          "price": 1008.74
+        },
+        {
+          "date": "2026-05",
+          "price": 965.47
+        },
+        {
+          "date": "2026-06",
+          "price": 990.49
+        },
+        {
+          "date": "2026-07",
+          "price": 1010.44
+        },
+        {
+          "date": "2026-08",
+          "price": 972.41
+        },
+        {
+          "date": "2026-09",
+          "price": 944.26
+        },
+        {
+          "date": "2026-10",
+          "price": 978.35
+        },
+        {
+          "date": "2026-11",
+          "price": 959.85
+        },
+        {
+          "date": "2026-12",
+          "price": 946.2
+        }
+      ]
+    },
+    {
+      "id": "aluminum",
+      "name": "Aluminio (ALI)",
+      "symbol": "ALI",
+      "group": "Minería & Metales",
+      "category": "Metales Industriales",
+      "unit": "t",
+      "priceUsd": 2548.0,
+      "change1d": 0.72,
+      "change1w": 1.65,
+      "change1m": 3.1,
+      "change3m": 5.2,
+      "changeYtd": 11.8,
+      "change1y": 11.8,
+      "high52w": 2710.0,
+      "low52w": 2150.0,
+      "source": "LME / Referencia Snapshot",
+      "isReference": true,
+      "referenceBadge": "Referencia",
+      "yfTicker": "ALI=F",
+      "description": "Metal ligero intensivo en energía eléctrica, esencial para transmisión, transporte liviano y construcción.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 2279.0
+        },
+        {
+          "date": "2026-02",
+          "price": 2245.87
+        },
+        {
+          "date": "2026-03",
+          "price": 2362.83
+        },
+        {
+          "date": "2026-04",
+          "price": 2422.93
+        },
+        {
+          "date": "2026-05",
+          "price": 2353.05
+        },
+        {
+          "date": "2026-06",
+          "price": 2449.3
+        },
+        {
+          "date": "2026-07",
+          "price": 2534.88
+        },
+        {
+          "date": "2026-08",
+          "price": 2474.68
+        },
+        {
+          "date": "2026-09",
+          "price": 2437.52
+        },
+        {
+          "date": "2026-10",
+          "price": 2561.57
+        },
+        {
+          "date": "2026-11",
+          "price": 2548.78
+        },
+        {
+          "date": "2026-12",
+          "price": 2548.0
+        }
+      ]
+    },
+    {
+      "id": "lithium-etf",
+      "name": "Litio (ETF LIT)",
+      "symbol": "LIT",
+      "group": "Minería & Metales",
+      "category": "Litio & Baterías",
+      "unit": "acción",
+      "priceUsd": 41.35,
+      "change1d": -1.35,
+      "change1w": -2.8,
+      "change1m": 4.2,
+      "change3m": 9.1,
+      "changeYtd": -18.6,
+      "change1y": -18.6,
+      "high52w": 52.4,
+      "low52w": 35.15,
+      "source": "Global X LIT (ETF sustituto)",
+      "isReference": true,
+      "referenceBadge": "Referencia ETF",
+      "yfTicker": "LIT",
+      "description": "ETF global de referencia para la cadena de valor del litio y baterías (utilizado como proxy público ante la falta de spot gratuito en tiempo real).",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 50.8
+        },
+        {
+          "date": "2026-02",
+          "price": 48.69
+        },
+        {
+          "date": "2026-03",
+          "price": 49.82
+        },
+        {
+          "date": "2026-04",
+          "price": 49.67
+        },
+        {
+          "date": "2026-05",
+          "price": 46.89
+        },
+        {
+          "date": "2026-06",
+          "price": 47.43
+        },
+        {
+          "date": "2026-07",
+          "price": 47.7
+        },
+        {
+          "date": "2026-08",
+          "price": 45.23
+        },
+        {
+          "date": "2026-09",
+          "price": 43.27
+        },
+        {
+          "date": "2026-10",
+          "price": 44.14
+        },
+        {
+          "date": "2026-11",
+          "price": 42.63
+        },
+        {
+          "date": "2026-12",
+          "price": 41.35
+        }
+      ]
     }
   ],
   "spreadHistory": [

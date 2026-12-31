@@ -2113,6 +2113,86 @@
       "category": "Seguridad, Ambiente & Operaciones (HSE)",
       "definition": "Aceptación y confianza de las comunidades locales respecto de la operación energética.",
       "context": "Factor crítico para la continuidad de proyectos."
+    },
+    {
+      "id": "lce-litio",
+      "term": "LCE (Carbonato de Litio Equivalente)",
+      "acronym": "LCE",
+      "category": "Minería & Litio",
+      "definition": "Unidad estándar de la industria para expresar y comparar producción, reservas o demanda de litio proveniente de distintas fuentes (salmueras, espodumeno, hidróxido o carbonato) en una base común.",
+      "context": "Se usa para comparar proyectos en la Puna argentina (Catamarca, Salta y Jujuy) frente a minas de roca dura en Australia."
+    },
+    {
+      "id": "salmuera-vs-espodumeno",
+      "term": "Salmuera vs. Roca Dura (Espodumeno)",
+      "acronym": "",
+      "category": "Minería & Litio",
+      "definition": "Los dos principales tipos de yacimiento comercial de litio. La salmuera se extrae por bombeo de salares en altura (menor costo operativo, mayor tiempo de puesta en marcha); el espodumeno se extrae por minería a cielo abierto y se concentra mecánicamente.",
+      "context": "Argentina concentra reservas de salmuera en el Triángulo del Litio junto con Chile y Bolivia."
+    },
+    {
+      "id": "onza-troy",
+      "term": "Onza Troy",
+      "acronym": "oz t",
+      "category": "Minería & Litio",
+      "definition": "Unidad oficial de peso utilizada en el mercado internacional de metales preciosos (oro, plata y platino). Equivale exactamente a 31,1034768 gramos (más pesada que la onza avoirdupois común de 28,35 g).",
+      "context": "Las cotizaciones internacionales de XAU, XAG y XPT se expresan en USD por onza troy."
+    },
+    {
+      "id": "ley-mineral",
+      "term": "Ley Mineral (Ore Grade)",
+      "acronym": "",
+      "category": "Minería & Litio",
+      "definition": "Concentración o proporción de metal valioso contenida en una tonelada de roca o litro de salmuera. Suele expresarse en porcentaje (%) para cobre o litio, o en gramos por tonelada (g/t) para oro y plata.",
+      "context": "Una mayor ley mineral reduce los costos unitarios de extracción y mejora la rentabilidad del yacimiento."
+    },
+    {
+      "id": "reservas-probadas-probables",
+      "term": "Reservas Probadas vs. Probables",
+      "acronym": "P&P",
+      "category": "Minería & Litio",
+      "definition": "Clasificación de reservas económicamente extraíbles según el grado de certeza geológica y técnica. Las probadas tienen la máxima certidumbre de continuidad y ley; las probables presentan menor densidad de muestreo pero son igualmente viables.",
+      "context": "Bajo estándares internacionales como NI 43-101 o JORC, son la base para valuar proyectos mineros."
+    },
+    {
+      "id": "cobre-porfido",
+      "term": "Cobre Pórfido",
+      "acronym": "",
+      "category": "Minería & Litio",
+      "definition": "Tipo de depósito mineral de gran tonelaje y baja ley formado por fluidos magmáticos, responsable de la mayoría de la producción mundial de cobre (frecuentemente acompañado por oro y molibdeno).",
+      "context": "La cordillera de los Andes en San Juan, Salta y Catamarca alberga grandes proyectos de cobre pórfido."
+    },
+    {
+      "id": "rigi-mineria",
+      "term": "RIGI (Régimen de Incentivo para Grandes Inversiones)",
+      "acronym": "RIGI",
+      "category": "Minería & Litio",
+      "definition": "Marco legal argentino de estabilidad fiscal, aduanera y cambiaria por 30 años para proyectos de gran escala en sectores estratégicos como minería, litio, cobre, energía y GNL.",
+      "context": "Busca reducir el riesgo regulatorio y atraer financiamiento de largo plazo para obras de miles de millones de dólares."
+    },
+    {
+      "id": "regalias-mineras",
+      "term": "Regalías Mineras",
+      "acronym": "",
+      "category": "Minería & Litio",
+      "definition": "Porcentaje que abonan las empresas mineras a la provincia propietaria del recurso por la extracción del mineral, generalmente calculado sobre el valor boca de mina.",
+      "context": "En Argentina, la Ley de Inversiones Mineras fijó históricamente un tope de referencia provincial sobre el valor en boca de mina."
+    },
+    {
+      "id": "catastro-minero",
+      "term": "Catastro Minero",
+      "acronym": "",
+      "category": "Minería & Litio",
+      "definition": "Registro gráfico y administrativo provincial donde se delimitan y publican los derechos mineros otorgados (cateos, manifestaciones de descubrimiento y concesiones de explotación).",
+      "context": "Permite verificar la titularidad, ubicación geográfica y estado legal de cada propiedad minera."
+    },
+    {
+      "id": "siacam-segemar",
+      "term": "SIACAM / SEGEMAR",
+      "acronym": "",
+      "category": "Minería & Litio",
+      "definition": "SIACAM es el Sistema de Información Abierta a la Comunidad sobre la Actividad Minera (Secretaría de Minería de la Nación). SEGEMAR es el Servicio Geológico Minero Argentino, organismo técnico encargado de la cartografía geológica y evaluación de recursos.",
+      "context": "Son las dos principales fuentes públicas oficiales para consultar exportaciones, empleo y geología minera en Argentina."
     }
   ]
 }

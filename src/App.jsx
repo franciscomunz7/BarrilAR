@@ -293,6 +293,12 @@ export default function App() {
               <a href="https://www.rigzone.com/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
                 Rigzone
               </a>
+              <a href="https://www.argentina.gob.ar/economia/mineria" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
+                SIACAM / Minería
+              </a>
+              <a href="https://www.argentina.gob.ar/economia/mineria/segemar" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
+                SEGEMAR
+              </a>
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 shrink-0">
               <button

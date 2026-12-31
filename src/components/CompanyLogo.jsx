@@ -33,11 +33,33 @@ const COMPANY_BRANDS = {
   CAPX:     { domain: 'capex.com.ar',        bg: '#4338CA', fg: '#FFFFFF', label: 'CAPX' },
   HARB:     { domain: 'harbourenergy.com',   bg: '#0369A1', fg: '#FFFFFF', label: 'HARB' },
   PETRONAS: { domain: 'petronas.com',        bg: '#0D9488', fg: '#FFFFFF', label: 'PTR' },
+  // Minería, Litio & Metales Estratégicos
+  ALB:      { domain: 'albemarle.com',       bg: '#4C1D95', fg: '#C4B5FD', label: 'ALB' },
+  SQM:      { domain: 'sqm.com',             bg: '#0F766E', fg: '#FFFFFF', label: 'SQM' },
+  LAC:      { domain: 'lithiumamericas.com', bg: '#3730A3', fg: '#A5B4FC', label: 'LAC' },
+  SGML:     { domain: 'sigmalithiumresources.com', bg: '#065F46', fg: '#6EE7B7', label: 'SGML' },
+  LIT:      { domain: 'globalxetfs.com',     bg: '#5B21B6', fg: '#FDE047', label: 'LIT' },
+  FCX:      { domain: 'fcx.com',             bg: '#9A3412', fg: '#FDBA74', label: 'FCX' },
+  SCCO:     { domain: 'southerncoppercorp.com', bg: '#B45309', fg: '#FFFFFF', label: 'SCCO' },
+  BHP:      { domain: 'bhp.com',             bg: '#C2410C', fg: '#FFFFFF', label: 'BHP' },
+  RIO:      { domain: 'riotinto.com',        bg: '#991B1B', fg: '#FFFFFF', label: 'RIO' },
+  VALE:     { domain: 'vale.com',            bg: '#007E7A', fg: '#FACC15', label: 'VALE' },
+  TECK:     { domain: 'teck.com',            bg: '#1E3A8A', fg: '#93C5FD', label: 'TECK' },
+  COPX:     { domain: 'globalxetfs.com',     bg: '#7C2D12', fg: '#FDBA74', label: 'COPX' },
+  NEM:      { domain: 'newmont.com',         bg: '#1E293B', fg: '#FACC15', label: 'NEM' },
+  GOLD:     { domain: 'barrick.com',         bg: '#0F172A', fg: '#F59E0B', label: 'GOLD' },
+  PAAS:     { domain: 'panamericansilver.com', bg: '#334155', fg: '#E2E8F0', label: 'PAAS' },
+  HL:       { domain: 'hecla.com',           bg: '#475569', fg: '#F8FAFC', label: 'HL' },
+  CDE:      { domain: 'coeur.com',           bg: '#1F2937', fg: '#CBD5E1', label: 'CDE' },
+  GLD:      { domain: 'spdrgoldshares.com',  bg: '#A16207', fg: '#FEF08A', label: 'GLD' },
+  SLV:      { domain: 'ishares.com',         bg: '#475569', fg: '#FFFFFF', label: 'SLV' },
 };
 
 const FORCE_SVG_BADGE = new Set([
   'YPF', 'TGS', 'COP', 'BP', 'EC', 'VLO', 'MPC', 'PSX', 'EOG', 'CNQ', 'SU', 'ENB', 'BKR',
   'PLUS', 'TECP', 'CAPX', 'CGC', 'HARB', 'PAE',
+  'ALB', 'SQM', 'LAC', 'SGML', 'LIT', 'FCX', 'SCCO', 'BHP', 'RIO', 'VALE', 'TECK', 'COPX',
+  'NEM', 'GOLD', 'PAAS', 'HL', 'CDE', 'GLD', 'SLV',
 ]);
 
 export function getOperatorTicker(operatorName = '') {

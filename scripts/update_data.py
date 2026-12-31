@@ -190,6 +190,54 @@ def update_eia_benchmarks(markets: dict) -> bool:
     return updated
 
 
+def update_metals_yfinance(markets: dict) -> bool:
+    """Actualiza metales y ETF de litio con yfinance (solo benchmarks que definen yfTicker)."""
+    try:
+        import yfinance as yf
+    except ImportError:
+        logger.warning("yfinance no está instalado; se omite actualización de metales/litio.")
+        return False
+
+    updated = False
+    for bench in markets.get("benchmarks", []):
+        symbol = bench.get("yfTicker")
+        if not symbol:
+            continue
+        try:
+            tk = yf.Ticker(symbol)
+            hist = tk.history(period="1y", interval="1mo")
+            if hist is None or hist.empty:
+                continue
+            closes = hist["Close"].dropna()
+            if len(closes) < 2:
+                continue
+            latest = round(float(closes.iloc[-1]), 2)
+            prev = round(float(closes.iloc[-2]), 2)
+            first = round(float(closes.iloc[0]), 2)
+            bench["priceUsd"] = latest
+            bench["change1m"] = pct_change(latest, prev)
+            bench["change1y"] = pct_change(latest, first)
+            bench["changeYtd"] = bench["change1y"]
+            bench["high52w"] = round(float(closes.max()), 2)
+            bench["low52w"] = round(float(closes.min()), 2)
+            pts = [{"date": idx.strftime("%Y-%m"), "price": round(float(val), 2)} for idx, val in closes.tail(12).items()]
+            if pts:
+                bench["history"] = pts
+
+            daily = tk.history(period="5d", interval="1d")
+            if daily is not None and len(daily["Close"].dropna()) >= 2:
+                dc = daily["Close"].dropna()
+                bench["change1d"] = pct_change(float(dc.iloc[-1]), float(dc.iloc[-2]))
+
+            bench["isReference"] = False if bench.get("id") != "lithium-etf" else True
+            updated = True
+            logger.info("Metal/ETF actualizado %s (%s): USD %.2f", bench.get("id"), symbol, latest)
+        except Exception as exc:
+            logger.warning("No se pudo actualizar %s (%s): %s", bench.get("id"), symbol, exc)
+
+    return updated
+
+
 def update_stocks(companies: dict) -> bool:
     """Actualiza cotizaciones y múltiplos disponibles con yfinance sin pisar datos operativos."""
     try:
@@ -374,11 +422,29 @@ def update_news(global_data: dict) -> bool:
             "Mercados",
             8,
         ),
+        # Minería, Litio & Cobre (Argentina y Global)
+        (
+            "https://news.google.com/rss/search?q=litio+OR+cobre+OR+mineria+OR+RIGI+Argentina&hl=es-419&gl=AR&ceid=AR:es-419",
+            "Google News AR Minería",
+            "Argentina",
+            "Litio & Minería",
+            8,
+        ),
+        (
+            "https://news.google.com/rss/search?q=lithium+OR+copper+mining+OR+gold+price+market&hl=en-US&gl=US&ceid=US:en",
+            "Google News Global Mining",
+            "Global",
+            "Cobre & Metales",
+            6,
+        ),
     ]
 
     for url, source_name, origin, topic, limit in feeds:
         try:
             items = fetch_rss_items(url, source_name, origin, topic, limit=limit)
+            is_mining = "miner" in topic.lower() or "litio" in topic.lower() or "cobre" in topic.lower()
+            for it in items:
+                it["sector"] = "Minería" if is_mining else "Energía"
             collected.extend(items)
             logger.info("RSS %s: %d noticias obtenidas", source_name, len(items))
         except Exception as exc:
@@ -400,7 +466,7 @@ def update_news(global_data: dict) -> bool:
         unique.append(item)
 
     unique.sort(key=lambda x: x.get("date", ""), reverse=True)
-    global_data["news"] = unique[:48]
+    global_data["news"] = unique[:60]
     return True
 
 
@@ -412,6 +478,8 @@ def main() -> None:
     if update_euro_ars(markets):
         markets_changed = True
     if update_eia_benchmarks(markets):
+        markets_changed = True
+    if update_metals_yfinance(markets):
         markets_changed = True
     if markets_changed:
         markets["isSample"] = False
