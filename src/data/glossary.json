@@ -1,0 +1,46 @@
+{
+  "isSample": true,
+  "lastUpdated": "2026-12-31",
+  "terms": [
+    {
+      "term": "Barril (bbl)",
+      "category": "Unidad",
+      "definition": "Unidad estándar para medir el volumen de petróleo crudo en los mercados internacionales. Un barril equivale exactamente a 159 litros."
+    },
+    {
+      "term": "Shale oil",
+      "category": "Producción",
+      "definition": "Petróleo no convencional atrapado en formaciones de roca de muy baja permeabilidad (como Vaca Muerta). Se extrae mediante perforación horizontal y estimulación hidráulica."
+    },
+    {
+      "term": "Upstream / Downstream",
+      "category": "Cadena de valor",
+      "definition": "Upstream abarca la exploración y producción de crudo y gas. Downstream comprende la refinación, transporte de combustibles y venta al público en estaciones de servicio."
+    },
+    {
+      "term": "Lifting cost",
+      "category": "Costos",
+      "definition": "Costo operativo directo de extraer un barril de petróleo equivalente una vez que el pozo ya está en producción. No incluye la inversión inicial de perforación."
+    },
+    {
+      "term": "Reservas probadas (1P)",
+      "category": "Recursos",
+      "definition": "Volumen de petróleo y gas que, según datos geológicos y de ingeniería, tiene al menos un 90% de probabilidad de ser extraído comercialmente con la tecnología y precios actuales."
+    },
+    {
+      "term": "Spread Brent–WTI",
+      "category": "Precios",
+      "definition": "Diferencia de precio entre el barril Brent (referencia internacional/marítima) y el WTI (referencia estadounidense). Suele reflejar costos logísticos y oferta regional."
+    },
+    {
+      "term": "Crack spread",
+      "category": "Refinación",
+      "definition": "Margen teórico de ganancia de una refinería, calculado como la diferencia entre el valor de los productos refinados (nafta, gasoil) y el costo del petróleo crudo."
+    },
+    {
+      "term": "Regalías",
+      "category": "Fiscal",
+      "definition": "Porcentaje de la producción (o de su valor) que las empresas operadoras abonan a la provincia propietaria del recurso por el derecho de explotación del subsuelo."
+    }
+  ]
+}

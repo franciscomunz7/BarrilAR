@@ -1,0 +1,416 @@
+import { useMemo, useState } from 'react';
+import {
+  CartesianGrid,
+  Legend,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { GitCompare, Search, X } from 'lucide-react';
+import { ChangePill, DataStatusBadge, ViewToggle } from '../components/UI';
+import { formatDateAr, formatMoney, formatNumber } from '../utils/format';
+
+const COMPARE_COLORS = ['#D4A14E', '#10B981', '#60A5FA'];
+
+export default function StocksView({
+  companies,
+  currency,
+  usdArsRate,
+  selectedTicker,
+  onSelectCompany,
+  isDark,
+}) {
+  const [query, setQuery] = useState('');
+  const [mode, setMode] = useState('cards');
+  const [compareTickers, setCompareTickers] = useState(['YPF', 'VIST']);
+
+  const list = companies.companies || [];
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return list;
+    return list.filter(
+      (c) =>
+        c.ticker.toLowerCase().includes(q) ||
+        c.name.toLowerCase().includes(q) ||
+        c.country.toLowerCase().includes(q) ||
+        c.sector.toLowerCase().includes(q)
+    );
+  }, [list, query]);
+
+  const activeCompany = list.find((c) => c.ticker === selectedTicker) || list[0];
+
+  const toggleCompare = (ticker) => {
+    setCompareTickers((prev) => {
+      if (prev.includes(ticker)) {
+        return prev.length > 1 ? prev.filter((t) => t !== ticker) : prev;
+      }
+      if (prev.length >= 3) {
+        return [...prev.slice(1), ticker];
+      }
+      return [...prev, ticker];
+    });
+  };
+
+  const comparedCompanies = useMemo(
+    () => compareTickers.map((t) => list.find((c) => c.ticker === t)).filter(Boolean),
+    [compareTickers, list]
+  );
+
+  // Normalized performance base 100 for side-by-side comparison
+  const comparisonChartData = useMemo(() => {
+    if (comparedCompanies.length === 0) return [];
+    const dates = comparedCompanies[0].history.map((h) => h.date);
+    return dates.map((date, idx) => {
+      const row = { date };
+      comparedCompanies.forEach((c) => {
+        const first = c.history[0]?.price || 1;
+        const curr = c.history[idx]?.price || first;
+        row[c.ticker] = Number(((curr / first) * 100).toFixed(1));
+      });
+      return row;
+    });
+  }, [comparedCompanies]);
+
+  const gridColor = isDark ? '#232833' : '#E3E6EC';
+  const tickColor = isDark ? '#9AA2B1' : '#5B6474';
+  const tooltipBg = isDark ? '#13161C' : '#FFFFFF';
+  const tooltipBorder = isDark ? '#232833' : '#E3E6EC';
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Acciones & Comparador</h1>
+          <p className="text-sm text-lightMuted dark:text-darkMuted">
+            Directorio de energéticas clave, ficha financiera/operativa y comparación lado a lado
+          </p>
+        </div>
+        <DataStatusBadge isSample={companies.isSample} lastUpdated={companies.lastUpdated} />
+      </div>
+
+      {/* Search & view toggle */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+        <div className="relative flex-1 max-w-md">
+          <Search className="h-4 w-4 text-lightMuted dark:text-darkMuted absolute left-3 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Buscar por ticker, empresa, país o sector..."
+            className="w-full rounded-xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard pl-9 pr-9 py-2 text-sm focus:outline-none focus:border-amberOil"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText"
+              aria-label="Limpiar búsqueda"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+        <ViewToggle mode={mode} onChange={setMode} />
+      </div>
+
+      {/* Directory */}
+      {mode === 'cards' ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {filtered.map((c) => {
+            const isSelected = activeCompany?.ticker === c.ticker;
+            const inCompare = compareTickers.includes(c.ticker);
+            return (
+              <div
+                key={c.ticker}
+                className={`rounded-2xl border p-4 transition-colors ${
+                  isSelected
+                    ? 'border-amberOil bg-amberOil/5 dark:bg-amberOil/10'
+                    : 'border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <button
+                    type="button"
+                    onClick={() => onSelectCompany(c.ticker)}
+                    className="text-left"
+                  >
+                    <div className="text-base font-bold">{c.ticker}</div>
+                    <div className="text-xs text-lightMuted dark:text-darkMuted">
+                      {c.name} · {c.country}
+                    </div>
+                  </button>
+                  <ChangePill value={c.change1d} compact />
+                </div>
+
+                <div className="text-2xl font-bold tabular-nums mb-3">
+                  {formatMoney(c.priceUsd, currency, usdArsRate)}
+                </div>
+
+                <div className="flex items-center justify-between text-xs border-t border-lightBorder/60 dark:border-darkBorder/60 pt-2.5">
+                  <button
+                    type="button"
+                    onClick={() => onSelectCompany(c.ticker)}
+                    className="font-medium text-amberOil hover:text-amberOil-hover"
+                  >
+                    Ver ficha completa
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleCompare(c.ticker)}
+                    className={`inline-flex items-center gap-1 rounded-md px-2 py-1 font-medium border transition-colors ${
+                      inCompare
+                        ? 'bg-amberOil/15 text-amberOil border-amberOil/40'
+                        : 'border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+                    }`}
+                  >
+                    <GitCompare className="h-3 w-3" />
+                    {inCompare ? 'Comparando' : 'Comparar'}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-4 overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-lightBorder dark:border-darkBorder text-xs text-lightMuted dark:text-darkMuted">
+                <th className="text-left py-2.5 px-2 font-medium">Ticker</th>
+                <th className="text-left py-2.5 px-2 font-medium">Empresa</th>
+                <th className="text-right py-2.5 px-2 font-medium">Precio ({currency})</th>
+                <th className="text-right py-2.5 px-2 font-medium">Día</th>
+                <th className="text-right py-2.5 px-2 font-medium">1A</th>
+                <th className="text-right py-2.5 px-2 font-medium">Prod. (kboe/d)</th>
+                <th className="text-right py-2.5 px-2 font-medium">Lifting (USD)</th>
+                <th className="text-center py-2.5 px-2 font-medium">Comparar</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((c) => {
+                const inCompare = compareTickers.includes(c.ticker);
+                return (
+                  <tr
+                    key={c.ticker}
+                    className={`border-b border-lightBorder/60 dark:border-darkBorder/60 transition-colors ${
+                      activeCompany?.ticker === c.ticker
+                        ? 'bg-amberOil/10'
+                        : 'hover:bg-lightBg dark:hover:bg-darkBg/60'
+                    }`}
+                  >
+                    <td
+                      className="py-2.5 px-2 font-bold text-amberOil cursor-pointer"
+                      onClick={() => onSelectCompany(c.ticker)}
+                    >
+                      {c.ticker}
+                    </td>
+                    <td
+                      className="py-2.5 px-2 cursor-pointer"
+                      onClick={() => onSelectCompany(c.ticker)}
+                    >
+                      {c.name}
+                    </td>
+                    <td className="py-2.5 px-2 text-right font-medium tabular-nums">
+                      {formatMoney(c.priceUsd, currency, usdArsRate)}
+                    </td>
+                    <td className="py-2.5 px-2 text-right">
+                      <ChangePill value={c.change1d} compact />
+                    </td>
+                    <td className="py-2.5 px-2 text-right">
+                      <ChangePill value={c.change1y} compact />
+                    </td>
+                    <td className="py-2.5 px-2 text-right tabular-nums">
+                      {formatNumber(c.productionKboed, 0)}
+                    </td>
+                    <td className="py-2.5 px-2 text-right tabular-nums">
+                      {formatNumber(c.liftingCostUsd, 1)}
+                    </td>
+                    <td className="py-2.5 px-2 text-center">
+                      <button
+                        type="button"
+                        onClick={() => toggleCompare(c.ticker)}
+                        className={`rounded-md px-2 py-0.5 text-xs border ${
+                          inCompare
+                            ? 'bg-amberOil/20 text-amberOil border-amberOil/40'
+                            : 'border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted'
+                        }`}
+                      >
+                        {inCompare ? 'Sí' : '+'}
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {/* Full Company Sheet */}
+      {activeCompany && (
+        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 sm:p-6">
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-5">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-amberOil/15 text-amberOil">
+                  {activeCompany.exchange}
+                </span>
+                <span className="text-xs text-lightMuted dark:text-darkMuted">
+                  {activeCompany.sector} · {activeCompany.country}
+                </span>
+              </div>
+              <h2 className="text-xl font-bold">
+                {activeCompany.name} ({activeCompany.ticker})
+              </h2>
+              <p className="text-sm text-lightMuted dark:text-darkMuted mt-1 max-w-3xl">
+                {activeCompany.summary}
+              </p>
+            </div>
+            <div className="text-left md:text-right shrink-0">
+              <div className="text-2xl font-bold tabular-nums">
+                {formatMoney(activeCompany.priceUsd, currency, usdArsRate)}
+              </div>
+              <div className="mt-1 flex md:justify-end gap-2">
+                <ChangePill value={activeCompany.change1d} compact />
+                <span className="text-xs text-lightMuted dark:text-darkMuted self-center">
+                  1A: {formatNumber(activeCompany.change1y, 1)}%
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            {[
+              { label: 'Cap. bursátil', val: `USD ${formatNumber(activeCompany.marketCapB, 1)}B` },
+              { label: 'Ingresos', val: `USD ${formatNumber(activeCompany.revenueB, 1)}B` },
+              { label: 'EBITDA', val: `USD ${formatNumber(activeCompany.ebitdaB, 2)}B` },
+              { label: 'Deuda neta', val: `USD ${formatNumber(activeCompany.netDebtB, 2)}B` },
+              { label: 'Flujo de caja libre', val: `USD ${formatNumber(activeCompany.freeCashFlowB, 2)}B` },
+              { label: 'Dividendo anual', val: `${formatNumber(activeCompany.dividendYield, 2)}%` },
+              { label: 'Producción', val: `${formatNumber(activeCompany.productionKboed, 1)} kboe/d` },
+              { label: 'Reservas 1P', val: `${formatNumber(activeCompany.reservesMmboe, 0)} MMboe` },
+              { label: 'Lifting cost', val: `USD ${formatNumber(activeCompany.liftingCostUsd, 1)}/boe` },
+              { label: 'Próximo balance', val: formatDateAr(activeCompany.nextEarnings) },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 p-3"
+              >
+                <div className="text-[11px] text-lightMuted dark:text-darkMuted">{item.label}</div>
+                <div className="text-sm font-semibold tabular-nums mt-0.5">{item.val}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Side-by-side Comparator */}
+      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 className="text-base font-semibold">Comparador lado a lado (hasta 3 empresas)</h2>
+            <p className="text-xs text-lightMuted dark:text-darkMuted">
+              Seleccioná con el botón Comparar en el listado superior · Gráfico normalizado base 100
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {comparedCompanies.map((c, idx) => (
+              <span
+                key={c.ticker}
+                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold border border-lightBorder dark:border-darkBorder"
+                style={{ color: COMPARE_COLORS[idx % COMPARE_COLORS.length] }}
+              >
+                {c.ticker}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="overflow-x-auto">
+          <div className="min-w-[600px]">
+            <div className="w-full h-72">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={comparisonChartData} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                  <XAxis
+                    dataKey="date"
+                    tick={{ fill: tickColor, fontSize: 11 }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    tick={{ fill: tickColor, fontSize: 11 }}
+                    axisLine={false}
+                    tickLine={false}
+                    width={46}
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: tooltipBg,
+                      borderColor: tooltipBorder,
+                      borderRadius: '0.75rem',
+                      fontSize: '12px',
+                    }}
+                  />
+                  <Legend wrapperStyle={{ fontSize: '12px' }} />
+                  {comparedCompanies.map((c, idx) => (
+                    <Line
+                      key={c.ticker}
+                      type="monotone"
+                      dataKey={c.ticker}
+                      stroke={COMPARE_COLORS[idx % COMPARE_COLORS.length]}
+                      strokeWidth={2.2}
+                      dot={false}
+                    />
+                  ))}
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-lightBorder dark:border-darkBorder text-xs text-lightMuted dark:text-darkMuted">
+                <th className="text-left py-2 px-2 font-medium">Métrica</th>
+                {comparedCompanies.map((c) => (
+                  <th key={c.ticker} className="text-right py-2 px-2 font-semibold">
+                    {c.ticker}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { label: `Precio (${currency})`, fn: (c) => formatMoney(c.priceUsd, currency, usdArsRate) },
+                { label: 'Variación 1A', fn: (c) => `${formatNumber(c.change1y, 1)}%` },
+                { label: 'Cap. bursátil (B USD)', fn: (c) => formatNumber(c.marketCapB, 1) },
+                { label: 'EBITDA (B USD)', fn: (c) => formatNumber(c.ebitdaB, 2) },
+                { label: 'Deuda neta (B USD)', fn: (c) => formatNumber(c.netDebtB, 2) },
+                { label: 'Dividendo (%)', fn: (c) => `${formatNumber(c.dividendYield, 2)}%` },
+                { label: 'Producción (kboe/d)', fn: (c) => formatNumber(c.productionKboed, 1) },
+                { label: 'Lifting cost (USD/boe)', fn: (c) => formatNumber(c.liftingCostUsd, 1) },
+              ].map((row) => (
+                <tr
+                  key={row.label}
+                  className="border-b border-lightBorder/60 dark:border-darkBorder/60"
+                >
+                  <td className="py-2 px-2 text-lightMuted dark:text-darkMuted">{row.label}</td>
+                  {comparedCompanies.map((c) => (
+                    <td key={c.ticker} className="py-2 px-2 text-right font-medium tabular-nums">
+                      {row.fn(c)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
+}

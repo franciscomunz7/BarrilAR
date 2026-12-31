@@ -1,0 +1,142 @@
+{
+  "isSample": true,
+  "lastUpdated": "2026-12-31",
+  "source": "Secretaría de Energía de la Nación / IAPG",
+  "summary": {
+    "oilKbblD": 748.5,
+    "oilChangeYoY": 11.4,
+    "gasMMm3D": 146.2,
+    "gasChangeYoY": 6.8,
+    "vacaMuertaSharePct": 58.6,
+    "exportsKbblD": 212.4,
+    "exportsChangeYoY": 24.5,
+    "activeWells": 1248,
+    "fracStagesMonth": 1685
+  },
+  "monthlyProduction": [
+    { "month": "Ene 26", "oilShale": 362, "oilConv": 318, "gasShale": 68, "gasConv": 64 },
+    { "month": "Feb 26", "oilShale": 371, "oilConv": 315, "gasShale": 70, "gasConv": 63 },
+    { "month": "Mar 26", "oilShale": 380, "oilConv": 313, "gasShale": 71, "gasConv": 62 },
+    { "month": "Abr 26", "oilShale": 388, "oilConv": 311, "gasShale": 72, "gasConv": 61 },
+    { "month": "May 26", "oilShale": 395, "oilConv": 310, "gasShale": 76, "gasConv": 62 },
+    { "month": "Jun 26", "oilShale": 401, "oilConv": 308, "gasShale": 82, "gasConv": 64 },
+    { "month": "Jul 26", "oilShale": 408, "oilConv": 307, "gasShale": 84, "gasConv": 63 },
+    { "month": "Ago 26", "oilShale": 414, "oilConv": 306, "gasShale": 83, "gasConv": 63 },
+    { "month": "Sep 26", "oilShale": 421, "oilConv": 305, "gasShale": 79, "gasConv": 62 },
+    { "month": "Oct 26", "oilShale": 428, "oilConv": 305, "gasShale": 77, "gasConv": 62 },
+    { "month": "Nov 26", "oilShale": 433, "oilConv": 304, "gasShale": 78, "gasConv": 61 },
+    { "month": "Dic 26", "oilShale": 439, "oilConv": 309, "gasShale": 85, "gasConv": 61 }
+  ],
+  "basins": [
+    {
+      "name": "Neuquina (Vaca Muerta)",
+      "sharePct": 68.4,
+      "oilKbblD": 512.0,
+      "gasMMm3D": 102.5,
+      "type": "Shale / Tight / Convencional",
+      "provinces": "Neuquén, Río Negro, La Pampa, Mendoza",
+      "detail": "Motor del crecimiento energético argentino gracias a los desarrollos de petróleo y gas no convencional en Vaca Muerta."
+    },
+    {
+      "name": "Golfo San Jorge",
+      "sharePct": 22.1,
+      "oilKbblD": 165.4,
+      "gasMMm3D": 15.8,
+      "type": "Convencional",
+      "provinces": "Chubut, Santa Cruz",
+      "detail": "Principal cuenca convencional del país, con larga trayectoria en recuperación secundaria y terciaria."
+    },
+    {
+      "name": "Austral",
+      "sharePct": 5.2,
+      "oilKbblD": 38.9,
+      "gasMMm3D": 21.4,
+      "type": "Convencional / Offshore",
+      "provinces": "Santa Cruz, Tierra del Fuego",
+      "detail": "Relevante en la producción de gas natural y proyectos offshore en el Atlántico Sur."
+    },
+    {
+      "name": "Cuyana",
+      "sharePct": 2.9,
+      "oilKbblD": 21.7,
+      "gasMMm3D": 1.2,
+      "type": "Convencional",
+      "provinces": "Mendoza",
+      "detail": "Cuenca madura con fuerte aporte de campos tradicionales en proceso de optimización."
+    },
+    {
+      "name": "Noroeste",
+      "sharePct": 1.4,
+      "oilKbblD": 10.5,
+      "gasMMm3D": 5.3,
+      "type": "Convencional",
+      "provinces": "Salta, Jujuy, Formosa",
+      "detail": "Histórico corredor gasífero del norte argentino con declino natural en yacimientos maduros."
+    }
+  ],
+  "operators": [
+    {
+      "name": "YPF",
+      "oilKbblD": 258.4,
+      "gasMMm3D": 39.2,
+      "sharePct": 34.5,
+      "focus": "Shale & Integrada",
+      "flagshipBlock": "Loma Campana / La Amarga Chica",
+      "changeYoY": 14.2
+    },
+    {
+      "name": "Pan American Energy (PAE)",
+      "oilKbblD": 108.6,
+      "gasMMm3D": 18.5,
+      "sharePct": 14.5,
+      "focus": "Convencional & Shale",
+      "flagshipBlock": "Cerro Dragón / Lindero Atravesado",
+      "changeYoY": 4.8
+    },
+    {
+      "name": "Vista Energy",
+      "oilKbblD": 64.2,
+      "gasMMm3D": 2.1,
+      "sharePct": 8.6,
+      "focus": "Shale Oil",
+      "flagshipBlock": "Bajada del Palo Oeste",
+      "changeYoY": 28.4
+    },
+    {
+      "name": "Shell Argentina",
+      "oilKbblD": 52.8,
+      "gasMMm3D": 1.9,
+      "sharePct": 7.1,
+      "focus": "Shale Oil",
+      "flagshipBlock": "Cruz de Lorena / Sierras Blancas",
+      "changeYoY": 19.6
+    },
+    {
+      "name": "Pluspetrol",
+      "oilKbblD": 48.1,
+      "gasMMm3D": 8.4,
+      "sharePct": 6.4,
+      "focus": "Shale & Convencional",
+      "flagshipBlock": "La Calera / Bajo del Choique",
+      "changeYoY": 22.1
+    },
+    {
+      "name": "Chevron Argentina",
+      "oilKbblD": 41.5,
+      "gasMMm3D": 1.6,
+      "sharePct": 5.5,
+      "focus": "Shale Oil",
+      "flagshipBlock": "El Trapial / Loma Campana",
+      "changeYoY": 11.3
+    },
+    {
+      "name": "Tecpetrol",
+      "oilKbblD": 24.9,
+      "gasMMm3D": 23.8,
+      "sharePct": 3.3,
+      "focus": "Shale Gas & Oil",
+      "flagshipBlock": "Fortín de Piedra",
+      "changeYoY": 9.7
+    }
+  ]
+}
