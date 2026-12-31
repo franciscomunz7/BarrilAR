@@ -27,13 +27,16 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
   const [selectedInfra, setSelectedInfra] = useState(null);
 
   useEffect(() => {
-    if (!selectedInfra) return;
+    if (!selectedInfra && !showWhyVm) return;
     const onKey = (e) => {
-      if (e.key === 'Escape') setSelectedInfra(null);
+      if (e.key === 'Escape') {
+        setSelectedInfra(null);
+        setShowWhyVm(false);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [selectedInfra]);
+  }, [selectedInfra, showWhyVm]);
 
   const { grid: gridColor, tick: tickColor } = getChartColors(isDark);
   const tooltipBg = isDark ? '#161A22' : '#FFFFFF';
@@ -74,45 +77,22 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
         </p>
       </div>
 
-      {/* ATP Collapsible Box */}
-      <div className="rounded-2xl border border-amberOil/30 bg-amberOil/5 dark:bg-amberOil/10 p-4">
-        <button
-          type="button"
-          onClick={() => setShowWhyVm((v) => !v)}
-          className="w-full flex items-center justify-between gap-2 text-left"
-        >
-          <span className="text-xs sm:text-sm font-semibold text-amberOil">
+      {/* Highlighted clickable card opening centered modal */}
+      <button
+        type="button"
+        onClick={() => setShowWhyVm(true)}
+        className="w-full rounded-2xl border border-amberOil/40 bg-amberOil/10 dark:bg-amberOil/10 hover:border-amberOil px-4 py-3.5 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer"
+      >
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="h-2 w-2 rounded-full bg-amberOil shrink-0" aria-hidden="true" />
+          <span className="text-xs sm:text-sm font-semibold text-amberOil truncate">
             ¿Por qué importa Vaca Muerta para Argentina?
           </span>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-amberOil">
-            {showWhyVm ? (
-              <>
-                Menos <ChevronUp className="h-3.5 w-3.5" />
-              </>
-            ) : (
-              <>
-                Ver más <ChevronDown className="h-3.5 w-3.5" />
-              </>
-            )}
-          </span>
-        </button>
-        {(showWhyVm || isSimple) && (
-          <div className="mt-2.5 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-lightMuted dark:text-darkMuted">
-            <p>
-              <strong className="text-lightText dark:text-darkText">Dólares y exportaciones:</strong>{' '}
-              permite pasar de importar energía a generar un superávit comercial multimillonario.
-            </p>
-            <p>
-              <strong className="text-lightText dark:text-darkText">Seguridad energética:</strong>{' '}
-              garantiza abastecimiento local de gas y crudo liviano Medanito para refinerías.
-            </p>
-            <p>
-              <strong className="text-lightText dark:text-darkText">Empleo e infraestructura:</strong>{' '}
-              impulsa inversiones en oleoductos, puertos, caminos y cadenas de proveedores en varias provincias.
-            </p>
-          </div>
-        )}
-      </div>
+        </div>
+        <span className="text-xs font-semibold text-amberOil whitespace-nowrap shrink-0">
+          Ver resumen →
+        </span>
+      </button>
 
       {/* Complete KPIs */}
       <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
@@ -713,6 +693,75 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
                 </a>
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Why Vaca Muerta Matters Modal */}
+      {showWhyVm && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+          onClick={() => setShowWhyVm(false)}
+        >
+          <div
+            className="w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard shadow-2xl p-5 sm:p-6 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className="inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold bg-amberOil/15 text-amberOil mb-1.5">
+                  Impacto estratégico
+                </span>
+                <h3 className="text-base sm:text-lg font-bold leading-snug">
+                  ¿Por qué importa Vaca Muerta para Argentina?
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowWhyVm(false)}
+                className="h-8 w-8 rounded-lg inline-flex items-center justify-center border border-lightBorder dark:border-darkBorder hover:border-amberOil shrink-0"
+                aria-label="Cerrar resumen de Vaca Muerta"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <p className="text-xs leading-relaxed text-lightMuted dark:text-darkMuted">
+              Ubicada principalmente en la Cuenca Neuquina, Vaca Muerta es una de las mayores
+              formaciones no convencionales de shale oil y shale gas del mundo. Su desarrollo
+              transforma estructuralmente la matriz energética y la balanza comercial argentina.
+            </p>
+
+            <div className="space-y-2.5 text-xs">
+              <div className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 p-3">
+                <strong className="block text-lightText dark:text-darkText mb-0.5">Autoabastecimiento energético</strong>
+                <p className="text-lightMuted dark:text-darkMuted">
+                  Garantiza suministro local de gas natural y crudo liviano Medanito para refinerías,
+                  reduciendo la necesidad de importar combustibles y energía en invierno.
+                </p>
+              </div>
+              <div className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 p-3">
+                <strong className="block text-lightText dark:text-darkText mb-0.5">Exportaciones y generación de divisas</strong>
+                <p className="text-lightMuted dark:text-darkMuted">
+                  Impulsa un superávit comercial energético creciente a través de crudo por el Atlántico
+                  y Chile (OTASA), gas regional y futuros proyectos de licuefacción (Argentina LNG).
+                </p>
+              </div>
+              <div className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 p-3">
+                <strong className="block text-lightText dark:text-darkText mb-0.5">Empleo e industria de proveedores</strong>
+                <p className="text-lightMuted dark:text-darkMuted">
+                  Moviliza decenas de miles de puestos de trabajo directos e indirectos en Neuquén,
+                  Río Negro, Buenos Aires y provincias proveedoras de arenas, metalmecánica y servicios.
+                </p>
+              </div>
+              <div className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 p-3">
+                <strong className="block text-lightText dark:text-darkText mb-0.5">Infraestructura de largo plazo</strong>
+                <p className="text-lightMuted dark:text-darkMuted">
+                  Financia obras clave como Oldelval Duplicar Plus/Norte, Vaca Muerta Oil Sur (VMOS),
+                  terminales portuarias de aguas profundas, gasoductos troncales y rutas logísticas.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       )}

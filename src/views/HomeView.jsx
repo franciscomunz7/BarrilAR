@@ -18,11 +18,12 @@ import CommodityIcon from '../components/CommodityIcon';
 import AutoScrollTicker from '../components/AutoScrollTicker';
 import {
   convertFromUsd,
-  formatDateAr,
   formatDateShort,
   formatInteger,
   formatMoney,
+  formatNewsDateAr,
   formatNumber,
+  sortNewsDesc,
 } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 
@@ -47,6 +48,7 @@ export default function HomeView({
   rates,
   onNavigate,
   onSelectCompany,
+  onSelectCommodity,
   isDark,
 }) {
   const [range, setRange] = useState('1A');
@@ -56,7 +58,10 @@ export default function HomeView({
   const wti = markets.benchmarks.find((b) => b.id === 'wti');
   const henryHub = markets.benchmarks.find((b) => b.id === 'henry-hub');
   const allCompanies = Array.isArray(companies?.companies) ? companies.companies : [];
-  const latestNews = Array.isArray(globalData?.news) ? globalData.news.slice(0, 6) : [];
+  const latestNews = useMemo(
+    () => sortNewsDesc(globalData?.news).slice(0, 6),
+    [globalData?.news]
+  );
 
   const chartData = useMemo(() => {
     const opt = RANGE_OPTIONS.find((o) => o.id === range) || RANGE_OPTIONS[2];
@@ -149,7 +154,8 @@ export default function HomeView({
   const lineTooltipProps = getTooltipProps(isDark, false);
 
   const tickerBenchIds = [
-    'brent', 'wti', 'henry-hub', 'medanito', 'escalante',
+    'brent', 'wti', 'henry-hub', 'gold', 'silver', 'copper',
+    'medanito', 'escalante', 'platinum', 'aluminum', 'lithium-etf',
     'ttf', 'jkm', 'rbob', 'ulsd', 'opec',
   ];
   const tickerBenchmarks = tickerBenchIds
@@ -158,11 +164,11 @@ export default function HomeView({
 
   return (
     <div className="space-y-5">
-      {/* 1. TOP TICKER: Energéticas Globales y Argentinas (Auto-scroll + pause + drag) */}
+      {/* 1. TOP TICKER: Acciones Energía & Minería (Auto-scroll + pause + drag) */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3">
         <div className="flex items-center justify-between mb-2 px-1">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
-            Energéticas Globales y Argentinas ({allCompanies.length})
+            Acciones Energía & Minería ({allCompanies.length})
           </span>
           <button
             type="button"
@@ -229,7 +235,7 @@ export default function HomeView({
               <button
                 key={b.id}
                 type="button"
-                onClick={() => onNavigate('markets')}
+                onClick={() => (onSelectCommodity ? onSelectCommodity(b.id) : onNavigate('markets'))}
                 className="shrink-0 h-[54px] min-w-[168px] flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amberOil/60 transition-colors text-left"
               >
                 <CommodityIcon id={b.id} name={b.name} category={b.category} size="sm" />
@@ -786,6 +792,18 @@ export default function HomeView({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
             {latestNews.map((item, idx) => {
               const safeUrl = isSafeUrl(item?.url) ? item.url : null;
+              const rawSec = String(item?.sector || '').toLowerCase();
+              const secLabel = rawSec.includes('miner')
+                ? 'Minería'
+                : rawSec.includes('macro') || rawSec.includes('geo')
+                  ? 'Macro / Geopolítica'
+                  : 'Energía';
+              const secCls =
+                secLabel === 'Minería'
+                  ? 'bg-violet-500/15 text-violet-700 dark:text-violet-300'
+                  : secLabel === 'Macro / Geopolítica'
+                    ? 'bg-amberOil/15 text-amberOil'
+                    : 'bg-sky-500/15 text-sky-700 dark:text-sky-300';
               return (
                 <article
                   key={item?.id ?? idx}
@@ -793,17 +811,16 @@ export default function HomeView({
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2 text-[10px]">
-                      <span
-                        className={`font-semibold px-2 py-0.5 rounded-full ${
-                          item?.origin === 'Argentina'
-                            ? 'bg-amberOil/15 text-amberOil'
-                            : 'bg-slate-500/20 text-lightMuted dark:text-darkMuted'
-                        }`}
-                      >
-                        {item?.origin || 'Global'}
-                      </span>
-                      <span className="text-lightMuted dark:text-darkMuted">
-                        {formatDateAr(item?.date)}
+                      <div className="flex items-center gap-1.5">
+                        <span className={`font-semibold px-2 py-0.5 rounded-full ${secCls}`}>
+                          {secLabel}
+                        </span>
+                        <span className="font-semibold px-2 py-0.5 rounded-full bg-slate-500/15 text-lightMuted dark:text-darkMuted">
+                          {item?.origin || 'Global'}
+                        </span>
+                      </div>
+                      <span className="text-lightMuted dark:text-darkMuted tabular-nums shrink-0">
+                        {formatNewsDateAr(item?.publishedAt || item?.date)}
                       </span>
                     </div>
                     <h3 className="text-xs sm:text-sm font-semibold leading-snug mb-1.5">

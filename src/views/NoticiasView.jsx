@@ -25,20 +25,41 @@ import {
 import ArgentinaView from './ArgentinaView';
 import CountryFlag from '../components/CountryFlag';
 import WorldOilRanking from '../components/WorldOilRanking';
-import { formatDateAr, formatNumber } from '../utils/format';
+import { formatNewsDateAr, formatNumber, sortNewsDesc } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
+
+const NEWS_BATCH = 12;
 
 function isSafeUrl(url) {
   return typeof url === 'string' && /^https?:\/\//i.test(url.trim());
+}
+
+function getNewsSector(item) {
+  const s = String(item?.sector || '').toLowerCase();
+  const t = String(item?.topic || '').toLowerCase();
+  if (s.includes('miner') || t.includes('litio') || t.includes('cobre') || t.includes('oro')) {
+    return 'Minería';
+  }
+  if (
+    s.includes('macro') ||
+    s.includes('geo') ||
+    t.includes('geopol') ||
+    t.includes('macro') ||
+    t.includes('sancion') ||
+    t.includes('opep')
+  ) {
+    return 'Macro / Geopolítica';
+  }
+  return 'Energía';
 }
 
 function EditorialNewsGrid({ news = [], emptyLabel }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [sectorFilter, setSectorFilter] = useState('Todas');
   const [topicFilter, setTopicFilter] = useState('Todos');
-  const [showAll, setShowAll] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(NEWS_BATCH);
 
-  const safeList = Array.isArray(news) ? news : [];
+  const safeList = useMemo(() => sortNewsDesc(Array.isArray(news) ? news : []), [news]);
 
   const topics = useMemo(() => {
     const set = new Set(safeList.map((n) => n?.topic).filter(Boolean));
@@ -49,7 +70,7 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
     const q = searchQuery.trim().toLowerCase();
     return safeList.filter((n) => {
       if (!n || typeof n !== 'object') return false;
-      const itemSector = String(n.sector || '').toLowerCase() === 'minería' ? 'Minería' : 'Energía';
+      const itemSector = getNewsSector(n);
       const okSector = sectorFilter === 'Todas' || itemSector === sectorFilter;
       const okTopic = topicFilter === 'Todos' || n.topic === topicFilter;
       const okQ =
@@ -61,7 +82,8 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
     });
   }, [safeList, sectorFilter, topicFilter, searchQuery]);
 
-  const visible = showAll ? filtered : filtered.slice(0, 15);
+  const visible = filtered.slice(0, visibleCount);
+  const remaining = Math.max(0, filtered.length - visibleCount);
 
   return (
     <section className="space-y-4">
@@ -71,14 +93,20 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              setVisibleCount(NEWS_BATCH);
+            }}
             placeholder="Buscar noticias..."
             className="w-full rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard pl-8 pr-7 py-1.5 text-xs focus:outline-none focus:border-amberOil"
           />
           {searchQuery && (
             <button
               type="button"
-              onClick={() => setSearchQuery('')}
+              onClick={() => {
+                setSearchQuery('');
+                setVisibleCount(NEWS_BATCH);
+              }}
               className="absolute right-2 top-1/2 -translate-y-1/2 text-lightMuted dark:text-darkMuted"
               aria-label="Limpiar búsqueda"
             >
@@ -86,16 +114,16 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
             </button>
           )}
         </div>
-        <div className="inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-0.5 self-start">
-          {['Todas', 'Energía', 'Minería'].map((sec) => (
+        <div className="inline-flex flex-wrap rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-0.5 self-start">
+          {['Todas', 'Energía', 'Minería', 'Macro / Geopolítica'].map((sec) => (
             <button
               key={sec}
               type="button"
               onClick={() => {
                 setSectorFilter(sec);
-                setShowAll(false);
+                setVisibleCount(NEWS_BATCH);
               }}
-              className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+              className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap ${
                 sectorFilter === sec
                   ? 'bg-amberOil text-darkBg'
                   : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
@@ -112,7 +140,7 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
               type="button"
               onClick={() => {
                 setTopicFilter(t);
-                setShowAll(false);
+                setVisibleCount(NEWS_BATCH);
               }}
               className={`rounded-md px-2.5 py-1 text-xs font-medium border transition-colors ${
                 topicFilter === t
@@ -134,7 +162,13 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {visible.map((item, idx) => {
             const safeUrl = isSafeUrl(item?.url) ? item.url : null;
-            const isMining = String(item?.sector || '').toLowerCase() === 'minería';
+            const itemSector = getNewsSector(item);
+            const secCls =
+              itemSector === 'Minería'
+                ? 'bg-violet-500/15 text-violet-700 dark:text-violet-300'
+                : itemSector === 'Macro / Geopolítica'
+                  ? 'bg-amberOil/15 text-amberOil'
+                  : 'bg-sky-500/15 text-sky-700 dark:text-sky-300';
             return (
               <article
                 key={item?.id ?? `news-${idx}`}
@@ -143,21 +177,15 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
                 <div className="space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                     <div className="flex items-center gap-1.5">
-                      <span
-                        className={`font-semibold px-2 py-0.5 rounded-full text-[10px] ${
-                          isMining
-                            ? 'bg-violet-500/15 text-violet-700 dark:text-violet-300'
-                            : 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
-                        }`}
-                      >
-                        {isMining ? 'Minería' : 'Energía'}
+                      <span className={`font-semibold px-2 py-0.5 rounded-full text-[10px] ${secCls}`}>
+                        {itemSector}
                       </span>
-                      <span className="font-semibold px-2 py-0.5 rounded-full bg-amberOil/15 text-amberOil">
-                        {item?.topic || 'Energía'}
+                      <span className="font-semibold px-2 py-0.5 rounded-full bg-slate-500/15 text-lightMuted dark:text-darkMuted text-[10px]">
+                        {item?.topic || 'General'}
                       </span>
                     </div>
-                    <span className="text-lightMuted dark:text-darkMuted">
-                      {formatDateAr(item?.date)}
+                    <span className="text-lightMuted dark:text-darkMuted tabular-nums shrink-0">
+                      {formatNewsDateAr(item?.publishedAt || item?.date)}
                     </span>
                   </div>
 
@@ -199,23 +227,26 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
         </div>
       )}
 
-      {filtered.length > 15 && (
-        <div className="text-center pt-1">
-          <button
-            type="button"
-            onClick={() => setShowAll((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2 text-xs font-medium hover:border-amberOil hover:text-amberOil transition-colors"
-          >
-            {showAll ? (
-              <>
-                Ver menos <ChevronUp className="h-3.5 w-3.5" />
-              </>
-            ) : (
-              <>
-                Ver más noticias ({filtered.length - 15} restantes) <ChevronDown className="h-3.5 w-3.5" />
-              </>
-            )}
-          </button>
+      {filtered.length > NEWS_BATCH && (
+        <div className="flex items-center justify-center gap-2 pt-1">
+          {remaining > 0 && (
+            <button
+              type="button"
+              onClick={() => setVisibleCount((prev) => prev + NEWS_BATCH)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2 text-xs font-semibold hover:border-amberOil hover:text-amberOil transition-colors"
+            >
+              Mostrar más ({remaining} restantes) <ChevronDown className="h-3.5 w-3.5" />
+            </button>
+          )}
+          {visibleCount > NEWS_BATCH && (
+            <button
+              type="button"
+              onClick={() => setVisibleCount(NEWS_BATCH)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2 text-xs font-medium text-lightMuted dark:text-darkMuted hover:border-amberOil hover:text-amberOil transition-colors"
+            >
+              Mostrar menos <ChevronUp className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
       )}
     </section>

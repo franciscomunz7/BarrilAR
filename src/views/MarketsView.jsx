@@ -95,6 +95,8 @@ export default function MarketsView({
   isDark,
   onSelectCompany,
   onNavigate,
+  initialCommodityId = null,
+  onClearInitialCommodity,
 }) {
   const [category, setCategory] = useState('Todos');
   const [mode, setMode] = useState('cards');
@@ -103,6 +105,13 @@ export default function MarketsView({
   const [historyRange, setHistoryRange] = useState('1A');
   const [refinedUnit, setRefinedUnit] = useState('orig');
   const [compareIds, setCompareIds] = useState(['brent', 'wti']);
+
+  useEffect(() => {
+    if (!initialCommodityId) return;
+    setSelectedId(initialCommodityId);
+    setModalOpen(true);
+    if (onClearInitialCommodity) onClearInitialCommodity();
+  }, [initialCommodityId, onClearInitialCommodity]);
 
   useEffect(() => {
     if (!modalOpen) return;

@@ -49,6 +49,7 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currency, setCurrency] = useState('USD');
   const [selectedTicker, setSelectedTicker] = useState('YPF');
+  const [selectedCommodityId, setSelectedCommodityId] = useState(null);
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
@@ -223,6 +224,10 @@ export default function App() {
             rates={rates}
             onNavigate={handleNavigate}
             onSelectCompany={setSelectedTicker}
+            onSelectCommodity={(id) => {
+              setSelectedCommodityId(id);
+              handleNavigate('markets');
+            }}
             isDark={isDark}
           />
         )}
@@ -236,6 +241,8 @@ export default function App() {
             isDark={isDark}
             onSelectCompany={setSelectedTicker}
             onNavigate={handleNavigate}
+            initialCommodityId={selectedCommodityId}
+            onClearInitialCommodity={() => setSelectedCommodityId(null)}
           />
         )}
         {activeTab === 'stocks' && (
