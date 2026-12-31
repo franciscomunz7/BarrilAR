@@ -456,73 +456,97 @@
       "name": "Oldelval Duplicar Plus",
       "type": "Oleoducto",
       "operator": "Oldelval",
+      "route": "Allen (Río Negro) → Puerto Rosales (Buenos Aires)",
       "capacityCurrent": "225 kbbl/d",
       "capacityProjected": "540 kbbl/d",
       "status": "En ampliación",
-      "detail": "Duplica evacuación desde Cuenca Neuquina hacia Puerto Rosales."
+      "detail": "Duplica evacuación desde Cuenca Neuquina hacia Puerto Rosales.",
+      "sourceName": "Oldelval oficial",
+      "url": "https://www.oldelval.com/"
     },
     {
       "name": "Oldelval Duplicar Norte",
       "type": "Oleoducto",
       "operator": "Oldelval",
+      "route": "Puesto Hernández / Rincón de los Sauces → Allen",
       "capacityCurrent": "—",
       "capacityProjected": "220 kbbl/d",
       "status": "En desarrollo",
-      "detail": "Refuerza el corredor norte de Vaca Muerta hacia Allen."
+      "detail": "Refuerza el corredor norte de Vaca Muerta hacia Allen.",
+      "sourceName": "Oldelval oficial",
+      "url": "https://www.oldelval.com/"
     },
     {
       "name": "Vaca Muerta Oil Sur (VMOS)",
       "type": "Oleoducto + Terminal",
       "operator": "Consorcio YPF / VIST / PAE / otros",
+      "route": "Allen (Río Negro) → Punta Colorada (Río Negro)",
       "capacityCurrent": "—",
       "capacityProjected": "550–700 kbbl/d",
       "status": "En construcción",
-      "detail": "Salida directa a Punta Colorada (Río Negro) apta para buques VLCC."
+      "detail": "Salida directa a Punta Colorada (Río Negro) apta para buques VLCC.",
+      "sourceName": "YPF oficial",
+      "url": "https://www.ypf.com/"
     },
     {
       "name": "OTASA (Trasandino)",
       "type": "Oleoducto",
       "operator": "OTASA / ENAP",
+      "route": "Puesto Hernández (Neuquén) → Refinería Bío Bío (Chile)",
       "capacityCurrent": "110 kbbl/d",
       "capacityProjected": "110 kbbl/d",
       "status": "Operativo",
-      "detail": "Exportación de crudo Medanito hacia refinería Bío Bío en Chile."
+      "detail": "Exportación de crudo Medanito hacia refinería Bío Bío en Chile.",
+      "sourceName": "ENAP oficial",
+      "url": "https://www.enap.cl/"
     },
     {
       "name": "Puerto Rosales / Otamerica",
       "type": "Terminal Portuaria",
       "operator": "Otamerica",
+      "route": "Coronel Rosales / Bahía Blanca (Buenos Aires)",
       "capacityCurrent": "200 kbbl/d",
       "capacityProjected": "300+ kbbl/d",
       "status": "En expansión",
-      "detail": "Nuevos tanques de almacenamiento y muelles de aguas profundas."
+      "detail": "Nuevos tanques de almacenamiento y muelles de aguas profundas.",
+      "sourceName": "Otamerica oficial",
+      "url": "https://www.otamerica.com/"
     },
     {
       "name": "Gasoducto Perito Moreno (ex GPNK)",
       "type": "Gasoducto",
       "operator": "ENARSA / TGS",
+      "route": "Tratayén (Neuquén) → Salliqueló / San Jerónimo",
       "capacityCurrent": "21 MMm³/d",
       "capacityProjected": "35 MMm³/d",
       "status": "Operativo / Ampliación",
-      "detail": "Evacuación troncal de gas de Vaca Muerta hacia Buenos Aires."
+      "detail": "Evacuación troncal de gas de Vaca Muerta hacia Buenos Aires.",
+      "sourceName": "ENARSA oficial",
+      "url": "https://www.enarsa.com.ar/"
     },
     {
       "name": "Reversión Gasoducto Norte",
       "type": "Gasoducto",
       "operator": "ENARSA / TGN",
+      "route": "La Carlota (Córdoba) → Tío Pujio / NOA",
       "capacityCurrent": "15 MMm³/d",
       "capacityProjected": "19 MMm³/d",
       "status": "Operativo / Ajuste",
-      "detail": "Sustituye importaciones de Bolivia y habilita exportaciones regionales."
+      "detail": "Sustituye importaciones de Bolivia y habilita exportaciones regionales.",
+      "sourceName": "ENARSA oficial",
+      "url": "https://www.enarsa.com.ar/"
     },
     {
       "name": "Proyectos Argentina LNG",
       "type": "Licuefacción GNL",
       "operator": "YPF / PAE / Golar / socios",
+      "route": "Vaca Muerta → Golfo San Matías (Río Negro)",
       "capacityCurrent": "—",
       "capacityProjected": "Hasta 30 MTPA",
       "status": "En desarrollo",
-      "detail": "Unidades flotantes FLNG y licuefacción en tierra para exportar gas globalmente."
+      "detail": "Unidades flotantes FLNG y licuefacción en tierra para exportar gas globalmente.",
+      "sourceName": "Secretaría de Energía",
+      "url": "https://www.argentina.gob.ar/economia/energia"
     }
   ],
   "refineries": [

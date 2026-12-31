@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowUpDown, Flame, TrendingDown } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, TrendingDown } from 'lucide-react';
 import { convertFromUsd, formatMoney, formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 import InfoTip from './InfoTip';
@@ -18,126 +18,62 @@ export default function MarketsProPanels({ markets, currency, rates, isDark }) {
   const [sortBy, setSortBy] = useState('api');
   const [sortDir, setSortDir] = useState('desc');
 
-  const wtiDefault = markets.benchmarks.find((b) => b.id === 'wti')?.priceUsd || 71;
-  const rbobDefault = markets.benchmarks.find((b) => b.id === 'rbob')?.priceUsd || 2.04;
-  const ulsdDefault = markets.benchmarks.find((b) => b.id === 'ulsd')?.priceUsd || 2.28;
-
-  const [crudeUsd, setCrudeUsd] = useState(wtiDefault);
-  const [gasolineGal, setGasolineGal] = useState(rbobDefault);
-  const [dieselGal, setDieselGal] = useState(ulsdDefault);
-
-  const crackSpreadUsd = (2 * gasolineGal * 42 + dieselGal * 42 - 3 * crudeUsd) / 3;
+  const safeMarkets = markets && typeof markets === 'object' ? markets : {};
 
   const handleSort = (field) => {
-    if (sortBy === field) setSortDir((d) => (d === 'desc' ? 'asc' : 'desc'));
-    else {
+    if (sortBy === field) {
+      setSortDir((d) => (d === 'desc' ? 'asc' : 'desc'));
+    } else {
       setSortBy(field);
-      setSortDir('desc');
+      setSortDir(field === 'origin' ? 'asc' : 'desc');
     }
   };
 
   const qualities = useMemo(() => {
-    const arr = [...(markets.crudeQualities || [])];
+    const arr = Array.isArray(safeMarkets.crudeQualities) ? [...safeMarkets.crudeQualities] : [];
     arr.sort((a, b) => {
-      const av = Number(a[sortBy] ?? 0);
-      const bv = Number(b[sortBy] ?? 0);
+      if (sortBy === 'origin') {
+        const cmp = String(a?.origin ?? '').localeCompare(String(b?.origin ?? ''), 'es', {
+          sensitivity: 'base',
+        });
+        return sortDir === 'asc' ? cmp : -cmp;
+      }
+      const av = Number(a?.[sortBy] ?? 0);
+      const bv = Number(b?.[sortBy] ?? 0);
       return sortDir === 'desc' ? bv - av : av - bv;
     });
     return arr;
-  }, [markets.crudeQualities, sortBy, sortDir]);
+  }, [safeMarkets.crudeQualities, sortBy, sortDir]);
 
   const futuresData = useMemo(() => {
-    const raw = Array.isArray(markets.futuresCurve) ? markets.futuresCurve : [];
+    const raw = Array.isArray(safeMarkets.futuresCurve) ? safeMarkets.futuresCurve : [];
     return raw.map((pt) => ({
       tenor: pt.tenor,
       brent: Number((convertFromUsd(pt.brent, currency, rates) || 0).toFixed(currency === 'ARS' ? 0 : 2)),
       wti: Number((convertFromUsd(pt.wti, currency, rates) || 0).toFixed(currency === 'ARS' ? 0 : 2)),
     }));
-  }, [markets.futuresCurve, currency, rates]);
+  }, [safeMarkets.futuresCurve, currency, rates]);
 
   const curveIsBackwardation = useMemo(() => {
-    const raw = markets.futuresCurve || [];
+    const raw = Array.isArray(safeMarkets.futuresCurve) ? safeMarkets.futuresCurve : [];
     if (raw.length < 2) return false;
-    return Number(raw[raw.length - 1].brent) < Number(raw[0].brent);
-  }, [markets.futuresCurve]);
+    return Number(raw[raw.length - 1]?.brent) < Number(raw[0]?.brent);
+  }, [safeMarkets.futuresCurve]);
 
   const { grid: gridColor, tick: tickColor } = getChartColors(isDark);
   const lineTooltipProps = getTooltipProps(isDark, false);
 
+  const renderSortIcon = (field) => {
+    if (sortBy !== field) return <ArrowUpDown className="h-3 w-3 opacity-60" />;
+    return sortDir === 'desc' ? (
+      <ArrowDown className="h-3 w-3 text-amberOil" />
+    ) : (
+      <ArrowUp className="h-3 w-3 text-amberOil" />
+    );
+  };
+
   return (
     <div className="space-y-6">
-      {/* Crack Spread 3-2-1 Calculator */}
-      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
-        <div className="flex items-center gap-2 mb-1">
-          <Flame className="h-4 w-4 text-amberOil" />
-          <h2 className="text-base font-semibold">
-            Calculadora de Crack Spread 3-2-1
-            <InfoTip text="Margen bruto teórico de una refinería: el valor de 2 barriles de gasolina + 1 barril de diésel menos 3 barriles de crudo." />
-          </h2>
-        </div>
-        <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
-          Fórmula estándar NYMEX: (2 × Gasolina×42 + 1 × Diésel×42 − 3 × Crudo) / 3
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
-          <div>
-            <label className="block text-[11px] text-lightMuted dark:text-darkMuted mb-1">
-              Crudo (USD/bbl)
-            </label>
-            <input
-              type="number"
-              step="0.5"
-              value={crudeUsd}
-              onChange={(e) => setCrudeUsd(Number(e.target.value) || 0)}
-              className="w-full rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-amberOil"
-            />
-          </div>
-          <div>
-            <label className="block text-[11px] text-lightMuted dark:text-darkMuted mb-1">
-              Gasolina RBOB (USD/gal)
-            </label>
-            <input
-              type="number"
-              step="0.05"
-              value={gasolineGal}
-              onChange={(e) => setGasolineGal(Number(e.target.value) || 0)}
-              className="w-full rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-amberOil"
-            />
-          </div>
-          <div>
-            <label className="block text-[11px] text-lightMuted dark:text-darkMuted mb-1">
-              Diésel ULSD (USD/gal)
-            </label>
-            <input
-              type="number"
-              step="0.05"
-              value={dieselGal}
-              onChange={(e) => setDieselGal(Number(e.target.value) || 0)}
-              className="w-full rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-amberOil"
-            />
-          </div>
-          <div className="rounded-xl border border-amberOil/40 bg-amberOil/10 p-3 text-center">
-            <div className="text-[10px] uppercase tracking-wider text-lightMuted dark:text-darkMuted">
-              Margen bruto / bbl
-            </div>
-            <div
-              className={`text-xl font-bold tabular-nums mt-0.5 ${
-                crackSpreadUsd >= 18 ? 'text-up' : crackSpreadUsd >= 10 ? 'text-amberOil' : 'text-down'
-              }`}
-            >
-              {formatMoney(crackSpreadUsd, currency, rates)}
-            </div>
-            <div className="text-[10px] text-lightMuted dark:text-darkMuted mt-0.5">
-              {crackSpreadUsd >= 18
-                ? 'Favorable para refinadoras'
-                : crackSpreadUsd >= 10
-                  ? 'Margen normal / estable'
-                  : 'Presión sobre refinadoras'}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Futures Curve (Contango vs Backwardation) */}
       {futuresData.length > 0 && (
         <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
@@ -248,23 +184,37 @@ export default function MarketsProPanels({ markets, currency, rates, isDark }) {
                 <th className="sticky left-0 bg-lightCard dark:bg-darkCard text-left py-2.5 px-2 font-medium">
                   Crudo
                 </th>
-                <th className="text-left py-2.5 px-2 font-medium">Origen</th>
+                <th className="text-left py-2.5 px-2 font-medium">
+                  <button
+                    type="button"
+                    onClick={() => handleSort('origin')}
+                    className={`inline-flex items-center gap-1 hover:text-amberOil ${
+                      sortBy === 'origin' ? 'text-amberOil font-semibold' : ''
+                    }`}
+                  >
+                    Origen {renderSortIcon('origin')}
+                  </button>
+                </th>
                 <th className="text-right py-2.5 px-2 font-medium">
                   <button
                     type="button"
                     onClick={() => handleSort('api')}
-                    className="inline-flex items-center gap-1 hover:text-amberOil"
+                    className={`inline-flex items-center gap-1 hover:text-amberOil ${
+                      sortBy === 'api' ? 'text-amberOil font-semibold' : ''
+                    }`}
                   >
-                    °API <ArrowUpDown className="h-3 w-3" />
+                    °API {renderSortIcon('api')}
                   </button>
                 </th>
                 <th className="text-right py-2.5 px-2 font-medium">
                   <button
                     type="button"
                     onClick={() => handleSort('sulfurPct')}
-                    className="inline-flex items-center gap-1 hover:text-amberOil"
+                    className={`inline-flex items-center gap-1 hover:text-amberOil ${
+                      sortBy === 'sulfurPct' ? 'text-amberOil font-semibold' : ''
+                    }`}
                   >
-                    % Azufre <ArrowUpDown className="h-3 w-3" />
+                    % Azufre {renderSortIcon('sulfurPct')}
                   </button>
                 </th>
                 <th className="text-left py-2.5 px-2 font-medium">Tipo</th>
@@ -273,9 +223,11 @@ export default function MarketsProPanels({ markets, currency, rates, isDark }) {
                   <button
                     type="button"
                     onClick={() => handleSort('priceUsd')}
-                    className="inline-flex items-center gap-1 hover:text-amberOil"
+                    className={`inline-flex items-center gap-1 hover:text-amberOil ${
+                      sortBy === 'priceUsd' ? 'text-amberOil font-semibold' : ''
+                    }`}
                   >
-                    Precio ref. <ArrowUpDown className="h-3 w-3" />
+                    Precio ref. {renderSortIcon('priceUsd')}
                   </button>
                 </th>
                 <th className="text-left py-2.5 px-2 font-medium">Refinería típica</th>
@@ -283,7 +235,7 @@ export default function MarketsProPanels({ markets, currency, rates, isDark }) {
             </thead>
             <tbody>
               {qualities.map((q) => {
-                const isArg = q.origin.includes('Argentina');
+                const isArg = String(q?.origin ?? '').includes('Argentina');
                 return (
                   <tr
                     key={q.name}
@@ -314,10 +266,10 @@ export default function MarketsProPanels({ markets, currency, rates, isDark }) {
                     </td>
                     <td
                       className={`py-2.5 px-2 text-right tabular-nums whitespace-nowrap ${
-                        q.differentialUsd < 0 ? 'text-down' : 'text-lightMuted dark:text-darkMuted'
+                        Number(q.differentialUsd) < 0 ? 'text-down' : 'text-lightMuted dark:text-darkMuted'
                       }`}
                     >
-                      {q.differentialUsd > 0 ? '+' : ''}
+                      {Number(q.differentialUsd) > 0 ? '+' : ''}
                       {formatMoney(q.differentialUsd, currency, rates)}
                     </td>
                     <td className="py-2.5 px-2 text-right font-semibold tabular-nums whitespace-nowrap">

@@ -110,6 +110,35 @@ export default function HomeView({
     };
   }, [markets.benchmarks, allCompanies, currency, rates]);
 
+  const top5Featured = useMemo(() => {
+    if (!allCompanies.length) return [];
+    const used = new Set();
+    const picks = [];
+    const addPick = (comp, reason, tone) => {
+      if (!comp || used.has(comp.ticker)) return;
+      used.add(comp.ticker);
+      picks.push({ ...comp, highlightReason: reason, highlightTone: tone });
+    };
+
+    const byDayDesc = [...allCompanies].sort((a, b) => Number(b.change1d || 0) - Number(a.change1d || 0));
+    const byDayAsc = [...allCompanies].sort((a, b) => Number(a.change1d || 0) - Number(b.change1d || 0));
+    const byVolAbs = [...allCompanies].sort((a, b) => Math.abs(Number(b.change1d || 0)) - Math.abs(Number(a.change1d || 0)));
+    const byCap = [...allCompanies].sort((a, b) => Number(b.marketCapB || 0) - Number(a.marketCapB || 0));
+    const by1y = [...allCompanies].sort((a, b) => Number(b.change1y || 0) - Number(a.change1y || 0));
+
+    addPick(byDayDesc[0], 'Mayor suba del día', 'up');
+    addPick(byDayAsc[0], 'Mayor baja del día', 'down');
+    addPick(byVolAbs.find((c) => !used.has(c.ticker)), 'Mayor variación diaria', 'amber');
+    addPick(byCap.find((c) => !used.has(c.ticker)), 'Líder por Market Cap', 'neutral');
+    addPick(by1y.find((c) => !used.has(c.ticker)), 'Mejor retorno 1A', 'up');
+
+    for (const c of byCap) {
+      if (picks.length >= 5) break;
+      addPick(c, 'Alta liquidez global', 'neutral');
+    }
+    return picks.slice(0, 5);
+  }, [allCompanies]);
+
   const latestProd = argentina.monthlyProduction[argentina.monthlyProduction.length - 1] || {};
   const oilTotal = (latestProd.oilShale || 0) + (latestProd.oilConv || 0) || 1;
   const oilShalePct = ((latestProd.oilShale || 0) / oilTotal) * 100;
@@ -292,7 +321,7 @@ export default function HomeView({
           <span className="h-2 w-2 rounded-full bg-amberOil shrink-0" aria-hidden="true" />
           <span className="font-semibold">Ranking Mundial de Petróleo y Reservas</span>
           <span className="hidden sm:inline text-lightMuted dark:text-darkMuted">
-            · 25 países con producción, balance exportador y reservas probadas
+            · 30 países con producción, balance exportador y reservas probadas
           </span>
         </div>
         <span className="text-xs font-semibold text-amberOil whitespace-nowrap">
@@ -593,52 +622,76 @@ export default function HomeView({
         </div>
       </section>
 
-      {/* Featured Companies Grid / Table with Logos */}
+      {/* Featured Companies Top 5 Dynamic */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
           <div>
-            <h2 className="text-base font-semibold">Empresas destacadas ({allCompanies.length})</h2>
+            <h2 className="text-base font-semibold">Empresas destacadas · Top 5 del día</h2>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
-              Hacé clic en cualquier compañía para abrir su ficha financiera y operativa
+              Selección dinámica según el movimiento diario, capitalización y retorno interanual
             </p>
           </div>
-          <ViewToggle mode={stocksMode} onChange={setStocksMode} />
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onNavigate('stocks')}
+              className="text-xs font-semibold text-amberOil hover:text-amberOil-hover whitespace-nowrap"
+            >
+              Ver las {allCompanies.length} →
+            </button>
+            <ViewToggle mode={stocksMode} onChange={setStocksMode} />
+          </div>
         </div>
 
         {stocksMode === 'cards' ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            {allCompanies.map((c) => (
-              <button
-                key={c.ticker}
-                type="button"
-                onClick={() => {
-                  onSelectCompany(c.ticker);
-                  onNavigate('stocks');
-                }}
-                className="text-left rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 p-3.5 hover:border-amberOil/60 transition-colors"
-              >
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <CompanyLogo ticker={c.ticker} name={c.name} size="md" />
-                    <div className="min-w-0">
-                      <div className="text-sm font-bold">{c.ticker}</div>
-                      <div className="text-[11px] text-lightMuted dark:text-darkMuted truncate">
-                        {c.name}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            {top5Featured.map((c) => {
+              const badgeCls =
+                c.highlightTone === 'up'
+                  ? 'bg-up/15 text-up'
+                  : c.highlightTone === 'down'
+                    ? 'bg-down/15 text-down'
+                    : c.highlightTone === 'amber'
+                      ? 'bg-amberOil/15 text-amberOil'
+                      : 'bg-slate-500/15 text-lightMuted dark:text-darkMuted';
+              return (
+                <button
+                  key={c.ticker}
+                  type="button"
+                  onClick={() => {
+                    onSelectCompany(c.ticker);
+                    onNavigate('stocks');
+                  }}
+                  className="text-left rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 p-3.5 hover:border-amberOil/60 transition-colors flex flex-col justify-between gap-2.5"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-2 mb-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <CompanyLogo ticker={c.ticker} name={c.name} size="md" />
+                        <div className="min-w-0">
+                          <div className="text-sm font-bold">{c.ticker}</div>
+                          <div className="text-[11px] text-lightMuted dark:text-darkMuted truncate">
+                            {c.name}
+                          </div>
+                        </div>
                       </div>
+                      <ChangePill value={c.change1d} compact />
                     </div>
+                    <span className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${badgeCls}`}>
+                      {c.highlightReason}
+                    </span>
                   </div>
-                  <ChangePill value={c.change1d} compact />
-                </div>
-                <div className="flex items-baseline justify-between mt-2.5">
-                  <span className="text-base font-bold tabular-nums">
-                    {formatMoney(c.priceUsd, currency, rates)}
-                  </span>
-                  <span className="text-[10px] text-lightMuted dark:text-darkMuted">
-                    {c.country}
-                  </span>
-                </div>
-              </button>
-            ))}
+                  <div className="flex items-baseline justify-between pt-2 border-t border-lightBorder/60 dark:border-darkBorder/60">
+                    <span className="text-base font-bold tabular-nums">
+                      {formatMoney(c.priceUsd, currency, rates)}
+                    </span>
+                    <span className="text-[10px] text-lightMuted dark:text-darkMuted">
+                      {c.country}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -648,7 +701,7 @@ export default function HomeView({
                   <th className="sticky left-0 bg-lightCard dark:bg-darkCard text-left py-2.5 px-2 font-medium">
                     Empresa
                   </th>
-                  <th className="text-left py-2.5 px-2 font-medium">Sector</th>
+                  <th className="text-left py-2.5 px-2 font-medium">¿Por qué destaca hoy?</th>
                   <th className="text-right py-2.5 px-2 font-medium">Precio ({currency})</th>
                   <th className="text-right py-2.5 px-2 font-medium">Día</th>
                   <th className="text-right py-2.5 px-2 font-medium">1A</th>
@@ -656,54 +709,66 @@ export default function HomeView({
                 </tr>
               </thead>
               <tbody>
-                {allCompanies.map((c) => (
-                  <tr
-                    key={c.ticker}
-                    onClick={() => {
-                      onSelectCompany(c.ticker);
-                      onNavigate('stocks');
-                    }}
-                    className="border-b border-lightBorder/60 dark:border-darkBorder/60 hover:bg-lightBg dark:hover:bg-darkBg/60 cursor-pointer transition-colors"
-                  >
-                    <td className="sticky left-0 bg-lightCard dark:bg-darkCard py-2.5 px-2 whitespace-nowrap">
-                      <div className="flex items-center gap-2.5">
-                        <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
-                        <span className="font-bold text-amberOil">{c.ticker}</span>
-                        <span className="hidden sm:inline text-xs text-lightMuted dark:text-darkMuted">
-                          {c.name}
+                {top5Featured.map((c) => {
+                  const badgeCls =
+                    c.highlightTone === 'up'
+                      ? 'bg-up/15 text-up'
+                      : c.highlightTone === 'down'
+                        ? 'bg-down/15 text-down'
+                        : c.highlightTone === 'amber'
+                          ? 'bg-amberOil/15 text-amberOil'
+                          : 'bg-slate-500/15 text-lightMuted dark:text-darkMuted';
+                  return (
+                    <tr
+                      key={c.ticker}
+                      onClick={() => {
+                        onSelectCompany(c.ticker);
+                        onNavigate('stocks');
+                      }}
+                      className="border-b border-lightBorder/60 dark:border-darkBorder/60 hover:bg-lightBg dark:hover:bg-darkBg/60 cursor-pointer transition-colors"
+                    >
+                      <td className="sticky left-0 bg-lightCard dark:bg-darkCard py-2.5 px-2 whitespace-nowrap">
+                        <div className="flex items-center gap-2.5">
+                          <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
+                          <span className="font-bold text-amberOil">{c.ticker}</span>
+                          <span className="hidden sm:inline text-xs text-lightMuted dark:text-darkMuted">
+                            {c.name}
+                          </span>
+                        </div>
+                      </td>
+                      <td className="py-2.5 px-2 whitespace-nowrap">
+                        <span className={`inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${badgeCls}`}>
+                          {c.highlightReason}
                         </span>
-                      </div>
-                    </td>
-                    <td className="py-2.5 px-2 text-xs text-lightMuted dark:text-darkMuted whitespace-nowrap">
-                      {c.sector}
-                    </td>
-                    <td className="py-2.5 px-2 text-right font-medium tabular-nums whitespace-nowrap">
-                      {formatMoney(c.priceUsd, currency, rates)}
-                    </td>
-                    <td className="py-2.5 px-2 text-right">
-                      <ChangePill value={c.change1d} compact />
-                    </td>
-                    <td className="py-2.5 px-2 text-right">
-                      <ChangePill value={c.change1y} compact />
-                    </td>
-                    <td className="py-2.5 px-2 text-right tabular-nums">
-                      {formatNumber(c.marketCapB, 1)}
-                    </td>
-                  </tr>
-                ))}
+                      </td>
+                      <td className="py-2.5 px-2 text-right font-medium tabular-nums whitespace-nowrap">
+                        {formatMoney(c.priceUsd, currency, rates)}
+                      </td>
+                      <td className="py-2.5 px-2 text-right">
+                        <ChangePill value={c.change1d} compact />
+                      </td>
+                      <td className="py-2.5 px-2 text-right">
+                        <ChangePill value={c.change1y} compact />
+                      </td>
+                      <td className="py-2.5 px-2 text-right tabular-nums">
+                        {formatNumber(c.marketCapB, 1)}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
         )}
       </section>
 
-      {/* Latest 6 key news */}
+      {/* Latest news */}
       {latestNews.length > 0 && (
         <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
           <div className="flex items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-2">
               <Newspaper className="h-4 w-4 text-amberOil" />
-              <h2 className="text-base font-semibold">Últimas 6 noticias clave</h2>
+              <h2 className="text-base font-semibold">Actualidad energética</h2>
             </div>
             <button
               type="button"

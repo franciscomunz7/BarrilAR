@@ -58,7 +58,7 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
     });
   }, [safeList, topicFilter, searchQuery]);
 
-  const visible = showAll ? filtered : filtered.slice(0, 9);
+  const visible = showAll ? filtered : filtered.slice(0, 15);
 
   return (
     <section className="space-y-4">
@@ -165,7 +165,7 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
         </div>
       )}
 
-      {filtered.length > 9 && (
+      {filtered.length > 15 && (
         <div className="text-center pt-1">
           <button
             type="button"
@@ -178,7 +178,7 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
               </>
             ) : (
               <>
-                Ver más noticias ({filtered.length - 9} restantes) <ChevronDown className="h-3.5 w-3.5" />
+                Ver más noticias ({filtered.length - 15} restantes) <ChevronDown className="h-3.5 w-3.5" />
               </>
             )}
           </button>

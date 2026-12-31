@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Area,
   AreaChart,
@@ -11,6 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { ArrowRight, X } from 'lucide-react';
 import { ChangePill, ViewToggle } from '../components/UI';
 import CommodityIcon from '../components/CommodityIcon';
 import CompanyLogo from '../components/CompanyLogo';
@@ -43,11 +44,13 @@ const COMPARE_COLORS = [
   '#F43F5E', '#3B82F6', '#22C55E', '#94A3B8',
 ];
 const RANGE_OPTS = [
+  { id: '1D', slice: 2 },
   { id: '1S', slice: 2 },
   { id: '1M', slice: 3 },
   { id: '3M', slice: 4 },
   { id: '6M', slice: 6 },
   { id: '1A', slice: 12 },
+  { id: 'Todo', slice: 999 },
 ];
 
 function safeNum(val, fallback = 0) {
@@ -94,10 +97,24 @@ export default function MarketsView({
   const [category, setCategory] = useState('Todos');
   const [mode, setMode] = useState('cards');
   const [selectedId, setSelectedId] = useState('brent');
+  const [modalOpen, setModalOpen] = useState(false);
   const [historyRange, setHistoryRange] = useState('1A');
   const [refinedUnit, setRefinedUnit] = useState('orig');
-  const [exposureFilter, setExposureFilter] = useState('Todas');
-  const [compareIds, setCompareIds] = useState(['brent', 'wti', 'henry-hub']);
+  const [compareIds, setCompareIds] = useState(['brent', 'wti']);
+
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setModalOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [modalOpen]);
+
+  const openCommodity = (id) => {
+    setSelectedId(id);
+    setModalOpen(true);
+  };
 
   const safeMarkets = markets && typeof markets === 'object' ? markets : {};
   const benchmarks = Array.isArray(safeMarkets.benchmarks) ? safeMarkets.benchmarks : [];
@@ -120,10 +137,11 @@ export default function MarketsView({
     return benchmarks.filter((b) => b?.category === category);
   }, [benchmarks, category]);
 
-  const filteredCompanies = useMemo(() => {
-    if (exposureFilter === 'Todas') return companyList;
-    return companyList.filter((c) => getExposure(c) === exposureFilter);
-  }, [companyList, exposureFilter]);
+  const topMoversCompanies = useMemo(() => {
+    return [...companyList]
+      .sort((a, b) => Math.abs(safeNum(b?.change1d, 0)) - Math.abs(safeNum(a?.change1d, 0)))
+      .slice(0, 3);
+  }, [companyList]);
 
   const activeBenchmark =
     benchmarks.find((b) => b?.id === selectedId) || benchmarks[0] || null;
@@ -270,7 +288,7 @@ export default function MarketsView({
               <button
                 key={item.id ?? item.name}
                 type="button"
-                onClick={() => setSelectedId(item.id)}
+                onClick={() => openCommodity(item.id)}
                 className={`text-left rounded-2xl border p-4 transition-colors ${
                   selectedId === item.id
                     ? 'border-amberOil bg-amberOil/5 dark:bg-amberOil/10'
@@ -360,7 +378,7 @@ export default function MarketsView({
                 return (
                   <tr
                     key={item.id ?? item.name}
-                    onClick={() => setSelectedId(item.id)}
+                    onClick={() => openCommodity(item.id)}
                     className={`border-b border-lightBorder/60 dark:border-darkBorder/60 cursor-pointer transition-colors ${
                       selectedId === item.id
                         ? 'bg-amberOil/10'
@@ -556,22 +574,25 @@ export default function MarketsView({
               <div className="min-w-[680px]">
                 <div className="w-full h-80">
                   <ResponsiveContainer width="100%" height="100%">
-                    <LineChart data={compareChartData} margin={{ top: 16, right: 24, left: 8, bottom: 12 }}>
+                    <LineChart data={compareChartData} margin={{ top: 16, right: 24, left: 16, bottom: 16 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
                       <XAxis
                         dataKey="date"
                         tick={{ fill: tickColor, fontSize: 11 }}
                         axisLine={false}
                         tickLine={false}
-                        minTickGap={28}
-                        tickMargin={8}
+                        minTickGap={36}
+                        tickMargin={10}
                         interval="preserveStartEnd"
                       />
                       <YAxis
                         tick={{ fill: tickColor, fontSize: 11 }}
                         axisLine={false}
                         tickLine={false}
-                        width={48}
+                        tickMargin={6}
+                        width={54}
+                        domain={['auto', 'auto']}
+                        tickFormatter={(v) => formatNumber(v, 0)}
                       />
                       <Tooltip
                         contentStyle={{
@@ -580,11 +601,12 @@ export default function MarketsView({
                           borderRadius: '0.75rem',
                           fontSize: '12px',
                         }}
-                        labelStyle={{ color: isDark ? '#F4F5F7' : '#111318', fontWeight: 600, marginBottom: '4px' }}
-                        itemStyle={{ color: isDark ? '#E5E7EB' : '#374151' }}
+                        labelStyle={{ color: isDark ? '#F4F5F7' : '#0F172A', fontWeight: 600, marginBottom: '4px' }}
+                        itemStyle={{ color: isDark ? '#E5E7EB' : '#1E293B' }}
                         cursor={{ fill: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)', stroke: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)' }}
+                        formatter={(val, name) => [`${formatNumber(val, 1)} pts`, name]}
                       />
-                      <Legend wrapperStyle={{ fontSize: '11px' }} />
+                      <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '6px' }} />
                       {comparedItems.map((b, idx) => (
                         <Line
                           key={b.id}
@@ -624,7 +646,7 @@ export default function MarketsView({
 
           <div className="w-full h-72 mt-auto">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={spreadData} margin={{ top: 12, right: 12, left: 4, bottom: 8 }}>
+              <AreaChart data={spreadData} margin={{ top: 12, right: 16, left: 10, bottom: 14 }}>
                 <defs>
                   <linearGradient id="spreadGradExpanded" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#D4A14E" stopOpacity={0.3} />
@@ -637,14 +659,17 @@ export default function MarketsView({
                   tick={{ fill: tickColor, fontSize: 10 }}
                   axisLine={false}
                   tickLine={false}
-                  minTickGap={40}
+                  minTickGap={44}
+                  tickMargin={8}
                   interval="preserveStartEnd"
                 />
                 <YAxis
                   tick={{ fill: tickColor, fontSize: 10 }}
                   axisLine={false}
                   tickLine={false}
-                  width={currency === 'ARS' ? 60 : 40}
+                  tickMargin={6}
+                  width={currency === 'ARS' ? 68 : 48}
+                  tickFormatter={(v) => formatNumber(v, currency === 'ARS' ? 0 : 1)}
                 />
                 <Tooltip
                   contentStyle={{
@@ -653,9 +678,9 @@ export default function MarketsView({
                     borderRadius: '0.75rem',
                     fontSize: '12px',
                   }}
-                      labelStyle={{ color: isDark ? '#F4F5F7' : '#111318', fontWeight: 600, marginBottom: '4px' }}
-                      itemStyle={{ color: isDark ? '#E5E7EB' : '#374151' }}
-                      cursor={{ fill: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)', stroke: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)' }}
+                  labelStyle={{ color: isDark ? '#F4F5F7' : '#0F172A', fontWeight: 600, marginBottom: '4px' }}
+                  itemStyle={{ color: isDark ? '#E5E7EB' : '#1E293B' }}
+                  cursor={{ fill: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)', stroke: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)' }}
                   formatter={(val) => [
                     `${currency} ${formatNumber(val, currency === 'ARS' ? 0 : 2)}`,
                     'Spread',
@@ -683,81 +708,215 @@ export default function MarketsView({
 
       <WorldOilRanking producers={producers} isDark={isDark} />
 
-      {/* Empresas & Acciones Energéticas vs. Commodities */}
+      {/* Compact Empresas & Acciones summary */}
       {companyList.length > 0 && (
-        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <h2 className="text-base font-semibold">
-                Empresas & Acciones Energéticas vs. Commodities ({filteredCompanies.length})
-              </h2>
-              <p className="text-xs text-lightMuted dark:text-darkMuted">
-                Exposición principal por segmento · Hacé clic para ver su ficha en Acciones & Comparador
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {['Todas', 'Integrada', 'Crudo', 'Gas', 'Refino', 'Midstream', 'Servicios'].map((exp) => (
-                <button
-                  key={exp}
-                  type="button"
-                  onClick={() => setExposureFilter(exp)}
-                  className={`rounded-md px-2.5 py-1 text-[11px] font-medium border transition-colors ${
-                    exposureFilter === exp
-                      ? 'bg-amberOil text-darkBg border-amberOil'
-                      : 'border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
-                  }`}
-                >
-                  {exp}
-                </button>
-              ))}
-            </div>
+        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div className="space-y-1">
+            <h2 className="text-sm sm:text-base font-semibold">
+              Empresas y acciones energéticas ({companyList.length})
+            </h2>
+            <p className="text-xs text-lightMuted dark:text-darkMuted">
+              Consultá fichas completas, múltiplos y comparador lado a lado en la pestaña dedicada.
+            </p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {filteredCompanies.map((c) => {
-              const exposure = getExposure(c);
-              return (
-                <button
-                  key={c.ticker}
-                  type="button"
-                  onClick={() => {
-                    if (onSelectCompany) onSelectCompany(c.ticker);
-                    if (onNavigate) onNavigate('stocks');
-                  }}
-                  className="text-left rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/40 dark:bg-darkBg/40 p-3.5 hover:border-amberOil/60 transition-colors"
-                >
-                  <div className="flex items-start justify-between gap-2 mb-2">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold">{c.ticker}</div>
-                        <div className="text-[10px] text-lightMuted dark:text-darkMuted truncate">
-                          {c.name}
-                        </div>
-                      </div>
-                    </div>
-                    <span className="shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-semibold bg-amberOil/15 text-amberOil">
-                      {exposure}
-                    </span>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-sm font-bold tabular-nums">
-                      {formatMoney(c.priceUsd, currency, rates)}
-                    </span>
-                    <div className="flex items-center gap-1.5 text-[10px] tabular-nums">
-                      <span className={Number(c.change1d) >= 0 ? 'text-up font-semibold' : 'text-down font-semibold'}>
-                        1D {Number(c.change1d) >= 0 ? '+' : ''}{formatNumber(c.change1d, 1)}%
-                      </span>
-                      <span className={Number(c.changeYtd) >= 0 ? 'text-up' : 'text-down'}>
-                        YTD {Number(c.changeYtd) >= 0 ? '+' : ''}{formatNumber(c.changeYtd, 1)}%
-                      </span>
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
+          <div className="flex flex-wrap items-center gap-2">
+            {topMoversCompanies.map((c) => (
+              <button
+                key={c.ticker}
+                type="button"
+                onClick={() => {
+                  if (onSelectCompany) onSelectCompany(c.ticker);
+                  if (onNavigate) onNavigate('stocks');
+                }}
+                className="inline-flex items-center gap-2 rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/60 dark:bg-darkBg/60 px-2.5 py-1.5 text-xs hover:border-amberOil/60 transition-colors"
+              >
+                <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
+                <span className="font-bold">{c.ticker}</span>
+                <span className={`tabular-nums font-semibold ${safeNum(c.change1d) >= 0 ? 'text-up' : 'text-down'}`}>
+                  {safeNum(c.change1d) >= 0 ? '+' : ''}{formatNumber(c.change1d, 1)}%
+                </span>
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => onNavigate && onNavigate('stocks')}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-amberOil hover:bg-amberOil-hover text-darkBg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap"
+            >
+              Ver todas en Acciones & Comparador
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
           </div>
         </section>
+      )}
+
+      {/* Interactive Commodity Detail Modal */}
+      {modalOpen && activeBenchmark && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+          onClick={() => setModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard shadow-2xl p-5 sm:p-6 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <CommodityIcon
+                  id={activeBenchmark.id}
+                  name={activeBenchmark.name}
+                  category={activeBenchmark.category}
+                  size="lg"
+                />
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-lg font-bold truncate">{activeBenchmark.name}</h2>
+                    <ChangePill value={safeNum(activeBenchmark.change1d, 0)} compact />
+                  </div>
+                  <p className="text-xs text-lightMuted dark:text-darkMuted">
+                    {activeBenchmark.category} · {activeBenchmark.unit} · Fuente: {activeBenchmark.source}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                className="h-8 w-8 rounded-lg inline-flex items-center justify-center border border-lightBorder dark:border-darkBorder hover:border-amberOil shrink-0"
+                aria-label="Cerrar ficha de commodity"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {activeBenchmark.description && (
+              <p className="text-xs text-lightMuted dark:text-darkMuted leading-relaxed">
+                {activeBenchmark.description}
+              </p>
+            )}
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div className="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 p-3">
+                <span className="block text-[10px] uppercase tracking-wider text-lightMuted dark:text-darkMuted">
+                  Precio actual ({currency})
+                </span>
+                <span className="text-lg font-bold tabular-nums">
+                  {formatMoney(activeBenchmark.priceUsd, currency, rates)}
+                </span>
+              </div>
+              <div className="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 p-3">
+                <span className="block text-[10px] uppercase tracking-wider text-lightMuted dark:text-darkMuted">
+                  Rango 52S
+                </span>
+                <span className="text-xs font-semibold tabular-nums">
+                  {formatMoney(activeBenchmark.low52w, currency, rates, 1)} –{' '}
+                  {formatMoney(activeBenchmark.high52w, currency, rates, 1)}
+                </span>
+              </div>
+              <div className="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 p-3">
+                <span className="block text-[10px] uppercase tracking-wider text-lightMuted dark:text-darkMuted">
+                  Promedio período
+                </span>
+                <span className="text-sm font-bold tabular-nums">
+                  {formatMoney(activeStats.avg, currency, rates)}
+                </span>
+              </div>
+              <div className="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 p-3">
+                <span className="block text-[10px] uppercase tracking-wider text-lightMuted dark:text-darkMuted">
+                  Volatilidad aprox.
+                </span>
+                <span className="text-sm font-bold tabular-nums text-amberOil">
+                  {formatNumber(activeStats.volatility, 1)}%
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-5 gap-2 text-center rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/40 dark:bg-darkBg/40 p-2.5 text-xs">
+              {[
+                { l: '1S', v: safeNum(activeBenchmark.change1w, 0) },
+                { l: '1M', v: safeNum(activeBenchmark.change1m, 0) },
+                { l: '3M', v: safeNum(activeBenchmark.change3m, 0) },
+                { l: 'YTD', v: safeNum(activeBenchmark.changeYtd, 0) },
+                { l: '1A', v: safeNum(activeBenchmark.change1y, 0) },
+              ].map((x) => (
+                <div key={x.l}>
+                  <span className="block text-[10px] text-lightMuted dark:text-darkMuted">{x.l}</span>
+                  <span className={`font-semibold tabular-nums ${x.v >= 0 ? 'text-up' : 'text-down'}`}>
+                    {x.v >= 0 ? '+' : ''}{formatNumber(x.v, 1)}%
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
+                Gráfico histórico ({currency})
+              </h3>
+              <div className="inline-flex flex-wrap rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5">
+                {RANGE_OPTS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => setHistoryRange(opt.id)}
+                    className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                      historyRange === opt.id
+                        ? 'bg-amberOil text-darkBg'
+                        : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+                    }`}
+                  >
+                    {opt.id}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <div className="min-w-[540px] w-full h-72">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={historyData} margin={{ top: 12, right: 20, left: 10, bottom: 10 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                    <XAxis
+                      dataKey="date"
+                      tick={{ fill: tickColor, fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                      minTickGap={36}
+                      tickMargin={8}
+                      interval="preserveStartEnd"
+                    />
+                    <YAxis
+                      tick={{ fill: tickColor, fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                      domain={['auto', 'auto']}
+                      width={currency === 'ARS' ? 76 : 56}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: tooltipBg,
+                        borderColor: tooltipBorder,
+                        borderRadius: '0.75rem',
+                        fontSize: '12px',
+                      }}
+                      labelStyle={{ color: isDark ? '#F4F5F7' : '#0F172A', fontWeight: 600, marginBottom: '4px' }}
+                      itemStyle={{ color: isDark ? '#E5E7EB' : '#1E293B' }}
+                      formatter={(val) => [
+                        `${currency} ${formatNumber(val, currency === 'ARS' ? 0 : 2)}`,
+                        activeBenchmark.name,
+                      ]}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="price"
+                      stroke="#D4A14E"
+                      strokeWidth={2.4}
+                      dot={false}
+                      activeDot={{ r: 5, fill: '#D4A14E' }}
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

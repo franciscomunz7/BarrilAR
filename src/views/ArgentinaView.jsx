@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Area,
   AreaChart,
@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowUpDown, ChevronDown, ChevronUp, Factory, Layers, Route } from 'lucide-react';
+import { ArrowUpDown, ChevronDown, ChevronUp, ExternalLink, Factory, Layers, Route, X } from 'lucide-react';
 import { ChangePill, ViewToggle } from '../components/UI';
 import { formatInteger, formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
@@ -24,11 +24,20 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
   const [sortDir, setSortDir] = useState('desc');
   const [expandedBasin, setExpandedBasin] = useState(null);
   const [showWhyVm, setShowWhyVm] = useState(false);
+  const [selectedInfra, setSelectedInfra] = useState(null);
 
-  const gridColor = isDark ? '#232833' : '#E3E6EC';
-  const tickColor = isDark ? '#9AA2B1' : '#5B6474';
+  useEffect(() => {
+    if (!selectedInfra) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setSelectedInfra(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedInfra]);
+
+  const { grid: gridColor, tick: tickColor } = getChartColors(isDark);
   const tooltipBg = isDark ? '#161A22' : '#FFFFFF';
-  const tooltipBorder = isDark ? '#2D3545' : '#D8DEE8';
+  const tooltipBorder = isDark ? '#2D3545' : '#CBD5E1';
 
   const handleSort = (field) => {
     if (sortBy === field) {
@@ -223,7 +232,8 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
                   </AreaChart>
                 ) : (
                   <BarChart
-                    data={argentina.monthlyProduction}
+                    data={monthlyProd}
+                    barCategoryGap="35%"
                     margin={{ top: 16, right: 24, left: 8, bottom: 12 }}
                   >
                     <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
@@ -232,6 +242,7 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
                       tick={{ fill: tickColor, fontSize: 11 }}
                       axisLine={false}
                       tickLine={false}
+                      tickMargin={8}
                       minTickGap={30}
                     />
                     <YAxis
@@ -247,22 +258,24 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
                         borderRadius: '0.75rem',
                         fontSize: '12px',
                       }}
-                      labelStyle={{ color: isDark ? '#F4F5F7' : '#111318', fontWeight: 600, marginBottom: '4px' }}
-                      itemStyle={{ color: isDark ? '#E5E7EB' : '#374151' }}
+                      labelStyle={{ color: isDark ? '#F4F5F7' : '#0F172A', fontWeight: 600, marginBottom: '4px' }}
+                      itemStyle={{ color: isDark ? '#E5E7EB' : '#1E293B' }}
                       cursor={{ fill: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)', stroke: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)' }}
                     />
-                    <Legend wrapperStyle={{ fontSize: '12px' }} />
+                    <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '6px' }} />
                     <Bar
                       dataKey={seriesMode === 'oil' ? 'oilShale' : 'gasShale'}
                       name="Shale (no convencional)"
                       stackId="a"
                       fill="#D4A14E"
+                      barSize={18}
                     />
                     <Bar
                       dataKey={seriesMode === 'oil' ? 'oilConv' : 'gasConv'}
                       name="Convencional"
                       stackId="a"
-                      fill="#475569"
+                      fill={isDark ? '#475569' : '#64748B'}
+                      barSize={18}
                       radius={[4, 4, 0, 0]}
                     />
                   </BarChart>
@@ -467,19 +480,24 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
             <h2 className="text-base font-semibold">Infraestructura y oleoductos</h2>
           </div>
           <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
-            Proyectos de transporte, terminales portuarias y exportación de GNL
+            Hacé clic en cada proyecto para ver capacidad, traza y fuente oficial
           </p>
           <div className="space-y-2.5">
             {(argentina.infrastructure || []).map((infra) => (
-              <div
+              <button
                 key={infra.name}
-                className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/40 dark:bg-darkBg/40 p-3"
+                type="button"
+                onClick={() => setSelectedInfra(infra)}
+                className="w-full text-left rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/40 dark:bg-darkBg/40 p-3 hover:border-amberOil/60 transition-colors cursor-pointer"
               >
                 <div className="flex items-start justify-between gap-2 mb-1">
                   <div>
-                    <div className="text-xs font-bold">{infra.name}</div>
+                    <div className="text-xs font-bold inline-flex items-center gap-1.5">
+                      {infra.name}
+                      <ExternalLink className="h-3 w-3 text-amberOil opacity-75" />
+                    </div>
                     <div className="text-[11px] text-lightMuted dark:text-darkMuted">
-                      {infra.type} · Cap.: {infra.capacity}
+                      {infra.type} · Cap. proy.: {infra.capacityProjected || infra.capacityCurrent || '—'}
                     </div>
                   </div>
                   <span className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium bg-amberOil/15 text-amberOil">
@@ -487,7 +505,7 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
                   </span>
                 </div>
                 <p className="text-[11px] text-lightMuted dark:text-darkMuted">{infra.detail}</p>
-              </div>
+              </button>
             ))}
           </div>
         </section>
@@ -626,6 +644,78 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
           </div>
         </section>
       </div>
+
+      {/* Infrastructure Detail Modal */}
+      {selectedInfra && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+          onClick={() => setSelectedInfra(null)}
+        >
+          <div
+            className="w-full max-w-md rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard shadow-2xl p-5 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className="inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold bg-amberOil/15 text-amberOil mb-1.5">
+                  {selectedInfra.status}
+                </span>
+                <h3 className="text-base font-bold leading-snug">{selectedInfra.name}</h3>
+                <p className="text-xs text-lightMuted dark:text-darkMuted">
+                  {selectedInfra.type}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedInfra(null)}
+                className="h-8 w-8 rounded-lg inline-flex items-center justify-center border border-lightBorder dark:border-darkBorder hover:border-amberOil shrink-0"
+                aria-label="Cerrar ficha de infraestructura"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <p className="text-xs text-lightMuted dark:text-darkMuted leading-relaxed">
+              {selectedInfra.detail}
+            </p>
+
+            <div className="grid grid-cols-2 gap-2.5 text-xs">
+              <div className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 p-2.5">
+                <span className="block text-[10px] text-lightMuted dark:text-darkMuted">Capacidad actual</span>
+                <span className="font-bold tabular-nums">{selectedInfra.capacityCurrent || '—'}</span>
+              </div>
+              <div className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 p-2.5">
+                <span className="block text-[10px] text-lightMuted dark:text-darkMuted">Capacidad proyectada</span>
+                <span className="font-bold tabular-nums text-amberOil">{selectedInfra.capacityProjected || '—'}</span>
+              </div>
+              <div className="col-span-2 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 p-2.5">
+                <span className="block text-[10px] text-lightMuted dark:text-darkMuted">Operador / Consorcio</span>
+                <span className="font-semibold">{selectedInfra.operator || '—'}</span>
+              </div>
+              {selectedInfra.route && (
+                <div className="col-span-2 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 p-2.5">
+                  <span className="block text-[10px] text-lightMuted dark:text-darkMuted">Traza / Ubicación</span>
+                  <span className="font-semibold">{selectedInfra.route}</span>
+                </div>
+              )}
+            </div>
+
+            {selectedInfra.url && (
+              <div className="pt-1 flex justify-end">
+                <a
+                  href={selectedInfra.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-amberOil hover:bg-amberOil-hover text-darkBg px-4 py-2 text-xs font-semibold transition-colors"
+                >
+                  Ver en {selectedInfra.sourceName || 'sitio oficial'}
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

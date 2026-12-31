@@ -18,6 +18,7 @@ import {
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 import CompanyLogo from '../components/CompanyLogo';
 import CommodityIcon from '../components/CommodityIcon';
+import CrackSpreadCalculator from '../components/CrackSpreadCalculator';
 import WellEconomicSimulator from '../components/WellEconomicSimulator';
 
 // Conversion factors relative to 1 barrel of oil equivalent (BOE ~ 158.987 L, ~ 5.8 MMBtu, ~ 1.7 MWh, ~ 0.1364 t)
@@ -93,6 +94,7 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
 
   // 4. 1Y Return Comparator
   const [compAmountCur, setCompAmountCur] = useState(1000);
+  const [showAllComp, setShowAllComp] = useState(false);
   const compData = useMemo(() => {
     const base = Number(compAmountCur) || 1000;
     const rows = companies.companies.map((c) => ({
@@ -448,7 +450,7 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
               </tr>
             </thead>
             <tbody>
-              {compData.map((row) => {
+              {(showAllComp ? compData : compData.slice(0, 8)).map((row) => {
                 const netMoney = row.finalVal - compAmountCur;
                 const alphaBrent = row.pct - (brent?.change1y || 0);
                 const alphaWti = row.pct - (wti?.change1y || 0);
@@ -495,7 +497,26 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
             </tbody>
           </table>
         </div>
+        {compData.length > 8 && (
+          <div className="text-center mt-3">
+            <button
+              type="button"
+              onClick={() => setShowAllComp((v) => !v)}
+              className="rounded-lg border border-lightBorder dark:border-darkBorder px-4 py-1.5 text-xs font-medium hover:border-amberOil hover:text-amberOil transition-colors"
+            >
+              {showAllComp
+                ? 'Mostrar menos'
+                : `Ver más (${compData.length - 8} restantes)`}
+            </button>
+          </div>
+        )}
       </section>
+
+      <CrackSpreadCalculator
+        markets={markets}
+        currency={currency}
+        rates={rates}
+      />
 
       <WellEconomicSimulator
         currency={currency}
