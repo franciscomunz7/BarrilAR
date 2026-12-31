@@ -53,22 +53,24 @@ const CURRENCY_OPTIONS = [
 ];
 
 const HASH_TO_TAB = {
-  inicio: { tab: 'home', noticias: 'argentina' },
-  home: { tab: 'home', noticias: 'argentina' },
-  mercados: { tab: 'markets', noticias: 'argentina' },
-  markets: { tab: 'markets', noticias: 'argentina' },
-  acciones: { tab: 'stocks', noticias: 'argentina' },
-  stocks: { tab: 'stocks', noticias: 'argentina' },
-  calculadoras: { tab: 'calculators', noticias: 'argentina' },
-  calculators: { tab: 'calculators', noticias: 'argentina' },
-  simuladores: { tab: 'calculators', noticias: 'argentina' },
-  'vaca-muerta': { tab: 'vaca-muerta', noticias: 'argentina' },
-  argentina: { tab: 'vaca-muerta', noticias: 'argentina' },
-  noticias: { tab: 'noticias', noticias: 'argentina' },
-  'noticias-global': { tab: 'noticias', noticias: 'global' },
-  global: { tab: 'noticias', noticias: 'global' },
-  empleo: { tab: 'jobs', noticias: 'argentina' },
-  jobs: { tab: 'jobs', noticias: 'argentina' },
+  inicio: { tab: 'home', noticias: 'argentina', assetTab: 'stocks' },
+  home: { tab: 'home', noticias: 'argentina', assetTab: 'stocks' },
+  mercados: { tab: 'markets', noticias: 'argentina', assetTab: 'stocks' },
+  markets: { tab: 'markets', noticias: 'argentina', assetTab: 'stocks' },
+  acciones: { tab: 'stocks', noticias: 'argentina', assetTab: 'stocks' },
+  stocks: { tab: 'stocks', noticias: 'argentina', assetTab: 'stocks' },
+  bonos: { tab: 'stocks', noticias: 'argentina', assetTab: 'bonds' },
+  ons: { tab: 'stocks', noticias: 'argentina', assetTab: 'bonds' },
+  calculadoras: { tab: 'calculators', noticias: 'argentina', assetTab: 'stocks' },
+  calculators: { tab: 'calculators', noticias: 'argentina', assetTab: 'stocks' },
+  simuladores: { tab: 'calculators', noticias: 'argentina', assetTab: 'stocks' },
+  'vaca-muerta': { tab: 'vaca-muerta', noticias: 'argentina', assetTab: 'stocks' },
+  argentina: { tab: 'vaca-muerta', noticias: 'argentina', assetTab: 'stocks' },
+  noticias: { tab: 'noticias', noticias: 'argentina', assetTab: 'stocks' },
+  'noticias-global': { tab: 'noticias', noticias: 'global', assetTab: 'stocks' },
+  global: { tab: 'noticias', noticias: 'global', assetTab: 'stocks' },
+  empleo: { tab: 'jobs', noticias: 'argentina', assetTab: 'stocks' },
+  jobs: { tab: 'jobs', noticias: 'argentina', assetTab: 'stocks' },
 };
 
 const TAB_TO_HASH = {
@@ -84,9 +86,9 @@ const TAB_TO_HASH = {
 function readRouteFromHash() {
   try {
     const raw = (window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
-    return HASH_TO_TAB[raw] || { tab: 'home', noticias: 'argentina' };
+    return HASH_TO_TAB[raw] || { tab: 'home', noticias: 'argentina', assetTab: 'stocks' };
   } catch {
-    return { tab: 'home', noticias: 'argentina' };
+    return { tab: 'home', noticias: 'argentina', assetTab: 'stocks' };
   }
 }
 
@@ -94,6 +96,7 @@ export default function App() {
   const { lang, setLang, t } = useLanguage();
   const [activeTab, setActiveTab] = useState(() => readRouteFromHash().tab);
   const [noticiasSection, setNoticiasSection] = useState(() => readRouteFromHash().noticias);
+  const [stocksAssetTab, setStocksAssetTab] = useState(() => readRouteFromHash().assetTab || 'stocks');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currency, setCurrency] = useState('USD');
   const [selectedTicker, setSelectedTicker] = useState('YPF');
@@ -128,6 +131,7 @@ export default function App() {
       const route = readRouteFromHash();
       setActiveTab(route.tab);
       setNoticiasSection(route.noticias);
+      setStocksAssetTab(route.assetTab || 'stocks');
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -143,9 +147,18 @@ export default function App() {
   const handleNavigate = (tab, sectionId = null) => {
     let nextTab = tab;
     let nextNoticias = noticiasSection;
+    let nextAssetTab = stocksAssetTab;
     let nextHash = TAB_TO_HASH[tab] || 'inicio';
 
-    if (tab === 'vaca-muerta' || tab === 'argentina') {
+    if (tab === 'bonos' || tab === 'ons') {
+      nextTab = 'stocks';
+      nextAssetTab = 'bonds';
+      nextHash = 'bonos';
+    } else if (tab === 'stocks' || tab === 'acciones') {
+      nextTab = 'stocks';
+      nextAssetTab = 'stocks';
+      nextHash = 'acciones';
+    } else if (tab === 'vaca-muerta' || tab === 'argentina') {
       nextTab = 'vaca-muerta';
       nextHash = 'vaca-muerta';
     } else if (tab === 'global') {
@@ -160,6 +173,7 @@ export default function App() {
 
     setActiveTab(nextTab);
     setNoticiasSection(nextNoticias);
+    setStocksAssetTab(nextAssetTab);
     setMobileMenuOpen(false);
 
     try {
@@ -362,6 +376,7 @@ export default function App() {
             selectedTicker={selectedTicker}
             onSelectCompany={setSelectedTicker}
             isDark={isDark}
+            initialAssetTab={stocksAssetTab}
           />
         )}
         {activeTab === 'calculators' && (

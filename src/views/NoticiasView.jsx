@@ -345,10 +345,6 @@ export default function NoticiasView({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-amberOil mb-1">
-            <Newspaper className="h-4 w-4" />
-            <span className="text-xs font-semibold uppercase tracking-wider">{t.noticias.badge}</span>
-          </div>
           <h1 className="text-2xl font-bold tracking-tight">{t.noticias.title}</h1>
           {safeGlobal.lastUpdated && (
             <p className="text-[11px] text-lightMuted dark:text-darkMuted mt-0.5 tabular-nums">

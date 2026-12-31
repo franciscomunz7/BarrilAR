@@ -11,9 +11,10 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronUp, GitCompare, Search, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronUp, GitCompare, Landmark, Search, X } from 'lucide-react';
 import { ChangePill, ViewToggle } from '../components/UI';
 import CompanyLogo from '../components/CompanyLogo';
+import BondsPanel from '../components/BondsPanel';
 import { formatDateAr, formatMoney, formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -27,8 +28,10 @@ export default function StocksView({
   selectedTicker,
   onSelectCompany,
   isDark,
+  initialAssetTab = 'stocks',
 }) {
   const { t } = useLanguage();
+  const [assetTab, setAssetTab] = useState(initialAssetTab); // stocks | bonds
   const [query, setQuery] = useState('');
   const [groupFilter, setGroupFilter] = useState('Todo'); // Todo | Energía | Minería & Litio
   const [mode, setMode] = useState('cards');
@@ -39,6 +42,10 @@ export default function StocksView({
   const [sortBy, setSortBy] = useState(null);
   const [sortDir, setSortDir] = useState('desc');
   const [visibleCount, setVisibleCount] = useState(12);
+
+  useEffect(() => {
+    setAssetTab(initialAssetTab || 'stocks');
+  }, [initialAssetTab]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -161,38 +168,72 @@ export default function StocksView({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">{t.stocks.title} ({list.length})</h1>
+          <h1 className="text-2xl font-bold tracking-tight">{t.stocks.title}</h1>
           <p className="text-sm text-lightMuted dark:text-darkMuted">
-            {t.stocks.subtitle}
+            {assetTab === 'bonds' ? t.bonds.subtitle : t.stocks.subtitle}
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-1 self-start">
-          <button
-            type="button"
-            onClick={() => setSubTab('directory')}
-            className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
-              subTab === 'directory'
-                ? 'bg-amberOil text-darkBg shadow-sm'
-                : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
-            }`}
-          >
-            {t.stocks.directoryTab}
-          </button>
-          <button
-            type="button"
-            onClick={() => setSubTab('compare')}
-            className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
-              subTab === 'compare'
-                ? 'bg-amberOil text-darkBg shadow-sm'
-                : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
-            }`}
-          >
-            {t.stocks.compareTab} ({compareTickers.length}/4)
-          </button>
+        <div className="flex flex-wrap items-center gap-2 self-start">
+          <div className="inline-flex rounded-xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-1">
+            <button
+              type="button"
+              onClick={() => setAssetTab('stocks')}
+              className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                assetTab === 'stocks'
+                  ? 'bg-amberOil text-darkBg shadow-sm'
+                  : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+              }`}
+            >
+              {t.bonds.subTabStocks}
+            </button>
+            <button
+              type="button"
+              onClick={() => setAssetTab('bonds')}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                assetTab === 'bonds'
+                  ? 'bg-amberOil text-darkBg shadow-sm'
+                  : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+              }`}
+            >
+              <Landmark className="h-3.5 w-3.5" />
+              {t.bonds.subTabBonds}
+            </button>
+          </div>
+
+          {assetTab === 'stocks' && (
+            <div className="inline-flex rounded-xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-1">
+              <button
+                type="button"
+                onClick={() => setSubTab('directory')}
+                className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                  subTab === 'directory'
+                    ? 'bg-amberOil/15 text-amberOil'
+                    : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+                }`}
+              >
+                {t.stocks.directoryTab}
+              </button>
+              <button
+                type="button"
+                onClick={() => setSubTab('compare')}
+                className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
+                  subTab === 'compare'
+                    ? 'bg-amberOil/15 text-amberOil'
+                    : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+                }`}
+              >
+                {t.stocks.compareTab} ({compareTickers.length}/4)
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
+      {assetTab === 'bonds' ? (
+        <BondsPanel />
+      ) : (
+        <>
       {/* Sticky bar when >= 2 companies are selected in directory view */}
       {subTab === 'directory' && compareTickers.length >= 2 && (
         <div className="sticky top-16 z-30 rounded-xl border border-amberOil/50 bg-lightCard/95 dark:bg-darkCard/95 backdrop-blur-md px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-lg">
@@ -892,6 +933,8 @@ export default function StocksView({
             </div>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );

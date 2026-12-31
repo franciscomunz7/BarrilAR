@@ -109,6 +109,12 @@ export default function GlobalSearchModal({
         action: () => onNavigate('stocks'),
       },
       {
+        title: t.bonds.subTabBonds,
+        sub: 'Obligaciones Negociables (ONs) y bonos corporativos de energía y minería',
+        keywords: 'bonos ons obligaciones negociables renta fija ypf pampa vista tgs tgn genneia msu deuda corp data912 byma',
+        action: () => onNavigate('bonos'),
+      },
+      {
         title: t.nav.calculators,
         sub: 'Conversor de unidades, Crack Spread 3-2-1 y simuladores',
         keywords: 'simuladores simulators calculadoras conversor unidades barril bbl crack spread simulador herramienta litio cobre',
