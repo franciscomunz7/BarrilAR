@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronUp, X } from 'lucide-react';
 import { ChangePill, ViewToggle } from '../components/UI';
 import CommodityIcon from '../components/CommodityIcon';
 import CompanyLogo from '../components/CompanyLogo';
@@ -107,6 +107,7 @@ export default function MarketsView({
   const [historyRange, setHistoryRange] = useState('1A');
   const [refinedUnit, setRefinedUnit] = useState('orig');
   const [compareIds, setCompareIds] = useState(['brent', 'wti']);
+  const [showAllCards, setShowAllCards] = useState(false);
 
   useEffect(() => {
     if (!initialCommodityId) return;
@@ -290,8 +291,9 @@ export default function MarketsView({
 
       {/* Cards or Table */}
       {mode === 'cards' ? (
+        <div className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {filtered.map((item) => {
+          {(showAllCards ? filtered : filtered.slice(0, 12)).map((item) => {
             if (!item) return null;
             const pct52 = getRangePct(item);
             const rawPrice = safeNum(item.priceUsd, 0);
@@ -376,6 +378,26 @@ export default function MarketsView({
               </button>
             );
           })}
+        </div>
+        {filtered.length > 12 && (
+          <div className="flex justify-center pt-1">
+            <button
+              type="button"
+              onClick={() => setShowAllCards((v) => !v)}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2 text-xs font-semibold hover:border-amberOil hover:text-amberOil transition-colors"
+            >
+              {showAllCards ? (
+                <>
+                  Mostrar menos <ChevronUp className="h-3.5 w-3.5" />
+                </>
+              ) : (
+                <>
+                  Mostrar más ({filtered.length - 12} restantes) <ChevronDown className="h-3.5 w-3.5" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
         </div>
       ) : (
         <div className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-4 overflow-x-auto">

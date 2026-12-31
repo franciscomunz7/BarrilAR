@@ -13,10 +13,12 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
+  BatteryCharging,
   ChevronDown,
   ChevronUp,
+  Coins,
   ExternalLink,
-  Gem,
+  Hexagon,
   Info,
   Search,
   X,
@@ -26,9 +28,17 @@ import { formatInteger, formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 
 const INITIAL_VISIBLE = 12;
+const BRAND_BAR_COLOR = '#D4A14E';
+
+function getMineralIcon(id) {
+  if (id === 'lithium') return BatteryCharging;
+  if (id === 'gold') return Coins;
+  if (id === 'copper') return Hexagon;
+  return Hexagon;
+}
 
 export default function WorldMineralRanking({ data, isDark = true }) {
-  const [sortBy, setSortBy] = useState('production'); // 'production' | 'reserves' | 'prodShare' | 'resShare'
+  const [sortBy, setSortBy] = useState('production'); // 'production' | 'reserves' | 'rpYears' | 'prodShare' | 'resShare'
   const [sortDir, setSortDir] = useState('desc');
   const [query, setQuery] = useState('');
   const [showAll, setShowAll] = useState(false);
@@ -39,20 +49,21 @@ export default function WorldMineralRanking({ data, isDark = true }) {
   const unit = safeData.unit || 't';
   const worldProd = Number(safeData.worldProduction || 0);
   const worldRes = Number(safeData.worldReserves || 0);
-  const prodColor = safeData.productionColor || '#D4A14E';
-  const resColor = safeData.reservesColor || '#38BDF8';
 
   const enriched = useMemo(
     () =>
       rawCountries.map((c) => {
         const prod = c?.production === null || c?.production === undefined ? null : Number(c.production);
         const res = c?.reserves === null || c?.reserves === undefined ? null : Number(c.reserves);
+        const safeProd = Number.isFinite(prod) ? prod : null;
+        const safeRes = Number.isFinite(res) ? res : null;
         return {
           ...c,
-          production: Number.isFinite(prod) ? prod : null,
-          reserves: Number.isFinite(res) ? res : null,
-          prodShare: prod !== null && worldProd > 0 ? (prod / worldProd) * 100 : null,
-          resShare: res !== null && worldRes > 0 ? (res / worldRes) * 100 : null,
+          production: safeProd,
+          reserves: safeRes,
+          prodShare: safeProd !== null && worldProd > 0 ? (safeProd / worldProd) * 100 : null,
+          resShare: safeRes !== null && worldRes > 0 ? (safeRes / worldRes) * 100 : null,
+          rpYears: safeProd !== null && safeProd > 0 && safeRes !== null ? safeRes / safeProd : null,
         };
       }),
     [rawCountries, worldProd, worldRes]
@@ -84,8 +95,9 @@ export default function WorldMineralRanking({ data, isDark = true }) {
   }, [filtered, sortBy, sortDir]);
 
   const isResView = sortBy === 'reserves' || sortBy === 'resShare';
-  const activeColor = isResView ? resColor : prodColor;
-  const activeLabel = isResView ? 'Reservas' : 'Producción';
+  const isRpView = sortBy === 'rpYears';
+  const activeLabel = isRpView ? 'Ratio R/P' : isResView ? 'Reservas' : 'Producción';
+  const activeUnit = isRpView ? 'años' : sortBy === 'prodShare' || sortBy === 'resShare' ? '%' : unit;
 
   const visibleRows = showAll ? sorted : sorted.slice(0, INITIAL_VISIBLE);
   const chartData = useMemo(
@@ -94,9 +106,9 @@ export default function WorldMineralRanking({ data, isDark = true }) {
   );
 
   const maxMetricValue = useMemo(() => {
-    const key = isResView ? 'reserves' : 'production';
+    const key = isRpView ? 'rpYears' : isResView ? 'reserves' : 'production';
     return Math.max(1, ...enriched.map((c) => Number(c?.[key] || 0)));
-  }, [enriched, isResView]);
+  }, [enriched, isResView, isRpView]);
 
   const selectedCountry = useMemo(
     () => sorted.find((c) => c?.country === selectedName) || null,
@@ -119,7 +131,7 @@ export default function WorldMineralRanking({ data, isDark = true }) {
 
   const { grid: gridColor, tick: tickColor } = getChartColors(isDark);
   const barTooltipProps = getTooltipProps(isDark, true);
-  const other = data.otherCountries || null;
+  const other = safeData.otherCountries || null;
   const otherProdShare =
     other?.production !== null && other?.production !== undefined && worldProd > 0
       ? (Number(other.production) / worldProd) * 100
@@ -128,8 +140,18 @@ export default function WorldMineralRanking({ data, isDark = true }) {
     other?.reserves !== null && other?.reserves !== undefined && worldRes > 0
       ? (Number(other.reserves) / worldRes) * 100
       : null;
+  const otherRp =
+    other?.production !== null &&
+    other?.production !== undefined &&
+    Number(other.production) > 0 &&
+    other?.reserves !== null &&
+    other?.reserves !== undefined
+      ? Number(other.reserves) / Number(other.production)
+      : null;
 
   if (!data || typeof data !== 'object') return null;
+
+  const MineralIcon = getMineralIcon(data.id);
 
   return (
     <section
@@ -141,9 +163,9 @@ export default function WorldMineralRanking({ data, isDark = true }) {
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 mb-0.5">
-              <Gem className="h-4 w-4 text-amberOil" />
+              <MineralIcon className="h-4 w-4 text-amberOil" />
               <h2 className="text-base font-semibold">
-                {data.title} ({rawCountries.length} países reportados)
+                {data.title} ({rawCountries.length} países)
               </h2>
             </div>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
@@ -174,28 +196,30 @@ export default function WorldMineralRanking({ data, isDark = true }) {
             </div>
 
             <div className="flex gap-1 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5">
-              <button
-                type="button"
-                onClick={() => handleMode('production')}
-                className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap ${
-                  !isResView
-                    ? 'bg-amberOil text-darkBg'
-                    : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
-                }`}
-              >
-                Producción
-              </button>
-              <button
-                type="button"
-                onClick={() => handleMode('reserves')}
-                className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap ${
-                  isResView
-                    ? 'bg-amberOil text-darkBg'
-                    : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
-                }`}
-              >
-                Reservas
-              </button>
+              {[
+                { id: 'production', label: 'Producción' },
+                { id: 'reserves', label: 'Reservas' },
+                { id: 'rpYears', label: 'Ratio R/P' },
+              ].map((opt) => {
+                const active =
+                  (opt.id === 'production' && !isResView && !isRpView) ||
+                  (opt.id === 'reserves' && isResView) ||
+                  (opt.id === 'rpYears' && isRpView);
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => handleMode(opt.id)}
+                    className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap ${
+                      active
+                        ? 'bg-amberOil text-darkBg'
+                        : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -206,8 +230,9 @@ export default function WorldMineralRanking({ data, isDark = true }) {
           <div className="space-y-0.5">
             <span className="block">
               <strong className="text-lightText dark:text-darkText">{unit}</strong> = {data.unitFull}.{' '}
-              Total mundial estimado: <strong className="text-lightText dark:text-darkText tabular-nums">{formatInteger(worldProd)} {unit}</strong> (producción) ·{' '}
-              <strong className="text-lightText dark:text-darkText tabular-nums">{formatInteger(worldRes)} {unit}</strong> (reservas).
+              <strong className="text-lightText dark:text-darkText">R/P (años)</strong> = reservas ÷ producción anual estimada.{' '}
+              Total mundial: <strong className="text-lightText dark:text-darkText tabular-nums">{formatInteger(worldProd)} {unit}</strong> (prod.) ·{' '}
+              <strong className="text-lightText dark:text-darkText tabular-nums">{formatInteger(worldRes)} {unit}</strong> (res.).
             </span>
             {data.note && <span className="block opacity-90">{data.note}</span>}
           </div>
@@ -217,8 +242,8 @@ export default function WorldMineralRanking({ data, isDark = true }) {
       {/* Legend */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-lightMuted dark:text-darkMuted">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: activeColor }} />
-          {activeLabel} ({unit}) · {chartData.length} países {sortDir === 'desc' ? 'mayor a menor' : 'menor a mayor'}
+          <span className="h-2.5 w-2.5 rounded-sm bg-amberOil" />
+          {activeLabel} ({activeUnit}) · Top {chartData.length} {sortDir === 'desc' ? 'mayor a menor' : 'menor a mayor'}
         </span>
         <span className="text-[10px] opacity-75">Tocá una barra o fila para ver la ficha rápida</span>
       </div>
@@ -239,6 +264,7 @@ export default function WorldMineralRanking({ data, isDark = true }) {
               tickLine={false}
               tickFormatter={(v) => {
                 if (sortBy === 'prodShare' || sortBy === 'resShare') return `${formatNumber(v, 0)}%`;
+                if (isRpView) return `${formatInteger(v)} años`;
                 if (Math.abs(v) >= 1_000_000) return `${formatNumber(v / 1_000_000, 1)}M`;
                 if (Math.abs(v) >= 1_000) return `${formatNumber(v / 1_000, 0)}k`;
                 return formatInteger(v);
@@ -294,6 +320,10 @@ export default function WorldMineralRanking({ data, isDark = true }) {
                         <span className="opacity-75">% Res. mundial:</span>
                         <span>{d.resShare !== null ? `${formatNumber(d.resShare, 1)}%` : '—'}</span>
                       </div>
+                      <div className="flex justify-between gap-4">
+                        <span className="opacity-75">Ratio R/P:</span>
+                        <span>{d.rpYears !== null ? `${formatNumber(d.rpYears, 1)} años` : '—'}</span>
+                      </div>
                     </div>
                   </div>
                 );
@@ -312,14 +342,13 @@ export default function WorldMineralRanking({ data, isDark = true }) {
             >
               {chartData.map((entry, idx) => {
                 const isSelected = selectedName === entry?.country;
-                const isAr = entry?.iso2 === 'ar';
                 return (
                   <Cell
                     key={entry?.country ?? idx}
-                    fill={activeColor}
+                    fill={BRAND_BAR_COLOR}
                     fillOpacity={selectedName && !isSelected ? 0.45 : 1}
-                    stroke={isSelected ? (isDark ? '#F4F5F7' : '#111318') : isAr ? '#D4A14E' : 'none'}
-                    strokeWidth={isSelected || isAr ? 1.6 : 0}
+                    stroke={isSelected ? (isDark ? '#F4F5F7' : '#111318') : 'none'}
+                    strokeWidth={isSelected ? 1.5 : 0}
                   />
                 );
               })}
@@ -335,16 +364,9 @@ export default function WorldMineralRanking({ data, isDark = true }) {
             <div className="flex items-center gap-2.5">
               <CountryFlag iso2={selectedCountry.iso2} country={selectedCountry.country} />
               <div>
-                <div className="text-sm font-bold flex items-center gap-2">
-                  <span>{selectedCountry.country}</span>
-                  {selectedCountry.iso2 === 'ar' && (
-                    <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold bg-amberOil/20 text-amberOil">
-                      Argentina
-                    </span>
-                  )}
-                </div>
+                <div className="text-sm font-bold">{selectedCountry.country}</div>
                 <div className="text-[11px] text-lightMuted dark:text-darkMuted">
-                  {selectedCountry.region} · #{sorted.findIndex((p) => p?.country === selectedCountry.country) + 1} por {activeLabel}
+                  {selectedCountry.region} · Posición #{sorted.findIndex((p) => p?.country === selectedCountry.country) + 1} por {activeLabel}
                 </div>
               </div>
             </div>
@@ -357,7 +379,7 @@ export default function WorldMineralRanking({ data, isDark = true }) {
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
             <div className="rounded-lg bg-lightCard dark:bg-darkCard border border-lightBorder/70 dark:border-darkBorder/70 p-2">
               <span className="block text-[10px] text-lightMuted dark:text-darkMuted">Producción</span>
               <span className="font-bold tabular-nums">
@@ -382,6 +404,12 @@ export default function WorldMineralRanking({ data, isDark = true }) {
                 {selectedCountry.resShare !== null ? `${formatNumber(selectedCountry.resShare, 1)}%` : '—'}
               </span>
             </div>
+            <div className="rounded-lg bg-lightCard dark:bg-darkCard border border-lightBorder/70 dark:border-darkBorder/70 p-2">
+              <span className="block text-[10px] text-lightMuted dark:text-darkMuted">Ratio R/P</span>
+              <span className="font-bold tabular-nums">
+                {selectedCountry.rpYears !== null ? `${formatNumber(selectedCountry.rpYears, 1)} años` : '—'}
+              </span>
+            </div>
           </div>
           {selectedCountry.note && (
             <p className="text-[11px] text-lightMuted dark:text-darkMuted">{selectedCountry.note}</p>
@@ -389,7 +417,7 @@ export default function WorldMineralRanking({ data, isDark = true }) {
         </div>
       )}
 
-      {/* Responsive Table */}
+      {/* Responsive Table — identical typography to WorldOilRanking */}
       <div className="overflow-x-auto">
         <table className="w-full text-xs">
           <thead>
@@ -398,14 +426,15 @@ export default function WorldMineralRanking({ data, isDark = true }) {
               <th className="sticky left-0 z-10 bg-lightCard dark:bg-darkCard text-left py-2 px-2 font-medium">
                 País
               </th>
-              <th className="py-2 px-2 text-left font-medium hidden sm:table-cell w-36">
-                Proporción ({activeLabel})
+              <th className="py-2 px-2 text-left font-medium hidden sm:table-cell w-32">
+                Proporción
               </th>
               {[
                 { id: 'production', label: `Prod. (${unit})` },
                 { id: 'prodShare', label: '% Prod.' },
                 { id: 'reserves', label: `Res. (${unit})` },
                 { id: 'resShare', label: '% Res.' },
+                { id: 'rpYears', label: 'R/P (años)' },
               ].map((col) => {
                 const isActive = sortBy === col.id;
                 return (
@@ -436,8 +465,11 @@ export default function WorldMineralRanking({ data, isDark = true }) {
           <tbody>
             {visibleRows.map((c, idx) => {
               const isSelected = selectedName === c?.country;
-              const isAr = c?.iso2 === 'ar';
-              const barVal = isResView ? Number(c?.reserves || 0) : Number(c?.production || 0);
+              const barVal = isRpView
+                ? Number(c?.rpYears || 0)
+                : isResView
+                  ? Number(c?.reserves || 0)
+                  : Number(c?.production || 0);
               const barPct = Math.min(100, Math.max(0, (barVal / maxMetricValue) * 100));
               return (
                 <tr
@@ -445,39 +477,24 @@ export default function WorldMineralRanking({ data, isDark = true }) {
                   onClick={() => setSelectedName(isSelected ? null : c?.country)}
                   className={`border-b border-lightBorder/60 dark:border-darkBorder/60 cursor-pointer transition-colors ${
                     isSelected
-                      ? 'bg-amberOil/15'
-                      : isAr
-                        ? 'bg-amberOil/5 hover:bg-amberOil/10'
-                        : 'hover:bg-lightBg dark:hover:bg-darkBg/60'
+                      ? 'bg-amberOil/10'
+                      : 'hover:bg-lightBg dark:hover:bg-darkBg/60'
                   }`}
                 >
                   <td className="py-2 px-1.5 tabular-nums text-lightMuted dark:text-darkMuted">
                     #{idx + 1}
                   </td>
-                  <td
-                    className={`sticky left-0 z-10 py-2 px-2 whitespace-nowrap font-semibold ${
-                      isSelected
-                        ? 'bg-lightCard dark:bg-darkCard'
-                        : isAr
-                          ? 'bg-lightCard dark:bg-darkCard border-l-2 border-amberOil'
-                          : 'bg-lightCard dark:bg-darkCard'
-                    }`}
-                  >
+                  <td className="sticky left-0 z-10 bg-lightCard dark:bg-darkCard py-2 px-2 whitespace-nowrap font-semibold">
                     <div className="flex items-center gap-2">
                       <CountryFlag iso2={c?.iso2} country={c?.country} />
                       <span>{c?.country ?? '—'}</span>
-                      {isAr && (
-                        <span className="rounded-full px-1.5 py-0.5 text-[9px] font-semibold bg-amberOil/20 text-amberOil">
-                          ARG
-                        </span>
-                      )}
                     </div>
                   </td>
                   <td className="py-2 px-2 hidden sm:table-cell">
                     <div className="h-1.5 w-full rounded-full bg-lightBorder dark:bg-darkBorder overflow-hidden">
                       <div
-                        className="h-full rounded-full transition-all duration-300"
-                        style={{ width: `${barPct}%`, backgroundColor: activeColor }}
+                        className="h-full rounded-full bg-amberOil transition-all duration-300"
+                        style={{ width: `${barPct}%` }}
                       />
                     </div>
                   </td>
@@ -508,6 +525,16 @@ export default function WorldMineralRanking({ data, isDark = true }) {
                   </td>
                   <td className="py-2 px-2 text-right tabular-nums whitespace-nowrap">
                     {c?.resShare !== null ? `${formatNumber(c.resShare, 1)}%` : '—'}
+                  </td>
+                  <td className="py-2 px-2 text-right tabular-nums whitespace-nowrap">
+                    {c?.rpYears !== null ? (
+                      <>
+                        {formatNumber(c.rpYears, 1)}{' '}
+                        <span className="text-[10px] text-lightMuted dark:text-darkMuted">años</span>
+                      </>
+                    ) : (
+                      '—'
+                    )}
                   </td>
                 </tr>
               );
@@ -546,6 +573,15 @@ export default function WorldMineralRanking({ data, isDark = true }) {
                 </td>
                 <td className="py-2 px-2 text-right tabular-nums whitespace-nowrap">
                   {otherResShare !== null ? `${formatNumber(otherResShare, 1)}%` : '—'}
+                </td>
+                <td className="py-2 px-2 text-right tabular-nums whitespace-nowrap">
+                  {otherRp !== null ? (
+                    <>
+                      {formatNumber(otherRp, 1)} <span className="text-[10px]">años</span>
+                    </>
+                  ) : (
+                    '—'
+                  )}
                 </td>
               </tr>
             )}

@@ -6,7 +6,7 @@
   "rankings": [
     {
       "id": "lithium",
-      "title": "Ranking Mundial de Litio: Reservas y Producción",
+      "title": "Ranking Mundial de Litio · Producción y Reservas",
       "mineralName": "Litio",
       "unit": "t Li",
       "unitFull": "toneladas métricas de litio contenido",
@@ -40,7 +40,7 @@
     },
     {
       "id": "gold",
-      "title": "Ranking Mundial de Oro: Reservas y Producción",
+      "title": "Ranking Mundial de Oro · Producción y Reservas",
       "mineralName": "Oro",
       "unit": "t Au",
       "unitFull": "toneladas métricas de oro contenido",
@@ -77,7 +77,7 @@
     },
     {
       "id": "copper",
-      "title": "Ranking Mundial de Cobre: Reservas y Producción",
+      "title": "Ranking Mundial de Cobre · Producción y Reservas",
       "mineralName": "Cobre",
       "unit": "kt Cu",
       "unitFull": "miles de toneladas métricas de cobre contenido",

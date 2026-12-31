@@ -9,18 +9,18 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronUp, Globe2, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronUp, Droplet, X } from 'lucide-react';
 import CountryFlag from './CountryFlag';
 import { formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 
 const METRIC_META = {
   mbblD:            { label: 'Producción',      short: 'Prod.',    unit: 'Mb/d', color: '#D4A14E' },
-  consumptionMbblD: { label: 'Consumo',         short: 'Cons.',    unit: 'Mb/d', color: '#A78BFA' },
+  consumptionMbblD: { label: 'Consumo',         short: 'Cons.',    unit: 'Mb/d', color: '#D4A14E' },
   exportMbblD:      { label: 'Balance Exp–Imp', short: 'Bal. Neto',unit: 'Mb/d', color: '#10B981' },
-  sharePct:         { label: '% Mundial',       short: '% Mund.',  unit: '%',    color: '#F59E0B' },
-  reservesGbbl:     { label: 'Reservas',        short: 'Reservas', unit: 'Gbbl', color: '#38BDF8' },
-  rpYears:          { label: 'Ratio R/P',       short: 'R/P',      unit: 'años', color: '#06B6D4' },
+  sharePct:         { label: '% Mundial',       short: '% Mund.',  unit: '%',    color: '#D4A14E' },
+  reservesGbbl:     { label: 'Reservas',        short: 'Reservas', unit: 'Gbbl', color: '#D4A14E' },
+  rpYears:          { label: 'Ratio R/P',       short: 'R/P',      unit: 'años', color: '#D4A14E' },
 };
 
 const CHART_BUTTONS = [
@@ -35,7 +35,7 @@ function getBarColor(entry, metric) {
   if (metric === 'exportMbblD') {
     return Number(entry?.exportMbblD ?? 0) >= 0 ? '#10B981' : '#EF4444';
   }
-  return METRIC_META[metric]?.color || '#D4A14E';
+  return '#D4A14E';
 }
 
 export default function WorldOilRanking({
@@ -97,9 +97,9 @@ export default function WorldOilRanking({
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 mb-0.5">
-              <Globe2 className="h-4 w-4 text-amberOil" />
+              <Droplet className="h-4 w-4 text-amberOil" />
               <h2 className="text-base font-semibold">
-                Ranking Mundial: Producción y Reservas ({rawProducers.length} países)
+                Ranking Mundial de Petróleo · Producción y Reservas ({rawProducers.length} países)
               </h2>
             </div>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
