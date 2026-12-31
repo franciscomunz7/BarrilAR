@@ -12,6 +12,7 @@ import {
   YAxis,
 } from 'recharts';
 import { ChangePill, ViewToggle } from '../components/UI';
+import CommodityIcon from '../components/CommodityIcon';
 import MarketsProPanels from '../components/MarketsProPanels';
 import {
   calcStats,
