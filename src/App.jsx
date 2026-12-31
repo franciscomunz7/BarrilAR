@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import {
   BarChart3,
+  Briefcase,
   Calculator,
   ChevronDown,
   Flame,
@@ -32,6 +33,7 @@ import StocksView from './views/StocksView';
 import CalculatorsView from './views/CalculatorsView';
 import ArgentinaView from './views/ArgentinaView';
 import NoticiasView from './views/NoticiasView';
+import JobsView from './views/JobsView';
 
 const NAV_ITEMS = [
   { id: 'home', labelKey: 'home', icon: Home },
@@ -40,6 +42,7 @@ const NAV_ITEMS = [
   { id: 'calculators', labelKey: 'calculators', icon: Calculator },
   { id: 'vaca-muerta', labelKey: 'vacaMuerta', icon: Flame },
   { id: 'noticias', labelKey: 'noticias', icon: Newspaper },
+  { id: 'jobs', labelKey: 'jobs', icon: Briefcase },
 ];
 
 const CURRENCY_OPTIONS = [
@@ -58,11 +61,14 @@ const HASH_TO_TAB = {
   stocks: { tab: 'stocks', noticias: 'argentina' },
   calculadoras: { tab: 'calculators', noticias: 'argentina' },
   calculators: { tab: 'calculators', noticias: 'argentina' },
+  simuladores: { tab: 'calculators', noticias: 'argentina' },
   'vaca-muerta': { tab: 'vaca-muerta', noticias: 'argentina' },
   argentina: { tab: 'vaca-muerta', noticias: 'argentina' },
   noticias: { tab: 'noticias', noticias: 'argentina' },
   'noticias-global': { tab: 'noticias', noticias: 'global' },
   global: { tab: 'noticias', noticias: 'global' },
+  empleo: { tab: 'jobs', noticias: 'argentina' },
+  jobs: { tab: 'jobs', noticias: 'argentina' },
 };
 
 const TAB_TO_HASH = {
@@ -72,6 +78,7 @@ const TAB_TO_HASH = {
   calculators: 'calculadoras',
   'vaca-muerta': 'vaca-muerta',
   noticias: 'noticias',
+  jobs: 'empleo',
 };
 
 function readRouteFromHash() {
@@ -189,7 +196,7 @@ export default function App() {
           </button>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Navegación principal">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -198,7 +205,7 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavigate(item.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1 xl:gap-1.5 rounded-lg px-2 xl:px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
                     isActive
                       ? 'bg-amberOil/15 text-amberOil'
                       : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText hover:bg-lightBg dark:hover:bg-darkBg'
@@ -377,6 +384,7 @@ export default function App() {
             initialSection={noticiasSection}
           />
         )}
+        {activeTab === 'jobs' && <JobsView />}
       </main>
 
       {/* Uniform, compact, formal 2-line footer */}

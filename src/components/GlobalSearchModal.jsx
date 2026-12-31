@@ -133,6 +133,12 @@ export default function GlobalSearchModal({
         action: () => onNavigate('noticias'),
       },
       {
+        title: t.nav.jobs,
+        sub: 'Vacantes de energía, oil & gas, Vaca Muerta, litio, cobre y minería',
+        keywords: 'empleo trabajo vacantes carreras jobs empregos cv postular vaca muerta litio mineria adzuna',
+        action: () => onNavigate('jobs'),
+      },
+      {
         title: t.footer.glossary,
         sub: 'Enciclopedia técnica de petróleo, gas, minería y finanzas',
         keywords: 'glosario glossary glossario diccionario terminos definiciones api gor eur fracking lce',

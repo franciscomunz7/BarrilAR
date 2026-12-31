@@ -1,0 +1,454 @@
+import { useEffect, useMemo, useState } from 'react';
+import {
+  ArrowUpDown,
+  Briefcase,
+  Building2,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+  Info,
+  MapPin,
+  Search,
+  X,
+} from 'lucide-react';
+import CompanyLogo from '../components/CompanyLogo';
+import { useLanguage } from '../i18n/LanguageContext';
+
+const JOBS_BATCH = 12;
+
+const REGIONS = ['Todas', 'Argentina', 'Brasil', 'EE. UU.', 'Europa', 'Global / Otros'];
+const SECTORS = ['Todos', 'Petróleo y Gas', 'Litio', 'Cobre', 'Oro / Minería', 'Energía / Otros'];
+const MODALITIES = ['Todas', 'Remoto', 'Híbrido', 'Presencial'];
+
+const OFFICIAL_PORTALS = [
+  {
+    ticker: 'YPF',
+    name: 'YPF',
+    focus: 'Vaca Muerta · Petróleo, Gas y Refino',
+    url: 'https://trabajar.ypf.com/',
+  },
+  {
+    ticker: 'VIST',
+    name: 'Vista Energy',
+    focus: 'Vaca Muerta · Shale Oil',
+    url: 'https://www.vistaenergy.com/nuestra-gente',
+  },
+  {
+    ticker: 'PAE',
+    name: 'Pan American Energy',
+    focus: 'Vaca Muerta · Petróleo y Gas',
+    url: 'https://app.jobconvo.com/es/careers/pan-american-energy/363186bd-6b5e-4ef5-ac8b-0918e37eb43f/',
+  },
+  {
+    ticker: 'PAMP',
+    name: 'Pampa Energía',
+    focus: 'Gas, Petróleo y Energía Eléctrica',
+    url: 'https://pampa.com/personas/',
+  },
+  {
+    ticker: 'TECP',
+    name: 'Tecpetrol',
+    focus: 'Vaca Muerta · Fortín de Piedra',
+    url: 'https://www.tecpetrol.com/es/carreras',
+  },
+  {
+    ticker: 'PLUS',
+    name: 'Pluspetrol',
+    focus: 'Vaca Muerta y Lítica Resources',
+    url: 'https://www.careers.pluspetrol.net/',
+  },
+  {
+    ticker: 'RIO',
+    name: 'Rio Tinto (Litio)',
+    focus: 'Litio · Rincón, Fénix, Olaroz, Sal de Vida',
+    url: 'https://jobs.riotinto.com/campaign/argentina-te-damos-la-bienvenida-a-un-mundo-de-oportunidades/',
+  },
+  {
+    ticker: 'GOLD',
+    name: 'Barrick / Veladero',
+    focus: 'Oro · San Juan',
+    url: 'https://www.barrick.com/Spanish/unete/default.aspx',
+  },
+];
+
+function isSafeUrl(url) {
+  return typeof url === 'string' && /^https?:\/\//i.test(url.trim());
+}
+
+function formatArtDateTime(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '—';
+  try {
+    return d.toLocaleString('es-AR', {
+      timeZone: 'America/Argentina/Buenos_Aires',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  } catch {
+    return iso.slice(0, 10);
+  }
+}
+
+function formatJobDate(iso) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '—';
+  try {
+    return d.toLocaleDateString('es-AR', {
+      timeZone: 'America/Argentina/Buenos_Aires',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
+  } catch {
+    return iso.slice(0, 10);
+  }
+}
+
+function getSectorBadgeClass(sector) {
+  if (sector === 'Litio') return 'bg-violet-500/15 text-violet-700 dark:text-violet-300';
+  if (sector === 'Cobre') return 'bg-orange-500/15 text-orange-700 dark:text-orange-300';
+  if (sector === 'Oro / Minería') return 'bg-amberOil/15 text-amberOil';
+  if (sector === 'Petróleo y Gas') return 'bg-sky-500/15 text-sky-700 dark:text-sky-300';
+  return 'bg-slate-500/15 text-lightMuted dark:text-darkMuted';
+}
+
+export default function JobsView() {
+  const { t } = useLanguage();
+  const [payload, setPayload] = useState({ lastUpdated: null, sources: [], hasAdzuna: false, jobs: [] });
+  const [loading, setLoading] = useState(true);
+  const [query, setQuery] = useState('');
+  const [regionFilter, setRegionFilter] = useState('Todas');
+  const [sectorFilter, setSectorFilter] = useState('Todos');
+  const [modalityFilter, setModalityFilter] = useState('Todas');
+  const [sortOrder, setSortOrder] = useState('desc');
+  const [visibleCount, setVisibleCount] = useState(JOBS_BATCH);
+
+  useEffect(() => {
+    let cancelled = false;
+    const url = `./data/jobs.json?t=${Date.now()}`;
+    fetch(url, { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data || typeof data !== 'object') return;
+        setPayload({
+          lastUpdated: data.lastUpdated || null,
+          sources: Array.isArray(data.sources) ? data.sources : [],
+          hasAdzuna: Boolean(data.hasAdzuna),
+          jobs: Array.isArray(data.jobs) ? data.jobs : [],
+        });
+      })
+      .catch(() => {
+        // Keep clean empty payload on network error
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const arr = (payload.jobs || []).filter((j) => {
+      if (!j || typeof j !== 'object') return false;
+      if (regionFilter !== 'Todas' && j.region !== regionFilter) return false;
+      if (sectorFilter !== 'Todos' && j.sector !== sectorFilter) return false;
+      if (modalityFilter !== 'Todas' && j.modality !== modalityFilter) return false;
+      if (q) {
+        const hay = `${j.title ?? ''} ${j.company ?? ''} ${j.location ?? ''} ${j.country ?? ''} ${j.sector ?? ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    arr.sort((a, b) => {
+      const ta = new Date(a?.publishedAt || 0).getTime() || 0;
+      const tb = new Date(b?.publishedAt || 0).getTime() || 0;
+      return sortOrder === 'desc' ? tb - ta : ta - tb;
+    });
+    return arr;
+  }, [payload.jobs, query, regionFilter, sectorFilter, modalityFilter, sortOrder]);
+
+  const visibleJobs = filtered.slice(0, visibleCount);
+  const remaining = Math.max(0, filtered.length - visibleCount);
+
+  const resetPagination = () => setVisibleCount(JOBS_BATCH);
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div>
+          <div className="flex items-center gap-2 text-amberOil mb-1">
+            <Briefcase className="h-4 w-4" />
+            <span className="text-xs font-semibold uppercase tracking-wider">{t.jobs.badge}</span>
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight">{t.jobs.title}</h1>
+          <p className="text-sm text-lightMuted dark:text-darkMuted">{t.jobs.subtitle}</p>
+        </div>
+        {payload.lastUpdated && (
+          <p className="text-[11px] text-lightMuted dark:text-darkMuted tabular-nums shrink-0">
+            {t.jobs.lastUpdated}: {formatArtDateTime(payload.lastUpdated)} (ART)
+          </p>
+        )}
+      </div>
+
+      {/* Filters bar */}
+      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-4 space-y-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          {/* Search */}
+          <div className="relative sm:col-span-2 lg:col-span-1">
+            <Search className="h-3.5 w-3.5 text-lightMuted dark:text-darkMuted absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                resetPagination();
+              }}
+              placeholder={t.jobs.searchPlaceholder}
+              className="w-full rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg pl-8 pr-7 py-2 text-xs focus:outline-none focus:border-amberOil"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  resetPagination();
+                }}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-lightMuted dark:text-darkMuted"
+                aria-label={t.common.clear}
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* Region */}
+          <select
+            value={regionFilter}
+            onChange={(e) => {
+              setRegionFilter(e.target.value);
+              resetPagination();
+            }}
+            aria-label={t.jobs.regionLabel}
+            className="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-xs font-medium focus:outline-none focus:border-amberOil cursor-pointer"
+          >
+            {REGIONS.map((r) => (
+              <option key={r} value={r}>
+                {r === 'Todas' ? `${t.jobs.regionLabel}: ${t.common.allFem}` : r}
+              </option>
+            ))}
+          </select>
+
+          {/* Sector */}
+          <select
+            value={sectorFilter}
+            onChange={(e) => {
+              setSectorFilter(e.target.value);
+              resetPagination();
+            }}
+            aria-label={t.jobs.sectorLabel}
+            className="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-xs font-medium focus:outline-none focus:border-amberOil cursor-pointer"
+          >
+            {SECTORS.map((s) => (
+              <option key={s} value={s}>
+                {s === 'Todos' ? `${t.jobs.sectorLabel}: ${t.common.all}` : s}
+              </option>
+            ))}
+          </select>
+
+          {/* Modality */}
+          <select
+            value={modalityFilter}
+            onChange={(e) => {
+              setModalityFilter(e.target.value);
+              resetPagination();
+            }}
+            aria-label={t.jobs.modalityLabel}
+            className="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-xs font-medium focus:outline-none focus:border-amberOil cursor-pointer"
+          >
+            {MODALITIES.map((m) => (
+              <option key={m} value={m}>
+                {m === 'Todas' ? `${t.jobs.modalityLabel}: ${t.common.allFem}` : m}
+              </option>
+            ))}
+          </select>
+
+          {/* Sort order */}
+          <button
+            type="button"
+            onClick={() => {
+              setSortOrder((prev) => (prev === 'desc' ? 'asc' : 'desc'));
+              resetPagination();
+            }}
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-xs font-semibold hover:border-amberOil hover:text-amberOil transition-colors whitespace-nowrap"
+          >
+            <ArrowUpDown className="h-3.5 w-3.5 text-amberOil shrink-0" />
+            {sortOrder === 'desc' ? t.noticias.newestFirst : t.noticias.oldestFirst}
+          </button>
+        </div>
+      </section>
+
+      {/* Jobs feed */}
+      {loading ? (
+        <div className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-8 text-center text-xs text-lightMuted dark:text-darkMuted">
+          {t.jobs.loading}
+        </div>
+      ) : visibleJobs.length === 0 ? (
+        <div className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-8 text-center space-y-2">
+          <p className="text-sm font-semibold">{t.jobs.emptyTitle}</p>
+          <p className="text-xs text-lightMuted dark:text-darkMuted max-w-xl mx-auto">
+            {t.jobs.emptySub}
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          <div className="text-xs text-lightMuted dark:text-darkMuted">
+            {filtered.length} {t.jobs.resultsCount}
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {visibleJobs.map((job, idx) => {
+              const safeUrl = isSafeUrl(job?.url) ? job.url : null;
+              return (
+                <article
+                  key={job?.id ?? `job-${idx}`}
+                  className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 flex flex-col justify-between gap-4 hover:border-amberOil/50 transition-colors"
+                >
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
+                      <span className={`rounded-full px-2 py-0.5 ${getSectorBadgeClass(job?.sector)}`}>
+                        {job?.sector || 'Energía / Otros'}
+                      </span>
+                      <span className="rounded-full px-2 py-0.5 bg-slate-500/15 text-lightMuted dark:text-darkMuted">
+                        {job?.modality || 'No especificada'}
+                      </span>
+                      <span className="rounded-full px-2 py-0.5 border border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted">
+                        {job?.source || 'Fuente externa'}
+                      </span>
+                    </div>
+
+                    <h2 className="text-sm sm:text-[15px] font-bold leading-snug">
+                      {job?.title || 'Sin título'}
+                    </h2>
+
+                    <div className="space-y-1 text-xs text-lightMuted dark:text-darkMuted">
+                      <div className="flex items-center gap-1.5">
+                        <Building2 className="h-3.5 w-3.5 shrink-0 text-amberOil" />
+                        <span className="truncate font-medium text-lightText dark:text-darkText">
+                          {job?.company || 'Empresa'}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 shrink-0" />
+                        <span className="truncate">
+                          {job?.location || job?.country || 'Global'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-lightBorder/60 dark:border-darkBorder/60">
+                    <span className="text-[11px] text-lightMuted dark:text-darkMuted tabular-nums">
+                      {formatJobDate(job?.publishedAt)}
+                    </span>
+                    {safeUrl && (
+                      <a
+                        href={safeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-amberOil hover:bg-amberOil-hover text-darkBg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap"
+                      >
+                        {t.jobs.applyBtn}
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {filtered.length > JOBS_BATCH && (
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2 pt-1">
+              {remaining > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + JOBS_BATCH)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2 text-xs font-semibold hover:border-amberOil hover:text-amberOil transition-colors"
+                >
+                  {t.common.showMore} ({remaining} {t.common.remaining}) <ChevronDown className="h-3.5 w-3.5" />
+                </button>
+              )}
+              {visibleCount > JOBS_BATCH && (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(JOBS_BATCH)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2 text-xs font-medium text-lightMuted dark:text-darkMuted hover:border-amberOil hover:text-amberOil transition-colors"
+                >
+                  {t.common.showLess} <ChevronUp className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Official Vaca Muerta & Mining Career Portals */}
+      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-4">
+        <div>
+          <h2 className="text-base font-semibold">{t.jobs.portalsTitle}</h2>
+          <p className="text-xs text-lightMuted dark:text-darkMuted">{t.jobs.portalsSub}</p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {OFFICIAL_PORTALS.map((portal) => (
+            <a
+              key={portal.name}
+              href={portal.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 hover:border-amberOil/60 p-3.5 flex items-start justify-between gap-2.5 transition-colors group"
+            >
+              <div className="flex items-start gap-2.5 min-w-0">
+                <CompanyLogo ticker={portal.ticker} name={portal.name} size="sm" />
+                <div className="min-w-0">
+                  <div className="text-xs font-bold truncate group-hover:text-amberOil transition-colors">
+                    {portal.name}
+                  </div>
+                  <div className="text-[11px] text-lightMuted dark:text-darkMuted leading-snug mt-0.5">
+                    {portal.focus}
+                  </div>
+                </div>
+              </div>
+              <ExternalLink className="h-3.5 w-3.5 text-lightMuted dark:text-darkMuted group-hover:text-amberOil shrink-0 mt-0.5" />
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* Independent Disclosure Notice */}
+      <div className="rounded-xl border border-lightBorder/70 dark:border-darkBorder/70 bg-lightBg/50 dark:bg-darkBg/50 px-4 py-3 flex items-start gap-2.5 text-[11px] text-lightMuted dark:text-darkMuted">
+        <Info className="h-3.5 w-3.5 text-amberOil shrink-0 mt-0.5" />
+        <p>
+          {t.jobs.disclaimer}{' '}
+          <a
+            href="https://www.adzuna.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-amberOil hover:underline font-medium"
+          >
+            Adzuna
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  );
+}
