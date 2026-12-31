@@ -11,11 +11,11 @@ import {
 } from 'recharts';
 import { Calculator, Droplets, Fuel, TrendingUp } from 'lucide-react';
 import {
-  convertFromUsd,
   formatMoney,
   formatNumber,
   getCurrencyMultiplier,
 } from '../utils/format';
+import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 
 // Conversion factors relative to 1 barrel of oil equivalent (BOE ~ 158.987 L, ~ 5.8 MMBtu, ~ 1.7 MWh)
 const UNIT_FACTORS = {
@@ -365,36 +365,39 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
         </div>
 
         <div className="overflow-x-auto">
-          <div className="min-w-[680px]">
-            <div className="w-full h-80">
+          <div className="min-w-[640px]">
+            <div className="w-full h-72">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={compData} margin={{ top: 16, right: 24, left: 10, bottom: 12 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                <BarChart
+                  data={compData}
+                  barGap={6}
+                  margin={{ top: 16, right: 24, left: 10, bottom: 12 }}
+                >
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    stroke={getChartColors(isDark).grid}
+                    vertical={false}
+                  />
                   <XAxis
                     dataKey="name"
-                    tick={{ fill: tickColor, fontSize: 11 }}
+                    tick={{ fill: getChartColors(isDark).tick, fontSize: 11 }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <YAxis
-                    tick={{ fill: tickColor, fontSize: 11 }}
+                    tick={{ fill: getChartColors(isDark).tick, fontSize: 11 }}
                     axisLine={false}
                     tickLine={false}
                     width={64}
                   />
                   <Tooltip
-                    contentStyle={{
-                      backgroundColor: tooltipBg,
-                      borderColor: tooltipBorder,
-                      borderRadius: '0.75rem',
-                      fontSize: '12px',
-                    }}
+                    {...getTooltipProps(isDark, true)}
                     formatter={(val, _n, props) => [
                       `${currency} ${formatNumber(val, 0)} (${props.payload.pct >= 0 ? '+' : ''}${formatNumber(props.payload.pct, 1)}%)`,
                       'Valor final',
                     ]}
                   />
-                  <Bar dataKey="finalVal" radius={[4, 4, 0, 0]}>
+                  <Bar dataKey="finalVal" maxBarSize={36} radius={[6, 6, 0, 0]}>
                     {compData.map((entry) => (
                       <Cell
                         key={entry.name}

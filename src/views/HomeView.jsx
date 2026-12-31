@@ -104,8 +104,8 @@ export default function HomeView({
 
   const gridColor = isDark ? '#232833' : '#E3E6EC';
   const tickColor = isDark ? '#9AA2B1' : '#5B6474';
-  const tooltipBg = isDark ? '#13161C' : '#FFFFFF';
-  const tooltipBorder = isDark ? '#232833' : '#E3E6EC';
+  const tooltipBg = isDark ? '#161A22' : '#FFFFFF';
+  const tooltipBorder = isDark ? '#2D3545' : '#D8DEE8';
 
   return (
     <div className="space-y-6">
@@ -260,6 +260,9 @@ export default function HomeView({
                         borderRadius: '0.75rem',
                         fontSize: '12px',
                       }}
+                      labelStyle={{ color: isDark ? '#F4F5F7' : '#111318', fontWeight: 600, marginBottom: '4px' }}
+                      itemStyle={{ color: isDark ? '#E5E7EB' : '#374151' }}
+                      cursor={{ fill: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)', stroke: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)' }}
                       formatter={(val, name) => [
                         `${currency} ${formatNumber(val, currency === 'ARS' ? 0 : 2)}`,
                         name === 'brent' ? 'Brent' : 'WTI',
@@ -495,6 +498,9 @@ export default function HomeView({
                         borderRadius: '0.75rem',
                         fontSize: '12px',
                       }}
+                      labelStyle={{ color: isDark ? '#F4F5F7' : '#111318', fontWeight: 600, marginBottom: '4px' }}
+                      itemStyle={{ color: isDark ? '#E5E7EB' : '#374151' }}
+                      cursor={{ fill: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)', stroke: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)' }}
                     />
                     <Legend wrapperStyle={{ fontSize: '12px' }} />
                     {topCompanies.map((c, idx) => (

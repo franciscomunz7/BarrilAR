@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
   BarChart3,
-  BookOpen,
   Calculator,
   Flame,
   Globe2,
@@ -53,14 +52,6 @@ export default function App() {
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
-  const [mode, setMode] = useState(() => {
-    try {
-      const saved = window.localStorage.getItem('barrilar-mode');
-      return saved === 'atp' ? 'atp' : 'tech';
-    } catch {
-      return 'tech';
-    }
-  });
   const [isDark, setIsDark] = useState(() => {
     try {
       const saved = window.localStorage.getItem('barrilar-theme');
@@ -81,14 +72,6 @@ export default function App() {
     }
   }, [isDark]);
 
-  useEffect(() => {
-    try {
-      window.localStorage.setItem('barrilar-mode', mode);
-    } catch {
-      // ignore
-    }
-  }, [mode]);
-
   const rates = {
     usdArsRate: marketsData.usdArsRate,
     eurArsRate: marketsData.eurArsRate,
@@ -101,9 +84,6 @@ export default function App() {
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-
-  const isSimple = mode === 'atp';
-  const glossaryCount = glossaryData?.terms?.length || 26;
 
   return (
     <div className="min-h-screen flex flex-col bg-lightBg dark:bg-darkBg text-lightText dark:text-darkText">
@@ -144,34 +124,6 @@ export default function App() {
 
           {/* Right tools */}
           <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Simple (ATP) / Técnico */}
-            <div className="hidden md:inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5">
-              <button
-                type="button"
-                onClick={() => setMode('atp')}
-                className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
-                  isSimple
-                    ? 'bg-up text-darkBg'
-                    : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
-                }`}
-                title="Modo Simple (Apto para todo público)"
-              >
-                ATP
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode('tech')}
-                className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
-                  !isSimple
-                    ? 'bg-amberOil text-darkBg'
-                    : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
-                }`}
-                title="Modo Técnico Profesional"
-              >
-                Técnico
-              </button>
-            </div>
-
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
@@ -180,16 +132,6 @@ export default function App() {
               title="Buscar"
             >
               <Search className="h-4 w-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setGlossaryOpen(true)}
-              className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 text-xs font-medium text-lightMuted dark:text-darkMuted hover:text-amberOil hover:border-amberOil/50 transition-colors whitespace-nowrap"
-              title="Glosario Técnico"
-            >
-              <BookOpen className="h-3.5 w-3.5" />
-              <span className="hidden lg:inline">Glosario ({glossaryCount})</span>
             </button>
 
             <label className="sr-only" htmlFor="currency-select">
@@ -250,39 +192,6 @@ export default function App() {
                 </button>
               );
             })}
-            <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-lightBorder/60 dark:border-darkBorder/60">
-              <div className="inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5">
-                <button
-                  type="button"
-                  onClick={() => setMode('atp')}
-                  className={`rounded-md px-2.5 py-1 text-xs font-semibold ${
-                    isSimple ? 'bg-up text-darkBg' : 'text-lightMuted dark:text-darkMuted'
-                  }`}
-                >
-                  Simple (ATP)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMode('tech')}
-                  className={`rounded-md px-2.5 py-1 text-xs font-semibold ${
-                    !isSimple ? 'bg-amberOil text-darkBg' : 'text-lightMuted dark:text-darkMuted'
-                  }`}
-                >
-                  Técnico
-                </button>
-              </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  setGlossaryOpen(true);
-                }}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder px-3 py-1.5 text-xs font-medium"
-              >
-                <BookOpen className="h-3.5 w-3.5 text-amberOil" />
-                Glosario ({glossaryCount})
-              </button>
-            </div>
           </div>
         )}
       </header>
@@ -299,7 +208,6 @@ export default function App() {
             onNavigate={handleNavigate}
             onSelectCompany={setSelectedTicker}
             isDark={isDark}
-            isSimple={isSimple}
           />
         )}
         {activeTab === 'markets' && (
@@ -308,7 +216,6 @@ export default function App() {
             currency={currency}
             rates={rates}
             isDark={isDark}
-            isSimple={isSimple}
           />
         )}
         {activeTab === 'stocks' && (
@@ -319,11 +226,10 @@ export default function App() {
             selectedTicker={selectedTicker}
             onSelectCompany={setSelectedTicker}
             isDark={isDark}
-            isSimple={isSimple}
           />
         )}
         {activeTab === 'argentina' && (
-          <ArgentinaView argentina={argentinaData} isDark={isDark} isSimple={isSimple} />
+          <ArgentinaView argentina={argentinaData} isDark={isDark} />
         )}
         {activeTab === 'calculators' && (
           <CalculatorsView
@@ -335,63 +241,53 @@ export default function App() {
           />
         )}
         {activeTab === 'global' && (
-          <GlobalView globalData={globalData} isDark={isDark} isSimple={isSimple} />
+          <GlobalView globalData={globalData} isDark={isDark} />
         )}
       </main>
 
-      {/* Minimalist single-line footer */}
+      {/* Clean 2-line footer */}
       <footer className="border-t border-lightBorder dark:border-darkBorder bg-lightCard/80 dark:bg-darkCard/80 mt-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[11px] text-lightMuted dark:text-darkMuted">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <a
-              href="https://www.eia.gov/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-amberOil transition-colors"
-            >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-4 space-y-2 text-[11px] text-lightMuted dark:text-darkMuted">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+            <a href="https://www.eia.gov/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
               EIA
             </a>
-            <a
-              href="https://www.argentina.gob.ar/economia/energia"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-amberOil transition-colors"
-            >
+            <span aria-hidden="true">·</span>
+            <a href="https://www.argentina.gob.ar/economia/energia" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
               Secretaría de Energía
             </a>
-            <a
-              href="https://www.iapg.org.ar/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-amberOil transition-colors"
-            >
+            <span aria-hidden="true">·</span>
+            <a href="https://www.iapg.org.ar/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
               IAPG
             </a>
-            <a
-              href="https://econojournal.com.ar/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-amberOil transition-colors"
-            >
+            <span aria-hidden="true">·</span>
+            <a href="https://econojournal.com.ar/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
               EconoJournal
             </a>
-            <a
-              href="https://oilprice.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-amberOil transition-colors"
-            >
+            <span aria-hidden="true">·</span>
+            <a href="https://oilprice.com/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
               OilPrice
             </a>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => setGlossaryOpen(true)}
+              className="font-medium text-lightText dark:text-darkText hover:text-amberOil transition-colors"
+            >
+              Glosario Técnico
+            </button>
+            <span aria-hidden="true">·</span>
             <button
               type="button"
               onClick={() => setContactOpen(true)}
-              className="hover:text-amberOil transition-colors font-medium"
+              className="font-medium text-lightText dark:text-darkText hover:text-amberOil transition-colors"
             >
               Contacto
             </button>
           </div>
-          <span>Información orientativa · No es asesoramiento financiero</span>
+          <p className="text-center sm:text-left text-lightMuted/80 dark:text-darkMuted/80">
+            Información de carácter orientativo basada en fuentes públicas. No constituye asesoramiento financiero ni recomendación de inversión.
+          </p>
         </div>
       </footer>
 
