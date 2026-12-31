@@ -225,7 +225,10 @@ export default function StocksView({
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <button
                     type="button"
-                    onClick={() => onSelectCompany(c.ticker)}
+                    onClick={() => {
+                      onSelectCompany(c.ticker);
+                      setDetailTicker(c.ticker);
+                    }}
                     className="flex items-center gap-2.5 text-left min-w-0"
                   >
                     <CompanyLogo ticker={c.ticker} name={c.name} size="md" />
@@ -377,72 +380,6 @@ export default function StocksView({
             </tbody>
           </table>
         </div>
-      )}
-
-      {/* Full Company Sheet */}
-      {activeCompany && (
-        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 sm:p-6">
-          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-5">
-            <div className="flex items-start gap-3.5">
-              <CompanyLogo ticker={activeCompany.ticker} name={activeCompany.name} size="lg" />
-              <div>
-                <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded bg-amberOil/15 text-amberOil">
-                    {activeCompany.exchange}
-                  </span>
-                  <span className="text-xs text-lightMuted dark:text-darkMuted">
-                    {activeCompany.sector} · {activeCompany.country}
-                  </span>
-                </div>
-                <h2 className="text-xl font-bold">
-                  {activeCompany.name} ({activeCompany.ticker})
-                </h2>
-                <p className="text-sm text-lightMuted dark:text-darkMuted mt-1 max-w-3xl">
-                  {activeCompany.summary}
-                </p>
-              </div>
-            </div>
-            <div className="text-left md:text-right shrink-0">
-              <div className="text-2xl font-bold tabular-nums">
-                {formatMoney(activeCompany.priceUsd, currency, usdArsRate)}
-              </div>
-              <div className="mt-1 flex md:justify-end gap-2">
-                <ChangePill value={activeCompany.change1d} compact />
-                <span className="text-xs text-lightMuted dark:text-darkMuted self-center tabular-nums">
-                  1A: {formatNumber(activeCompany.change1y, 1)}%
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
-            {[
-              { label: 'Cap. bursátil', val: `USD ${formatNumber(activeCompany.marketCapB, 1)}B` },
-              { label: 'P/E', val: `${formatNumber(activeCompany.peRatio, 1)}x` },
-              { label: 'EV / EBITDAX', val: `${formatNumber(activeCompany.evEbitdax, 1)}x` },
-              { label: 'Deuda / EBITDA', val: `${formatNumber(activeCompany.debtToEbitda, 2)}x` },
-              { label: 'ROE / ROCE', val: `${formatNumber(activeCompany.rocePct, 1)}%` },
-              { label: 'FCF Yield', val: `${formatNumber(activeCompany.fcfYieldPct, 1)}%` },
-              { label: 'Dividendo anual', val: `${formatNumber(activeCompany.dividendYield, 2)}%` },
-              { label: 'Producción', val: activeCompany.productionKboed ? `${formatNumber(activeCompany.productionKboed, 1)} kboe/d` : 'Midstream / Servicios' },
-              { label: '% Petróleo / Gas', val: activeCompany.oilGasMixPct ? `${activeCompany.oilGasMixPct}% / ${100 - activeCompany.oilGasMixPct}%` : '—' },
-              { label: 'Lifting cost', val: activeCompany.liftingCostUsd ? `USD ${formatNumber(activeCompany.liftingCostUsd, 1)}/boe` : '—' },
-              { label: 'Breakeven est.', val: activeCompany.breakevenUsd ? `USD ${formatNumber(activeCompany.breakevenUsd, 1)}/bbl` : '—' },
-              { label: 'Reservas 1P', val: activeCompany.reservesMmboe ? `${formatNumber(activeCompany.reservesMmboe, 0)} MMboe` : '—' },
-              { label: 'Ratio R/P', val: activeCompany.reserveLifeYears ? `${formatNumber(activeCompany.reserveLifeYears, 1)} años` : '—' },
-              { label: 'Capex / boe', val: activeCompany.capexPerBoe ? `USD ${formatNumber(activeCompany.capexPerBoe, 1)}` : '—' },
-              { label: 'Próximo balance', val: formatDateAr(activeCompany.nextEarnings) },
-            ].map((item) => (
-              <div
-                key={item.label}
-                className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 p-3"
-              >
-                <div className="text-[11px] text-lightMuted dark:text-darkMuted">{item.label}</div>
-                <div className="text-sm font-semibold tabular-nums mt-0.5">{item.val}</div>
-              </div>
-            ))}
-          </div>
-        </section>
       )}
 
       {/* Horizontal Visual Rankings (Market Cap, Lifting Cost, Dividend Yield) */}

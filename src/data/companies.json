@@ -171,90 +171,6 @@
       "changeYtd": -14.63
     },
     {
-      "ticker": "PBR",
-      "name": "Petrobras",
-      "country": "Brasil",
-      "exchange": "NYSE",
-      "sector": "Integrada",
-      "priceUsd": 16.49,
-      "change1d": -1.08,
-      "change1m": 3.45,
-      "change1y": 18.04,
-      "marketCapB": 106.27,
-      "revenueB": 589.94,
-      "ebitdaB": 269.58,
-      "netDebtB": 43.8,
-      "freeCashFlowB": 115.58,
-      "dividendYield": 1340.0,
-      "productionKboed": 2720,
-      "reservesMmboe": 10910,
-      "liftingCostUsd": 6.4,
-      "capexB": 14.5,
-      "nextEarnings": "2027-02-26",
-      "summary": "Gigante energética brasileña con fuerte ventaja competitiva en aguas ultraprofundas (Pre-Sal) y elevada generación de dividendos.",
-      "history": [
-        {
-          "date": "2026-01",
-          "price": 13.97
-        },
-        {
-          "date": "2026-02",
-          "price": 15.15
-        },
-        {
-          "date": "2026-03",
-          "price": 18.9
-        },
-        {
-          "date": "2026-04",
-          "price": 20.18
-        },
-        {
-          "date": "2026-05",
-          "price": 17.2
-        },
-        {
-          "date": "2026-06",
-          "price": 14.92
-        },
-        {
-          "date": "2026-07",
-          "price": 17.91
-        },
-        {
-          "date": "2026-08",
-          "price": 18.39
-        },
-        {
-          "date": "2026-09",
-          "price": 19.83
-        },
-        {
-          "date": "2026-10",
-          "price": 20.96
-        },
-        {
-          "date": "2026-11",
-          "price": 15.94
-        },
-        {
-          "date": "2026-12",
-          "price": 16.49
-        }
-      ],
-      "evEbitdax": 2.9,
-      "debtToEbitda": 0.99,
-      "capexPerBoe": 14.6,
-      "breakevenUsd": 35.0,
-      "reserveLifeYears": 11.0,
-      "oilGasMixPct": 80,
-      "refiningCapacityKbd": 1980,
-      "rocePct": 18.8,
-      "fcfYieldPct": 27.7,
-      "peRatio": 4.8,
-      "changeYtd": 18.04
-    },
-    {
       "ticker": "PAMP",
       "name": "Pampa Energía",
       "country": "Argentina",
@@ -419,6 +335,174 @@
         {
           "date": "2026-12",
           "price": 28.95
+        }
+      ]
+    },
+    {
+      "ticker": "PBR",
+      "name": "Petrobras",
+      "country": "Brasil",
+      "exchange": "NYSE",
+      "sector": "Integrada",
+      "priceUsd": 16.49,
+      "change1d": -1.08,
+      "change1m": 3.45,
+      "change1y": 18.04,
+      "marketCapB": 106.27,
+      "revenueB": 589.94,
+      "ebitdaB": 269.58,
+      "netDebtB": 43.8,
+      "freeCashFlowB": 115.58,
+      "dividendYield": 1340.0,
+      "productionKboed": 2720,
+      "reservesMmboe": 10910,
+      "liftingCostUsd": 6.4,
+      "capexB": 14.5,
+      "nextEarnings": "2027-02-26",
+      "summary": "Gigante energética brasileña con fuerte ventaja competitiva en aguas ultraprofundas (Pre-Sal) y elevada generación de dividendos.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 13.97
+        },
+        {
+          "date": "2026-02",
+          "price": 15.15
+        },
+        {
+          "date": "2026-03",
+          "price": 18.9
+        },
+        {
+          "date": "2026-04",
+          "price": 20.18
+        },
+        {
+          "date": "2026-05",
+          "price": 17.2
+        },
+        {
+          "date": "2026-06",
+          "price": 14.92
+        },
+        {
+          "date": "2026-07",
+          "price": 17.91
+        },
+        {
+          "date": "2026-08",
+          "price": 18.39
+        },
+        {
+          "date": "2026-09",
+          "price": 19.83
+        },
+        {
+          "date": "2026-10",
+          "price": 20.96
+        },
+        {
+          "date": "2026-11",
+          "price": 15.94
+        },
+        {
+          "date": "2026-12",
+          "price": 16.49
+        }
+      ],
+      "evEbitdax": 2.9,
+      "debtToEbitda": 0.99,
+      "capexPerBoe": 14.6,
+      "breakevenUsd": 35.0,
+      "reserveLifeYears": 11.0,
+      "oilGasMixPct": 80,
+      "refiningCapacityKbd": 1980,
+      "rocePct": 18.8,
+      "fcfYieldPct": 27.7,
+      "peRatio": 4.8,
+      "changeYtd": 18.04
+    },
+    {
+      "ticker": "EC",
+      "name": "Ecopetrol S.A.",
+      "country": "Colombia",
+      "exchange": "NYSE",
+      "sector": "Integrada",
+      "priceUsd": 9.68,
+      "change1d": 0.73,
+      "change1m": -1.92,
+      "changeYtd": -12.8,
+      "change1y": -12.8,
+      "marketCapB": 19.8,
+      "peRatio": 5.4,
+      "evEbitdax": 3.2,
+      "revenueB": 33.4,
+      "ebitdaB": 13.8,
+      "netDebtB": 23.6,
+      "freeCashFlowB": 5.2,
+      "dividendYield": 13.4,
+      "debtToEbitda": 1.71,
+      "rocePct": 14.2,
+      "fcfYieldPct": 26.3,
+      "productionKboed": 746,
+      "oilGasMixPct": 78,
+      "reservesMmboe": 1883,
+      "reserveLifeYears": 6.9,
+      "liftingCostUsd": 10.6,
+      "breakevenUsd": 42.0,
+      "capexB": 5.8,
+      "capexPerBoe": 21.3,
+      "refiningCapacityKbd": 420,
+      "nextEarnings": "2027-02-27",
+      "summary": "Principal petrolera integrada de Colombia con activos de producción, transporte (oleoductos) y refinación en Cartagena y Barrancabermeja, además de presencia en la cuenca Pérmica.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 11.1
+        },
+        {
+          "date": "2026-02",
+          "price": 10.97
+        },
+        {
+          "date": "2026-03",
+          "price": 10.84
+        },
+        {
+          "date": "2026-04",
+          "price": 10.71
+        },
+        {
+          "date": "2026-05",
+          "price": 10.58
+        },
+        {
+          "date": "2026-06",
+          "price": 10.45
+        },
+        {
+          "date": "2026-07",
+          "price": 10.33
+        },
+        {
+          "date": "2026-08",
+          "price": 10.2
+        },
+        {
+          "date": "2026-09",
+          "price": 10.07
+        },
+        {
+          "date": "2026-10",
+          "price": 9.94
+        },
+        {
+          "date": "2026-11",
+          "price": 9.81
+        },
+        {
+          "date": "2026-12",
+          "price": 9.68
         }
       ]
     },
@@ -927,174 +1011,6 @@
       ]
     },
     {
-      "ticker": "SLB",
-      "name": "SLB (Schlumberger)",
-      "country": "Estados Unidos",
-      "exchange": "NYSE",
-      "sector": "Servicios Petroleros",
-      "priceUsd": 41.28,
-      "change1d": 1.05,
-      "change1m": -4.15,
-      "changeYtd": -18.6,
-      "change1y": -18.6,
-      "marketCapB": 58.6,
-      "peRatio": 13.2,
-      "evEbitdax": 8.4,
-      "revenueB": 36.4,
-      "ebitdaB": 8.9,
-      "netDebtB": 8.4,
-      "freeCashFlowB": 4.1,
-      "dividendYield": 2.66,
-      "debtToEbitda": 0.94,
-      "rocePct": 15.6,
-      "fcfYieldPct": 7.0,
-      "productionKboed": 0,
-      "oilGasMixPct": 0,
-      "reservesMmboe": 0,
-      "reserveLifeYears": 0,
-      "liftingCostUsd": 0,
-      "breakevenUsd": 0,
-      "capexB": 2.6,
-      "capexPerBoe": 0,
-      "refiningCapacityKbd": 0,
-      "nextEarnings": "2027-01-24",
-      "summary": "Principal empresa mundial de tecnología y servicios petroleros: perforación direccional, perfilaje, fractura y software de reservorios en Vaca Muerta y offshore.",
-      "history": [
-        {
-          "date": "2026-01",
-          "price": 50.71
-        },
-        {
-          "date": "2026-02",
-          "price": 49.99
-        },
-        {
-          "date": "2026-03",
-          "price": 48.97
-        },
-        {
-          "date": "2026-04",
-          "price": 48.0
-        },
-        {
-          "date": "2026-05",
-          "price": 47.3
-        },
-        {
-          "date": "2026-06",
-          "price": 46.35
-        },
-        {
-          "date": "2026-07",
-          "price": 45.45
-        },
-        {
-          "date": "2026-08",
-          "price": 44.66
-        },
-        {
-          "date": "2026-09",
-          "price": 43.9
-        },
-        {
-          "date": "2026-10",
-          "price": 42.9
-        },
-        {
-          "date": "2026-11",
-          "price": 42.21
-        },
-        {
-          "date": "2026-12",
-          "price": 41.28
-        }
-      ]
-    },
-    {
-      "ticker": "HAL",
-      "name": "Halliburton",
-      "country": "Estados Unidos",
-      "exchange": "NYSE",
-      "sector": "Servicios Petroleros",
-      "priceUsd": 29.15,
-      "change1d": 0.92,
-      "change1m": -3.1,
-      "changeYtd": -16.4,
-      "change1y": -16.4,
-      "marketCapB": 25.8,
-      "peRatio": 10.4,
-      "evEbitdax": 6.1,
-      "revenueB": 23.1,
-      "ebitdaB": 5.3,
-      "netDebtB": 5.2,
-      "freeCashFlowB": 2.4,
-      "dividendYield": 2.33,
-      "debtToEbitda": 0.98,
-      "rocePct": 16.5,
-      "fcfYieldPct": 9.3,
-      "productionKboed": 0,
-      "oilGasMixPct": 0,
-      "reservesMmboe": 0,
-      "reserveLifeYears": 0,
-      "liftingCostUsd": 0,
-      "breakevenUsd": 0,
-      "capexB": 1.4,
-      "capexPerBoe": 0,
-      "refiningCapacityKbd": 0,
-      "nextEarnings": "2027-01-22",
-      "summary": "Gigante de servicios petroleros con liderazgo en estimulación hidráulica (fractura), completación y cementación en América y Vaca Muerta.",
-      "history": [
-        {
-          "date": "2026-01",
-          "price": 34.86
-        },
-        {
-          "date": "2026-02",
-          "price": 34.34
-        },
-        {
-          "date": "2026-03",
-          "price": 33.82
-        },
-        {
-          "date": "2026-04",
-          "price": 33.3
-        },
-        {
-          "date": "2026-05",
-          "price": 32.78
-        },
-        {
-          "date": "2026-06",
-          "price": 32.26
-        },
-        {
-          "date": "2026-07",
-          "price": 31.75
-        },
-        {
-          "date": "2026-08",
-          "price": 31.23
-        },
-        {
-          "date": "2026-09",
-          "price": 30.71
-        },
-        {
-          "date": "2026-10",
-          "price": 30.19
-        },
-        {
-          "date": "2026-11",
-          "price": 29.67
-        },
-        {
-          "date": "2026-12",
-          "price": 29.15
-        }
-      ]
-    },
-    {
       "ticker": "OXY",
       "name": "Occidental Petroleum",
       "country": "Estados Unidos",
@@ -1259,6 +1175,174 @@
         {
           "date": "2026-12",
           "price": 24.85
+        }
+      ]
+    },
+    {
+      "ticker": "SLB",
+      "name": "SLB (Schlumberger)",
+      "country": "Estados Unidos",
+      "exchange": "NYSE",
+      "sector": "Servicios Petroleros",
+      "priceUsd": 41.28,
+      "change1d": 1.05,
+      "change1m": -4.15,
+      "changeYtd": -18.6,
+      "change1y": -18.6,
+      "marketCapB": 58.6,
+      "peRatio": 13.2,
+      "evEbitdax": 8.4,
+      "revenueB": 36.4,
+      "ebitdaB": 8.9,
+      "netDebtB": 8.4,
+      "freeCashFlowB": 4.1,
+      "dividendYield": 2.66,
+      "debtToEbitda": 0.94,
+      "rocePct": 15.6,
+      "fcfYieldPct": 7.0,
+      "productionKboed": 0,
+      "oilGasMixPct": 0,
+      "reservesMmboe": 0,
+      "reserveLifeYears": 0,
+      "liftingCostUsd": 0,
+      "breakevenUsd": 0,
+      "capexB": 2.6,
+      "capexPerBoe": 0,
+      "refiningCapacityKbd": 0,
+      "nextEarnings": "2027-01-24",
+      "summary": "Principal empresa mundial de tecnología y servicios petroleros: perforación direccional, perfilaje, fractura y software de reservorios en Vaca Muerta y offshore.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 50.71
+        },
+        {
+          "date": "2026-02",
+          "price": 49.99
+        },
+        {
+          "date": "2026-03",
+          "price": 48.97
+        },
+        {
+          "date": "2026-04",
+          "price": 48.0
+        },
+        {
+          "date": "2026-05",
+          "price": 47.3
+        },
+        {
+          "date": "2026-06",
+          "price": 46.35
+        },
+        {
+          "date": "2026-07",
+          "price": 45.45
+        },
+        {
+          "date": "2026-08",
+          "price": 44.66
+        },
+        {
+          "date": "2026-09",
+          "price": 43.9
+        },
+        {
+          "date": "2026-10",
+          "price": 42.9
+        },
+        {
+          "date": "2026-11",
+          "price": 42.21
+        },
+        {
+          "date": "2026-12",
+          "price": 41.28
+        }
+      ]
+    },
+    {
+      "ticker": "HAL",
+      "name": "Halliburton",
+      "country": "Estados Unidos",
+      "exchange": "NYSE",
+      "sector": "Servicios Petroleros",
+      "priceUsd": 29.15,
+      "change1d": 0.92,
+      "change1m": -3.1,
+      "changeYtd": -16.4,
+      "change1y": -16.4,
+      "marketCapB": 25.8,
+      "peRatio": 10.4,
+      "evEbitdax": 6.1,
+      "revenueB": 23.1,
+      "ebitdaB": 5.3,
+      "netDebtB": 5.2,
+      "freeCashFlowB": 2.4,
+      "dividendYield": 2.33,
+      "debtToEbitda": 0.98,
+      "rocePct": 16.5,
+      "fcfYieldPct": 9.3,
+      "productionKboed": 0,
+      "oilGasMixPct": 0,
+      "reservesMmboe": 0,
+      "reserveLifeYears": 0,
+      "liftingCostUsd": 0,
+      "breakevenUsd": 0,
+      "capexB": 1.4,
+      "capexPerBoe": 0,
+      "refiningCapacityKbd": 0,
+      "nextEarnings": "2027-01-22",
+      "summary": "Gigante de servicios petroleros con liderazgo en estimulación hidráulica (fractura), completación y cementación en América y Vaca Muerta.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 34.86
+        },
+        {
+          "date": "2026-02",
+          "price": 34.34
+        },
+        {
+          "date": "2026-03",
+          "price": 33.82
+        },
+        {
+          "date": "2026-04",
+          "price": 33.3
+        },
+        {
+          "date": "2026-05",
+          "price": 32.78
+        },
+        {
+          "date": "2026-06",
+          "price": 32.26
+        },
+        {
+          "date": "2026-07",
+          "price": 31.75
+        },
+        {
+          "date": "2026-08",
+          "price": 31.23
+        },
+        {
+          "date": "2026-09",
+          "price": 30.71
+        },
+        {
+          "date": "2026-10",
+          "price": 30.19
+        },
+        {
+          "date": "2026-11",
+          "price": 29.67
+        },
+        {
+          "date": "2026-12",
+          "price": 29.15
         }
       ]
     }

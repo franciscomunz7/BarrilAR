@@ -16,6 +16,7 @@ const COMPANY_BRANDS = {
   HAL:      { domain: 'halliburton.com',     bg: '#B91C1C', fg: '#FFFFFF', label: 'HAL' },
   OXY:      { domain: 'oxy.com',             bg: '#1E40AF', fg: '#EF4444', label: 'OXY' },
   EQNR:     { domain: 'equinor.com',         bg: '#EC4899', fg: '#FFFFFF', label: 'EQNR' },
+  EC:       { domain: 'ecopetrol.com.co',    bg: '#166534', fg: '#FACC15', label: 'EC' },
   // Argentina Operators
   PAE:      { domain: 'pan-energy.com',      bg: '#0F766E', fg: '#FFFFFF', label: 'PAE' },
   PLUS:     { domain: 'pluspetrol.net',      bg: '#B45309', fg: '#FFFFFF', label: 'PLUS' },
@@ -26,7 +27,7 @@ const COMPANY_BRANDS = {
   PETRONAS: { domain: 'petronas.com',        bg: '#0D9488', fg: '#FFFFFF', label: 'PTR' },
 };
 
-const FORCE_SVG_BADGE = new Set(['TGS', 'COP', 'BP', 'PLUS', 'TECP', 'CAPX', 'CGC', 'HARB', 'PAE']);
+const FORCE_SVG_BADGE = new Set(['TGS', 'COP', 'BP', 'EC', 'PLUS', 'TECP', 'CAPX', 'CGC', 'HARB', 'PAE']);
 
 export function getOperatorTicker(operatorName = '') {
   const n = String(operatorName || '').toLowerCase();
