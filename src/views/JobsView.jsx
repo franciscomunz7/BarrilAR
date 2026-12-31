@@ -20,54 +20,128 @@ const REGIONS = ['Todas', 'Argentina', 'Brasil', 'EE. UU.', 'Europa', 'Global / 
 const SECTORS = ['Todos', 'Petróleo y Gas', 'Litio', 'Cobre', 'Oro / Minería', 'Energía / Otros'];
 const MODALITIES = ['Todas', 'Remoto', 'Híbrido', 'Presencial'];
 
-const OFFICIAL_PORTALS = [
+const OFFICIAL_PORTALS_AR = [
   {
     ticker: 'YPF',
-    name: 'YPF',
-    focus: 'Vaca Muerta · Petróleo, Gas y Refino',
+    name: 'YPF · Oportunidades activas',
+    badge: 'Argentina',
+    focus: 'Upstream, Gas, Infraestructura / Vaca Muerta, AESA y Áreas Corporativas',
+    url: 'https://oportunidades.ypf.com/',
+  },
+  {
+    ticker: 'YPF',
+    name: 'YPF · Programas y Jóvenes Talentos',
+    badge: 'Argentina',
+    focus: 'Jóvenes Profesionales, Pasantías, Ingenierías y Tecnología',
     url: 'https://trabajar.ypf.com/',
   },
   {
     ticker: 'VIST',
     name: 'Vista Energy',
+    badge: 'Argentina',
     focus: 'Vaca Muerta · Shale Oil',
     url: 'https://www.vistaenergy.com/nuestra-gente',
   },
   {
     ticker: 'PAE',
     name: 'Pan American Energy',
+    badge: 'Argentina',
     focus: 'Vaca Muerta · Petróleo y Gas',
     url: 'https://app.jobconvo.com/es/careers/pan-american-energy/363186bd-6b5e-4ef5-ac8b-0918e37eb43f/',
   },
   {
     ticker: 'PAMP',
     name: 'Pampa Energía',
+    badge: 'Argentina',
     focus: 'Gas, Petróleo y Energía Eléctrica',
     url: 'https://pampa.com/personas/',
   },
   {
     ticker: 'TECP',
     name: 'Tecpetrol',
+    badge: 'Argentina',
     focus: 'Vaca Muerta · Fortín de Piedra',
     url: 'https://www.tecpetrol.com/es/carreras',
   },
   {
     ticker: 'PLUS',
     name: 'Pluspetrol',
+    badge: 'Argentina',
     focus: 'Vaca Muerta y Lítica Resources',
     url: 'https://www.careers.pluspetrol.net/',
   },
   {
+    ticker: 'SHEL',
+    name: 'Shell Argentina',
+    badge: 'Argentina',
+    focus: 'Estaciones de servicio, Upstream y Downstream',
+    url: 'https://www.shell.com.ar/oportunidades-laborales-shell-argentina.html',
+  },
+  {
+    ticker: 'PAE',
+    name: 'AXION energy',
+    badge: 'Argentina',
+    focus: 'Entrar en "Quiénes somos" → "Trabajá con nosotros" (portal oficial junto a Pan American Energy)',
+    url: 'https://www.axionenergy.com/',
+  },
+  {
+    ticker: 'CVX',
+    name: 'Chevron Argentina',
+    badge: 'Argentina',
+    focus: 'Upstream en Neuquén y Servicios Compartidos en Buenos Aires',
+    url: 'https://careers.chevron.com/argentina',
+  },
+  {
     ticker: 'RIO',
     name: 'Rio Tinto (Litio)',
+    badge: 'Argentina',
     focus: 'Litio · Rincón, Fénix, Olaroz, Sal de Vida',
     url: 'https://jobs.riotinto.com/campaign/argentina-te-damos-la-bienvenida-a-un-mundo-de-oportunidades/',
   },
   {
     ticker: 'GOLD',
     name: 'Barrick / Veladero',
+    badge: 'Argentina',
     focus: 'Oro · San Juan',
     url: 'https://www.barrick.com/Spanish/unete/default.aspx',
+  },
+];
+
+const OFFICIAL_PORTALS_GLOBAL = [
+  {
+    ticker: 'PUMA',
+    name: 'Puma Energy',
+    badge: 'Global / LatAm',
+    focus: 'Red global de combustibles, terminales y retail',
+    url: 'https://pumaenergy.com/es/careers/',
+  },
+  {
+    ticker: 'PBR',
+    name: 'Petrobras (Brasil)',
+    badge: 'Brasil',
+    focus: 'Concursos, pasantías y programas oficiales',
+    url: 'https://petrobras.com.br/quem-somos/carreiras',
+  },
+  {
+    ticker: 'CVX',
+    name: 'Chevron Global',
+    badge: 'Global',
+    focus: 'Oportunidades globales en Upstream, Downstream y Tecnología',
+    url: 'https://careers.chevron.com/find-a-job',
+  },
+  {
+    ticker: 'XOM',
+    name: 'ExxonMobil',
+    badge: 'Global',
+    focus: 'Energía, Petroquímica, Ingeniería y Áreas Corporativas',
+    url: 'https://jobs.exxonmobil.com/',
+  },
+  {
+    ticker: 'VALE',
+    name: 'Vale (Minería / Metales)',
+    badge: 'Brasil / Global',
+    focus: 'Hierro, Cobre, Níquel y operaciones mineras globales',
+    url: 'https://vale.com/pt/oportunidades-de-carreiras',
   },
 ];
 
@@ -400,36 +474,79 @@ export default function JobsView() {
         </div>
       )}
 
-      {/* Official Vaca Muerta & Mining Career Portals */}
-      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-4">
+      {/* Official Career Portals */}
+      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-5">
         <div>
           <h2 className="text-base font-semibold">{t.jobs.portalsTitle}</h2>
           <p className="text-xs text-lightMuted dark:text-darkMuted">{t.jobs.portalsSub}</p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {OFFICIAL_PORTALS.map((portal) => (
-            <a
-              key={portal.name}
-              href={portal.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 hover:border-amberOil/60 p-3.5 flex items-start justify-between gap-2.5 transition-colors group"
-            >
-              <div className="flex items-start gap-2.5 min-w-0">
-                <CompanyLogo ticker={portal.ticker} name={portal.name} size="sm" />
-                <div className="min-w-0">
-                  <div className="text-xs font-bold truncate group-hover:text-amberOil transition-colors">
-                    {portal.name}
+        <div className="space-y-4">
+          <div className="space-y-2.5">
+            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
+              {t.jobs.portalsGroupArgentina}
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {OFFICIAL_PORTALS_AR.map((portal) => (
+                <a
+                  key={portal.name}
+                  href={portal.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 hover:border-amberOil/60 p-3.5 flex items-start justify-between gap-2.5 transition-colors group"
+                >
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <CompanyLogo ticker={portal.ticker} name={portal.name} size="sm" />
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold leading-snug group-hover:text-amberOil transition-colors">
+                        {portal.name}
+                      </div>
+                      <span className="inline-block mt-1 rounded-full border border-lightBorder dark:border-darkBorder px-1.5 py-0.5 text-[10px] font-medium text-lightMuted dark:text-darkMuted">
+                        {portal.badge}
+                      </span>
+                      <div className="text-[11px] text-lightMuted dark:text-darkMuted leading-snug mt-1">
+                        {portal.focus}
+                      </div>
+                    </div>
                   </div>
-                  <div className="text-[11px] text-lightMuted dark:text-darkMuted leading-snug mt-0.5">
-                    {portal.focus}
+                  <ExternalLink className="h-3.5 w-3.5 text-lightMuted dark:text-darkMuted group-hover:text-amberOil shrink-0 mt-0.5" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-2.5 pt-2 border-t border-lightBorder/60 dark:border-darkBorder/60">
+            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
+              {t.jobs.portalsGroupGlobal}
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {OFFICIAL_PORTALS_GLOBAL.map((portal) => (
+                <a
+                  key={portal.name}
+                  href={portal.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 hover:border-amberOil/60 p-3.5 flex items-start justify-between gap-2.5 transition-colors group"
+                >
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <CompanyLogo ticker={portal.ticker} name={portal.name} size="sm" />
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold leading-snug group-hover:text-amberOil transition-colors">
+                        {portal.name}
+                      </div>
+                      <span className="inline-block mt-1 rounded-full border border-lightBorder dark:border-darkBorder px-1.5 py-0.5 text-[10px] font-medium text-lightMuted dark:text-darkMuted">
+                        {portal.badge}
+                      </span>
+                      <div className="text-[11px] text-lightMuted dark:text-darkMuted leading-snug mt-1">
+                        {portal.focus}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-              <ExternalLink className="h-3.5 w-3.5 text-lightMuted dark:text-darkMuted group-hover:text-amberOil shrink-0 mt-0.5" />
-            </a>
-          ))}
+                  <ExternalLink className="h-3.5 w-3.5 text-lightMuted dark:text-darkMuted group-hover:text-amberOil shrink-0 mt-0.5" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
