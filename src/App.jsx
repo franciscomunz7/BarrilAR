@@ -30,6 +30,13 @@ const NAV_ITEMS = [
   { id: 'global', label: 'Global & Noticias', icon: Globe2 },
 ];
 
+const CURRENCY_OPTIONS = [
+  { code: 'USD', label: 'USD · Dólar' },
+  { code: 'ARS', label: 'ARS · Peso' },
+  { code: 'EUR', label: 'EUR · Euro' },
+  { code: 'BRL', label: 'BRL · Real' },
+];
+
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -57,6 +64,13 @@ export default function App() {
       // ignore storage errors
     }
   }, [isDark]);
+
+  const rates = {
+    usdArsRate: marketsData.usdArsRate,
+    eurArsRate: marketsData.eurArsRate,
+    usdEurRate: marketsData.usdEurRate,
+    usdBrlRate: marketsData.usdBrlRate,
+  };
 
   const handleNavigate = (tab) => {
     setActiveTab(tab);
@@ -103,22 +117,21 @@ export default function App() {
 
           {/* Right actions */}
           <div className="flex items-center gap-2">
-            <div className="hidden sm:inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5">
-              {['USD', 'ARS'].map((cur) => (
-                <button
-                  key={cur}
-                  type="button"
-                  onClick={() => setCurrency(cur)}
-                  className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
-                    currency === cur
-                      ? 'bg-amberOil text-darkBg'
-                      : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
-                  }`}
-                >
-                  {cur}
-                </button>
+            <label className="sr-only" htmlFor="currency-select">
+              Seleccionar moneda
+            </label>
+            <select
+              id="currency-select"
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value)}
+              className="h-9 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 text-xs font-semibold text-lightText dark:text-darkText focus:outline-none focus:border-amberOil cursor-pointer"
+            >
+              {CURRENCY_OPTIONS.map((opt) => (
+                <option key={opt.code} value={opt.code}>
+                  {opt.code}
+                </option>
               ))}
-            </div>
+            </select>
 
             <button
               type="button"
@@ -162,23 +175,6 @@ export default function App() {
                 </button>
               );
             })}
-            <div className="pt-2 flex items-center gap-2 sm:hidden">
-              <span className="text-xs text-lightMuted dark:text-darkMuted">Moneda:</span>
-              {['USD', 'ARS'].map((cur) => (
-                <button
-                  key={cur}
-                  type="button"
-                  onClick={() => setCurrency(cur)}
-                  className={`rounded-md px-3 py-1 text-xs font-semibold border ${
-                    currency === cur
-                      ? 'bg-amberOil text-darkBg border-amberOil'
-                      : 'border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted'
-                  }`}
-                >
-                  {cur}
-                </button>
-              ))}
-            </div>
           </div>
         )}
       </header>
@@ -190,22 +186,21 @@ export default function App() {
             markets={marketsData}
             companies={companiesData}
             argentina={argentinaData}
-            globalData={globalData}
             currency={currency}
-            onCurrencyChange={setCurrency}
+            rates={rates}
             onNavigate={handleNavigate}
             onSelectCompany={setSelectedTicker}
             isDark={isDark}
           />
         )}
         {activeTab === 'markets' && (
-          <MarketsView markets={marketsData} currency={currency} isDark={isDark} />
+          <MarketsView markets={marketsData} currency={currency} rates={rates} isDark={isDark} />
         )}
         {activeTab === 'stocks' && (
           <StocksView
             companies={companiesData}
             currency={currency}
-            usdArsRate={marketsData.usdArsRate}
+            usdArsRate={rates}
             selectedTicker={selectedTicker}
             onSelectCompany={setSelectedTicker}
             isDark={isDark}
@@ -219,24 +214,52 @@ export default function App() {
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard mt-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-xs text-lightMuted dark:text-darkMuted">
-          <div className="space-y-1">
-            <div className="font-semibold text-lightText dark:text-darkText">
-              BarrilAR · barrilar.com.ar
-            </div>
-            <p>
-              Información de carácter informativo. No constituye asesoramiento financiero.
-            </p>
+      {/* Minimalist single-line footer */}
+      <footer className="border-t border-lightBorder dark:border-darkBorder bg-lightCard/80 dark:bg-darkCard/80 mt-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[11px] text-lightMuted dark:text-darkMuted">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a
+              href="https://www.eia.gov/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-amberOil transition-colors"
+            >
+              EIA
+            </a>
+            <a
+              href="https://www.argentina.gob.ar/economia/energia"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-amberOil transition-colors"
+            >
+              Secretaría de Energía
+            </a>
+            <a
+              href="https://www.iapg.org.ar/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-amberOil transition-colors"
+            >
+              IAPG
+            </a>
+            <a
+              href="https://econojournal.com.ar/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-amberOil transition-colors"
+            >
+              EconoJournal
+            </a>
+            <a
+              href="https://oilprice.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-amberOil transition-colors"
+            >
+              OilPrice
+            </a>
           </div>
-          <div className="space-y-1 md:text-right">
-            <p>
-              Fuentes oficiales de referencia: EIA (EE.UU.), OPEP, Secretaría de Energía de la
-              Nación, IAPG y DolarAPI.
-            </p>
-            <p>© {new Date().getFullYear()} BarrilAR</p>
-          </div>
+          <span>Información orientativa · No es asesoramiento financiero</span>
         </div>
       </footer>
     </div>

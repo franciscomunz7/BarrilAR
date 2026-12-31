@@ -3,14 +3,22 @@ import {
   Area,
   AreaChart,
   CartesianGrid,
+  Legend,
+  Line,
+  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowRight, ChevronDown, ChevronUp, Flame, Newspaper } from 'lucide-react';
-import { ChangePill, DataStatusBadge, ViewToggle } from '../components/UI';
-import { formatDateAr, formatMoney, formatNumber } from '../utils/format';
+import { Activity, ArrowRight, Flame, Newspaper } from 'lucide-react';
+import { ChangePill, ViewToggle } from '../components/UI';
+import {
+  convertFromUsd,
+  formatDateShort,
+  formatMoney,
+  formatNumber,
+} from '../utils/format';
 
 const RANGE_OPTIONS = [
   { id: '3M', label: '3M', slice: 4 },
@@ -18,38 +26,82 @@ const RANGE_OPTIONS = [
   { id: '1A', label: '1A', slice: 12 },
 ];
 
+const COMPANY_COLORS = ['#D4A14E', '#10B981', '#60A5FA', '#A78BFA'];
+
 export default function HomeView({
   markets,
   companies,
   argentina,
-  globalData,
   currency,
-  onCurrencyChange,
+  rates,
   onNavigate,
   onSelectCompany,
   isDark,
 }) {
   const [range, setRange] = useState('1A');
   const [stocksMode, setStocksMode] = useState('cards');
-  const [showAllNews, setShowAllNews] = useState(false);
 
   const brent = markets.benchmarks.find((b) => b.id === 'brent');
   const wti = markets.benchmarks.find((b) => b.id === 'wti');
   const henryHub = markets.benchmarks.find((b) => b.id === 'henry-hub');
-  const rate = markets.usdArsRate || 1;
 
   const chartData = useMemo(() => {
     const opt = RANGE_OPTIONS.find((o) => o.id === range) || RANGE_OPTIONS[2];
-    const base = markets.spreadHistory || [];
-    const sliced = base.slice(-opt.slice);
+    const sliced = (markets.spreadHistory || []).slice(-opt.slice);
     return sliced.map((pt) => ({
-      date: formatDateAr(pt.date),
-      brent: currency === 'ARS' ? Number((pt.brent * rate).toFixed(0)) : pt.brent,
-      wti: currency === 'ARS' ? Number((pt.wti * rate).toFixed(0)) : pt.wti,
+      date: formatDateShort(pt.date),
+      brent: Number((convertFromUsd(pt.brent, currency, rates) || 0).toFixed(currency === 'ARS' ? 0 : 2)),
+      wti: Number((convertFromUsd(pt.wti, currency, rates) || 0).toFixed(currency === 'ARS' ? 0 : 2)),
     }));
-  }, [markets.spreadHistory, range, currency, rate]);
+  }, [markets.spreadHistory, range, currency, rates]);
 
-  const visibleNews = showAllNews ? globalData.news : globalData.news.slice(0, 3);
+  // Mini-chart normalized performance (base 100) for top 4 companies
+  const topCompanies = companies.companies.slice(0, 4);
+  const companyPerfData = useMemo(() => {
+    if (!topCompanies.length) return [];
+    const dates = topCompanies[0].history.map((h) => h.date);
+    return dates.map((d, idx) => {
+      const row = { date: d };
+      topCompanies.forEach((c) => {
+        const first = c.history[0]?.price || 1;
+        const curr = c.history[idx]?.price || first;
+        row[c.ticker] = Number(((curr / first) * 100).toFixed(1));
+      });
+      return row;
+    });
+  }, [companies.companies]);
+
+  // Daily movers thermometer (commodities + stocks)
+  const movers = useMemo(() => {
+    const all = [
+      ...markets.benchmarks.map((b) => ({
+        name: b.name,
+        tag: b.category,
+        change1d: Number(b.change1d || 0),
+        price: formatMoney(b.priceUsd, currency, rates),
+        target: 'markets',
+      })),
+      ...companies.companies.map((c) => ({
+        name: c.ticker,
+        tag: 'Acción',
+        change1d: Number(c.change1d || 0),
+        price: formatMoney(c.priceUsd, currency, rates),
+        target: 'stocks',
+      })),
+    ];
+    all.sort((a, b) => b.change1d - a.change1d);
+    return {
+      gainers: all.slice(0, 3),
+      losers: all.slice(-3).reverse(),
+    };
+  }, [markets.benchmarks, companies.companies, currency, rates]);
+
+  const latestProd = argentina.monthlyProduction[argentina.monthlyProduction.length - 1] || {};
+  const oilTotal = (latestProd.oilShale || 0) + (latestProd.oilConv || 0) || 1;
+  const oilShalePct = ((latestProd.oilShale || 0) / oilTotal) * 100;
+  const gasTotal = (latestProd.gasShale || 0) + (latestProd.gasConv || 0) || 1;
+  const gasShalePct = ((latestProd.gasShale || 0) / gasTotal) * 100;
+
   const gridColor = isDark ? '#232833' : '#E3E6EC';
   const tickColor = isDark ? '#9AA2B1' : '#5B6474';
   const tooltipBg = isDark ? '#13161C' : '#FFFFFF';
@@ -57,68 +109,26 @@ export default function HomeView({
 
   return (
     <div className="space-y-6">
-      {/* Banner */}
-      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 sm:p-6">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <DataStatusBadge isSample={markets.isSample} lastUpdated={markets.lastUpdated} />
-              <span className="text-xs text-lightMuted dark:text-darkMuted">
-                TC ref.: ARS {formatNumber(rate, 2)} ({markets.usdArsSource})
-              </span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-              Inteligencia energética global y{' '}
-              <span className="text-amberOil">Vaca Muerta</span>
-            </h1>
-            <p className="text-sm text-lightMuted dark:text-darkMuted max-w-2xl">
-              Seguimiento unificado de crudos de referencia, gas natural, acciones petroleras y
-              producción argentina en tiempo real de referencia.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2 self-start md:self-center">
-            <span className="text-xs font-medium text-lightMuted dark:text-darkMuted">Moneda:</span>
-            <div className="inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5">
-              {['USD', 'ARS'].map((cur) => (
-                <button
-                  key={cur}
-                  type="button"
-                  onClick={() => onCurrencyChange(cur)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    currency === cur
-                      ? 'bg-amberOil text-darkBg shadow-sm'
-                      : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
-                  }`}
-                >
-                  {cur}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 4 KPIs */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           {
             label: 'Brent Spot',
-            value: formatMoney(brent?.priceUsd, currency, rate),
-            sub: 'USD / bbl · Ref. global',
+            value: formatMoney(brent?.priceUsd, currency, rates),
+            sub: `${currency} / bbl · Ref. global`,
             change: brent?.change1d,
             onClick: () => onNavigate('markets'),
           },
           {
             label: 'WTI Spot',
-            value: formatMoney(wti?.priceUsd, currency, rate),
-            sub: 'USD / bbl · Ref. EE.UU.',
+            value: formatMoney(wti?.priceUsd, currency, rates),
+            sub: `${currency} / bbl · Ref. EE.UU.`,
             change: wti?.change1d,
             onClick: () => onNavigate('markets'),
           },
           {
             label: 'Henry Hub',
-            value: formatMoney(henryHub?.priceUsd, currency, rate),
+            value: formatMoney(henryHub?.priceUsd, currency, rates),
             sub: 'Gas natural · MMBtu',
             change: henryHub?.change1d,
             onClick: () => onNavigate('markets'),
@@ -149,7 +159,7 @@ export default function HomeView({
         ))}
       </section>
 
-      {/* Chart + Vaca Muerta summary */}
+      {/* Main chart + Vaca Muerta Executive Summary */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
@@ -178,16 +188,16 @@ export default function HomeView({
           </div>
 
           <div className="overflow-x-auto">
-            <div className="min-w-[600px]">
+            <div className="min-w-[680px]">
               <div className="w-full h-72">
                 <ResponsiveContainer width="100%" height="100%">
-                  <AreaChart data={chartData} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
+                  <AreaChart data={chartData} margin={{ top: 14, right: 20, left: 6, bottom: 8 }}>
                     <defs>
-                      <linearGradient id="brentGrad" x1="0" y1="0" x2="0" y2="1">
+                      <linearGradient id="brentGradHome" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#D4A14E" stopOpacity={0.28} />
                         <stop offset="95%" stopColor="#D4A14E" stopOpacity={0} />
                       </linearGradient>
-                      <linearGradient id="wtiGrad" x1="0" y1="0" x2="0" y2="1">
+                      <linearGradient id="wtiGradHome" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#10B981" stopOpacity={0.2} />
                         <stop offset="95%" stopColor="#10B981" stopOpacity={0} />
                       </linearGradient>
@@ -198,13 +208,15 @@ export default function HomeView({
                       tick={{ fill: tickColor, fontSize: 11 }}
                       axisLine={false}
                       tickLine={false}
+                      minTickGap={36}
+                      interval="preserveStartEnd"
                     />
                     <YAxis
                       tick={{ fill: tickColor, fontSize: 11 }}
                       axisLine={false}
                       tickLine={false}
                       domain={['auto', 'auto']}
-                      width={currency === 'ARS' ? 68 : 48}
+                      width={currency === 'ARS' ? 72 : 52}
                     />
                     <Tooltip
                       contentStyle={{
@@ -224,7 +236,7 @@ export default function HomeView({
                       stroke="#D4A14E"
                       strokeWidth={2}
                       fillOpacity={1}
-                      fill="url(#brentGrad)"
+                      fill="url(#brentGradHome)"
                     />
                     <Area
                       type="monotone"
@@ -232,7 +244,7 @@ export default function HomeView({
                       stroke="#10B981"
                       strokeWidth={2}
                       fillOpacity={1}
-                      fill="url(#wtiGrad)"
+                      fill="url(#wtiGradHome)"
                     />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -241,43 +253,67 @@ export default function HomeView({
           </div>
         </div>
 
+        {/* Vaca Muerta Executive Summary */}
         <div className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 text-amberOil mb-2">
               <Flame className="h-4 w-4" />
               <span className="text-xs font-semibold uppercase tracking-wider">
-                Foco Argentina
+                Resumen ejecutivo
               </span>
             </div>
-            <h2 className="text-lg font-semibold mb-1">Pulso de Vaca Muerta</h2>
+            <h2 className="text-lg font-semibold mb-1">Vaca Muerta hoy</h2>
             <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
               {argentina.source}
             </p>
 
-            <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-lightBorder dark:border-darkBorder pb-2">
-                <span className="text-xs text-lightMuted dark:text-darkMuted">Petróleo total</span>
-                <span className="text-sm font-semibold tabular-nums">
-                  {formatNumber(argentina.summary.oilKbblD, 1)} kbbl/d
-                </span>
+            {/* Quick shale vs conventional bars */}
+            <div className="space-y-4 mb-5">
+              <div>
+                <div className="flex items-center justify-between text-xs mb-1">
+                  <span className="font-medium">Petróleo · Shale vs Conv.</span>
+                  <span className="text-amberOil font-semibold tabular-nums">
+                    {formatNumber(oilShalePct, 1)}% shale
+                  </span>
+                </div>
+                <div className="h-2.5 w-full rounded-full bg-slate-500/30 overflow-hidden flex">
+                  <div className="h-full bg-amberOil" style={{ width: `${oilShalePct}%` }} />
+                </div>
+                <div className="flex justify-between text-[11px] text-lightMuted dark:text-darkMuted mt-1">
+                  <span>{latestProd.oilShale} kbbl/d shale</span>
+                  <span>{latestProd.oilConv} kbbl/d conv.</span>
+                </div>
               </div>
-              <div className="flex items-center justify-between border-b border-lightBorder dark:border-darkBorder pb-2">
-                <span className="text-xs text-lightMuted dark:text-darkMuted">Gas natural</span>
-                <span className="text-sm font-semibold tabular-nums">
-                  {formatNumber(argentina.summary.gasMMm3D, 1)} MMm³/d
-                </span>
+
+              <div>
+                <div className="flex items-center justify-between text-xs mb-1">
+                  <span className="font-medium">Gas · Shale vs Conv.</span>
+                  <span className="text-up font-semibold tabular-nums">
+                    {formatNumber(gasShalePct, 1)}% shale
+                  </span>
+                </div>
+                <div className="h-2.5 w-full rounded-full bg-slate-500/30 overflow-hidden flex">
+                  <div className="h-full bg-up" style={{ width: `${gasShalePct}%` }} />
+                </div>
+                <div className="flex justify-between text-[11px] text-lightMuted dark:text-darkMuted mt-1">
+                  <span>{latestProd.gasShale} MMm³/d shale</span>
+                  <span>{latestProd.gasConv} MMm³/d conv.</span>
+                </div>
               </div>
-              <div className="flex items-center justify-between border-b border-lightBorder dark:border-darkBorder pb-2">
-                <span className="text-xs text-lightMuted dark:text-darkMuted">Exportaciones</span>
-                <span className="text-sm font-semibold tabular-nums">
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 text-xs">
+              <div className="rounded-xl bg-lightBg/60 dark:bg-darkBg/60 p-2.5 border border-lightBorder/60 dark:border-darkBorder/60">
+                <div className="text-lightMuted dark:text-darkMuted">Exportaciones</div>
+                <div className="font-bold text-sm tabular-nums mt-0.5">
                   {formatNumber(argentina.summary.exportsKbblD, 1)} kbbl/d
-                </span>
+                </div>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs text-lightMuted dark:text-darkMuted">Pozos activos</span>
-                <span className="text-sm font-semibold tabular-nums">
-                  {argentina.summary.activeWells.toLocaleString('es-AR')}
-                </span>
+              <div className="rounded-xl bg-lightBg/60 dark:bg-darkBg/60 p-2.5 border border-lightBorder/60 dark:border-darkBorder/60">
+                <div className="text-lightMuted dark:text-darkMuted">Balanza est.</div>
+                <div className="font-bold text-sm tabular-nums mt-0.5 text-up">
+                  {formatMoney(argentina.summary.energyBalanceUsdM, currency, rates, 0)}M
+                </div>
               </div>
             </div>
           </div>
@@ -287,13 +323,13 @@ export default function HomeView({
             onClick={() => onNavigate('argentina')}
             className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amberOil hover:bg-amberOil-hover px-4 py-2.5 text-sm font-semibold text-darkBg transition-colors"
           >
-            Explorar Argentina & Vaca Muerta
+            Ver Argentina & Vaca Muerta
             <ArrowRight className="h-4 w-4" />
           </button>
         </div>
       </section>
 
-      {/* Featured Stocks */}
+      {/* Featured Companies Strip */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
           <div>
@@ -326,7 +362,7 @@ export default function HomeView({
                 </div>
                 <div className="flex items-baseline justify-between mt-3">
                   <span className="text-lg font-bold tabular-nums">
-                    {formatMoney(c.priceUsd, currency, rate)}
+                    {formatMoney(c.priceUsd, currency, rates)}
                   </span>
                   <span className="text-[11px] text-lightMuted dark:text-darkMuted">
                     {c.country}
@@ -361,7 +397,7 @@ export default function HomeView({
                     <td className="py-2.5 px-2 font-bold text-amberOil">{c.ticker}</td>
                     <td className="py-2.5 px-2">{c.name}</td>
                     <td className="py-2.5 px-2 text-right font-medium tabular-nums">
-                      {formatMoney(c.priceUsd, currency, rate)}
+                      {formatMoney(c.priceUsd, currency, rates)}
                     </td>
                     <td className="py-2.5 px-2 text-right">
                       <ChangePill value={c.change1d} compact />
@@ -380,72 +416,137 @@ export default function HomeView({
         )}
       </section>
 
-      {/* Latest news */}
-      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
-        <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2">
-            <Newspaper className="h-4 w-4 text-amberOil" />
-            <h2 className="text-base font-semibold">Últimas noticias</h2>
+      {/* Value panel replacing duplicate news: Performance mini-chart + Daily thermometer + News CTA */}
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 className="text-base font-semibold">Desempeño relativo de energéticas (Base 100)</h2>
+              <p className="text-xs text-lightMuted dark:text-darkMuted">
+                Evolución porcentual acumulada de los últimos 12 meses
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('stocks')}
+              className="text-xs font-medium text-amberOil hover:text-amberOil-hover shrink-0"
+            >
+              Comparar todas →
+            </button>
           </div>
+          <div className="overflow-x-auto">
+            <div className="min-w-[600px]">
+              <div className="w-full h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={companyPerfData} margin={{ top: 10, right: 20, left: 4, bottom: 4 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                    <XAxis
+                      dataKey="date"
+                      tick={{ fill: tickColor, fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                      minTickGap={30}
+                    />
+                    <YAxis
+                      tick={{ fill: tickColor, fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                      width={44}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: tooltipBg,
+                        borderColor: tooltipBorder,
+                        borderRadius: '0.75rem',
+                        fontSize: '12px',
+                      }}
+                    />
+                    <Legend wrapperStyle={{ fontSize: '12px' }} />
+                    {topCompanies.map((c, idx) => (
+                      <Line
+                        key={c.ticker}
+                        type="monotone"
+                        dataKey={c.ticker}
+                        stroke={COMPANY_COLORS[idx % COMPANY_COLORS.length]}
+                        strokeWidth={2}
+                        dot={false}
+                      />
+                    ))}
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Daily Thermometer */}
+        <div className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <Activity className="h-4 w-4 text-amberOil" />
+              <h2 className="text-base font-semibold">Termómetro del día</h2>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-up mb-2">
+                  Mayores subas
+                </div>
+                <div className="space-y-1.5">
+                  {movers.gainers.map((m) => (
+                    <button
+                      key={`g-${m.name}`}
+                      type="button"
+                      onClick={() => onNavigate(m.target)}
+                      className="w-full flex items-center justify-between text-xs rounded-lg px-2.5 py-1.5 bg-lightBg/50 dark:bg-darkBg/50 hover:bg-lightBg dark:hover:bg-darkBg transition-colors"
+                    >
+                      <span className="font-medium truncate">
+                        {m.name}{' '}
+                        <span className="text-lightMuted dark:text-darkMuted text-[10px]">
+                          · {m.tag}
+                        </span>
+                      </span>
+                      <ChangePill value={m.change1d} compact />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="text-[11px] font-semibold uppercase tracking-wider text-down mb-2">
+                  Mayores bajas
+                </div>
+                <div className="space-y-1.5">
+                  {movers.losers.map((m) => (
+                    <button
+                      key={`l-${m.name}`}
+                      type="button"
+                      onClick={() => onNavigate(m.target)}
+                      className="w-full flex items-center justify-between text-xs rounded-lg px-2.5 py-1.5 bg-lightBg/50 dark:bg-darkBg/50 hover:bg-lightBg dark:hover:bg-darkBg transition-colors"
+                    >
+                      <span className="font-medium truncate">
+                        {m.name}{' '}
+                        <span className="text-lightMuted dark:text-darkMuted text-[10px]">
+                          · {m.tag}
+                        </span>
+                      </span>
+                      <ChangePill value={m.change1d} compact />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
           <button
             type="button"
             onClick={() => onNavigate('global')}
-            className="text-xs font-medium text-amberOil hover:text-amberOil-hover"
+            className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl border border-amberOil/50 bg-amberOil/10 hover:bg-amberOil/20 px-4 py-2.5 text-xs font-semibold text-amberOil transition-colors"
           >
-            Ver feed completo
+            <Newspaper className="h-3.5 w-3.5" />
+            Ver noticias y análisis →
           </button>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {visibleNews.map((item) => (
-            <article
-              key={item.id}
-              className="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/40 dark:bg-darkBg/40 p-4 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <span
-                    className={`text-[11px] font-medium px-2 py-0.5 rounded-full ${
-                      item.type === 'Hecho confirmado'
-                        ? 'bg-up/15 text-up'
-                        : 'bg-amberOil/15 text-amberOil'
-                    }`}
-                  >
-                    {item.type}
-                  </span>
-                  <span className="text-[11px] text-lightMuted dark:text-darkMuted">
-                    {formatDateAr(item.date)}
-                  </span>
-                </div>
-                <h3 className="text-sm font-semibold leading-snug mb-2">{item.title}</h3>
-                <p className="text-xs text-lightMuted dark:text-darkMuted">{item.summary}</p>
-              </div>
-              <div className="mt-3 pt-2 border-t border-lightBorder/60 dark:border-darkBorder/60 text-[11px] text-lightMuted dark:text-darkMuted">
-                {item.topic} · {item.source}
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {globalData.news.length > 3 && (
-          <div className="mt-4 text-center">
-            <button
-              type="button"
-              onClick={() => setShowAllNews((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder px-4 py-1.5 text-xs font-medium hover:border-amberOil/60 transition-colors"
-            >
-              {showAllNews ? (
-                <>
-                  Ver menos <ChevronUp className="h-3.5 w-3.5" />
-                </>
-              ) : (
-                <>
-                  Ver más noticias <ChevronDown className="h-3.5 w-3.5" />
-                </>
-              )}
-            </button>
-          </div>
-        )}
       </section>
     </div>
   );

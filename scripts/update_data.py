@@ -1,7 +1,11 @@
+import html
 import json
 import logging
 import os
-from datetime import date
+import re
+import xml.etree.ElementTree as ET
+from datetime import date, datetime
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 import requests
@@ -13,7 +17,10 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "src" / "data"
 MARKETS_PATH = DATA_DIR / "markets.json"
 COMPANIES_PATH = DATA_DIR / "companies.json"
+GLOBAL_PATH = DATA_DIR / "global.json"
 TODAY_ISO = date.today().isoformat()
+
+HEADERS = {"User-Agent": "BarrilAR-DataBot/1.0 (+https://barrilar.com.ar)"}
 
 
 def load_json(path: Path) -> dict:
@@ -33,10 +40,33 @@ def pct_change(current: float, previous: float) -> float:
     return round(((current - previous) / previous) * 100, 2)
 
 
+def strip_html(text: str, max_len: int = 260) -> str:
+    if not text:
+        return ""
+    clean = re.sub(r"<[^>]+>", " ", html.unescape(text))
+    clean = re.sub(r"\s+", " ", clean).strip()
+    if len(clean) > max_len:
+        clean = clean[: max_len - 1].rstrip() + "…"
+    return clean
+
+
+def parse_rss_date(raw_date: str) -> str:
+    if not raw_date:
+        return TODAY_ISO
+    try:
+        dt = parsedate_to_datetime(raw_date)
+        return dt.strftime("%Y-%m-%d")
+    except Exception:
+        try:
+            return datetime.fromisoformat(raw_date.replace("Z", "+00:00")).strftime("%Y-%m-%d")
+        except Exception:
+            return TODAY_ISO
+
+
 def update_dolar_ars(markets: dict) -> bool:
     """Actualiza usdArsRate y usdArsSource desde dolarapi.com."""
     try:
-        resp = requests.get("https://dolarapi.com/v1/dolares", timeout=15)
+        resp = requests.get("https://dolarapi.com/v1/dolares", headers=HEADERS, timeout=15)
         resp.raise_for_status()
         items = resp.json()
         preferred = next((x for x in items if x.get("casa") == "bolsa"), None)
@@ -50,6 +80,30 @@ def update_dolar_ars(markets: dict) -> bool:
             return True
     except Exception as exc:
         logger.warning("No se pudo actualizar Dólar ARS: %s", exc)
+    return False
+
+
+def update_euro_ars(markets: dict) -> bool:
+    """Actualiza eurArsRate y calcula usdEurRate desde dolarapi.com."""
+    try:
+        resp = requests.get("https://dolarapi.com/v1/cotizaciones/eur", headers=HEADERS, timeout=15)
+        resp.raise_for_status()
+        data = resp.json()
+        venta_eur = data.get("venta")
+        if venta_eur:
+            eur_ars = round(float(venta_eur), 2)
+            markets["eurArsRate"] = eur_ars
+            usd_ars = float(markets.get("usdArsRate") or 0)
+            if usd_ars > 0 and eur_ars > 0:
+                markets["usdEurRate"] = round(usd_ars / eur_ars, 4)
+            logger.info(
+                "Euro ARS actualizado: %s (USD/EUR: %s)",
+                markets["eurArsRate"],
+                markets.get("usdEurRate"),
+            )
+            return True
+    except Exception as exc:
+        logger.warning("No se pudo actualizar Euro ARS: %s", exc)
     return False
 
 
@@ -100,7 +154,9 @@ def update_eia_benchmarks(markets: dict) -> bool:
             bench["change1d"] = pct_change(latest, hist[-2]["price"])
             bench["change1w"] = pct_change(latest, hist[-6]["price"]) if len(hist) >= 6 else bench["change1w"]
             bench["change1m"] = pct_change(latest, hist[-22]["price"]) if len(hist) >= 22 else bench["change1m"]
+            bench["change3m"] = pct_change(latest, hist[-66]["price"]) if len(hist) >= 66 else bench.get("change3m", 0.0)
             bench["change1y"] = pct_change(latest, hist[0]["price"])
+            bench["changeYtd"] = bench["change1y"]
             prices = [p["price"] for p in hist]
             bench["high52w"] = round(max(prices), 2)
             bench["low52w"] = round(min(prices), 2)
@@ -162,14 +218,12 @@ def update_stocks(companies: dict) -> bool:
             comp["change1m"] = pct_change(latest, prev)
             comp["change1y"] = pct_change(latest, first)
 
-            # History (últimos 12 puntos)
             pts = []
             for idx, val in closes.tail(12).items():
                 pts.append({"date": idx.strftime("%Y-%m"), "price": round(float(val), 2)})
             if pts:
                 comp["history"] = pts
 
-            # Daily variation via 5d history
             daily = tk.history(period="5d", interval="1d")
             if daily is not None and len(daily["Close"].dropna()) >= 2:
                 d_closes = daily["Close"].dropna()
@@ -205,10 +259,100 @@ def update_stocks(companies: dict) -> bool:
     return updated
 
 
+def fetch_rss_items(
+    url: str,
+    source_name: str,
+    origin: str,
+    topic: str,
+    limit: int = 8,
+) -> list[dict]:
+    resp = requests.get(url, headers=HEADERS, timeout=20)
+    resp.raise_for_status()
+    root = ET.fromstring(resp.content)
+    items = []
+    for idx, node in enumerate(root.findall(".//item")[:limit]):
+        title = strip_html(node.findtext("title") or "", max_len=160)
+        link = (node.findtext("link") or "").strip()
+        pub_date = parse_rss_date(node.findtext("pubDate") or "")
+        desc = strip_html(node.findtext("description") or "", max_len=280)
+        if not title or not link:
+            continue
+        items.append(
+            {
+                "id": f"{origin.lower()}-{source_name.lower().replace('.', '').replace(' ', '-')}-{idx}",
+                "title": title,
+                "source": source_name,
+                "url": link,
+                "date": pub_date,
+                "origin": origin,
+                "topic": topic,
+                "type": "Noticia",
+                "summary": desc or title,
+                "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética.",
+            }
+        )
+    return items
+
+
+def update_news(global_data: dict) -> bool:
+    """Descarga noticias reales desde RSS de Argentina (EconoJournal / Google News) y Global (OilPrice)."""
+    collected: list[dict] = []
+
+    feeds = [
+        (
+            "https://econojournal.com.ar/feed/",
+            "EconoJournal",
+            "Argentina",
+            "Argentina / Vaca Muerta",
+            8,
+        ),
+        (
+            "https://news.google.com/rss/search?q=Vaca+Muerta+OR+petroleo+Argentina&hl=es-419&gl=AR&ceid=AR:es-419",
+            "Google News AR",
+            "Argentina",
+            "Argentina / Vaca Muerta",
+            6,
+        ),
+        (
+            "https://oilprice.com/rss/main",
+            "OilPrice.com",
+            "Global",
+            "Mercados",
+            10,
+        ),
+    ]
+
+    for url, source_name, origin, topic, limit in feeds:
+        try:
+            items = fetch_rss_items(url, source_name, origin, topic, limit=limit)
+            collected.extend(items)
+            logger.info("RSS %s: %d noticias obtenidas", source_name, len(items))
+        except Exception as exc:
+            logger.warning("No se pudo leer RSS %s: %s", source_name, exc)
+
+    if not collected:
+        return False
+
+    # Deduplicate by URL and sort by date descending, keep up to 24
+    seen_urls = set()
+    unique = []
+    for item in collected:
+        if item["url"] in seen_urls:
+            continue
+        seen_urls.add(item["url"])
+        unique.append(item)
+
+    unique.sort(key=lambda x: x.get("date", ""), reverse=True)
+    global_data["news"] = unique[:24]
+    return True
+
+
 def main() -> None:
     markets = load_json(MARKETS_PATH)
     markets_changed = False
     if update_dolar_ars(markets):
+        markets_changed = True
+    if update_euro_ars(markets):
         markets_changed = True
     if update_eia_benchmarks(markets):
         markets_changed = True
@@ -222,6 +366,13 @@ def main() -> None:
         companies["isSample"] = False
         companies["lastUpdated"] = TODAY_ISO
         save_json(COMPANIES_PATH, companies)
+
+    if GLOBAL_PATH.exists():
+        global_data = load_json(GLOBAL_PATH)
+        if update_news(global_data):
+            global_data["isSample"] = False
+            global_data["lastUpdated"] = TODAY_ISO
+            save_json(GLOBAL_PATH, global_data)
 
 
 if __name__ == "__main__":

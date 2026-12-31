@@ -1,77 +1,112 @@
 {
   "isSample": true,
   "lastUpdated": "2026-12-31",
+  "supplyDemand": {
+    "globalSupplyMbblD": 103.4,
+    "globalDemandMbblD": 102.9,
+    "balanceMbblD": 0.5,
+    "opecSharePct": 34.2
+  },
   "topProducers": [
-    { "country": "Estados Unidos", "mbblD": 13.4, "region": "Norteamérica" },
-    { "country": "Rusia", "mbblD": 9.2, "region": "Eurasia" },
-    { "country": "Arabia Saudita", "mbblD": 9.0, "region": "Medio Oriente" },
-    { "country": "Canadá", "mbblD": 5.1, "region": "Norteamérica" },
-    { "country": "China", "mbblD": 4.3, "region": "Asia" },
-    { "country": "Irak", "mbblD": 4.1, "region": "Medio Oriente" },
-    { "country": "Brasil", "mbblD": 3.5, "region": "Sudamérica" },
-    { "country": "Emiratos Árabes", "mbblD": 3.2, "region": "Medio Oriente" },
-    { "country": "Argentina", "mbblD": 0.75, "region": "Sudamérica", "highlight": true }
+    { "country": "Estados Unidos", "mbblD": 13.4, "consumptionMbblD": 20.3, "exportMbblD": 4.1, "region": "Norteamérica" },
+    { "country": "Rusia", "mbblD": 9.2, "consumptionMbblD": 3.6, "exportMbblD": 5.0, "region": "Eurasia" },
+    { "country": "Arabia Saudita", "mbblD": 9.0, "consumptionMbblD": 3.6, "exportMbblD": 6.4, "region": "Medio Oriente" },
+    { "country": "Canadá", "mbblD": 5.1, "consumptionMbblD": 2.4, "exportMbblD": 4.0, "region": "Norteamérica" },
+    { "country": "China", "mbblD": 4.3, "consumptionMbblD": 16.2, "exportMbblD": 0.1, "region": "Asia" },
+    { "country": "Irak", "mbblD": 4.1, "consumptionMbblD": 0.9, "exportMbblD": 3.4, "region": "Medio Oriente" },
+    { "country": "Brasil", "mbblD": 3.5, "consumptionMbblD": 2.5, "exportMbblD": 1.7, "region": "Sudamérica" },
+    { "country": "Emiratos Árabes", "mbblD": 3.2, "consumptionMbblD": 1.1, "exportMbblD": 2.6, "region": "Medio Oriente" },
+    { "country": "Irán", "mbblD": 3.1, "consumptionMbblD": 1.8, "exportMbblD": 1.5, "region": "Medio Oriente" },
+    { "country": "Argentina", "mbblD": 0.75, "consumptionMbblD": 0.54, "exportMbblD": 0.21, "region": "Sudamérica", "highlight": true }
   ],
+  "tradeFlows": {
+    "exporters": [
+      { "country": "Arabia Saudita", "mbblD": 6.4 },
+      { "country": "Rusia", "mbblD": 5.0 },
+      { "country": "Estados Unidos", "mbblD": 4.1 },
+      { "country": "Canadá", "mbblD": 4.0 },
+      { "country": "Irak", "mbblD": 3.4 }
+    ],
+    "importers": [
+      { "country": "China", "mbblD": 11.2 },
+      { "country": "Estados Unidos", "mbblD": 6.5 },
+      { "country": "India", "mbblD": 4.8 },
+      { "country": "Corea del Sur", "mbblD": 2.8 },
+      { "country": "Japón", "mbblD": 2.5 }
+    ]
+  },
   "news": [
     {
       "id": "n1",
       "date": "2026-12-30",
-      "topic": "Vaca Muerta",
-      "type": "Hecho confirmado",
+      "origin": "Argentina",
+      "topic": "Argentina / Vaca Muerta",
+      "type": "Noticia",
       "title": "La producción de petróleo en Neuquén marca un nuevo récord mensual impulsada por el shale",
-      "summary": "El desarrollo de pozos horizontales con mayor cantidad de etapas de fractura consolidó el crecimiento interanual de las exportaciones desde la cuenca.",
+      "summary": "El desarrollo de pozos horizontales con mayor cantidad de etapas de fractura consolidó el crecimiento interanual de las exportaciones desde la cuenca neuquina hacia el Atlántico y Chile.",
       "marketImpact": "Positivo para operadoras locales (YPF, VIST) y empresas de infraestructura midstream.",
-      "source": "Secretaría de Energía / IAPG"
+      "source": "EconoJournal",
+      "url": "https://econojournal.com.ar/"
     },
     {
       "id": "n2",
       "date": "2026-12-28",
+      "origin": "Global",
       "topic": "OPEP+",
-      "type": "Hecho confirmado",
+      "type": "Noticia",
       "title": "OPEP+ evalúa mantener los recortes voluntarios durante el primer trimestre",
-      "summary": "Los países miembros priorizan sostener el equilibrio entre oferta y demanda ante un crecimiento moderado del consumo industrial en Asia.",
+      "summary": "Los países miembros priorizan sostener el equilibrio entre oferta y demanda ante un crecimiento moderado del consumo industrial en Asia y mayor oferta no-OPEP.",
       "marketImpact": "Brinda soporte al precio del Brent en la zona de USD 70–75 por barril.",
-      "source": "OPEP"
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/"
     },
     {
       "id": "n3",
       "date": "2026-12-26",
+      "origin": "Global",
       "topic": "Mercados",
       "type": "Análisis",
       "title": "El spread Brent–WTI se estabiliza debajo de USD 4 por mayor fluidez en el Golfo",
-      "summary": "La mayor capacidad de exportación de crudo estadounidense reduce el descuento histórico del WTI frente a la referencia europea.",
+      "summary": "La mayor capacidad de exportación de crudo estadounidense reduce el descuento histórico del WTI frente a la referencia europea y mejora el arbitraje atlántico.",
       "marketImpact": "Neutral a positivo para refinerías costeras de EE.UU. y exportadores de América Latina.",
-      "source": "BarrilAR Research"
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Crude-Oil/"
     },
     {
       "id": "n4",
       "date": "2026-12-22",
-      "topic": "Gas & GNL",
+      "origin": "Global",
+      "topic": "Geopolítica",
       "type": "Análisis",
-      "title": "El frío invernal en el hemisferio norte impulsa el precio de Henry Hub sobre USD 3,40",
-      "summary": "La mayor demanda de calefacción y los embarques récord de GNL reducen los inventarios subterráneos en Estados Unidos.",
+      "title": "El frío invernal en el hemisferio norte impulsa el gas en EE.UU. y Europa",
+      "summary": "La mayor demanda de calefacción y los embarques récord de GNL reducen los inventarios subterráneos tanto en Estados Unidos como en los hubs europeos.",
       "marketImpact": "Mejora el margen para productores de gas y refuerza el atractivo de proyectos de GNL argentinos.",
-      "source": "EIA / BarrilAR"
+      "source": "EIA",
+      "url": "https://www.eia.gov/todayinenergy/"
     },
     {
       "id": "n5",
       "date": "2026-12-19",
+      "origin": "Argentina",
       "topic": "Empresas",
-      "type": "Hecho confirmado",
-      "title": "YPF y socios avanzan con la ingeniería para ampliar la capacidad de evacuación hacia el Atlántico",
-      "summary": "Las obras de oleoductos y terminales portuarias buscan destrabar el potencial exportador de Vaca Muerta para 2027–2028.",
+      "type": "Noticia",
+      "title": "YPF y socios avanzan con las obras para ampliar la capacidad de evacuación hacia el Atlántico",
+      "summary": "Los proyectos de oleoductos y terminales portuarias buscan destrabar el potencial exportador de Vaca Muerta para 2027–2028, permitiendo buques de gran porte.",
       "marketImpact": "Reduce el cuello de botella logístico y mejora la visibilidad de crecimiento de largo plazo.",
-      "source": "Comunicado corporativo"
+      "source": "EconoJournal",
+      "url": "https://econojournal.com.ar/categoria/hidrocarburos/"
     },
     {
       "id": "n6",
       "date": "2026-12-15",
-      "topic": "Mercados",
+      "origin": "Global",
+      "topic": "Empresas",
       "type": "Análisis",
       "title": "Perspectivas 2027: disciplina de capital en supermajors y foco en flujo de caja libre",
-      "summary": "Las principales petroleras globales mantienen presupuestos de inversión prudentes, priorizando dividendos y recompras de acciones.",
+      "summary": "Las principales petroleras globales mantienen presupuestos de inversión prudentes, priorizando dividendos sostenibles y recompras de acciones frente a la volatilidad del crudo.",
       "marketImpact": "Sostiene rendimientos atractivos por dividendo en XOM, CVX, SHEL y PBR.",
-      "source": "BarrilAR Research"
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Energy-General/"
     }
   ],
   "calendar": [

@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
+  Area,
+  AreaChart,
   Bar,
   BarChart,
   CartesianGrid,
@@ -9,12 +11,12 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowUpDown, ChevronDown, ChevronUp } from 'lucide-react';
-import { ChangePill, DataStatusBadge, ViewToggle } from '../components/UI';
+import { ArrowUpDown, ChevronDown, ChevronUp, Layers, Route } from 'lucide-react';
+import { ChangePill, ViewToggle } from '../components/UI';
 import { formatInteger, formatNumber } from '../utils/format';
 
 export default function ArgentinaView({ argentina, isDark }) {
-  const [fuel, setFuel] = useState('oil');
+  const [seriesMode, setSeriesMode] = useState('oil');
   const [opMode, setOpMode] = useState('table');
   const [sortBy, setSortBy] = useState('oilKbblD');
   const [sortDir, setSortDir] = useState('desc');
@@ -48,35 +50,35 @@ export default function ArgentinaView({ argentina, isDark }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Argentina & Vaca Muerta</h1>
-          <p className="text-sm text-lightMuted dark:text-darkMuted">
-            Fuente: {argentina.source}
-          </p>
-        </div>
-        <DataStatusBadge isSample={argentina.isSample} lastUpdated={argentina.lastUpdated} />
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight">Argentina & Vaca Muerta</h1>
+        <p className="text-sm text-lightMuted dark:text-darkMuted">
+          Producción nacional, operadoras, bloques clave e infraestructura exportadora · Fuente:{' '}
+          {argentina.source}
+        </p>
       </div>
 
-      {/* KPIs */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      {/* Complete KPIs */}
+      <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
         {[
           { label: 'Petróleo', val: `${formatNumber(s.oilKbblD, 1)} kbbl/d`, change: s.oilChangeYoY },
           { label: 'Gas natural', val: `${formatNumber(s.gasMMm3D, 1)} MMm³/d`, change: s.gasChangeYoY },
-          { label: 'Participación Vaca Muerta', val: `${formatNumber(s.vacaMuertaSharePct, 1)}%` },
+          { label: '% No Conv. (Shale)', val: `${formatNumber(s.vacaMuertaSharePct, 1)}%` },
           { label: 'Exportaciones', val: `${formatNumber(s.exportsKbblD, 1)} kbbl/d`, change: s.exportsChangeYoY },
+          { label: 'Balanza est.', val: `US$ ${formatInteger(s.energyBalanceUsdM)}M` },
           { label: 'Pozos activos', val: formatInteger(s.activeWells) },
+          { label: 'Etapas fractura/mes', val: formatInteger(s.fracStagesMonth) },
         ].map((kpi) => (
           <div
             key={kpi.label}
-            className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-4"
+            className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3.5"
           >
-            <div className="text-[11px] font-medium uppercase tracking-wider text-lightMuted dark:text-darkMuted">
+            <div className="text-[10px] font-medium uppercase tracking-wider text-lightMuted dark:text-darkMuted">
               {kpi.label}
             </div>
-            <div className="text-xl font-bold tabular-nums mt-1">{kpi.val}</div>
+            <div className="text-base sm:text-lg font-bold tabular-nums mt-1">{kpi.val}</div>
             {kpi.change !== undefined && (
-              <div className="mt-1.5">
+              <div className="mt-1">
                 <ChangePill value={kpi.change} compact />
               </div>
             )}
@@ -84,93 +86,351 @@ export default function ArgentinaView({ argentina, isDark }) {
         ))}
       </section>
 
-      {/* Stacked monthly chart */}
+      {/* Monthly chart: Petróleo / Gas / Exportaciones */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
           <div>
             <h2 className="text-base font-semibold">
-              Producción mensual: Shale vs Convencional
+              {seriesMode === 'exports'
+                ? 'Evolución mensual de exportaciones de crudo'
+                : 'Producción mensual: Shale vs Convencional'}
             </h2>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
-              {fuel === 'oil' ? 'Petróleo en miles de barriles/día (kbbl/d)' : 'Gas en millones de m³/día (MMm³/d)'}
+              {seriesMode === 'oil'
+                ? 'Petróleo en miles de barriles diarios (kbbl/d)'
+                : seriesMode === 'gas'
+                  ? 'Gas en millones de m³ diarios (MMm³/d)'
+                  : 'Exportaciones de crudo en miles de barriles diarios (kbbl/d)'}
             </p>
           </div>
           <div className="inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5 self-start">
-            <button
-              type="button"
-              onClick={() => setFuel('oil')}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
-                fuel === 'oil'
-                  ? 'bg-amberOil text-darkBg'
-                  : 'text-lightMuted dark:text-darkMuted'
-              }`}
-            >
-              Petróleo
-            </button>
-            <button
-              type="button"
-              onClick={() => setFuel('gas')}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
-                fuel === 'gas'
-                  ? 'bg-amberOil text-darkBg'
-                  : 'text-lightMuted dark:text-darkMuted'
-              }`}
-            >
-              Gas
-            </button>
+            {[
+              { id: 'oil', label: 'Petróleo' },
+              { id: 'gas', label: 'Gas' },
+              { id: 'exports', label: 'Exportaciones' },
+            ].map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setSeriesMode(opt.id)}
+                className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                  seriesMode === opt.id
+                    ? 'bg-amberOil text-darkBg'
+                    : 'text-lightMuted dark:text-darkMuted'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
           </div>
         </div>
 
         <div className="overflow-x-auto">
-          <div className="min-w-[600px]">
-            <div className="w-full h-72">
+          <div className="min-w-[760px]">
+            <div className="w-full h-80">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={argentina.monthlyProduction}
-                  margin={{ top: 10, right: 16, left: 0, bottom: 0 }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                  <XAxis
-                    dataKey="month"
-                    tick={{ fill: tickColor, fontSize: 11 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    tick={{ fill: tickColor, fontSize: 11 }}
-                    axisLine={false}
-                    tickLine={false}
-                    width={46}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: tooltipBg,
-                      borderColor: tooltipBorder,
-                      borderRadius: '0.75rem',
-                      fontSize: '12px',
-                    }}
-                  />
-                  <Legend wrapperStyle={{ fontSize: '12px' }} />
-                  <Bar
-                    dataKey={fuel === 'oil' ? 'oilShale' : 'gasShale'}
-                    name="Shale (no convencional)"
-                    stackId="a"
-                    fill="#D4A14E"
-                    radius={[0, 0, 0, 0]}
-                  />
-                  <Bar
-                    dataKey={fuel === 'oil' ? 'oilConv' : 'gasConv'}
-                    name="Convencional"
-                    stackId="a"
-                    fill="#475569"
-                    radius={[4, 4, 0, 0]}
-                  />
-                </BarChart>
+                {seriesMode === 'exports' ? (
+                  <AreaChart
+                    data={argentina.monthlyProduction}
+                    margin={{ top: 16, right: 24, left: 8, bottom: 12 }}
+                  >
+                    <defs>
+                      <linearGradient id="exportsGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#10B981" stopOpacity={0.3} />
+                        <stop offset="95%" stopColor="#10B981" stopOpacity={0} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                    <XAxis
+                      dataKey="month"
+                      tick={{ fill: tickColor, fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                      minTickGap={30}
+                    />
+                    <YAxis
+                      tick={{ fill: tickColor, fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                      width={48}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: tooltipBg,
+                        borderColor: tooltipBorder,
+                        borderRadius: '0.75rem',
+                        fontSize: '12px',
+                      }}
+                      formatter={(val) => [`${formatNumber(val, 0)} kbbl/d`, 'Exportaciones']}
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="exports"
+                      stroke="#10B981"
+                      strokeWidth={2.4}
+                      fill="url(#exportsGrad)"
+                    />
+                  </AreaChart>
+                ) : (
+                  <BarChart
+                    data={argentina.monthlyProduction}
+                    margin={{ top: 16, right: 24, left: 8, bottom: 12 }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                    <XAxis
+                      dataKey="month"
+                      tick={{ fill: tickColor, fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                      minTickGap={30}
+                    />
+                    <YAxis
+                      tick={{ fill: tickColor, fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                      width={48}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: tooltipBg,
+                        borderColor: tooltipBorder,
+                        borderRadius: '0.75rem',
+                        fontSize: '12px',
+                      }}
+                    />
+                    <Legend wrapperStyle={{ fontSize: '12px' }} />
+                    <Bar
+                      dataKey={seriesMode === 'oil' ? 'oilShale' : 'gasShale'}
+                      name="Shale (no convencional)"
+                      stackId="a"
+                      fill="#D4A14E"
+                    />
+                    <Bar
+                      dataKey={seriesMode === 'oil' ? 'oilConv' : 'gasConv'}
+                      name="Convencional"
+                      stackId="a"
+                      fill="#475569"
+                      radius={[4, 4, 0, 0]}
+                    />
+                  </BarChart>
+                )}
               </ResponsiveContainer>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Operators ranking (9 operators) */}
+      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 className="text-base font-semibold">Ranking de operadoras</h2>
+            <p className="text-xs text-lightMuted dark:text-darkMuted">
+              Hacé clic en los encabezados para ordenar por producción, pozos o variación interanual
+            </p>
+          </div>
+          <ViewToggle mode={opMode} onChange={setOpMode} />
+        </div>
+
+        {opMode === 'table' ? (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-lightBorder dark:border-darkBorder text-xs text-lightMuted dark:text-darkMuted">
+                  <th className="text-left py-2.5 px-2 font-medium">Operadora</th>
+                  <th className="text-left py-2.5 px-2 font-medium">Bloques principales</th>
+                  <th className="text-right py-2.5 px-2 font-medium">
+                    <button
+                      type="button"
+                      onClick={() => handleSort('oilKbblD')}
+                      className="inline-flex items-center gap-1 hover:text-amberOil"
+                    >
+                      Petróleo <ArrowUpDown className="h-3 w-3" />
+                    </button>
+                  </th>
+                  <th className="text-right py-2.5 px-2 font-medium">
+                    <button
+                      type="button"
+                      onClick={() => handleSort('gasMMm3D')}
+                      className="inline-flex items-center gap-1 hover:text-amberOil"
+                    >
+                      Gas <ArrowUpDown className="h-3 w-3" />
+                    </button>
+                  </th>
+                  <th className="text-right py-2.5 px-2 font-medium">
+                    <button
+                      type="button"
+                      onClick={() => handleSort('activeWells')}
+                      className="inline-flex items-center gap-1 hover:text-amberOil"
+                    >
+                      Pozos <ArrowUpDown className="h-3 w-3" />
+                    </button>
+                  </th>
+                  <th className="text-right py-2.5 px-2 font-medium">Part. %</th>
+                  <th className="text-right py-2.5 px-2 font-medium">
+                    <button
+                      type="button"
+                      onClick={() => handleSort('changeYoY')}
+                      className="inline-flex items-center gap-1 hover:text-amberOil"
+                    >
+                      Interanual <ArrowUpDown className="h-3 w-3" />
+                    </button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {sortedOperators.map((op) => (
+                  <tr
+                    key={op.name}
+                    className="border-b border-lightBorder/60 dark:border-darkBorder/60 hover:bg-lightBg dark:hover:bg-darkBg/60"
+                  >
+                    <td className="py-2.5 px-2 font-semibold">{op.name}</td>
+                    <td className="py-2.5 px-2 text-xs text-lightMuted dark:text-darkMuted">
+                      {op.flagshipBlock}
+                    </td>
+                    <td className="py-2.5 px-2 text-right font-medium tabular-nums">
+                      {formatNumber(op.oilKbblD, 1)}
+                    </td>
+                    <td className="py-2.5 px-2 text-right tabular-nums">
+                      {formatNumber(op.gasMMm3D, 1)}
+                    </td>
+                    <td className="py-2.5 px-2 text-right tabular-nums">
+                      {formatInteger(op.activeWells)}
+                    </td>
+                    <td className="py-2.5 px-2 text-right tabular-nums">
+                      {formatNumber(op.sharePct, 1)}%
+                    </td>
+                    <td className="py-2.5 px-2 text-right">
+                      <ChangePill value={op.changeYoY} compact />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {sortedOperators.map((op) => (
+              <div
+                key={op.name}
+                className="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 p-4"
+              >
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <div>
+                    <div className="text-sm font-bold">{op.name}</div>
+                    <div className="text-[11px] text-lightMuted dark:text-darkMuted">
+                      {op.focus} · {formatInteger(op.activeWells)} pozos
+                    </div>
+                  </div>
+                  <ChangePill value={op.changeYoY} compact />
+                </div>
+                <div className="text-xs text-lightMuted dark:text-darkMuted mb-2">
+                  Bloques: {op.flagshipBlock}
+                </div>
+                <div className="grid grid-cols-3 gap-2 text-xs pt-2 border-t border-lightBorder/60 dark:border-darkBorder/60">
+                  <div>
+                    <span className="block text-lightMuted dark:text-darkMuted">Petróleo</span>
+                    <span className="font-semibold tabular-nums">
+                      {formatNumber(op.oilKbblD, 1)}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-lightMuted dark:text-darkMuted">Gas</span>
+                    <span className="font-semibold tabular-nums">
+                      {formatNumber(op.gasMMm3D, 1)}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-lightMuted dark:text-darkMuted">Part.</span>
+                    <span className="font-semibold tabular-nums">
+                      {formatNumber(op.sharePct, 1)}%
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Key Blocks & Infrastructure */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
+          <div className="flex items-center gap-2 mb-1">
+            <Layers className="h-4 w-4 text-amberOil" />
+            <h2 className="text-base font-semibold">Bloques clave de Vaca Muerta</h2>
+          </div>
+          <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
+            Principales áreas no convencionales por operadora y tipo de recurso
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="border-b border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted">
+                  <th className="text-left py-2 px-2 font-medium">Bloque</th>
+                  <th className="text-left py-2 px-2 font-medium">Operadora</th>
+                  <th className="text-left py-2 px-2 font-medium">Tipo</th>
+                  <th className="text-right py-2 px-2 font-medium">Prod. ref.</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(argentina.keyBlocks || []).map((b) => (
+                  <tr
+                    key={b.name}
+                    className="border-b border-lightBorder/60 dark:border-darkBorder/60"
+                  >
+                    <td className="py-2 px-2 font-semibold">{b.name}</td>
+                    <td className="py-2 px-2 text-lightMuted dark:text-darkMuted">{b.operator}</td>
+                    <td className="py-2 px-2">
+                      <span
+                        className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${
+                          b.type.includes('Gas')
+                            ? 'bg-up/15 text-up'
+                            : 'bg-amberOil/15 text-amberOil'
+                        }`}
+                      >
+                        {b.type}
+                      </span>
+                    </td>
+                    <td className="py-2 px-2 text-right font-medium tabular-nums">{b.output}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
+          <div className="flex items-center gap-2 mb-1">
+            <Route className="h-4 w-4 text-amberOil" />
+            <h2 className="text-base font-semibold">Infraestructura y oleoductos</h2>
+          </div>
+          <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
+            Proyectos de transporte, terminales portuarias y exportación de GNL
+          </p>
+          <div className="space-y-2.5">
+            {(argentina.infrastructure || []).map((infra) => (
+              <div
+                key={infra.name}
+                className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/40 dark:bg-darkBg/40 p-3"
+              >
+                <div className="flex items-start justify-between gap-2 mb-1">
+                  <div>
+                    <div className="text-xs font-bold">{infra.name}</div>
+                    <div className="text-[11px] text-lightMuted dark:text-darkMuted">
+                      {infra.type} · Cap.: {infra.capacity}
+                    </div>
+                  </div>
+                  <span className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium bg-amberOil/15 text-amberOil">
+                    {infra.status}
+                  </span>
+                </div>
+                <p className="text-[11px] text-lightMuted dark:text-darkMuted">{infra.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
 
       {/* Basins */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
@@ -234,121 +494,6 @@ export default function ArgentinaView({ argentina, isDark }) {
             );
           })}
         </div>
-      </section>
-
-      {/* Operators ranking */}
-      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-          <div>
-            <h2 className="text-base font-semibold">Ranking de operadoras</h2>
-            <p className="text-xs text-lightMuted dark:text-darkMuted">
-              Hacé clic en los encabezados para ordenar por producción o variación interanual
-            </p>
-          </div>
-          <ViewToggle mode={opMode} onChange={setOpMode} />
-        </div>
-
-        {opMode === 'table' ? (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-lightBorder dark:border-darkBorder text-xs text-lightMuted dark:text-darkMuted">
-                  <th className="text-left py-2.5 px-2 font-medium">Operadora</th>
-                  <th className="text-left py-2.5 px-2 font-medium">Enfoque</th>
-                  <th className="text-right py-2.5 px-2 font-medium">
-                    <button
-                      type="button"
-                      onClick={() => handleSort('oilKbblD')}
-                      className="inline-flex items-center gap-1 hover:text-amberOil"
-                    >
-                      Petróleo (kbbl/d) <ArrowUpDown className="h-3 w-3" />
-                    </button>
-                  </th>
-                  <th className="text-right py-2.5 px-2 font-medium">
-                    <button
-                      type="button"
-                      onClick={() => handleSort('gasMMm3D')}
-                      className="inline-flex items-center gap-1 hover:text-amberOil"
-                    >
-                      Gas (MMm³/d) <ArrowUpDown className="h-3 w-3" />
-                    </button>
-                  </th>
-                  <th className="text-right py-2.5 px-2 font-medium">Participación</th>
-                  <th className="text-right py-2.5 px-2 font-medium">
-                    <button
-                      type="button"
-                      onClick={() => handleSort('changeYoY')}
-                      className="inline-flex items-center gap-1 hover:text-amberOil"
-                    >
-                      Interanual <ArrowUpDown className="h-3 w-3" />
-                    </button>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {sortedOperators.map((op) => (
-                  <tr
-                    key={op.name}
-                    className="border-b border-lightBorder/60 dark:border-darkBorder/60 hover:bg-lightBg dark:hover:bg-darkBg/60"
-                  >
-                    <td className="py-2.5 px-2 font-semibold">{op.name}</td>
-                    <td className="py-2.5 px-2 text-xs text-lightMuted dark:text-darkMuted">
-                      {op.focus}
-                    </td>
-                    <td className="py-2.5 px-2 text-right font-medium tabular-nums">
-                      {formatNumber(op.oilKbblD, 1)}
-                    </td>
-                    <td className="py-2.5 px-2 text-right tabular-nums">
-                      {formatNumber(op.gasMMm3D, 1)}
-                    </td>
-                    <td className="py-2.5 px-2 text-right tabular-nums">
-                      {formatNumber(op.sharePct, 1)}%
-                    </td>
-                    <td className="py-2.5 px-2 text-right">
-                      <ChangePill value={op.changeYoY} compact />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {sortedOperators.map((op) => (
-              <div
-                key={op.name}
-                className="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 p-4"
-              >
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <div>
-                    <div className="text-sm font-bold">{op.name}</div>
-                    <div className="text-[11px] text-lightMuted dark:text-darkMuted">
-                      {op.focus}
-                    </div>
-                  </div>
-                  <ChangePill value={op.changeYoY} compact />
-                </div>
-                <div className="text-xs text-lightMuted dark:text-darkMuted mb-2">
-                  Bloque insignia: {op.flagshipBlock}
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-lightBorder/60 dark:border-darkBorder/60">
-                  <div>
-                    <span className="block text-lightMuted dark:text-darkMuted">Petróleo</span>
-                    <span className="font-semibold tabular-nums">
-                      {formatNumber(op.oilKbblD, 1)} kbbl/d
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block text-lightMuted dark:text-darkMuted">Gas</span>
-                    <span className="font-semibold tabular-nums">
-                      {formatNumber(op.gasMMm3D, 1)} MMm³/d
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
       </section>
     </div>
   );
