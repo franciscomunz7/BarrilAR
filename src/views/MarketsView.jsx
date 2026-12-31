@@ -14,6 +14,7 @@ import {
 import { ChangePill, ViewToggle } from '../components/UI';
 import CommodityIcon from '../components/CommodityIcon';
 import MarketsProPanels from '../components/MarketsProPanels';
+import WorldOilRanking from '../components/WorldOilRanking';
 import {
   calcStats,
   convertFromUsd,
@@ -42,7 +43,7 @@ function safeNum(val, fallback = 0) {
   return Number.isFinite(n) ? n : fallback;
 }
 
-export default function MarketsView({ markets, currency, rates, isDark }) {
+export default function MarketsView({ markets, producers = [], currency, rates, isDark }) {
   const [category, setCategory] = useState('Todos');
   const [mode, setMode] = useState('cards');
   const [selectedId, setSelectedId] = useState('brent');
@@ -580,6 +581,8 @@ export default function MarketsView({ markets, currency, rates, isDark }) {
         rates={rates}
         isDark={isDark}
       />
+
+      <WorldOilRanking producers={producers} isDark={isDark} />
     </div>
   );
 }

@@ -17,13 +17,15 @@ import {
 } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 import CompanyLogo from '../components/CompanyLogo';
+import CommodityIcon from '../components/CommodityIcon';
 
-// Conversion factors relative to 1 barrel of oil equivalent (BOE ~ 158.987 L, ~ 5.8 MMBtu, ~ 1.7 MWh)
+// Conversion factors relative to 1 barrel of oil equivalent (BOE ~ 158.987 L, ~ 5.8 MMBtu, ~ 1.7 MWh, ~ 0.1364 t)
 const UNIT_FACTORS = {
   bbl: { label: 'Barril (bbl)', toBbl: 1, group: 'vol' },
   L: { label: 'Litro (L)', toBbl: 1 / 158.987, group: 'vol' },
   gal: { label: 'Galón EE.UU. (gal)', toBbl: 1 / 42, group: 'vol' },
   m3: { label: 'Metro cúbico (m³)', toBbl: 1000 / 158.987, group: 'vol' },
+  t: { label: 'Tonelada métrica (t)', toBbl: 7.33, group: 'vol' },
   BOE: { label: 'Barril eq. (BOE)', toBbl: 1, group: 'energy' },
   MMBtu: { label: 'MMBtu', toBbl: 1 / 5.8, group: 'energy' },
   BTU: { label: 'BTU', toBbl: 1 / 5_800_000, group: 'energy' },
@@ -40,17 +42,19 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
   const [convValue, setConvValue] = useState(1);
   const [convUnit, setConvUnit] = useState('bbl');
 
+  const safeUnit = UNIT_FACTORS[convUnit] ? convUnit : 'bbl';
+  const safeVal = Number.isFinite(Number(convValue)) ? Math.max(0, Number(convValue)) : 0;
+
   const convResults = useMemo(() => {
-    const val = Math.max(0, Number(convValue) || 0);
-    const bbls = val * UNIT_FACTORS[convUnit].toBbl;
+    const bbls = safeVal * UNIT_FACTORS[safeUnit].toBbl;
     return Object.entries(UNIT_FACTORS).map(([key, meta]) => ({
       key,
       label: meta.label,
-      value: bbls / meta.toBbl,
+      value: Number.isFinite(bbls / meta.toBbl) ? bbls / meta.toBbl : 0,
     }));
-  }, [convValue, convUnit]);
+  }, [safeVal, safeUnit]);
 
-  const bblEquivPriceUsd = (Math.max(0, Number(convValue) || 0) * UNIT_FACTORS[convUnit].toBbl) * brentPriceUsd;
+  const bblEquivPriceUsd = safeVal * UNIT_FACTORS[safeUnit].toBbl * brentPriceUsd;
 
   // 2. Barrel-to-Pump simulator
   const [simOilUsd, setSimOilUsd] = useState(Math.round(brentPriceUsd));
@@ -160,24 +164,32 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {convResults.map((r) => (
-            <div
-              key={r.key}
-              className={`rounded-xl border p-3 ${
-                r.key === convUnit
-                  ? 'border-amberOil/60 bg-amberOil/5'
-                  : 'border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/40 dark:bg-darkBg/40'
-              }`}
-            >
-              <div className="text-[11px] text-lightMuted dark:text-darkMuted">{r.label}</div>
-              <div className="text-sm font-bold tabular-nums mt-0.5">
-                {r.value >= 10000
-                  ? r.value.toLocaleString('es-AR', { maximumFractionDigits: 0 })
-                  : formatNumber(r.value, r.value < 1 ? 4 : 2)}
-              </div>
-            </div>
-          ))}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          {convResults.map((r) => {
+            const isSelected = r.key === safeUnit;
+            return (
+              <button
+                key={r.key}
+                type="button"
+                onClick={() => setConvUnit(r.key)}
+                aria-pressed={isSelected}
+                className={`text-left rounded-xl border p-3 transition-colors cursor-pointer ${
+                  isSelected
+                    ? 'border-amberOil bg-amberOil/10 text-lightText dark:text-darkText shadow-sm'
+                    : 'border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/40 dark:bg-darkBg/40 hover:border-amberOil/50'
+                }`}
+              >
+                <div className={`text-[11px] ${isSelected ? 'text-amberOil font-semibold' : 'text-lightMuted dark:text-darkMuted'}`}>
+                  {r.label}
+                </div>
+                <div className="text-sm font-bold tabular-nums mt-0.5">
+                  {r.value >= 10000
+                    ? r.value.toLocaleString('es-AR', { maximumFractionDigits: 0 })
+                    : formatNumber(r.value, r.value < 1 ? 4 : 2)}
+                </div>
+              </button>
+            );
+          })}
         </div>
       </section>
 
@@ -442,14 +454,16 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
                 return (
                   <tr
                     key={row.name}
-                    className={`border-b border-lightBorder/60 dark:border-darkBorder/60 ${
-                      row.isBench ? 'bg-lightBg/50 dark:bg-darkBg/50' : ''
-                    }`}
+                    className="border-b border-lightBorder/60 dark:border-darkBorder/60 hover:bg-lightBg/50 dark:hover:bg-darkBg/50 transition-colors"
                   >
                     <td className="sticky left-0 bg-lightCard dark:bg-darkCard py-2 px-2 whitespace-nowrap">
                       <div className="flex items-center gap-2">
-                        {!row.isBench && <CompanyLogo ticker={row.name} name={row.name} size="sm" />}
-                        <span className={`font-bold ${row.isBench ? 'text-amberOil' : ''}`}>{row.name}</span>
+                        {row.isBench ? (
+                          <CommodityIcon id={row.name.toLowerCase()} name={row.name} category="Crudos" size="sm" />
+                        ) : (
+                          <CompanyLogo ticker={row.name} name={row.name} size="sm" />
+                        )}
+                        <span className="font-bold text-lightText dark:text-darkText">{row.name}</span>
                       </div>
                     </td>
                     <td className="py-2 px-2 text-right tabular-nums text-lightMuted dark:text-darkMuted">

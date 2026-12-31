@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import ArgentinaView from './ArgentinaView';
 import CountryFlag from '../components/CountryFlag';
+import WorldOilRanking from '../components/WorldOilRanking';
 import { formatDateAr, formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 
@@ -438,158 +439,13 @@ export default function NoticiasView({
 
           {/* Top 25 Producers with Flags, Dynamic Ranking & Sortable Table + Calendar */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <section className="lg:col-span-2 rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div>
-                  <h2 className="text-base font-semibold">
-                    Ranking Mundial: Producción y Reservas ({rawProducers.length} países)
-                  </h2>
-                  <p className="text-xs text-lightMuted dark:text-darkMuted">
-                    Hacé clic en los encabezados para ordenar · Argentina destacada en ámbar
-                  </p>
-                </div>
-                <div className="inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5 self-start">
-                  {[
-                    { id: 'mbblD', label: 'Producción' },
-                    { id: 'reservesGbbl', label: 'Reservas' },
-                    { id: 'exportMbblD', label: 'Exp / Imp' },
-                  ].map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() => setChartMetric(opt.id)}
-                      className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
-                        chartMetric === opt.id
-                          ? 'bg-amberOil text-darkBg'
-                          : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="w-full h-80">
-                <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={chartProducers} layout="vertical" margin={{ top: 5, right: 20, left: 16, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke={gridColor} horizontal={false} />
-                    <XAxis type="number" tick={{ fill: tickColor, fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <YAxis type="category" dataKey="country" tick={{ fill: tickColor, fontSize: 11 }} axisLine={false} tickLine={false} width={110} />
-                    <Tooltip
-                      {...barTooltipProps}
-                      formatter={(val, _n, props) => {
-                        const unit = chartMetric === 'reservesGbbl' ? 'Gbbl' : 'MMbbl/d';
-                        const extra = ` · Part.: ${formatNumber(props.payload?.sharePct, 1)}%`;
-                        return [`${formatNumber(val, 2)} ${unit}${extra}`, props.payload?.country];
-                      }}
-                    />
-                    <Bar dataKey={chartMetric} maxBarSize={18} radius={[0, 4, 4, 0]}>
-                      {chartProducers.map((entry, idx) => (
-                        <Cell
-                          key={entry?.country ?? idx}
-                          fill={
-                            entry?.highlight
-                              ? '#D4A14E'
-                              : Number(entry?.[chartMetric] ?? 0) < 0
-                                ? '#EF4444'
-                                : isDark
-                                  ? '#475569'
-                                  : '#64748B'
-                          }
-                        />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-
-              <div className="overflow-x-auto">
-                <table className="w-full text-xs">
-                  <thead>
-                    <tr className="border-b border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted">
-                      <th className="py-2 px-1.5 text-left font-medium w-8">#</th>
-                      <th className="sticky left-0 bg-lightCard dark:bg-darkCard text-left py-2 px-2 font-medium">País</th>
-                      {[
-                        { id: 'mbblD', label: 'Prod.' },
-                        { id: 'consumptionMbblD', label: 'Cons.' },
-                        { id: 'exportMbblD', label: 'Bal. Neto' },
-                        { id: 'sharePct', label: '%' },
-                        { id: 'reservesGbbl', label: 'Res. (Gbbl)' },
-                        { id: 'rpYears', label: 'R/P' },
-                      ].map((col) => (
-                        <th key={col.id} className="text-right py-2 px-2 font-medium whitespace-nowrap">
-                          <button
-                            type="button"
-                            onClick={() => handleSort(col.id)}
-                            className={`inline-flex items-center gap-0.5 hover:text-amberOil ${sortBy === col.id ? 'text-amberOil font-semibold' : ''}`}
-                          >
-                            {col.label}
-                            <ArrowUpDown className="h-3 w-3" />
-                          </button>
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {visibleProducers.map((p, idx) => {
-                      const bal = Number(p?.exportMbblD ?? 0);
-                      return (
-                        <tr
-                          key={p?.country ?? idx}
-                          className={`border-b border-lightBorder/60 dark:border-darkBorder/60 ${
-                            p?.highlight ? 'bg-amberOil/10' : 'hover:bg-lightBg dark:hover:bg-darkBg/60'
-                          }`}
-                        >
-                          <td className="py-2 px-1.5 tabular-nums text-lightMuted dark:text-darkMuted">
-                            #{idx + 1}
-                          </td>
-                          <td
-                            className={`sticky left-0 py-2 px-2 whitespace-nowrap ${
-                              p?.highlight ? 'bg-amberOil/10 text-amberOil font-bold' : 'bg-lightCard dark:bg-darkCard font-semibold'
-                            }`}
-                          >
-                            <div className="flex items-center gap-2">
-                              <CountryFlag iso2={p?.iso2} country={p?.country} />
-                              <span>{p?.country ?? '—'}</span>
-                            </div>
-                          </td>
-                          <td className="py-2 px-2 text-right tabular-nums font-medium">{formatNumber(p?.mbblD, 2)}</td>
-                          <td className="py-2 px-2 text-right tabular-nums">{formatNumber(p?.consumptionMbblD, 2)}</td>
-                          <td className={`py-2 px-2 text-right tabular-nums font-medium ${bal >= 0 ? 'text-up' : 'text-down'}`}>
-                            {bal > 0 ? '+' : ''}
-                            {formatNumber(bal, 2)}
-                          </td>
-                          <td className="py-2 px-2 text-right tabular-nums">{formatNumber(p?.sharePct, 1)}%</td>
-                          <td className="py-2 px-2 text-right tabular-nums">{formatNumber(p?.reservesGbbl, 1)}</td>
-                          <td className="py-2 px-2 text-right tabular-nums">{formatNumber(p?.rpYears, 1)}</td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-
-              {sortedProducers.length > 12 && (
-                <div className="text-center pt-1">
-                  <button
-                    type="button"
-                    onClick={() => setShowAllCountries((v) => !v)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder px-4 py-1.5 text-xs font-medium hover:border-amberOil hover:text-amberOil transition-colors"
-                  >
-                    {showAllCountries ? (
-                      <>
-                        Mostrar menos <ChevronUp className="h-3.5 w-3.5" />
-                      </>
-                    ) : (
-                      <>
-                        Mostrar más países (ver todos: {sortedProducers.length}) <ChevronDown className="h-3.5 w-3.5" />
-                      </>
-                    )}
-                  </button>
-                </div>
-              )}
-            </section>
+            <div className="lg:col-span-2">
+              <WorldOilRanking
+                producers={rawProducers}
+                isDark={isDark}
+                id="ranking-mundial-noticias"
+              />
+            </div>
 
             {/* Expandable Energy Calendar with descriptions & official links */}
             <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">

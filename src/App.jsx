@@ -222,6 +222,7 @@ export default function App() {
         {activeTab === 'markets' && (
           <MarketsView
             markets={marketsData}
+            producers={globalData.topProducers}
             currency={currency}
             rates={rates}
             isDark={isDark}

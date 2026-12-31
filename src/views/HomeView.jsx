@@ -276,6 +276,30 @@ export default function HomeView({
         ))}
       </section>
 
+      {/* Quick access to World Oil Ranking */}
+      <button
+        type="button"
+        onClick={() => {
+          onNavigate('markets');
+          window.setTimeout(() => {
+            const el = document.getElementById('ranking-mundial');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 120);
+        }}
+        className="w-full rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard hover:border-amberOil/60 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 transition-colors text-left"
+      >
+        <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+          <span className="h-2 w-2 rounded-full bg-amberOil shrink-0" aria-hidden="true" />
+          <span className="font-semibold">Ranking Mundial de Petróleo y Reservas</span>
+          <span className="hidden sm:inline text-lightMuted dark:text-darkMuted">
+            · 25 países con producción, balance exportador y reservas probadas
+          </span>
+        </div>
+        <span className="text-xs font-semibold text-amberOil whitespace-nowrap">
+          Ver Ranking Mundial de Petróleo →
+        </span>
+      </button>
+
       {/* Main chart + Snapshot Vaca Muerta */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
