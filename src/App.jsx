@@ -92,6 +92,27 @@ function readRouteFromHash() {
   }
 }
 
+function rawHash() {
+  return (window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
+}
+
+function isKnownTabHash(hash) {
+  return Object.prototype.hasOwnProperty.call(HASH_TO_TAB, hash);
+}
+
+const INITIAL_ROUTE = readRouteFromHash();
+
+if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+  window.history.scrollRestoration = INITIAL_ROUTE.tab === 'home' ? 'manual' : 'auto';
+}
+
+if (typeof window !== 'undefined') {
+  const initialHash = rawHash();
+  if (initialHash && !isKnownTabHash(initialHash)) {
+    window.history.replaceState(null, '', '#inicio');
+  }
+}
+
 export default function App() {
   const { lang, setLang, t } = useLanguage();
   const [activeTab, setActiveTab] = useState(() => readRouteFromHash().tab);
@@ -125,13 +146,40 @@ export default function App() {
     }
   }, [isDark]);
 
+  useEffect(() => {
+    if (INITIAL_ROUTE.tab !== 'home') return undefined;
+
+    const scrollHomeToTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    };
+
+    scrollHomeToTop();
+    const frame = window.requestAnimationFrame(scrollHomeToTop);
+    const timeout = window.setTimeout(scrollHomeToTop, 0);
+    window.addEventListener('pageshow', scrollHomeToTop);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timeout);
+      window.removeEventListener('pageshow', scrollHomeToTop);
+    };
+  }, []);
+
   // Keep active tab synchronized with browser Back/Forward & manual hash changes
   useEffect(() => {
     const onHashChange = () => {
+      const hash = rawHash();
       const route = readRouteFromHash();
+      if (hash && !isKnownTabHash(hash)) {
+        window.history.replaceState(null, '', '#inicio');
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      }
       setActiveTab(route.tab);
       setNoticiasSection(route.noticias);
       setStocksAssetTab(route.assetTab || 'stocks');
+      if (route.tab === 'home' && isKnownTabHash(hash)) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+      }
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
