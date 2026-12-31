@@ -189,10 +189,13 @@ export default function MarketsView({ markets, currency, rates, isDark }) {
                 }`}
               >
                 <div className="flex items-start justify-between gap-2 mb-1">
-                  <div>
-                    <div className="text-sm font-bold">{item.name}</div>
-                    <div className="text-[11px] text-lightMuted dark:text-darkMuted">
-                      {item.category} · {item.unit}
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <CommodityIcon id={item.id} name={item.name} category={item.category} size="md" />
+                    <div className="min-w-0">
+                      <div className="text-sm font-bold truncate">{item.name}</div>
+                      <div className="text-[11px] text-lightMuted dark:text-darkMuted">
+                        {item.category} · {item.unit}
+                      </div>
                     </div>
                   </div>
                   <ChangePill value={item.change1d} compact />
@@ -270,7 +273,12 @@ export default function MarketsView({ markets, currency, rates, isDark }) {
                       : 'hover:bg-lightBg dark:hover:bg-darkBg/60'
                   }`}
                 >
-                  <td className="py-2.5 px-2 font-semibold">{item.name}</td>
+                  <td className="py-2.5 px-2 font-semibold whitespace-nowrap">
+                    <div className="flex items-center gap-2">
+                      <CommodityIcon id={item.id} name={item.name} category={item.category} size="sm" />
+                      <span>{item.name}</span>
+                    </div>
+                  </td>
                   <td className="py-2.5 px-2 text-right font-medium tabular-nums">
                     {formatMoney(item.priceUsd, currency, rates)}
                   </td>

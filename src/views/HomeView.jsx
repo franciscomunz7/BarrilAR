@@ -14,6 +14,7 @@ import {
 import { Activity, ArrowDownRight, ArrowRight, ArrowUpRight, ExternalLink, Flame, Newspaper } from 'lucide-react';
 import { ChangePill, ViewToggle } from '../components/UI';
 import CompanyLogo from '../components/CompanyLogo';
+import CommodityIcon from '../components/CommodityIcon';
 import AutoScrollTicker from '../components/AutoScrollTicker';
 import {
   convertFromUsd,
@@ -202,6 +203,7 @@ export default function HomeView({
                 onClick={() => onNavigate('markets')}
                 className="shrink-0 h-[54px] min-w-[168px] flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amberOil/60 transition-colors text-left"
               >
+                <CommodityIcon id={b.id} name={b.name} category={b.category} size="sm" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-1.5">
                     <span className="text-xs font-bold truncate">{b.name}</span>
