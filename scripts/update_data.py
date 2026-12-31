@@ -4,7 +4,7 @@ import logging
 import os
 import re
 import xml.etree.ElementTree as ET
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
@@ -50,17 +50,29 @@ def strip_html(text: str, max_len: int = 260) -> str:
     return clean
 
 
-def parse_rss_date(raw_date: str) -> str:
+def parse_rss_date_utc(raw_date: str) -> str | None:
+    """Convierte cualquier fecha RSS/ISO a ISO 8601 en UTC. Devuelve None si es inválida o futura."""
     if not raw_date:
-        return TODAY_ISO
+        return None
+    dt = None
+    raw = str(raw_date).strip()
     try:
-        dt = parsedate_to_datetime(raw_date)
-        return dt.strftime("%Y-%m-%d")
+        dt = parsedate_to_datetime(raw)
     except Exception:
         try:
-            return datetime.fromisoformat(raw_date.replace("Z", "+00:00")).strftime("%Y-%m-%d")
+            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
         except Exception:
-            return TODAY_ISO
+            return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    else:
+        dt = dt.astimezone(timezone.utc)
+
+    now_utc = datetime.now(timezone.utc)
+    # Descartar fechas futuras con margen mínimo de 5 minutos por skew de reloj
+    if dt > now_utc + timedelta(minutes=5):
+        return None
+    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def update_dolar_ars(markets: dict) -> bool:
@@ -315,7 +327,8 @@ def fetch_rss_items(
     source_name: str,
     origin: str,
     topic: str,
-    limit: int = 8,
+    sector: str = "Energía",
+    limit: int = 12,
 ) -> list[dict]:
     resp = requests.get(url, headers=HEADERS, timeout=20)
     resp.raise_for_status()
@@ -324,7 +337,9 @@ def fetch_rss_items(
     for idx, node in enumerate(root.findall(".//item")[:limit]):
         title = strip_html(node.findtext("title") or "", max_len=170)
         link = (node.findtext("link") or "").strip()
-        pub_date = parse_rss_date(node.findtext("pubDate") or "")
+        pub_iso = parse_rss_date_utc(node.findtext("pubDate") or "")
+        if not pub_iso:
+            continue
         desc = strip_html(node.findtext("description") or "", max_len=280)
         # Google News RSS exposes real media name in <source>
         node_source = strip_html(node.findtext("source") or "", max_len=60)
@@ -340,133 +355,92 @@ def fetch_rss_items(
                 "title": title,
                 "source": final_source,
                 "url": link,
-                "date": pub_date,
+                "date": pub_iso,
+                "publishedAt": pub_iso,
                 "origin": origin,
                 "region": origin,
+                "sector": sector,
                 "topic": topic,
                 "type": "Noticia",
                 "summary": desc or title,
-                "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética.",
+                "marketImpact": (
+                    "Impacto macroeconómico y geopolítico sobre precios de commodities."
+                    if sector == "Macro / Geopolítica"
+                    else "Seguimiento de oferta, demanda y proyectos de minería y litio."
+                    if sector == "Minería"
+                    else "Seguimiento informativo de mercado y oferta/demanda energética."
+                ),
             }
         )
     return items
 
 
 def update_news(global_data: dict) -> bool:
-    """Descarga noticias reales desde RSS de Argentina y Global con deduplicación por título y URL."""
+    """Descarga noticias reales desde RSS de Energía, Minería y Macro/Geopolítica, filtra 30 días, deduplica y ordena desc por UTC ISO."""
     collected: list[dict] = []
 
     feeds = [
-        # Argentina
-        (
-            "https://econojournal.com.ar/feed/",
-            "EconoJournal",
-            "Argentina",
-            "Vaca Muerta",
-            10,
-        ),
-        (
-            "https://news.google.com/rss/search?q=Vaca+Muerta+OR+YPF+OR+petroleo+OR+GNL+Argentina&hl=es-419&gl=AR&ceid=AR:es-419",
-            "Google News AR",
-            "Argentina",
-            "Vaca Muerta",
-            10,
-        ),
-        (
-            "https://news.google.com/rss/search?q=site:ambito.com+energia+OR+petroleo+OR+Vaca+Muerta&hl=es-419&gl=AR&ceid=AR:es-419",
-            "Ámbito",
-            "Argentina",
-            "Argentina",
-            8,
-        ),
-        (
-            "https://news.google.com/rss/search?q=site:masenergia.lmneuquen.com+OR+site:energiaonline.com.ar&hl=es-419&gl=AR&ceid=AR:es-419",
-            "Más Energía",
-            "Argentina",
-            "Vaca Muerta",
-            8,
-        ),
-        # Internacional
-        (
-            "https://oilprice.com/rss/main",
-            "OilPrice.com",
-            "Global",
-            "Mercados",
-            8,
-        ),
-        (
-            "https://www.rigzone.com/news/rss/rigzone_latest.aspx",
-            "Rigzone",
-            "Global",
-            "Mercados",
-            6,
-        ),
-        (
-            "https://www.rigzone.com/news/rss/rigzone_production.aspx",
-            "Rigzone",
-            "Global",
-            "Producción",
-            6,
-        ),
-        (
-            "https://www.rigzone.com/news/rss/rigzone_finance.aspx",
-            "Rigzone",
-            "Global",
-            "Empresas",
-            6,
-        ),
-        (
-            "https://news.google.com/rss/search?q=OPEC+OR+Brent+crude+OR+WTI+oil+OR+LNG+market&hl=en-US&gl=US&ceid=US:en",
-            "Google News Global",
-            "Global",
-            "Mercados",
-            8,
-        ),
-        # Minería, Litio & Cobre (Argentina y Global)
-        (
-            "https://news.google.com/rss/search?q=litio+OR+cobre+OR+mineria+OR+RIGI+Argentina&hl=es-419&gl=AR&ceid=AR:es-419",
-            "Google News AR Minería",
-            "Argentina",
-            "Litio & Minería",
-            8,
-        ),
-        (
-            "https://news.google.com/rss/search?q=lithium+OR+copper+mining+OR+gold+price+market&hl=en-US&gl=US&ceid=US:en",
-            "Google News Global Mining",
-            "Global",
-            "Cobre & Metales",
-            6,
-        ),
+        # Energía — Argentina
+        ("https://econojournal.com.ar/feed/", "EconoJournal", "Argentina", "Vaca Muerta", "Energía", 15),
+        ("https://news.google.com/rss/search?q=Vaca+Muerta+OR+YPF+OR+petroleo+OR+GNL+Argentina&hl=es-419&gl=AR&ceid=AR:es-419", "Google News AR", "Argentina", "Vaca Muerta", "Energía", 15),
+        ("https://news.google.com/rss/search?q=site:ambito.com+energia+OR+petroleo+OR+Vaca+Muerta&hl=es-419&gl=AR&ceid=AR:es-419", "Ámbito", "Argentina", "Argentina", "Energía", 12),
+        ("https://news.google.com/rss/search?q=site:masenergia.lmneuquen.com+OR+site:energiaonline.com.ar&hl=es-419&gl=AR&ceid=AR:es-419", "Más Energía", "Argentina", "Vaca Muerta", "Energía", 12),
+        # Energía — Internacional
+        ("https://oilprice.com/rss/main", "OilPrice.com", "Global", "Mercados", "Energía", 12),
+        ("https://www.rigzone.com/news/rss/rigzone_latest.aspx", "Rigzone", "Global", "Mercados", "Energía", 10),
+        ("https://www.rigzone.com/news/rss/rigzone_production.aspx", "Rigzone", "Global", "Producción", "Energía", 8),
+        ("https://www.rigzone.com/news/rss/rigzone_finance.aspx", "Rigzone", "Global", "Empresas", "Energía", 8),
+        ("https://news.google.com/rss/search?q=OPEC+OR+Brent+crude+OR+WTI+oil+OR+LNG+market&hl=en-US&gl=US&ceid=US:en", "Google News Global", "Global", "Mercados", "Energía", 12),
+        # Minería, Litio & Metales — Argentina y Global
+        ("https://news.google.com/rss/search?q=litio+OR+cobre+OR+mineria+OR+RIGI+OR+San+Juan+Argentina&hl=es-419&gl=AR&ceid=AR:es-419", "Google News AR Minería", "Argentina", "Litio & Minería", "Minería", 15),
+        ("https://news.google.com/rss/search?q=lithium+OR+copper+mining+OR+gold+OR+silver+price+market&hl=en-US&gl=US&ceid=US:en", "Google News Global Mining", "Global", "Cobre & Metales", "Minería", 12),
+        ("https://www.mining.com/feed/", "Mining.com", "Global", "Litio & Minería", "Minería", 10),
+        # Geopolítica & Macroeconomía que mueven precios
+        ("https://news.google.com/rss/search?q=OPEP+OR+sanciones+petroleo+OR+aranceles+commodities+OR+tasas+Fed+energia&hl=es-419&gl=AR&ceid=AR:es-419", "Google News AR Macro", "Argentina", "Geopolítica & Macro", "Macro / Geopolítica", 12),
+        ("https://news.google.com/rss/search?q=OPEC+sanctions+OR+Strait+of+Hormuz+OR+Red+Sea+shipping+oil+OR+tariffs+copper+OR+Fed+rates+gold&hl=en-US&gl=US&ceid=US:en", "Google News Macro Global", "Global", "Geopolítica & Macro", "Macro / Geopolítica", 14),
     ]
 
-    for url, source_name, origin, topic, limit in feeds:
+    for url, source_name, origin, topic, sector, limit in feeds:
         try:
-            items = fetch_rss_items(url, source_name, origin, topic, limit=limit)
-            is_mining = "miner" in topic.lower() or "litio" in topic.lower() or "cobre" in topic.lower()
-            for it in items:
-                it["sector"] = "Minería" if is_mining else "Energía"
+            items = fetch_rss_items(url, source_name, origin, topic, sector=sector, limit=limit)
             collected.extend(items)
-            logger.info("RSS %s: %d noticias obtenidas", source_name, len(items))
+            logger.info("RSS %s (%s): %d noticias obtenidas", source_name, sector, len(items))
         except Exception as exc:
             logger.warning("No se pudo leer RSS %s: %s", source_name, exc)
 
     if not collected:
         return False
 
+    cutoff = datetime.now(timezone.utc) - timedelta(days=30)
     seen_urls = set()
     seen_titles = set()
     unique = []
     for item in collected:
+        pub_iso = item.get("publishedAt") or item.get("date")
+        try:
+            dt = datetime.fromisoformat(str(pub_iso).replace("Z", "+00:00"))
+        except Exception:
+            continue
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        if dt < cutoff:
+            continue
+
         norm_title = re.sub(r"[^a-z0-9]+", " ", item["title"].lower()).strip()
         if item["url"] in seen_urls or (norm_title and norm_title in seen_titles):
             continue
         seen_urls.add(item["url"])
         if norm_title:
             seen_titles.add(norm_title)
+        item["_ts"] = dt.timestamp()
         unique.append(item)
 
-    unique.sort(key=lambda x: x.get("date", ""), reverse=True)
-    global_data["news"] = unique[:60]
+    unique.sort(key=lambda x: x["_ts"], reverse=True)
+    for item in unique:
+        item.pop("_ts", None)
+
+    global_data["news"] = unique[:120]
+    logger.info("Noticias finales guardadas (ventana 30d, orden desc): %d", len(global_data["news"]))
     return True
 
 

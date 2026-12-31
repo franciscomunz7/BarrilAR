@@ -99,3 +99,59 @@ export function calcStats(history = []) {
   }
   return { avg, volatility };
 }
+
+export function parseNewsTimestamp(item) {
+  const raw = typeof item === 'string' ? item : (item?.publishedAt || item?.date || '');
+  if (!raw) return 0;
+  const str = String(raw).trim();
+  // Normalize date-only YYYY-MM-DD to UTC noon so timezone shifts don't jump days
+  const normalized = /^\d{4}-\d{2}-\d{2}$/.test(str) ? `${str}T12:00:00Z` : str;
+  const ms = Date.parse(normalized);
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+export function sortNewsDesc(list = []) {
+  if (!Array.isArray(list)) return [];
+  return [...list].sort((a, b) => parseNewsTimestamp(b) - parseNewsTimestamp(a));
+}
+
+export function formatNewsDateAr(raw) {
+  if (!raw) return '—';
+  const str = String(raw).trim();
+  const isDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(str);
+  const ms = parseNewsTimestamp(str);
+  if (!ms) return formatDateAr(str);
+
+  const tz = 'America/Argentina/Buenos_Aires';
+  const fmtDay = new Intl.DateTimeFormat('en-CA', {
+    timeZone: tz,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  });
+  const now = new Date();
+  const dt = new Date(ms);
+
+  const todayKey = fmtDay.format(now);
+  const yesterdayKey = fmtDay.format(new Date(now.getTime() - 86400000));
+  const itemKey = fmtDay.format(dt);
+
+  if (itemKey === todayKey) {
+    if (isDateOnly) return 'Hoy';
+    const timeStr = new Intl.DateTimeFormat('es-AR', {
+      timeZone: tz,
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(dt);
+    return `Hoy · ${timeStr}`;
+  }
+  if (itemKey === yesterdayKey) {
+    return 'Ayer';
+  }
+  const parts = itemKey.split('-');
+  const day = Number(parts[2]);
+  const monthIdx = Number(parts[1]) - 1;
+  return `${day} ${MONTHS_SHORT_ES[monthIdx] || parts[1]} ${parts[0]}`;
+}
+
