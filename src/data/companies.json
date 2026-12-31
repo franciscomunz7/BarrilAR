@@ -8,11 +8,11 @@
       "country": "Argentina",
       "exchange": "NYSE",
       "sector": "Integrada",
-      "priceUsd": 38.37,
-      "change1d": 0.89,
-      "change1m": 15.89,
-      "change1y": -3.57,
-      "marketCapB": 15.09,
+      "priceUsd": 38.31,
+      "change1d": 0.74,
+      "change1m": 15.71,
+      "change1y": -3.72,
+      "marketCapB": 15.07,
       "revenueB": 32736.31,
       "ebitdaB": 11567.31,
       "netDebtB": 7.12,
@@ -71,7 +71,7 @@
         },
         {
           "date": "2026-12",
-          "price": 38.37
+          "price": 38.31
         }
       ],
       "evEbitdax": 4.2,
@@ -92,10 +92,10 @@
       "country": "Argentina",
       "exchange": "NYSE",
       "sector": "Upstream Shale",
-      "priceUsd": 52.24,
-      "change1d": 1.16,
-      "change1m": 0.6,
-      "change1y": -13.64,
+      "priceUsd": 52.26,
+      "change1d": 1.2,
+      "change1m": 0.64,
+      "change1y": -13.61,
       "marketCapB": 5.72,
       "revenueB": 4.11,
       "ebitdaB": 2.54,
@@ -155,7 +155,7 @@
         },
         {
           "date": "2026-12",
-          "price": 52.24
+          "price": 52.26
         }
       ],
       "evEbitdax": 5.1,
@@ -260,13 +260,13 @@
       "country": "Argentina",
       "exchange": "NYSE",
       "sector": "Midstream / Gas",
-      "priceUsd": 23.89,
-      "change1d": 0.34,
-      "change1m": 13.98,
+      "priceUsd": 23.88,
+      "change1d": 0.29,
+      "change1m": 13.93,
       "changeYtd": 62.4,
-      "change1y": -25.09,
+      "change1y": -25.12,
       "marketCapB": 3.6,
-      "peRatio": 8.8,
+      "peRatio": 8.7,
       "evEbitdax": 7.2,
       "revenueB": 1823.33,
       "ebitdaB": 993.93,
@@ -334,7 +334,7 @@
         },
         {
           "date": "2026-12",
-          "price": 23.89
+          "price": 23.88
         }
       ]
     },
@@ -344,11 +344,11 @@
       "country": "Brasil",
       "exchange": "NYSE",
       "sector": "Integrada",
-      "priceUsd": 16.55,
-      "change1d": 0.33,
-      "change1m": 3.83,
-      "change1y": 18.47,
-      "marketCapB": 106.62,
+      "priceUsd": 16.56,
+      "change1d": 0.39,
+      "change1m": 3.89,
+      "change1y": 18.54,
+      "marketCapB": 106.69,
       "revenueB": 589.94,
       "ebitdaB": 269.58,
       "netDebtB": 43.8,
@@ -407,7 +407,7 @@
         },
         {
           "date": "2026-12",
-          "price": 16.55
+          "price": 16.56
         }
       ],
       "evEbitdax": 2.9,
@@ -428,12 +428,12 @@
       "country": "Colombia",
       "exchange": "NYSE",
       "sector": "Integrada",
-      "priceUsd": 12.29,
-      "change1d": 0.99,
-      "change1m": -9.43,
+      "priceUsd": 12.3,
+      "change1d": 1.03,
+      "change1m": -9.36,
       "changeYtd": -12.8,
-      "change1y": 2.59,
-      "marketCapB": 25.27,
+      "change1y": 2.67,
+      "marketCapB": 25.28,
       "peRatio": 5.5,
       "evEbitdax": 3.2,
       "revenueB": 33.4,
@@ -502,7 +502,7 @@
         },
         {
           "date": "2026-12",
-          "price": 12.29
+          "price": 12.3
         }
       ]
     },
@@ -512,11 +512,11 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Supermajor",
-      "priceUsd": 162.93,
-      "change1d": 0.7,
-      "change1m": 0.89,
-      "change1y": 18.28,
-      "marketCapB": 664.65,
+      "priceUsd": 162.87,
+      "change1d": 0.66,
+      "change1m": 0.85,
+      "change1y": 18.24,
+      "marketCapB": 664.38,
       "revenueB": 388.23,
       "ebitdaB": 77.96,
       "netDebtB": 16.8,
@@ -575,7 +575,7 @@
         },
         {
           "date": "2026-12",
-          "price": 162.93
+          "price": 162.87
         }
       ],
       "evEbitdax": 6.8,
@@ -596,11 +596,11 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Supermajor",
-      "priceUsd": 214.6,
-      "change1d": 0.69,
-      "change1m": 1.23,
-      "change1y": 25.73,
-      "marketCapB": 418.74,
+      "priceUsd": 214.95,
+      "change1d": 0.86,
+      "change1m": 1.4,
+      "change1y": 25.94,
+      "marketCapB": 419.41,
       "revenueB": 227.18,
       "ebitdaB": 58.09,
       "netDebtB": 19.4,
@@ -659,7 +659,7 @@
         },
         {
           "date": "2026-12",
-          "price": 214.6
+          "price": 214.95
         }
       ],
       "evEbitdax": 6.3,
@@ -671,7 +671,7 @@
       "refiningCapacityKbd": 1800,
       "rocePct": 12.1,
       "fcfYieldPct": 7.0,
-      "peRatio": 15.4,
+      "peRatio": 15.5,
       "changeYtd": 24.87
     },
     {
@@ -680,11 +680,11 @@
       "country": "Reino Unido",
       "exchange": "NYSE",
       "sector": "Supermajor",
-      "priceUsd": 99.15,
-      "change1d": 0.36,
-      "change1m": 3.5,
-      "change1y": 33.3,
-      "marketCapB": 277.18,
+      "priceUsd": 99.21,
+      "change1d": 0.41,
+      "change1m": 3.56,
+      "change1y": 33.38,
+      "marketCapB": 277.33,
       "revenueB": 321.29,
       "ebitdaB": 67.56,
       "netDebtB": 35.2,
@@ -743,7 +743,7 @@
         },
         {
           "date": "2026-12",
-          "price": 99.15
+          "price": 99.21
         }
       ],
       "evEbitdax": 4.1,
@@ -764,12 +764,12 @@
       "country": "Francia",
       "exchange": "NYSE",
       "sector": "Supermajor",
-      "priceUsd": 85.04,
-      "change1d": -0.49,
-      "change1m": -1.29,
+      "priceUsd": 84.98,
+      "change1d": -0.56,
+      "change1m": -1.36,
       "changeYtd": -5.4,
-      "change1y": 20.11,
-      "marketCapB": 185.2,
+      "change1y": 20.03,
+      "marketCapB": 185.07,
       "peRatio": 8.4,
       "evEbitdax": 4.0,
       "revenueB": 214.4,
@@ -838,7 +838,7 @@
         },
         {
           "date": "2026-12",
-          "price": 85.04
+          "price": 84.98
         }
       ]
     },
@@ -848,12 +848,12 @@
       "country": "Reino Unido",
       "exchange": "NYSE",
       "sector": "Supermajor",
-      "priceUsd": 44.33,
-      "change1d": 0.62,
-      "change1m": 1.72,
+      "priceUsd": 44.38,
+      "change1d": 0.71,
+      "change1m": 1.84,
       "changeYtd": -12.8,
-      "change1y": 22.76,
-      "marketCapB": 114.19,
+      "change1y": 22.9,
+      "marketCapB": 114.3,
       "peRatio": 13.1,
       "evEbitdax": 3.6,
       "revenueB": 235.14,
@@ -922,7 +922,7 @@
         },
         {
           "date": "2026-12",
-          "price": 44.33
+          "price": 44.38
         }
       ]
     },
@@ -932,12 +932,12 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Upstream Independiente",
-      "priceUsd": 139.15,
-      "change1d": 0.55,
-      "change1m": 0.48,
+      "priceUsd": 139.06,
+      "change1d": 0.48,
+      "change1m": 0.42,
       "changeYtd": -8.2,
-      "change1y": 37.34,
-      "marketCapB": 164.52,
+      "change1y": 37.25,
+      "marketCapB": 164.42,
       "peRatio": 14.3,
       "evEbitdax": 5.5,
       "revenueB": 68.97,
@@ -1006,7 +1006,7 @@
         },
         {
           "date": "2026-12",
-          "price": 139.15
+          "price": 139.06
         }
       ]
     },
@@ -1016,12 +1016,12 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "E&P Independiente",
-      "priceUsd": 149.46,
-      "change1d": 0.0,
-      "change1m": -1.36,
+      "priceUsd": 149.4,
+      "change1d": -0.04,
+      "change1m": -1.4,
       "changeYtd": 3.8,
-      "change1y": 36.23,
-      "marketCapB": 77.49,
+      "change1y": 36.18,
+      "marketCapB": 77.46,
       "peRatio": 9.5,
       "evEbitdax": 4.9,
       "revenueB": 29.17,
@@ -1090,7 +1090,7 @@
         },
         {
           "date": "2026-12",
-          "price": 149.46
+          "price": 149.4
         }
       ]
     },
@@ -1100,12 +1100,12 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Upstream Independiente",
-      "priceUsd": 53.22,
-      "change1d": 0.73,
-      "change1m": -2.97,
+      "priceUsd": 53.28,
+      "change1d": 0.83,
+      "change1m": -2.86,
       "changeYtd": -13.2,
-      "change1y": 19.51,
-      "marketCapB": 53.22,
+      "change1y": 19.65,
+      "marketCapB": 53.27,
       "peRatio": 11.9,
       "evEbitdax": 5.2,
       "revenueB": 24.97,
@@ -1174,7 +1174,7 @@
         },
         {
           "date": "2026-12",
-          "price": 53.22
+          "price": 53.28
         }
       ]
     },
@@ -1184,12 +1184,12 @@
       "country": "Noruega",
       "exchange": "NYSE",
       "sector": "Integrada / Offshore",
-      "priceUsd": 39.47,
-      "change1d": 0.42,
-      "change1m": -0.08,
+      "priceUsd": 39.63,
+      "change1d": 0.83,
+      "change1m": 0.33,
       "changeYtd": -11.5,
-      "change1y": 53.34,
-      "marketCapB": 93.19,
+      "change1y": 53.96,
+      "marketCapB": 93.57,
       "peRatio": 8.2,
       "evEbitdax": 2.4,
       "revenueB": 120.57,
@@ -1258,7 +1258,7 @@
         },
         {
           "date": "2026-12",
-          "price": 39.47
+          "price": 39.63
         }
       ]
     },
@@ -1268,12 +1268,12 @@
       "country": "Canadá",
       "exchange": "NYSE",
       "sector": "E&P Independiente",
-      "priceUsd": 46.68,
-      "change1d": 0.84,
-      "change1m": 0.65,
+      "priceUsd": 46.64,
+      "change1d": 0.76,
+      "change1m": 0.56,
       "changeYtd": -6.8,
-      "change1y": 30.35,
-      "marketCapB": 95.0,
+      "change1y": 30.24,
+      "marketCapB": 94.92,
       "peRatio": 9.6,
       "evEbitdax": 5.8,
       "revenueB": 47.95,
@@ -1342,7 +1342,7 @@
         },
         {
           "date": "2026-12",
-          "price": 46.68
+          "price": 46.64
         }
       ]
     },
@@ -1352,11 +1352,11 @@
       "country": "Canadá",
       "exchange": "NYSE",
       "sector": "Integrada / Oil Sands",
-      "priceUsd": 68.81,
-      "change1d": 0.48,
-      "change1m": 5.39,
+      "priceUsd": 68.82,
+      "change1d": 0.49,
+      "change1m": 5.41,
       "changeYtd": 14.2,
-      "change1y": 33.53,
+      "change1y": 33.55,
       "marketCapB": 79.22,
       "peRatio": 10.1,
       "evEbitdax": 4.6,
@@ -1426,7 +1426,7 @@
         },
         {
           "date": "2026-12",
-          "price": 68.81
+          "price": 68.82
         }
       ]
     },
@@ -1436,12 +1436,12 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Refinación / Downstream",
-      "priceUsd": 377.38,
-      "change1d": 0.6,
-      "change1m": 11.11,
+      "priceUsd": 379.44,
+      "change1d": 1.15,
+      "change1m": 11.72,
       "changeYtd": -4.2,
-      "change1y": 111.86,
-      "marketCapB": 105.24,
+      "change1y": 113.01,
+      "marketCapB": 105.82,
       "peRatio": 8.6,
       "evEbitdax": 6.4,
       "revenueB": 146.53,
@@ -1510,7 +1510,7 @@
         },
         {
           "date": "2026-12",
-          "price": 377.38
+          "price": 379.44
         }
       ]
     },
@@ -1520,12 +1520,12 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Refinación / Downstream",
-      "priceUsd": 378.93,
-      "change1d": 0.74,
-      "change1m": 1.96,
+      "priceUsd": 379.35,
+      "change1d": 0.86,
+      "change1m": 2.07,
       "changeYtd": -5.6,
-      "change1y": 118.18,
-      "marketCapB": 103.18,
+      "change1y": 118.42,
+      "marketCapB": 103.29,
       "peRatio": 7.5,
       "evEbitdax": 7.2,
       "revenueB": 175.4,
@@ -1594,7 +1594,7 @@
         },
         {
           "date": "2026-12",
-          "price": 378.93
+          "price": 379.35
         }
       ]
     },
@@ -1604,13 +1604,13 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Refinación / Midstream",
-      "priceUsd": 260.05,
-      "change1d": -0.04,
-      "change1m": 5.75,
+      "priceUsd": 260.38,
+      "change1d": 0.09,
+      "change1m": 5.88,
       "changeYtd": -9.4,
-      "change1y": 85.88,
-      "marketCapB": 101.44,
-      "peRatio": 8.3,
+      "change1y": 86.12,
+      "marketCapB": 101.57,
+      "peRatio": 8.4,
       "evEbitdax": 7.8,
       "revenueB": 168.19,
       "ebitdaB": 15.38,
@@ -1678,7 +1678,7 @@
         },
         {
           "date": "2026-12",
-          "price": 260.05
+          "price": 260.38
         }
       ]
     },
@@ -1688,12 +1688,12 @@
       "country": "Canadá",
       "exchange": "NYSE",
       "sector": "Midstream / Infraestructura",
-      "priceUsd": 48.7,
-      "change1d": -1.22,
-      "change1m": 2.5,
+      "priceUsd": 48.67,
+      "change1d": -1.28,
+      "change1m": 2.44,
       "changeYtd": 19.6,
-      "change1y": 5.23,
-      "marketCapB": 108.65,
+      "change1y": 5.16,
+      "marketCapB": 108.58,
       "peRatio": 23.5,
       "evEbitdax": 11.4,
       "revenueB": 89.93,
@@ -1762,7 +1762,7 @@
         },
         {
           "date": "2026-12",
-          "price": 48.7
+          "price": 48.67
         }
       ]
     },
@@ -1772,13 +1772,13 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Servicios Petroleros",
-      "priceUsd": 46.61,
-      "change1d": -0.98,
-      "change1m": -5.13,
+      "priceUsd": 46.76,
+      "change1d": -0.67,
+      "change1m": -4.82,
       "changeYtd": -18.6,
-      "change1y": -1.5,
-      "marketCapB": 68.8,
-      "peRatio": 22.6,
+      "change1y": -1.18,
+      "marketCapB": 69.01,
+      "peRatio": 22.7,
       "evEbitdax": 8.4,
       "revenueB": 36.89,
       "ebitdaB": 7.39,
@@ -1846,7 +1846,7 @@
         },
         {
           "date": "2026-12",
-          "price": 46.61
+          "price": 46.76
         }
       ]
     },
@@ -1856,12 +1856,12 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Servicios Petroleros",
-      "priceUsd": 31.21,
-      "change1d": -0.29,
-      "change1m": -3.28,
+      "priceUsd": 31.17,
+      "change1d": -0.4,
+      "change1m": -3.41,
       "changeYtd": -16.4,
-      "change1y": -5.11,
-      "marketCapB": 25.81,
+      "change1y": -5.23,
+      "marketCapB": 25.79,
       "peRatio": 13.1,
       "evEbitdax": 6.1,
       "revenueB": 22.48,
@@ -1930,7 +1930,7 @@
         },
         {
           "date": "2026-12",
-          "price": 31.21
+          "price": 31.17
         }
       ]
     },
@@ -1941,7 +1941,7 @@
       "exchange": "NASDAQ",
       "sector": "Servicios Petroleros",
       "priceUsd": 47.9,
-      "change1d": -1.4,
+      "change1d": -1.39,
       "change1m": 0.02,
       "changeYtd": 24.5,
       "change1y": -13.19,
@@ -2026,10 +2026,10 @@
       "group": "Minería & Litio",
       "sector": "Litio",
       "isReference": true,
-      "priceUsd": 81.23,
-      "change1d": 2.1,
-      "change1m": -0.99,
-      "change1y": -51.75,
+      "priceUsd": 81.25,
+      "change1d": 2.12,
+      "change1m": -0.96,
+      "change1y": -51.74,
       "marketCapB": 9.59,
       "revenueB": 6.15,
       "ebitdaB": 1.7,
@@ -2089,7 +2089,7 @@
         },
         {
           "date": "2026-12",
-          "price": 81.23
+          "price": 81.25
         }
       ],
       "peRatio": 19.5
@@ -2102,11 +2102,11 @@
       "group": "Minería & Litio",
       "sector": "Litio",
       "isReference": true,
-      "priceUsd": 47.58,
-      "change1d": 1.64,
-      "change1m": -0.65,
-      "change1y": -36.18,
-      "marketCapB": 13.59,
+      "priceUsd": 47.62,
+      "change1d": 1.73,
+      "change1m": -0.56,
+      "change1y": -36.12,
+      "marketCapB": 13.6,
       "revenueB": 7.66,
       "ebitdaB": 3.61,
       "netDebtB": 2.4,
@@ -2165,7 +2165,7 @@
         },
         {
           "date": "2026-12",
-          "price": 47.58
+          "price": 47.62
         }
       ],
       "peRatio": 7.8
@@ -2178,11 +2178,11 @@
       "group": "Minería & Litio",
       "sector": "Litio",
       "isReference": true,
-      "priceUsd": 1.2,
-      "change1d": 3.91,
-      "change1m": -14.89,
-      "change1y": -75.36,
-      "marketCapB": 0.45,
+      "priceUsd": 1.23,
+      "change1d": 6.52,
+      "change1m": -12.77,
+      "change1y": -74.74,
+      "marketCapB": 0.46,
       "revenueB": 0.0,
       "ebitdaB": -0.06,
       "netDebtB": -0.2,
@@ -2241,10 +2241,10 @@
         },
         {
           "date": "2026-12",
-          "price": 1.2
+          "price": 1.23
         }
       ],
-      "peRatio": 3.4
+      "peRatio": 3.5
     },
     {
       "ticker": "SGML",
@@ -2254,10 +2254,10 @@
       "group": "Minería & Litio",
       "sector": "Litio",
       "isReference": true,
-      "priceUsd": 3.97,
-      "change1d": 6.0,
-      "change1m": -9.77,
-      "change1y": -63.17,
+      "priceUsd": 4.03,
+      "change1d": 7.33,
+      "change1m": -8.41,
+      "change1y": -62.62,
       "marketCapB": 0.45,
       "revenueB": 0.13,
       "ebitdaB": 0.03,
@@ -2317,10 +2317,10 @@
         },
         {
           "date": "2026-12",
-          "price": 3.97
+          "price": 4.03
         }
       ],
-      "peRatio": 4.6
+      "peRatio": 4.7
     },
     {
       "ticker": "LIT",
@@ -2330,10 +2330,10 @@
       "group": "Minería & Litio",
       "sector": "Litio",
       "isReference": true,
-      "priceUsd": 55.3,
-      "change1d": 0.86,
-      "change1m": -1.53,
-      "change1y": -20.6,
+      "priceUsd": 55.45,
+      "change1d": 1.13,
+      "change1m": -1.26,
+      "change1y": -20.39,
       "marketCapB": 1.15,
       "revenueB": 0,
       "ebitdaB": 0,
@@ -2393,7 +2393,7 @@
         },
         {
           "date": "2026-12",
-          "price": 55.3
+          "price": 55.45
         }
       ],
       "peRatio": 13.8
@@ -2406,11 +2406,11 @@
       "group": "Minería & Litio",
       "sector": "Cobre",
       "isReference": true,
-      "priceUsd": 56.15,
-      "change1d": 12.22,
-      "change1m": 10.73,
-      "change1y": -6.14,
-      "marketCapB": 80.56,
+      "priceUsd": 56.67,
+      "change1d": 13.28,
+      "change1m": 11.75,
+      "change1y": -5.27,
+      "marketCapB": 81.32,
       "revenueB": 26.44,
       "ebitdaB": 9.96,
       "netDebtB": 6.2,
@@ -2469,10 +2469,10 @@
         },
         {
           "date": "2026-12",
-          "price": 56.15
+          "price": 56.67
         }
       ],
-      "peRatio": 23.6
+      "peRatio": 23.8
     },
     {
       "ticker": "SCCO",
@@ -2482,11 +2482,11 @@
       "group": "Minería & Litio",
       "sector": "Cobre",
       "isReference": true,
-      "priceUsd": 146.34,
-      "change1d": 4.83,
-      "change1m": 0.4,
-      "change1y": -18.73,
-      "marketCapB": 124.87,
+      "priceUsd": 146.38,
+      "change1d": 4.85,
+      "change1m": 0.43,
+      "change1y": -18.71,
+      "marketCapB": 124.9,
       "revenueB": 17.11,
       "ebitdaB": 10.97,
       "netDebtB": 4.1,
@@ -2545,7 +2545,7 @@
         },
         {
           "date": "2026-12",
-          "price": 146.34
+          "price": 146.38
         }
       ],
       "peRatio": 19.5
@@ -2558,11 +2558,11 @@
       "group": "Minería & Litio",
       "sector": "Minería Diversificada",
       "isReference": true,
-      "priceUsd": 75.75,
-      "change1d": 2.11,
-      "change1m": 3.44,
-      "change1y": 14.84,
-      "marketCapB": 192.53,
+      "priceUsd": 75.81,
+      "change1d": 2.18,
+      "change1m": 3.52,
+      "change1y": 14.93,
+      "marketCapB": 192.67,
       "revenueB": 58.76,
       "ebitdaB": 29.9,
       "netDebtB": 9.1,
@@ -2621,7 +2621,7 @@
         },
         {
           "date": "2026-12",
-          "price": 75.75
+          "price": 75.81
         }
       ],
       "peRatio": 19.5
@@ -2634,11 +2634,11 @@
       "group": "Minería & Litio",
       "sector": "Minería Diversificada",
       "isReference": true,
-      "priceUsd": 77.67,
-      "change1d": 1.73,
-      "change1m": 0.49,
-      "change1y": -10.36,
-      "marketCapB": 126.33,
+      "priceUsd": 77.73,
+      "change1d": 1.81,
+      "change1m": 0.57,
+      "change1y": -10.29,
+      "marketCapB": 126.43,
       "revenueB": 61.79,
       "ebitdaB": 22.91,
       "netDebtB": 4.9,
@@ -2697,7 +2697,7 @@
         },
         {
           "date": "2026-12",
-          "price": 77.67
+          "price": 77.73
         }
       ],
       "peRatio": 10.5
@@ -2710,11 +2710,11 @@
       "group": "Minería & Litio",
       "sector": "Minería Diversificada",
       "isReference": true,
-      "priceUsd": 9.53,
-      "change1d": 0.69,
-      "change1m": -7.74,
-      "change1y": -38.99,
-      "marketCapB": 40.58,
+      "priceUsd": 9.55,
+      "change1d": 0.86,
+      "change1m": -7.55,
+      "change1y": -38.86,
+      "marketCapB": 40.65,
       "revenueB": 215.83,
       "ebitdaB": 70.05,
       "netDebtB": 11.4,
@@ -2773,10 +2773,10 @@
         },
         {
           "date": "2026-12",
-          "price": 9.53
+          "price": 9.55
         }
       ],
-      "peRatio": 59.6
+      "peRatio": 59.7
     },
     {
       "ticker": "TECK",
@@ -2786,11 +2786,11 @@
       "group": "Minería & Litio",
       "sector": "Cobre",
       "isReference": true,
-      "priceUsd": 50.57,
-      "change1d": 4.63,
-      "change1m": -7.43,
-      "change1y": -5.35,
-      "marketCapB": 24.82,
+      "priceUsd": 50.62,
+      "change1d": 4.74,
+      "change1m": -7.34,
+      "change1y": -5.26,
+      "marketCapB": 24.85,
       "revenueB": 15.12,
       "ebitdaB": 7.61,
       "netDebtB": 1.9,
@@ -2849,7 +2849,7 @@
         },
         {
           "date": "2026-12",
-          "price": 50.57
+          "price": 50.62
         }
       ],
       "peRatio": 9.1
@@ -2862,10 +2862,10 @@
       "group": "Minería & Litio",
       "sector": "Cobre",
       "isReference": true,
-      "priceUsd": 63.02,
-      "change1d": 7.54,
-      "change1m": 0.95,
-      "change1y": -25.44,
+      "priceUsd": 63.08,
+      "change1d": 7.64,
+      "change1m": 1.04,
+      "change1y": -25.37,
       "marketCapB": 2.4,
       "revenueB": 0,
       "ebitdaB": 0,
@@ -2925,10 +2925,10 @@
         },
         {
           "date": "2026-12",
-          "price": 63.02
+          "price": 63.08
         }
       ],
-      "peRatio": 11.1
+      "peRatio": 11.2
     },
     {
       "ticker": "NEM",
@@ -2938,11 +2938,11 @@
       "group": "Minería & Litio",
       "sector": "Oro & Plata",
       "isReference": true,
-      "priceUsd": 106.22,
-      "change1d": 1.38,
-      "change1m": 0.63,
-      "change1y": -4.6,
-      "marketCapB": 110.38,
+      "priceUsd": 106.28,
+      "change1d": 1.44,
+      "change1m": 0.68,
+      "change1y": -4.54,
+      "marketCapB": 110.44,
       "revenueB": 26.61,
       "ebitdaB": 17.61,
       "netDebtB": 6.5,
@@ -3001,7 +3001,7 @@
         },
         {
           "date": "2026-12",
-          "price": 106.22
+          "price": 106.28
         }
       ],
       "peRatio": 12.3
@@ -3014,10 +3014,10 @@
       "group": "Minería & Litio",
       "sector": "Oro & Plata",
       "isReference": true,
-      "priceUsd": 34.59,
-      "change1d": 0.23,
-      "change1m": -12.39,
-      "change1y": -30.61,
+      "priceUsd": 34.62,
+      "change1d": 0.33,
+      "change1m": -12.31,
+      "change1y": -30.55,
       "marketCapB": 1.01,
       "revenueB": 25.1,
       "ebitdaB": 0.18,
@@ -3077,10 +3077,10 @@
         },
         {
           "date": "2026-12",
-          "price": 34.59
+          "price": 34.62
         }
       ],
-      "peRatio": 11.6
+      "peRatio": 11.7
     },
     {
       "ticker": "PAAS",
@@ -3090,11 +3090,11 @@
       "group": "Minería & Litio",
       "sector": "Oro & Plata",
       "isReference": true,
-      "priceUsd": 32.76,
-      "change1d": 2.76,
-      "change1m": -6.27,
-      "change1y": -39.13,
-      "marketCapB": 13.51,
+      "priceUsd": 32.79,
+      "change1d": 2.87,
+      "change1m": -6.18,
+      "change1y": -39.07,
+      "marketCapB": 13.52,
       "revenueB": 4.46,
       "ebitdaB": 2.22,
       "netDebtB": 0.5,
@@ -3153,7 +3153,7 @@
         },
         {
           "date": "2026-12",
-          "price": 32.76
+          "price": 32.79
         }
       ],
       "peRatio": 8.6
@@ -3166,11 +3166,11 @@
       "group": "Minería & Litio",
       "sector": "Oro & Plata",
       "isReference": true,
-      "priceUsd": 11.35,
-      "change1d": 2.91,
-      "change1m": -7.57,
-      "change1y": -49.56,
-      "marketCapB": 7.63,
+      "priceUsd": 11.38,
+      "change1d": 3.17,
+      "change1m": -7.33,
+      "change1y": -49.42,
+      "marketCapB": 7.64,
       "revenueB": 1.82,
       "ebitdaB": 1.02,
       "netDebtB": 0.5,
@@ -3229,7 +3229,7 @@
         },
         {
           "date": "2026-12",
-          "price": 11.35
+          "price": 11.38
         }
       ],
       "peRatio": 13.5
@@ -3242,11 +3242,11 @@
       "group": "Minería & Litio",
       "sector": "Oro & Plata",
       "isReference": true,
-      "priceUsd": 11.61,
-      "change1d": 3.71,
-      "change1m": -9.51,
-      "change1y": -43.06,
-      "marketCapB": 11.87,
+      "priceUsd": 11.62,
+      "change1d": 3.79,
+      "change1m": -9.43,
+      "change1y": -43.01,
+      "marketCapB": 11.88,
       "revenueB": 3.6,
       "ebitdaB": 1.8,
       "netDebtB": 0.6,
@@ -3305,7 +3305,7 @@
         },
         {
           "date": "2026-12",
-          "price": 11.61
+          "price": 11.62
         }
       ],
       "peRatio": 13.5
@@ -3318,10 +3318,10 @@
       "group": "Minería & Litio",
       "sector": "Oro & Plata",
       "isReference": true,
-      "priceUsd": 327.35,
-      "change1d": 1.59,
+      "priceUsd": 327.32,
+      "change1d": 1.58,
       "change1m": -1.45,
-      "change1y": -26.43,
+      "change1y": -26.44,
       "marketCapB": 73.2,
       "revenueB": 0,
       "ebitdaB": 0,
@@ -3381,7 +3381,7 @@
         },
         {
           "date": "2026-12",
-          "price": 327.35
+          "price": 327.32
         }
       ]
     },
@@ -3393,10 +3393,10 @@
       "group": "Minería & Litio",
       "sector": "Oro & Plata",
       "isReference": true,
-      "priceUsd": 38.19,
-      "change1d": 4.87,
-      "change1m": -1.57,
-      "change1y": -49.38,
+      "priceUsd": 38.18,
+      "change1d": 4.84,
+      "change1m": -1.6,
+      "change1y": -49.39,
       "marketCapB": 13.8,
       "revenueB": 0,
       "ebitdaB": 0,
@@ -3456,7 +3456,7 @@
         },
         {
           "date": "2026-12",
-          "price": 38.19
+          "price": 38.18
         }
       ]
     }
