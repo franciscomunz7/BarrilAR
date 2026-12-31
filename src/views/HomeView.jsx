@@ -159,6 +159,41 @@ export default function HomeView({
         ))}
       </section>
 
+      {/* 30-second summary strip (ATP friendly) */}
+      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-4 sm:p-5">
+        <h2 className="text-xs font-semibold uppercase tracking-wider text-amberOil mb-3">
+          Entendé el petróleo hoy en 30 segundos
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div className="rounded-xl bg-lightBg/50 dark:bg-darkBg/50 border border-lightBorder/60 dark:border-darkBorder/60 p-3.5">
+            <div className="font-semibold mb-1">1. El precio del barril</div>
+            <p className="text-lightMuted dark:text-darkMuted leading-relaxed">
+              El Brent cotiza en <strong className="text-lightText dark:text-darkText tabular-nums">{formatMoney(brent?.priceUsd, currency, rates)}</strong> ({brent?.change1d >= 0 ? 'subiendo' : 'bajando'} {formatNumber(Math.abs(brent?.change1d || 0), 2)}% en el día). Mueve el precio de exportación y las acciones petroleras.
+            </p>
+          </div>
+          <div className="rounded-xl bg-lightBg/50 dark:bg-darkBg/50 border border-lightBorder/60 dark:border-darkBorder/60 p-3.5">
+            <div className="font-semibold mb-1">2. Vaca Muerta hoy</div>
+            <p className="text-lightMuted dark:text-darkMuted leading-relaxed">
+              Ya explica el <strong className="text-amberOil tabular-nums">{formatNumber(argentina.summary.vacaMuertaSharePct, 1)}%</strong> del petróleo no convencional y sostiene exportaciones por <strong className="text-lightText dark:text-darkText tabular-nums">{formatNumber(argentina.summary.exportsKbblD, 1)} kbbl/d</strong>.
+            </p>
+          </div>
+          <div className="rounded-xl bg-lightBg/50 dark:bg-darkBg/50 border border-lightBorder/60 dark:border-darkBorder/60 p-3.5">
+            <div className="font-semibold mb-1">3. Destacada en la rueda</div>
+            <p className="text-lightMuted dark:text-darkMuted leading-relaxed">
+              {(() => {
+                const best = [...companies.companies].sort((a, b) => (b.change1d || 0) - (a.change1d || 0))[0];
+                if (!best) return 'Seguimiento de las principales energéticas.';
+                return (
+                  <>
+                    <strong className="text-up">{best.ticker} ({best.name})</strong> lidera el día con {best.change1d >= 0 ? '+' : ''}{formatNumber(best.change1d, 2)}% ({formatMoney(best.priceUsd, currency, rates)}).
+                  </>
+                );
+              })()}
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Main chart + Vaca Muerta Executive Summary */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">

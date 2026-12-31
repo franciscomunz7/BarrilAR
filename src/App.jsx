@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 import {
   BarChart3,
+  BookOpen,
+  Calculator,
   Flame,
   Globe2,
   Home,
   Menu,
   Moon,
+  Search,
   Sun,
   TrendingUp,
   X,
@@ -16,25 +19,30 @@ import argentinaData from './data/argentina.json';
 import globalData from './data/global.json';
 import glossaryData from './data/glossary.json';
 import BarrilARLogo from './components/BarrilARLogo';
+import GlossaryDrawer from './components/GlossaryDrawer';
+import GlobalSearchModal from './components/GlobalSearchModal';
+import ContactModal from './components/ContactModal';
 import HomeView from './views/HomeView';
 import MarketsView from './views/MarketsView';
 import StocksView from './views/StocksView';
 import ArgentinaView from './views/ArgentinaView';
 import GlobalView from './views/GlobalView';
+import CalculatorsView from './views/CalculatorsView';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Inicio', icon: Home },
   { id: 'markets', label: 'Mercados & Energía', icon: BarChart3 },
   { id: 'stocks', label: 'Acciones & Comparador', icon: TrendingUp },
   { id: 'argentina', label: 'Argentina & Vaca Muerta', icon: Flame },
+  { id: 'calculators', label: 'Calculadoras', icon: Calculator },
   { id: 'global', label: 'Global & Noticias', icon: Globe2 },
 ];
 
 const CURRENCY_OPTIONS = [
-  { code: 'USD', label: 'USD · Dólar' },
-  { code: 'ARS', label: 'ARS · Peso' },
-  { code: 'EUR', label: 'EUR · Euro' },
-  { code: 'BRL', label: 'BRL · Real' },
+  { code: 'USD', label: 'USD' },
+  { code: 'ARS', label: 'ARS' },
+  { code: 'EUR', label: 'EUR' },
+  { code: 'BRL', label: 'BRL' },
 ];
 
 export default function App() {
@@ -42,6 +50,17 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currency, setCurrency] = useState('USD');
   const [selectedTicker, setSelectedTicker] = useState('YPF');
+  const [glossaryOpen, setGlossaryOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
+  const [mode, setMode] = useState(() => {
+    try {
+      const saved = window.localStorage.getItem('barrilar-mode');
+      return saved === 'atp' ? 'atp' : 'tech';
+    } catch {
+      return 'tech';
+    }
+  });
   const [isDark, setIsDark] = useState(() => {
     try {
       const saved = window.localStorage.getItem('barrilar-theme');
@@ -53,17 +72,22 @@ export default function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
+    if (isDark) root.classList.add('dark');
+    else root.classList.remove('dark');
     try {
       window.localStorage.setItem('barrilar-theme', isDark ? 'dark' : 'light');
     } catch {
-      // ignore storage errors
+      // ignore
     }
   }, [isDark]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('barrilar-mode', mode);
+    } catch {
+      // ignore
+    }
+  }, [mode]);
 
   const rates = {
     usdArsRate: marketsData.usdArsRate,
@@ -78,22 +102,25 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const isSimple = mode === 'atp';
+  const glossaryCount = glossaryData?.terms?.length || 26;
+
   return (
     <div className="min-h-screen flex flex-col bg-lightBg dark:bg-darkBg text-lightText dark:text-darkText">
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-lightBorder dark:border-darkBorder bg-lightCard/90 dark:bg-darkCard/90 backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => handleNavigate('home')}
-            className="focus:outline-none"
+            className="focus:outline-none shrink-0"
             aria-label="Ir a inicio de BarrilAR"
           >
             <BarrilARLogo />
           </button>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
+          <nav className="hidden xl:flex items-center gap-0.5" aria-label="Navegación principal">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -102,7 +129,7 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavigate(item.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
                     isActive
                       ? 'bg-amberOil/15 text-amberOil'
                       : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText hover:bg-lightBg dark:hover:bg-darkBg'
@@ -115,8 +142,56 @@ export default function App() {
             })}
           </nav>
 
-          {/* Right actions */}
-          <div className="flex items-center gap-2">
+          {/* Right tools */}
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            {/* Simple (ATP) / Técnico */}
+            <div className="hidden md:inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5">
+              <button
+                type="button"
+                onClick={() => setMode('atp')}
+                className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                  isSimple
+                    ? 'bg-up text-darkBg'
+                    : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+                }`}
+                title="Modo Simple (Apto para todo público)"
+              >
+                ATP
+              </button>
+              <button
+                type="button"
+                onClick={() => setMode('tech')}
+                className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                  !isSimple
+                    ? 'bg-amberOil text-darkBg'
+                    : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+                }`}
+                title="Modo Técnico Profesional"
+              >
+                Técnico
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightMuted dark:text-darkMuted hover:text-amberOil hover:border-amberOil/50 transition-colors"
+              aria-label="Buscar en BarrilAR"
+              title="Buscar"
+            >
+              <Search className="h-4 w-4" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setGlossaryOpen(true)}
+              className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 text-xs font-medium text-lightMuted dark:text-darkMuted hover:text-amberOil hover:border-amberOil/50 transition-colors whitespace-nowrap"
+              title="Glosario Técnico"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span className="hidden lg:inline">Glosario ({glossaryCount})</span>
+            </button>
+
             <label className="sr-only" htmlFor="currency-select">
               Seleccionar moneda
             </label>
@@ -124,11 +199,11 @@ export default function App() {
               id="currency-select"
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
-              className="h-9 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2.5 text-xs font-semibold text-lightText dark:text-darkText focus:outline-none focus:border-amberOil cursor-pointer"
+              className="h-9 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2 text-xs font-semibold text-lightText dark:text-darkText focus:outline-none focus:border-amberOil cursor-pointer"
             >
               {CURRENCY_OPTIONS.map((opt) => (
                 <option key={opt.code} value={opt.code}>
-                  {opt.code}
+                  {opt.label}
                 </option>
               ))}
             </select>
@@ -145,7 +220,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightText dark:text-darkText"
+              className="xl:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightText dark:text-darkText"
               aria-label="Abrir menú"
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -155,7 +230,7 @@ export default function App() {
 
         {/* Mobile nav */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-3 space-y-1">
+          <div className="xl:hidden border-t border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-3 space-y-1">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -175,6 +250,39 @@ export default function App() {
                 </button>
               );
             })}
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-lightBorder/60 dark:border-darkBorder/60">
+              <div className="inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setMode('atp')}
+                  className={`rounded-md px-2.5 py-1 text-xs font-semibold ${
+                    isSimple ? 'bg-up text-darkBg' : 'text-lightMuted dark:text-darkMuted'
+                  }`}
+                >
+                  Simple (ATP)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode('tech')}
+                  className={`rounded-md px-2.5 py-1 text-xs font-semibold ${
+                    !isSimple ? 'bg-amberOil text-darkBg' : 'text-lightMuted dark:text-darkMuted'
+                  }`}
+                >
+                  Técnico
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setGlossaryOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder px-3 py-1.5 text-xs font-medium"
+              >
+                <BookOpen className="h-3.5 w-3.5 text-amberOil" />
+                Glosario ({glossaryCount})
+              </button>
+            </div>
           </div>
         )}
       </header>
@@ -191,10 +299,17 @@ export default function App() {
             onNavigate={handleNavigate}
             onSelectCompany={setSelectedTicker}
             isDark={isDark}
+            isSimple={isSimple}
           />
         )}
         {activeTab === 'markets' && (
-          <MarketsView markets={marketsData} currency={currency} rates={rates} isDark={isDark} />
+          <MarketsView
+            markets={marketsData}
+            currency={currency}
+            rates={rates}
+            isDark={isDark}
+            isSimple={isSimple}
+          />
         )}
         {activeTab === 'stocks' && (
           <StocksView
@@ -204,13 +319,23 @@ export default function App() {
             selectedTicker={selectedTicker}
             onSelectCompany={setSelectedTicker}
             isDark={isDark}
+            isSimple={isSimple}
           />
         )}
         {activeTab === 'argentina' && (
-          <ArgentinaView argentina={argentinaData} isDark={isDark} />
+          <ArgentinaView argentina={argentinaData} isDark={isDark} isSimple={isSimple} />
+        )}
+        {activeTab === 'calculators' && (
+          <CalculatorsView
+            markets={marketsData}
+            companies={companiesData}
+            currency={currency}
+            rates={rates}
+            isDark={isDark}
+          />
         )}
         {activeTab === 'global' && (
-          <GlobalView globalData={globalData} glossary={glossaryData} isDark={isDark} />
+          <GlobalView globalData={globalData} isDark={isDark} isSimple={isSimple} />
         )}
       </main>
 
@@ -258,10 +383,37 @@ export default function App() {
             >
               OilPrice
             </a>
+            <button
+              type="button"
+              onClick={() => setContactOpen(true)}
+              className="hover:text-amberOil transition-colors font-medium"
+            >
+              Contacto
+            </button>
           </div>
           <span>Información orientativa · No es asesoramiento financiero</span>
         </div>
       </footer>
+
+      {/* Modals & Drawers */}
+      <GlossaryDrawer
+        open={glossaryOpen}
+        onClose={() => setGlossaryOpen(false)}
+        glossary={glossaryData}
+      />
+      <GlobalSearchModal
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        markets={marketsData}
+        companies={companiesData}
+        argentina={argentinaData}
+        globalData={globalData}
+        glossary={glossaryData}
+        onNavigate={handleNavigate}
+        onSelectCompany={setSelectedTicker}
+        onOpenGlossary={() => setGlossaryOpen(true)}
+      />
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </div>
   );
 }

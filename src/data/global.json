@@ -8,31 +8,152 @@
     "opecSharePct": 34.2
   },
   "topProducers": [
-    { "country": "Estados Unidos", "mbblD": 13.4, "consumptionMbblD": 20.3, "exportMbblD": 4.1, "region": "Norteamérica" },
-    { "country": "Rusia", "mbblD": 9.2, "consumptionMbblD": 3.6, "exportMbblD": 5.0, "region": "Eurasia" },
-    { "country": "Arabia Saudita", "mbblD": 9.0, "consumptionMbblD": 3.6, "exportMbblD": 6.4, "region": "Medio Oriente" },
-    { "country": "Canadá", "mbblD": 5.1, "consumptionMbblD": 2.4, "exportMbblD": 4.0, "region": "Norteamérica" },
-    { "country": "China", "mbblD": 4.3, "consumptionMbblD": 16.2, "exportMbblD": 0.1, "region": "Asia" },
-    { "country": "Irak", "mbblD": 4.1, "consumptionMbblD": 0.9, "exportMbblD": 3.4, "region": "Medio Oriente" },
-    { "country": "Brasil", "mbblD": 3.5, "consumptionMbblD": 2.5, "exportMbblD": 1.7, "region": "Sudamérica" },
-    { "country": "Emiratos Árabes", "mbblD": 3.2, "consumptionMbblD": 1.1, "exportMbblD": 2.6, "region": "Medio Oriente" },
-    { "country": "Irán", "mbblD": 3.1, "consumptionMbblD": 1.8, "exportMbblD": 1.5, "region": "Medio Oriente" },
-    { "country": "Argentina", "mbblD": 0.75, "consumptionMbblD": 0.54, "exportMbblD": 0.21, "region": "Sudamérica", "highlight": true }
+    {
+      "country": "Estados Unidos",
+      "mbblD": 13.4,
+      "consumptionMbblD": 20.3,
+      "exportMbblD": 4.1,
+      "region": "Norteamérica",
+      "reservesGbbl": 45.0,
+      "rpYears": 9.2,
+      "sharePct": 13.0
+    },
+    {
+      "country": "Rusia",
+      "mbblD": 9.2,
+      "consumptionMbblD": 3.6,
+      "exportMbblD": 5.0,
+      "region": "Eurasia",
+      "reservesGbbl": 80.0,
+      "rpYears": 23.8,
+      "sharePct": 8.9
+    },
+    {
+      "country": "Arabia Saudita",
+      "mbblD": 9.0,
+      "consumptionMbblD": 3.6,
+      "exportMbblD": 6.4,
+      "region": "Medio Oriente",
+      "reservesGbbl": 267.2,
+      "rpYears": 81.3,
+      "sharePct": 8.7
+    },
+    {
+      "country": "Canadá",
+      "mbblD": 5.1,
+      "consumptionMbblD": 2.4,
+      "exportMbblD": 4.0,
+      "region": "Norteamérica",
+      "reservesGbbl": 163.0,
+      "rpYears": 87.6,
+      "sharePct": 4.9
+    },
+    {
+      "country": "China",
+      "mbblD": 4.3,
+      "consumptionMbblD": 16.2,
+      "exportMbblD": 0.1,
+      "region": "Asia",
+      "reservesGbbl": 27.0,
+      "rpYears": 17.2,
+      "sharePct": 4.2
+    },
+    {
+      "country": "Irak",
+      "mbblD": 4.1,
+      "consumptionMbblD": 0.9,
+      "exportMbblD": 3.4,
+      "region": "Medio Oriente",
+      "reservesGbbl": 145.0,
+      "rpYears": 96.9,
+      "sharePct": 4.0
+    },
+    {
+      "country": "Brasil",
+      "mbblD": 3.5,
+      "consumptionMbblD": 2.5,
+      "exportMbblD": 1.7,
+      "region": "Sudamérica",
+      "reservesGbbl": 15.9,
+      "rpYears": 12.4,
+      "sharePct": 3.4
+    },
+    {
+      "country": "Emiratos Árabes",
+      "mbblD": 3.2,
+      "consumptionMbblD": 1.1,
+      "exportMbblD": 2.6,
+      "region": "Medio Oriente",
+      "reservesGbbl": 113.0,
+      "rpYears": 96.7,
+      "sharePct": 3.1
+    },
+    {
+      "country": "Irán",
+      "mbblD": 3.1,
+      "consumptionMbblD": 1.8,
+      "exportMbblD": 1.5,
+      "region": "Medio Oriente",
+      "reservesGbbl": 208.6,
+      "rpYears": 184.4,
+      "sharePct": 3.0
+    },
+    {
+      "country": "Argentina",
+      "mbblD": 0.75,
+      "consumptionMbblD": 0.54,
+      "exportMbblD": 0.21,
+      "region": "Sudamérica",
+      "highlight": true,
+      "reservesGbbl": 3.0,
+      "rpYears": 11.0,
+      "sharePct": 0.7
+    }
   ],
   "tradeFlows": {
     "exporters": [
-      { "country": "Arabia Saudita", "mbblD": 6.4 },
-      { "country": "Rusia", "mbblD": 5.0 },
-      { "country": "Estados Unidos", "mbblD": 4.1 },
-      { "country": "Canadá", "mbblD": 4.0 },
-      { "country": "Irak", "mbblD": 3.4 }
+      {
+        "country": "Arabia Saudita",
+        "mbblD": 6.4
+      },
+      {
+        "country": "Rusia",
+        "mbblD": 5.0
+      },
+      {
+        "country": "Estados Unidos",
+        "mbblD": 4.1
+      },
+      {
+        "country": "Canadá",
+        "mbblD": 4.0
+      },
+      {
+        "country": "Irak",
+        "mbblD": 3.4
+      }
     ],
     "importers": [
-      { "country": "China", "mbblD": 11.2 },
-      { "country": "Estados Unidos", "mbblD": 6.5 },
-      { "country": "India", "mbblD": 4.8 },
-      { "country": "Corea del Sur", "mbblD": 2.8 },
-      { "country": "Japón", "mbblD": 2.5 }
+      {
+        "country": "China",
+        "mbblD": 11.2
+      },
+      {
+        "country": "Estados Unidos",
+        "mbblD": 6.5
+      },
+      {
+        "country": "India",
+        "mbblD": 4.8
+      },
+      {
+        "country": "Corea del Sur",
+        "mbblD": 2.8
+      },
+      {
+        "country": "Japón",
+        "mbblD": 2.5
+      }
     ]
   },
   "news": [
@@ -145,6 +266,38 @@
       "event": "Resultados anuales YPF S.A. (YPF)",
       "category": "Resultados",
       "importance": "Alta"
+    }
+  ],
+  "quarterlySupplyDemand": [
+    {
+      "quarter": "Q1 25",
+      "supply": 102.1,
+      "demand": 101.6
+    },
+    {
+      "quarter": "Q2 25",
+      "supply": 102.4,
+      "demand": 102.2
+    },
+    {
+      "quarter": "Q3 25",
+      "supply": 102.8,
+      "demand": 103.0
+    },
+    {
+      "quarter": "Q4 25",
+      "supply": 103.1,
+      "demand": 103.2
+    },
+    {
+      "quarter": "Q1 26",
+      "supply": 103.2,
+      "demand": 102.5
+    },
+    {
+      "quarter": "Q2 26",
+      "supply": 103.4,
+      "demand": 102.9
     }
   ]
 }

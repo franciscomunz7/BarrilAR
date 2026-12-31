@@ -1,46 +1,136 @@
 {
-  "isSample": true,
+  "isSample": false,
   "lastUpdated": "2026-12-31",
   "terms": [
     {
-      "term": "Barril (bbl)",
-      "category": "Unidad",
-      "definition": "Unidad estándar para medir el volumen de petróleo crudo en los mercados internacionales. Un barril equivale exactamente a 159 litros."
+      "term": "Gravedad API",
+      "category": "Producción y Crudo",
+      "definition": "Escala del American Petroleum Institute que mide qué tan liviano o pesado es un crudo respecto del agua. A mayor °API (ej. >31,1°), el crudo es más liviano, rinde más naftas y gasoil en refinería y suele cotizar con premio."
     },
     {
-      "term": "Shale oil",
-      "category": "Producción",
-      "definition": "Petróleo no convencional atrapado en formaciones de roca de muy baja permeabilidad (como Vaca Muerta). Se extrae mediante perforación horizontal y estimulación hidráulica."
+      "term": "Contenido de azufre (Sweet vs. Sour)",
+      "category": "Producción y Crudo",
+      "definition": "Clasifica el crudo según su porcentaje de azufre: dulce (Sweet, <0,5%) o ácido (Sour, >0,5%). El crudo ácido requiere procesos más complejos de desulfuración en refinería, por lo que normalmente cotiza con descuento."
     },
     {
-      "term": "Upstream / Downstream",
-      "category": "Cadena de valor",
-      "definition": "Upstream abarca la exploración y producción de crudo y gas. Downstream comprende la refinación, transporte de combustibles y venta al público en estaciones de servicio."
+      "term": "Crudo Medanito",
+      "category": "Producción y Crudo",
+      "definition": "Principal crudo de referencia de la Cuenca Neuquina (Argentina). Es liviano y dulce (~35° API y <0,5% azufre), muy valorado para producir combustibles livianos y con creciente salida exportadora desde Vaca Muerta."
     },
     {
-      "term": "Lifting cost",
-      "category": "Costos",
-      "definition": "Costo operativo directo de extraer un barril de petróleo equivalente una vez que el pozo ya está en producción. No incluye la inversión inicial de perforación."
+      "term": "Crudo Escalante",
+      "category": "Producción y Crudo",
+      "definition": "Crudo típico de la Cuenca del Golfo San Jorge (Chubut y Santa Cruz). Es más pesado (~24° API) y con muy bajo azufre, ideal para exportación como crudo de mezcla o alimentación de refinerías complejas."
     },
     {
-      "term": "Reservas probadas (1P)",
-      "category": "Recursos",
-      "definition": "Volumen de petróleo y gas que, según datos geológicos y de ingeniería, tiene al menos un 90% de probabilidad de ser extraído comercialmente con la tecnología y precios actuales."
+      "term": "Shale Oil / Tight Gas",
+      "category": "Reservorios y Perforación",
+      "definition": "Hidrocarburos no convencionales alojados en rocas de muy baja permeabilidad (lutitas o arenas compactas). Requieren perforación horizontal y estimulación hidráulica para fluir comercialmente."
+    },
+    {
+      "term": "Upstream / Midstream / Downstream",
+      "category": "Producción y Crudo",
+      "definition": "Upstream es exploración y producción en boca de pozo; Midstream cubre el transporte, oleoductos, gasoductos y almacenamiento; Downstream comprende la refinación y venta de combustibles al público."
+    },
+    {
+      "term": "Lifting Cost",
+      "category": "Finanzas O&G",
+      "definition": "Costo operativo directo (OPEX) necesario para extraer un barril de petróleo equivalente una vez que el pozo está en producción. No incluye la inversión inicial de perforación ni regalías/impuestos."
+    },
+    {
+      "term": "Cash Cost / Full-Cycle Breakeven",
+      "category": "Finanzas O&G",
+      "definition": "Precio mínimo del barril que necesita una petrolera para cubrir costos operativos, inversiones de mantenimiento (CAPEX), intereses y dividendos sin destruir caja."
+    },
+    {
+      "term": "Etapas de fractura (Frac Stages)",
+      "category": "Reservorios y Perforación",
+      "definition": "Cada una de las secciones a lo largo de la rama horizontal de un pozo donde se inyecta fluido a alta presión para abrir microfisuras en la roca madre. A más etapas efectivas, mayor productividad inicial."
+    },
+    {
+      "term": "Rama lateral (Lateral Length)",
+      "category": "Reservorios y Perforación",
+      "definition": "Longitud del tramo horizontal perforado dentro de la formación productiva (en Vaca Muerta suele ir de 2.500 m a más de 3.200 m). Permite contactar mayor volumen de reservorio desde un solo pozo."
+    },
+    {
+      "term": "Apuntalante (Proppant)",
+      "category": "Reservorios y Perforación",
+      "definition": "Arena silícea o material cerámico bombeado durante la fractura hidráulica para mantener abiertas las fisuras en la roca y permitir el flujo continuo de petróleo y gas hacia el pozo."
+    },
+    {
+      "term": "GOR (Gas-Oil Ratio)",
+      "category": "Producción y Crudo",
+      "definition": "Relación entre el volumen de gas producido y el volumen de petróleo. Un GOR creciente en un pozo de shale oil suele indicar caída de presión en el reservorio y mayor participación de gas asociado."
+    },
+    {
+      "term": "Corte de agua (Water Cut)",
+      "category": "Producción y Crudo",
+      "definition": "Porcentaje de agua respecto del líquido total extraído por un pozo. En yacimientos convencionales maduros aumenta con el tiempo y eleva el costo de tratamiento y energía de bombeo."
+    },
+    {
+      "term": "EUR (Estimated Ultimate Recovery)",
+      "category": "Reservorios y Perforación",
+      "definition": "Volumen total acumulado de petróleo y gas que se estima recuperará un pozo a lo largo de toda su vida útil. Es una métrica clave para evaluar la rentabilidad de cada bloque en Vaca Muerta."
+    },
+    {
+      "term": "Curva de declinación (Decline Curve)",
+      "category": "Reservorios y Perforación",
+      "definition": "Gráfico que muestra cómo cae la producción de un pozo con el paso del tiempo. Los pozos de shale tienen un pico inicial muy alto y una declinación más rápida que los convencionales."
+    },
+    {
+      "term": "Reservas 1P / 2P / 3P",
+      "category": "Reservorios y Perforación",
+      "definition": "Clasificación por certeza geológica y económica: 1P (probadas, ≥90% probabilidad), 2P (probadas + probables, ≥50%) y 3P (probadas + probables + posibles, ≥10%)."
+    },
+    {
+      "term": "Ratio R/P (Años de reservas)",
+      "category": "Finanzas O&G",
+      "definition": "Cociente entre las reservas probadas (1P) y la producción anual actual. Indica cuántos años podría sostenerse el ritmo de extracción actual si no se incorporaran nuevas reservas."
+    },
+    {
+      "term": "BOE / kbboed",
+      "category": "Producción y Crudo",
+      "definition": "Barril de petróleo equivalente (BOE): unidad que suma petróleo y gas según su poder calorífico (~6.000 pies³ de gas = 1 BOE). kbboed significa miles de barriles equivalentes por día."
     },
     {
       "term": "Spread Brent–WTI",
-      "category": "Precios",
-      "definition": "Diferencia de precio entre el barril Brent (referencia internacional/marítima) y el WTI (referencia estadounidense). Suele reflejar costos logísticos y oferta regional."
+      "category": "Mercados y Refinación",
+      "definition": "Diferencial de precio entre el Brent (referencia internacional marítima) y el WTI (referencia interior de EE.UU.). Refleja costos logísticos, capacidad de exportación y arbitraje entre cuencas."
     },
     {
-      "term": "Crack spread",
-      "category": "Refinación",
-      "definition": "Margen teórico de ganancia de una refinería, calculado como la diferencia entre el valor de los productos refinados (nafta, gasoil) y el costo del petróleo crudo."
+      "term": "Crack Spread 3-2-1",
+      "category": "Mercados y Refinación",
+      "definition": "Margen bruto teórico de una refinería: el valor de 2 barriles de gasolina + 1 barril de diésel menos el costo de 3 barriles de crudo. Anticipa la rentabilidad del negocio de refinación."
     },
     {
-      "term": "Regalías",
-      "category": "Fiscal",
-      "definition": "Porcentaje de la producción (o de su valor) que las empresas operadoras abonan a la provincia propietaria del recurso por el derecho de explotación del subsuelo."
+      "term": "Contango / Backwardation",
+      "category": "Mercados y Refinación",
+      "definition": "Estructura de precios de futuros: en Contango los contratos lejanos valen más que el spot (suele indicar exceso de oferta); en Backwardation el spot vale más (mercado ajustado o escasez)."
+    },
+    {
+      "term": "EV/EBITDAX",
+      "category": "Finanzas O&G",
+      "definition": "Múltiplo de valuación específico de petroleras: Valor Empresa (EV) dividido el EBITDA antes de gastos de exploración (X). Permite comparar compañías independientemente de su método contable."
+    },
+    {
+      "term": "Free Cash Flow Yield",
+      "category": "Finanzas O&G",
+      "definition": "Flujo de caja libre dividido la capitalización bursátil. Mide cuánta caja disponible genera una petrolera respecto de su valor de mercado para pagar dividendos, recomprar acciones o bajar deuda."
+    },
+    {
+      "term": "Regalías (Royalties)",
+      "category": "Finanzas O&G",
+      "definition": "Porcentaje del valor de la producción (generalmente 12% base en Argentina, con posibles variaciones por prórroga o licitación) que la operadora paga a la provincia dueña del recurso."
+    },
+    {
+      "term": "Take-or-pay",
+      "category": "Mercados y Refinación",
+      "definition": "Cláusula contractual de gas y oleoductos donde el comprador o usuario se compromete a pagar por la capacidad contratada aunque no la utilice completamente, asegurando el repago de la obra."
+    },
+    {
+      "term": "Midstream / Capacidad de evacuación",
+      "category": "Producción y Crudo",
+      "definition": "Conjunto de ductos, plantas de tratamiento y puertos que sacan la producción de la cuenca hacia refinerías o mercados externos. Su saturación genera cuellos de botella en Vaca Muerta."
     }
   ]
 }

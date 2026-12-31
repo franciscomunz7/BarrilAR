@@ -12,6 +12,7 @@ import {
   YAxis,
 } from 'recharts';
 import { ChangePill, ViewToggle } from '../components/UI';
+import MarketsProPanels from '../components/MarketsProPanels';
 import {
   calcStats,
   convertFromUsd,
@@ -23,7 +24,7 @@ import {
 const CATEGORIES = ['Todos', 'Crudos', 'Gas', 'Refinados'];
 const COMPARE_COLORS = ['#D4A14E', '#10B981', '#60A5FA'];
 
-export default function MarketsView({ markets, currency, rates, isDark }) {
+export default function MarketsView({ markets, currency, rates, isDark, isSimple }) {
   const [category, setCategory] = useState('Todos');
   const [mode, setMode] = useState('cards');
   const [selectedId, setSelectedId] = useState('brent');
@@ -480,6 +481,13 @@ export default function MarketsView({ markets, currency, rates, isDark }) {
           </div>
         </section>
       </div>
+
+      <MarketsProPanels
+        markets={markets}
+        currency={currency}
+        rates={rates}
+        isSimple={isSimple}
+      />
     </div>
   );
 }

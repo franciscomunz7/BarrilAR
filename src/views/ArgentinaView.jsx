@@ -15,12 +15,13 @@ import { ArrowUpDown, ChevronDown, ChevronUp, Layers, Route } from 'lucide-react
 import { ChangePill, ViewToggle } from '../components/UI';
 import { formatInteger, formatNumber } from '../utils/format';
 
-export default function ArgentinaView({ argentina, isDark }) {
+export default function ArgentinaView({ argentina, isDark, isSimple }) {
   const [seriesMode, setSeriesMode] = useState('oil');
   const [opMode, setOpMode] = useState('table');
   const [sortBy, setSortBy] = useState('oilKbblD');
   const [sortDir, setSortDir] = useState('desc');
   const [expandedBasin, setExpandedBasin] = useState(null);
+  const [showWhyVm, setShowWhyVm] = useState(false);
 
   const gridColor = isDark ? '#232833' : '#E3E6EC';
   const tickColor = isDark ? '#9AA2B1' : '#5B6474';
@@ -56,6 +57,46 @@ export default function ArgentinaView({ argentina, isDark }) {
           Producción nacional, operadoras, bloques clave e infraestructura exportadora · Fuente:{' '}
           {argentina.source}
         </p>
+      </div>
+
+      {/* ATP Collapsible Box */}
+      <div className="rounded-2xl border border-amberOil/30 bg-amberOil/5 dark:bg-amberOil/10 p-4">
+        <button
+          type="button"
+          onClick={() => setShowWhyVm((v) => !v)}
+          className="w-full flex items-center justify-between gap-2 text-left"
+        >
+          <span className="text-xs sm:text-sm font-semibold text-amberOil">
+            ¿Por qué importa Vaca Muerta para Argentina?
+          </span>
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-amberOil">
+            {showWhyVm ? (
+              <>
+                Menos <ChevronUp className="h-3.5 w-3.5" />
+              </>
+            ) : (
+              <>
+                Ver más <ChevronDown className="h-3.5 w-3.5" />
+              </>
+            )}
+          </span>
+        </button>
+        {(showWhyVm || isSimple) && (
+          <div className="mt-2.5 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-lightMuted dark:text-darkMuted">
+            <p>
+              <strong className="text-lightText dark:text-darkText">Dólares y exportaciones:</strong>{' '}
+              permite pasar de importar energía a generar un superávit comercial multimillonario.
+            </p>
+            <p>
+              <strong className="text-lightText dark:text-darkText">Seguridad energética:</strong>{' '}
+              garantiza abastecimiento local de gas y crudo liviano Medanito para refinerías.
+            </p>
+            <p>
+              <strong className="text-lightText dark:text-darkText">Empleo e infraestructura:</strong>{' '}
+              impulsa inversiones en oleoductos, puertos, caminos y cadenas de proveedores en varias provincias.
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Complete KPIs */}

@@ -12,21 +12,118 @@
     "exportsChangeYoY": 24.5,
     "energyBalanceUsdM": 5420,
     "activeWells": 1248,
-    "fracStagesMonth": 1685
+    "fracStagesMonth": 1685,
+    "avgLateralLengthM": 2940
   },
   "monthlyProduction": [
-    { "month": "Ene 26", "oilShale": 362, "oilConv": 318, "gasShale": 68, "gasConv": 64, "exports": 168 },
-    { "month": "Feb 26", "oilShale": 371, "oilConv": 315, "gasShale": 70, "gasConv": 63, "exports": 172 },
-    { "month": "Mar 26", "oilShale": 380, "oilConv": 313, "gasShale": 71, "gasConv": 62, "exports": 176 },
-    { "month": "Abr 26", "oilShale": 388, "oilConv": 311, "gasShale": 72, "gasConv": 61, "exports": 181 },
-    { "month": "May 26", "oilShale": 395, "oilConv": 310, "gasShale": 76, "gasConv": 62, "exports": 184 },
-    { "month": "Jun 26", "oilShale": 401, "oilConv": 308, "gasShale": 82, "gasConv": 64, "exports": 189 },
-    { "month": "Jul 26", "oilShale": 408, "oilConv": 307, "gasShale": 84, "gasConv": 63, "exports": 193 },
-    { "month": "Ago 26", "oilShale": 414, "oilConv": 306, "gasShale": 83, "gasConv": 63, "exports": 198 },
-    { "month": "Sep 26", "oilShale": 421, "oilConv": 305, "gasShale": 79, "gasConv": 62, "exports": 201 },
-    { "month": "Oct 26", "oilShale": 428, "oilConv": 305, "gasShale": 77, "gasConv": 62, "exports": 205 },
-    { "month": "Nov 26", "oilShale": 433, "oilConv": 304, "gasShale": 78, "gasConv": 61, "exports": 208 },
-    { "month": "Dic 26", "oilShale": 439, "oilConv": 309, "gasShale": 85, "gasConv": 61, "exports": 212 }
+    {
+      "month": "Ene 26",
+      "oilShale": 362,
+      "oilConv": 318,
+      "gasShale": 68,
+      "gasConv": 64,
+      "exports": 168,
+      "fracStages": 1280
+    },
+    {
+      "month": "Feb 26",
+      "oilShale": 371,
+      "oilConv": 315,
+      "gasShale": 70,
+      "gasConv": 63,
+      "exports": 172,
+      "fracStages": 1310
+    },
+    {
+      "month": "Mar 26",
+      "oilShale": 380,
+      "oilConv": 313,
+      "gasShale": 71,
+      "gasConv": 62,
+      "exports": 176,
+      "fracStages": 1365
+    },
+    {
+      "month": "Abr 26",
+      "oilShale": 388,
+      "oilConv": 311,
+      "gasShale": 72,
+      "gasConv": 61,
+      "exports": 181,
+      "fracStages": 1410
+    },
+    {
+      "month": "May 26",
+      "oilShale": 395,
+      "oilConv": 310,
+      "gasShale": 76,
+      "gasConv": 62,
+      "exports": 184,
+      "fracStages": 1445
+    },
+    {
+      "month": "Jun 26",
+      "oilShale": 401,
+      "oilConv": 308,
+      "gasShale": 82,
+      "gasConv": 64,
+      "exports": 189,
+      "fracStages": 1490
+    },
+    {
+      "month": "Jul 26",
+      "oilShale": 408,
+      "oilConv": 307,
+      "gasShale": 84,
+      "gasConv": 63,
+      "exports": 193,
+      "fracStages": 1520
+    },
+    {
+      "month": "Ago 26",
+      "oilShale": 414,
+      "oilConv": 306,
+      "gasShale": 83,
+      "gasConv": 63,
+      "exports": 198,
+      "fracStages": 1555
+    },
+    {
+      "month": "Sep 26",
+      "oilShale": 421,
+      "oilConv": 305,
+      "gasShale": 79,
+      "gasConv": 62,
+      "exports": 201,
+      "fracStages": 1590
+    },
+    {
+      "month": "Oct 26",
+      "oilShale": 428,
+      "oilConv": 305,
+      "gasShale": 77,
+      "gasConv": 62,
+      "exports": 205,
+      "fracStages": 1615
+    },
+    {
+      "month": "Nov 26",
+      "oilShale": 433,
+      "oilConv": 304,
+      "gasShale": 78,
+      "gasConv": 61,
+      "exports": 208,
+      "fracStages": 1650
+    },
+    {
+      "month": "Dic 26",
+      "oilShale": 439,
+      "oilConv": 309,
+      "gasShale": 85,
+      "gasConv": 61,
+      "exports": 212,
+      "fracStages": 1685
+    }
   ],
   "basins": [
     {
@@ -84,7 +181,8 @@
       "sharePct": 34.5,
       "focus": "Shale & Integrada",
       "flagshipBlock": "Loma Campana / La Amarga Chica / Bandurria Sur",
-      "changeYoY": 14.2
+      "changeYoY": 14.2,
+      "liftingCostUsd": 14.8
     },
     {
       "name": "Pan American Energy (PAE)",
@@ -94,7 +192,8 @@
       "sharePct": 14.5,
       "focus": "Convencional & Shale",
       "flagshipBlock": "Cerro Dragón / Lindero Atravesado",
-      "changeYoY": 4.8
+      "changeYoY": 4.8,
+      "liftingCostUsd": 13.2
     },
     {
       "name": "Vista Energy",
@@ -104,7 +203,8 @@
       "sharePct": 8.6,
       "focus": "Shale Oil",
       "flagshipBlock": "Bajada del Palo Oeste / Aguada Federal",
-      "changeYoY": 28.4
+      "changeYoY": 28.4,
+      "liftingCostUsd": 4.6
     },
     {
       "name": "Shell Argentina",
@@ -114,7 +214,8 @@
       "sharePct": 7.1,
       "focus": "Shale Oil",
       "flagshipBlock": "Cruz de Lorena / Sierras Blancas",
-      "changeYoY": 19.6
+      "changeYoY": 19.6,
+      "liftingCostUsd": 5.4
     },
     {
       "name": "Pluspetrol",
@@ -124,7 +225,8 @@
       "sharePct": 6.4,
       "focus": "Shale & Convencional",
       "flagshipBlock": "La Calera / Bajo del Choique",
-      "changeYoY": 22.1
+      "changeYoY": 22.1,
+      "liftingCostUsd": 6.8
     },
     {
       "name": "Chevron Argentina",
@@ -134,7 +236,8 @@
       "sharePct": 5.5,
       "focus": "Shale Oil",
       "flagshipBlock": "El Trapial / Loma Campana",
-      "changeYoY": 11.3
+      "changeYoY": 11.3,
+      "liftingCostUsd": 5.9
     },
     {
       "name": "Tecpetrol",
@@ -144,7 +247,8 @@
       "sharePct": 3.3,
       "focus": "Shale Gas & Oil",
       "flagshipBlock": "Fortín de Piedra / Los Toldos II Este",
-      "changeYoY": 9.7
+      "changeYoY": 9.7,
+      "liftingCostUsd": 5.2
     },
     {
       "name": "Pampa Energía",
@@ -154,7 +258,8 @@
       "sharePct": 1.9,
       "focus": "Gas & Shale Oil",
       "flagshipBlock": "El Mangrullo / Rincón de Aranda",
-      "changeYoY": 16.5
+      "changeYoY": 16.5,
+      "liftingCostUsd": 6.1
     },
     {
       "name": "CGC",
@@ -164,54 +269,205 @@
       "sharePct": 2.6,
       "focus": "Convencional & Tight",
       "flagshipBlock": "Cuenca Austral / Golfo San Jorge",
-      "changeYoY": 3.2
+      "changeYoY": 3.2,
+      "liftingCostUsd": 12.4
     }
   ],
   "keyBlocks": [
-    { "name": "Loma Campana", "operator": "YPF / Chevron", "type": "Shale Oil", "output": "86 kbbl/d", "province": "Neuquén" },
-    { "name": "La Amarga Chica", "operator": "YPF / Petronas", "type": "Shale Oil", "output": "74 kbbl/d", "province": "Neuquén" },
-    { "name": "Bandurria Sur", "operator": "YPF / Shell / Equinor", "type": "Shale Oil", "output": "58 kbbl/d", "province": "Neuquén" },
-    { "name": "Bajada del Palo Oeste", "operator": "Vista Energy", "type": "Shale Oil", "output": "52 kbbl/d", "province": "Neuquén" },
-    { "name": "La Angostura Sur", "operator": "YPF", "type": "Shale Oil", "output": "29 kbbl/d", "province": "Neuquén" },
-    { "name": "Fortín de Piedra", "operator": "Tecpetrol", "type": "Shale Gas", "output": "21 MMm³/d", "province": "Neuquén" },
-    { "name": "La Calera", "operator": "Pluspetrol / YPF", "type": "Gas / Condensado", "output": "10 MMm³/d", "province": "Neuquén" },
-    { "name": "Cruz de Lorena", "operator": "Shell", "type": "Shale Oil", "output": "26 kbbl/d", "province": "Neuquén" }
+    {
+      "name": "Loma Campana",
+      "operator": "YPF",
+      "partners": "Chevron (50%)",
+      "type": "Oil",
+      "stage": "Desarrollo masivo",
+      "lateralM": 2850,
+      "fracStagesPerWell": 46,
+      "output": "86 kbbl/d",
+      "province": "Neuquén"
+    },
+    {
+      "name": "La Amarga Chica",
+      "operator": "YPF",
+      "partners": "Petronas (50%)",
+      "type": "Oil",
+      "stage": "Desarrollo masivo",
+      "lateralM": 3000,
+      "fracStagesPerWell": 48,
+      "output": "74 kbbl/d",
+      "province": "Neuquén"
+    },
+    {
+      "name": "Bandurria Sur",
+      "operator": "YPF",
+      "partners": "Shell / Equinor (49%)",
+      "type": "Oil",
+      "stage": "Desarrollo masivo",
+      "lateralM": 2950,
+      "fracStagesPerWell": 47,
+      "output": "58 kbbl/d",
+      "province": "Neuquén"
+    },
+    {
+      "name": "Bajada del Palo Oeste",
+      "operator": "Vista Energy",
+      "partners": "100% Vista",
+      "type": "Oil",
+      "stage": "Desarrollo masivo",
+      "lateralM": 3100,
+      "fracStagesPerWell": 50,
+      "output": "52 kbbl/d",
+      "province": "Neuquén"
+    },
+    {
+      "name": "La Angostura Sur",
+      "operator": "YPF",
+      "partners": "100% YPF",
+      "type": "Oil",
+      "stage": "Desarrollo",
+      "lateralM": 3200,
+      "fracStagesPerWell": 52,
+      "output": "29 kbbl/d",
+      "province": "Neuquén"
+    },
+    {
+      "name": "Fortín de Piedra",
+      "operator": "Tecpetrol",
+      "partners": "100% Tecpetrol",
+      "type": "Gas",
+      "stage": "Desarrollo masivo",
+      "lateralM": 2600,
+      "fracStagesPerWell": 40,
+      "output": "21 MMm³/d",
+      "province": "Neuquén"
+    },
+    {
+      "name": "El Mangrullo",
+      "operator": "Pampa Energía",
+      "partners": "100% Pampa",
+      "type": "Gas",
+      "stage": "Desarrollo masivo",
+      "lateralM": 2700,
+      "fracStagesPerWell": 42,
+      "output": "8 MMm³/d",
+      "province": "Neuquén"
+    },
+    {
+      "name": "La Calera",
+      "operator": "Pluspetrol",
+      "partners": "YPF (50%)",
+      "type": "Condensado",
+      "stage": "Desarrollo masivo",
+      "lateralM": 2900,
+      "fracStagesPerWell": 46,
+      "output": "10 MMm³/d",
+      "province": "Neuquén"
+    },
+    {
+      "name": "Lindero Atravesado",
+      "operator": "PAE",
+      "partners": "YPF (37,5%)",
+      "type": "Gas / Oil",
+      "stage": "Desarrollo",
+      "lateralM": 2800,
+      "fracStagesPerWell": 44,
+      "output": "14 kbbl/d eq.",
+      "province": "Neuquén"
+    },
+    {
+      "name": "Rincón de Aranda",
+      "operator": "Pampa Energía",
+      "partners": "100% Pampa",
+      "type": "Oil",
+      "stage": "Piloto / Desarrollo",
+      "lateralM": 3000,
+      "fracStagesPerWell": 48,
+      "output": "8 kbbl/d",
+      "province": "Neuquén"
+    },
+    {
+      "name": "Cruz de Lorena",
+      "operator": "Shell",
+      "partners": "GyP (10%)",
+      "type": "Oil",
+      "stage": "Desarrollo masivo",
+      "lateralM": 2850,
+      "fracStagesPerWell": 45,
+      "output": "26 kbbl/d",
+      "province": "Neuquén"
+    }
   ],
   "infrastructure": [
     {
       "name": "Oldelval Duplicar Plus",
       "type": "Oleoducto",
-      "capacity": "540 kbbl/d",
+      "operator": "Oldelval",
+      "capacityCurrent": "225 kbbl/d",
+      "capacityProjected": "540 kbbl/d",
       "status": "En ampliación",
-      "detail": "Duplica la capacidad de transporte desde Neuquén hacia Puerto Rosales (Buenos Aires)."
+      "detail": "Duplica evacuación desde Cuenca Neuquina hacia Puerto Rosales."
+    },
+    {
+      "name": "Oldelval Duplicar Norte",
+      "type": "Oleoducto",
+      "operator": "Oldelval",
+      "capacityCurrent": "—",
+      "capacityProjected": "220 kbbl/d",
+      "status": "En desarrollo",
+      "detail": "Refuerza el corredor norte de Vaca Muerta hacia Allen."
     },
     {
       "name": "Vaca Muerta Oil Sur (VMOS)",
       "type": "Oleoducto + Terminal",
-      "capacity": "550–700 kbbl/d",
+      "operator": "Consorcio YPF / VIST / PAE / otros",
+      "capacityCurrent": "—",
+      "capacityProjected": "550–700 kbbl/d",
       "status": "En construcción",
-      "detail": "Corredor exportador desde Añelo hasta Punta Colorada (Río Negro) con buques VLCC."
+      "detail": "Salida directa a Punta Colorada (Río Negro) apta para buques VLCC."
     },
     {
       "name": "OTASA (Trasandino)",
       "type": "Oleoducto",
-      "capacity": "110 kbbl/d",
+      "operator": "OTASA / ENAP",
+      "capacityCurrent": "110 kbbl/d",
+      "capacityProjected": "110 kbbl/d",
       "status": "Operativo",
-      "detail": "Exportación directa de crudo neuquino hacia la refinería de ENAP en Chile."
+      "detail": "Exportación de crudo Medanito hacia refinería Bío Bío en Chile."
     },
     {
       "name": "Puerto Rosales / Otamerica",
       "type": "Terminal Portuaria",
-      "capacity": "300+ kbbl/d",
+      "operator": "Otamerica",
+      "capacityCurrent": "200 kbbl/d",
+      "capacityProjected": "300+ kbbl/d",
       "status": "En expansión",
-      "detail": "Nuevos tanques y muelles de aguas profundas para embarques de exportación de crudo."
+      "detail": "Nuevos tanques de almacenamiento y muelles de aguas profundas."
     },
     {
-      "name": "Proyectos GNL Argentina",
-      "type": "Licuefacción",
-      "capacity": "Hasta 30 MTPA",
+      "name": "Gasoducto Perito Moreno (ex GPNK)",
+      "type": "Gasoducto",
+      "operator": "ENARSA / TGS",
+      "capacityCurrent": "21 MMm³/d",
+      "capacityProjected": "35 MMm³/d",
+      "status": "Operativo / Ampliación",
+      "detail": "Evacuación troncal de gas de Vaca Muerta hacia Buenos Aires."
+    },
+    {
+      "name": "Reversión Gasoducto Norte",
+      "type": "Gasoducto",
+      "operator": "ENARSA / TGN",
+      "capacityCurrent": "15 MMm³/d",
+      "capacityProjected": "19 MMm³/d",
+      "status": "Operativo / Ajuste",
+      "detail": "Sustituye importaciones de Bolivia y habilita exportaciones regionales."
+    },
+    {
+      "name": "Proyectos Argentina LNG",
+      "type": "Licuefacción GNL",
+      "operator": "YPF / PAE / Golar / socios",
+      "capacityCurrent": "—",
+      "capacityProjected": "Hasta 30 MTPA",
       "status": "En desarrollo",
-      "detail": "Buques de licuefacción flotante (FLNG) e infraestructura para exportar gas de Vaca Muerta."
+      "detail": "Unidades flotantes FLNG y licuefacción en tierra para exportar gas globalmente."
     }
   ]
 }

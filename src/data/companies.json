@@ -73,7 +73,16 @@
           "date": "2026-12",
           "price": 38.03
         }
-      ]
+      ],
+      "evEbitdax": 4.2,
+      "debtToEbitda": 1.44,
+      "capexPerBoe": 25.5,
+      "breakevenUsd": 46.0,
+      "reserveLifeYears": 5.4,
+      "oilGasMixPct": 58,
+      "refiningCapacityKbd": 328,
+      "rocePct": 11.2,
+      "fcfYieldPct": 5.1
     },
     {
       "ticker": "VIST",
@@ -146,7 +155,16 @@
           "date": "2026-12",
           "price": 51.64
         }
-      ]
+      ],
+      "evEbitdax": 5.1,
+      "debtToEbitda": 0.62,
+      "capexPerBoe": 43.2,
+      "breakevenUsd": 38.5,
+      "reserveLifeYears": 12.0,
+      "oilGasMixPct": 88,
+      "refiningCapacityKbd": 0,
+      "rocePct": 19.4,
+      "fcfYieldPct": 4.6
     },
     {
       "ticker": "PBR",
@@ -219,7 +237,16 @@
           "date": "2026-12",
           "price": 16.49
         }
-      ]
+      ],
+      "evEbitdax": 2.9,
+      "debtToEbitda": 0.99,
+      "capexPerBoe": 14.6,
+      "breakevenUsd": 35.0,
+      "reserveLifeYears": 11.0,
+      "oilGasMixPct": 80,
+      "refiningCapacityKbd": 1980,
+      "rocePct": 18.8,
+      "fcfYieldPct": 27.7
     },
     {
       "ticker": "XOM",
@@ -292,7 +319,16 @@
           "date": "2026-12",
           "price": 161.81
         }
-      ]
+      ],
+      "evEbitdax": 6.8,
+      "debtToEbitda": 0.23,
+      "capexPerBoe": 16.4,
+      "breakevenUsd": 37.0,
+      "reserveLifeYears": 10.1,
+      "oilGasMixPct": 69,
+      "refiningCapacityKbd": 4000,
+      "rocePct": 14.5,
+      "fcfYieldPct": 7.1
     },
     {
       "ticker": "CVX",
@@ -365,7 +401,16 @@
           "date": "2026-12",
           "price": 213.12
         }
-      ]
+      ],
+      "evEbitdax": 6.3,
+      "debtToEbitda": 0.44,
+      "capexPerBoe": 13.1,
+      "breakevenUsd": 41.0,
+      "reserveLifeYears": 9.1,
+      "oilGasMixPct": 62,
+      "refiningCapacityKbd": 1800,
+      "rocePct": 12.1,
+      "fcfYieldPct": 7.0
     },
     {
       "ticker": "SHEL",
@@ -438,7 +483,16 @@
           "date": "2026-12",
           "price": 98.8
         }
-      ]
+      ],
+      "evEbitdax": 4.1,
+      "debtToEbitda": 0.6,
+      "capexPerBoe": 21.4,
+      "breakevenUsd": 39.0,
+      "reserveLifeYears": 9.4,
+      "oilGasMixPct": 52,
+      "refiningCapacityKbd": 1600,
+      "rocePct": 13.0,
+      "fcfYieldPct": 14.9
     }
   ]
 }

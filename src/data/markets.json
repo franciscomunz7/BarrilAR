@@ -1496,7 +1496,7 @@
       "priceUsd": 73.15,
       "change1d": 0.92,
       "change1w": 1.88,
-      "change1m": -1.10,
+      "change1m": -1.1,
       "change3m": 2.88,
       "changeYtd": -4.05,
       "change1y": -4.05,
@@ -1566,25 +1566,61 @@
       "change1w": 1.45,
       "change1m": -0.95,
       "change3m": 2.12,
-      "changeYtd": -5.30,
-      "change1y": -5.30,
+      "changeYtd": -5.3,
+      "change1y": -5.3,
       "high52w": 89.95,
-      "low52w": 68.10,
+      "low52w": 68.1,
       "source": "OPEP",
       "description": "Promedio ponderado de los crudos de referencia exportados por los países miembros de la OPEP.",
       "history": [
-        { "date": "2026-01-15", "price": 78.10 },
-        { "date": "2026-02-15", "price": 79.40 },
-        { "date": "2026-03-15", "price": 82.30 },
-        { "date": "2026-04-15", "price": 86.80 },
-        { "date": "2026-05-15", "price": 81.50 },
-        { "date": "2026-06-15", "price": 83.20 },
-        { "date": "2026-07-15", "price": 80.10 },
-        { "date": "2026-08-15", "price": 77.60 },
-        { "date": "2026-09-15", "price": 72.42 },
-        { "date": "2026-10-15", "price": 75.10 },
-        { "date": "2026-11-15", "price": 72.90 },
-        { "date": "2026-12-31", "price": 73.96 }
+        {
+          "date": "2026-01-15",
+          "price": 78.1
+        },
+        {
+          "date": "2026-02-15",
+          "price": 79.4
+        },
+        {
+          "date": "2026-03-15",
+          "price": 82.3
+        },
+        {
+          "date": "2026-04-15",
+          "price": 86.8
+        },
+        {
+          "date": "2026-05-15",
+          "price": 81.5
+        },
+        {
+          "date": "2026-06-15",
+          "price": 83.2
+        },
+        {
+          "date": "2026-07-15",
+          "price": 80.1
+        },
+        {
+          "date": "2026-08-15",
+          "price": 77.6
+        },
+        {
+          "date": "2026-09-15",
+          "price": 72.42
+        },
+        {
+          "date": "2026-10-15",
+          "price": 75.1
+        },
+        {
+          "date": "2026-11-15",
+          "price": 72.9
+        },
+        {
+          "date": "2026-12-31",
+          "price": 73.96
+        }
       ]
     },
     {
@@ -1664,27 +1700,63 @@
       "priceUsd": 13.85,
       "change1d": 1.54,
       "change1w": 3.12,
-      "change1m": 5.40,
-      "change3m": 18.20,
-      "changeYtd": 31.90,
-      "change1y": 31.90,
-      "high52w": 14.90,
+      "change1m": 5.4,
+      "change3m": 18.2,
+      "changeYtd": 31.9,
+      "change1y": 31.9,
+      "high52w": 14.9,
       "low52w": 7.65,
       "source": "ICE Endex",
       "description": "Referencia del gas natural mayorista en Europa (Title Transfer Facility, Países Bajos).",
       "history": [
-        { "date": "2026-01-15", "price": 10.50 },
-        { "date": "2026-02-15", "price": 8.90 },
-        { "date": "2026-03-15", "price": 8.45 },
-        { "date": "2026-04-15", "price": 9.30 },
-        { "date": "2026-05-15", "price": 10.20 },
-        { "date": "2026-06-15", "price": 10.85 },
-        { "date": "2026-07-15", "price": 10.60 },
-        { "date": "2026-08-15", "price": 11.40 },
-        { "date": "2026-09-15", "price": 11.72 },
-        { "date": "2026-10-15", "price": 12.60 },
-        { "date": "2026-11-15", "price": 13.14 },
-        { "date": "2026-12-31", "price": 13.85 }
+        {
+          "date": "2026-01-15",
+          "price": 10.5
+        },
+        {
+          "date": "2026-02-15",
+          "price": 8.9
+        },
+        {
+          "date": "2026-03-15",
+          "price": 8.45
+        },
+        {
+          "date": "2026-04-15",
+          "price": 9.3
+        },
+        {
+          "date": "2026-05-15",
+          "price": 10.2
+        },
+        {
+          "date": "2026-06-15",
+          "price": 10.85
+        },
+        {
+          "date": "2026-07-15",
+          "price": 10.6
+        },
+        {
+          "date": "2026-08-15",
+          "price": 11.4
+        },
+        {
+          "date": "2026-09-15",
+          "price": 11.72
+        },
+        {
+          "date": "2026-10-15",
+          "price": 12.6
+        },
+        {
+          "date": "2026-11-15",
+          "price": 13.14
+        },
+        {
+          "date": "2026-12-31",
+          "price": 13.85
+        }
       ]
     },
     {
@@ -1834,25 +1906,61 @@
       "change1w": 1.39,
       "change1m": -1.35,
       "change3m": 4.28,
-      "changeYtd": -7.20,
-      "change1y": -7.20,
+      "changeYtd": -7.2,
+      "change1y": -7.2,
       "high52w": 2.79,
       "low52w": 1.98,
       "source": "EIA / USGC",
       "description": "Combustible de aviación comercial, indicador directo de actividad aérea global.",
       "history": [
-        { "date": "2026-01-15", "price": 2.36 },
-        { "date": "2026-02-15", "price": 2.41 },
-        { "date": "2026-03-15", "price": 2.52 },
-        { "date": "2026-04-15", "price": 2.61 },
-        { "date": "2026-05-15", "price": 2.40 },
-        { "date": "2026-06-15", "price": 2.44 },
-        { "date": "2026-07-15", "price": 2.38 },
-        { "date": "2026-08-15", "price": 2.25 },
-        { "date": "2026-09-15", "price": 2.10 },
-        { "date": "2026-10-15", "price": 2.21 },
-        { "date": "2026-11-15", "price": 2.16 },
-        { "date": "2026-12-31", "price": 2.19 }
+        {
+          "date": "2026-01-15",
+          "price": 2.36
+        },
+        {
+          "date": "2026-02-15",
+          "price": 2.41
+        },
+        {
+          "date": "2026-03-15",
+          "price": 2.52
+        },
+        {
+          "date": "2026-04-15",
+          "price": 2.61
+        },
+        {
+          "date": "2026-05-15",
+          "price": 2.4
+        },
+        {
+          "date": "2026-06-15",
+          "price": 2.44
+        },
+        {
+          "date": "2026-07-15",
+          "price": 2.38
+        },
+        {
+          "date": "2026-08-15",
+          "price": 2.25
+        },
+        {
+          "date": "2026-09-15",
+          "price": 2.1
+        },
+        {
+          "date": "2026-10-15",
+          "price": 2.21
+        },
+        {
+          "date": "2026-11-15",
+          "price": 2.16
+        },
+        {
+          "date": "2026-12-31",
+          "price": 2.19
+        }
       ]
     },
     {
@@ -3004,6 +3112,98 @@
       "brent": 88.09,
       "wti": 80.9,
       "spread": 7.19
+    }
+  ],
+  "crudeQualities": [
+    {
+      "name": "Brent",
+      "origin": "Mar del Norte",
+      "api": 38.3,
+      "sulfurPct": 0.37,
+      "classification": "Liviano · Dulce",
+      "differentialUsd": 0.0,
+      "priceUsd": 74.82,
+      "use": "Referencia global; alto rinde en naftas y diésel"
+    },
+    {
+      "name": "WTI",
+      "origin": "EE.UU.",
+      "api": 39.6,
+      "sulfurPct": 0.24,
+      "classification": "Liviano · Dulce",
+      "differentialUsd": -3.88,
+      "priceUsd": 70.94,
+      "use": "Refinerías simples de EE.UU.; alto rinde livianos"
+    },
+    {
+      "name": "Medanito",
+      "origin": "Argentina (Neuquén)",
+      "api": 35.0,
+      "sulfurPct": 0.42,
+      "classification": "Liviano · Dulce",
+      "differentialUsd": -2.6,
+      "priceUsd": 72.22,
+      "use": "Principal crudo de Vaca Muerta; ideal naftas y gasoil"
+    },
+    {
+      "name": "Escalante",
+      "origin": "Argentina (Golfo S.J.)",
+      "api": 24.1,
+      "sulfurPct": 0.19,
+      "classification": "Mediano · Dulce",
+      "differentialUsd": -1.8,
+      "priceUsd": 73.02,
+      "use": "Exportación de mezcla; bajo azufre para fuel oil limpio"
+    },
+    {
+      "name": "Dubai",
+      "origin": "Medio Oriente",
+      "api": 31.0,
+      "sulfurPct": 2.0,
+      "classification": "Mediano · Ácido",
+      "differentialUsd": -1.67,
+      "priceUsd": 73.15,
+      "use": "Referencia para refinerías complejas de Asia"
+    },
+    {
+      "name": "Oman",
+      "origin": "Medio Oriente",
+      "api": 34.0,
+      "sulfurPct": 1.3,
+      "classification": "Liviano · Ácido",
+      "differentialUsd": -1.4,
+      "priceUsd": 73.42,
+      "use": "Referencia de futuros DME en Asia"
+    },
+    {
+      "name": "Urals",
+      "origin": "Rusia",
+      "api": 31.5,
+      "sulfurPct": 1.4,
+      "classification": "Mediano · Ácido",
+      "differentialUsd": -12.5,
+      "priceUsd": 62.32,
+      "use": "Mezcla de exportación; cotiza con descuento"
+    },
+    {
+      "name": "Maya",
+      "origin": "México",
+      "api": 22.0,
+      "sulfurPct": 3.3,
+      "classification": "Pesado · Ácido",
+      "differentialUsd": -9.2,
+      "priceUsd": 65.62,
+      "use": "Refinerías de conversión profunda (coqueo)"
+    },
+    {
+      "name": "Merey",
+      "origin": "Venezuela",
+      "api": 16.0,
+      "sulfurPct": 2.4,
+      "classification": "Pesado · Ácido",
+      "differentialUsd": -14.8,
+      "priceUsd": 60.02,
+      "use": "Refinerías pesadas, asfaltos y blending"
     }
   ]
 }
