@@ -1,3 +1,5 @@
+import BrandWordmark from './BrandWordmark';
+
 const SIZES = {
   xs: 'h-4 w-4',
   sm: 'h-5 w-5',
@@ -15,11 +17,7 @@ export default function BarrilARLogo({ compact = false, size = 'md' }) {
         className={`${dim} object-contain shrink-0`}
         draggable={false}
       />
-      {!compact && (
-        <span className="text-lg font-bold tracking-tight text-lightText dark:text-darkText">
-          Barril<span className="text-amberOil">AR</span>
-        </span>
-      )}
+      {!compact && <BrandWordmark size="md" />}
     </div>
   );
 }

@@ -18,6 +18,7 @@ import argentinaData from './data/argentina.json';
 import globalData from './data/global.json';
 import glossaryData from './data/glossary.json';
 import BarrilARLogo from './components/BarrilARLogo';
+import BrandWordmark from './components/BrandWordmark';
 import GlossaryDrawer from './components/GlossaryDrawer';
 import GlobalSearchModal from './components/GlobalSearchModal';
 import ContactModal from './components/ContactModal';
@@ -338,11 +339,7 @@ export default function App() {
               Información de carácter orientativo basada en fuentes públicas. No constituye asesoramiento financiero ni recomendación de inversión.
             </p>
             <p className="shrink-0">
-              © 2026{' '}
-              <span className="font-bold tracking-tight text-lightText dark:text-darkText">
-                Barril<span className="text-amberOil">AR</span>
-              </span>{' '}
-              · Todos los derechos reservados.
+              © 2026 <BrandWordmark size="xs" /> · Todos los derechos reservados.
             </p>
           </div>
         </div>
