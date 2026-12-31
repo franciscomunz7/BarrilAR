@@ -36,7 +36,7 @@ const COMPANY_BRANDS = {
 };
 
 const FORCE_SVG_BADGE = new Set([
-  'TGS', 'COP', 'BP', 'EC', 'VLO', 'MPC', 'PSX', 'EOG', 'CNQ', 'SU', 'ENB', 'BKR',
+  'YPF', 'TGS', 'COP', 'BP', 'EC', 'VLO', 'MPC', 'PSX', 'EOG', 'CNQ', 'SU', 'ENB', 'BKR',
   'PLUS', 'TECP', 'CAPX', 'CGC', 'HARB', 'PAE',
 ]);
 
@@ -76,6 +76,34 @@ export default function CompanyLogo({ ticker = '', name = '', size = 'md', class
     label: code.slice(0, 4) || '?',
   };
   const sz = SIZE_CLASSES[size] || SIZE_CLASSES.md;
+
+  if (code === 'YPF') {
+    return (
+      <span
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-[#003E78]/40 dark:border-white/15 bg-[#00529B] shadow-sm select-none ${sz.box} ${className}`}
+        title={name || 'YPF'}
+        aria-label={name || 'YPF'}
+      >
+        <svg viewBox="0 0 64 64" className="h-full w-full" role="img" aria-label="YPF">
+          <rect width="64" height="64" fill="#00529B" />
+          <text
+            x="32"
+            y="40"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontFamily="Inter, system-ui, -apple-system, Arial, sans-serif"
+            fontWeight="800"
+            fontSize="22"
+            letterSpacing="0.5"
+          >
+            YPF
+          </text>
+          <rect x="12" y="45" width="40" height="3.2" rx="1.6" fill="#60A5FA" opacity="0.95" />
+        </svg>
+      </span>
+    );
+  }
+
   const useSvgDirectly = FORCE_SVG_BADGE.has(code);
   const logoUrl =
     !useSvgDirectly && brand.domain
