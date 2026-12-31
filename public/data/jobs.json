@@ -1,13 +1,15 @@
 {
-  "lastUpdated": "2026-12-31T18:26:48.739388Z",
+  "lastUpdated": "2026-12-31T18:56:50.539015Z",
   "hasAdzuna": true,
   "sources": [
     "Adzuna",
+    "Jooble AR",
+    "YPF Oficial",
     "Remotive",
     "Arbeitnow",
     "Jobicy"
   ],
-  "total": 255,
+  "total": 343,
   "jobs": [
     {
       "id": "59bf232c7936",
@@ -36,6 +38,58 @@
       "url": "https://www.adzuna.com.br/details/6026653909?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "03f458114148",
+      "title": "Local Truck Driver - 2yrs EXP Required - Tanker - N Endorsements Required - Energy Resolutions",
+      "company": "Energy Resolutions",
+      "location": "Bethlehem, Ohio County",
+      "country": "Estados Unidos",
+      "region": "EE. UU.",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-31T13:22:14Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com/land/ad/6026743197?se=IPga4ksF8hGTd9Wf_bpZGA&utm_medium=api&utm_source=ba4a5334&v=5B759239274E80423AA77A799F97D958A7E30097"
+    },
+    {
+      "id": "e1b1c74cc439",
+      "title": "Class A CDL Company Driver - 2yrs EXP Required - Local - Tanker - N Endorsements Required - Energy Resolutions",
+      "company": "Energy Resolutions",
+      "location": "New Philadelphia, Tuscarawas County",
+      "country": "Estados Unidos",
+      "region": "EE. UU.",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-31T13:22:14Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com/land/ad/6026743192?se=IPga4ksF8hGTd9Wf_bpZGA&utm_medium=api&utm_source=ba4a5334&v=3FA2C15143BB7B64C8B8FFAAD937A4AD9A3FC75D"
+    },
+    {
+      "id": "837a1b00efff",
+      "title": "Truck Driver Company - 2yrs EXP Required - Local - Tanker - N Endorsements Required - Energy Resolutions",
+      "company": "Energy Resolutions",
+      "location": "New Philadelphia, Tuscarawas County",
+      "country": "Estados Unidos",
+      "region": "EE. UU.",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-31T13:22:13Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com/land/ad/6026743180?se=IPga4ksF8hGTd9Wf_bpZGA&utm_medium=api&utm_source=ba4a5334&v=A2C11C90A846813995505FA1846956E91D09A366"
+    },
+    {
+      "id": "71b53ef4738e",
+      "title": "CDL-A Company Driver - 2yrs EXP Required - Local - Tanker - N Endorsements Required - Energy Resolutions",
+      "company": "Energy Resolutions",
+      "location": "Zanesville, Muskingum County",
+      "country": "Estados Unidos",
+      "region": "EE. UU.",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-31T13:22:13Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com/land/ad/6026743162?se=IPga4ksF8hGTd9Wf_bpZGA&utm_medium=api&utm_source=ba4a5334&v=ED0BCA63920BFC636C6D9E64734DCFA884382FE1"
+    },
+    {
       "id": "526ac4809f3f",
       "title": "Senior MSSP Partner Development Manager, EMEA",
       "company": "Sophos",
@@ -59,7 +113,20 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-31T12:25:28Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6026676338?se=sPceskcF8hG9v_p9ITC3vQ&utm_medium=api&utm_source=ba4a5334&v=D1B06EC9394EE441AEAC61FF7B4150F2F9D1DD71"
+      "url": "https://www.adzuna.com/land/ad/6026676338?se=rOuz4ksF8hGRdehcR2n-aA&utm_medium=api&utm_source=ba4a5334&v=D1B06EC9394EE441AEAC61FF7B4150F2F9D1DD71"
+    },
+    {
+      "id": "df9d1ad2ec1b",
+      "title": "Argentina - Neuquen - Drilling Fluids Engineer - Baroid",
+      "company": "Halliburton",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-31T12:23:43.573000Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/2482241320831439216"
     },
     {
       "id": "2e859f983a34",
@@ -257,17 +324,30 @@
       "url": "https://www.adzuna.com.au/details/6025714537?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "a96a8ceb3222",
-      "title": "Technical Projects Coordinator I",
-      "company": "Freeport McMoRan",
-      "location": "Bayard, Grant County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Cobre",
+      "id": "f60192258c51",
+      "title": "INGENIERO PLANIFICACION ESTIMACION Y CONTROL",
+      "company": "YPF",
+      "location": "NEUQUEN",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
       "modality": "No especificada",
-      "publishedAt": "2026-12-30T23:30:18Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/6026062423?utm_medium=api&utm_source=ba4a5334"
+      "publishedAt": "2026-12-31T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Neuquen-INGENIERO-PLANIFICACION-ESTIMACION-Y-CONTROL-NEUQ-8300/1455282000/"
+    },
+    {
+      "id": "c59cf2a75c9a",
+      "title": "INGENIERO SALA",
+      "company": "YPF",
+      "location": "CAPITAL FEDERAL",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-31T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Federal-INGENIERO-SALA-CAPI-1106/1447163200/"
     },
     {
       "id": "280fe4d3cf6d",
@@ -309,6 +389,19 @@
       "url": "https://www.adzuna.de/details/6025827465?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "497e11c64f36",
+      "title": "Red de Talentos de Halliburton Argentina",
+      "company": "Halliburton",
+      "location": "Departamento de Totoral, Córdoba",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-30T18:18:35.449781Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/619492311582734968"
+    },
+    {
       "id": "42a9f60fbca1",
       "title": "Account Executive - NL Region",
       "company": "SHIFTBASE B.V.",
@@ -332,7 +425,7 @@
       "modality": "Remoto",
       "publishedAt": "2026-12-30T12:25:54Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6025822289?se=xDuGsUcF8hGTd9Wf_bpZGA&utm_medium=api&utm_source=ba4a5334&v=5995FE9B395E5CAEED9920A18C36BACEB39B45D4"
+      "url": "https://www.adzuna.com/land/ad/6025822289?se=IPga4ksF8hGTd9Wf_bpZGA&utm_medium=api&utm_source=ba4a5334&v=5995FE9B395E5CAEED9920A18C36BACEB39B45D4"
     },
     {
       "id": "32154e9930f8",
@@ -504,17 +597,108 @@
       "url": "https://www.adzuna.ca/details/6025097708?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "ec81c201fe89",
-      "title": "Electrician Helper",
-      "company": "Freeport McMoRan",
-      "location": "Bayard, Grant County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Cobre",
+      "id": "577b84903b9f",
+      "title": "Especialista en HSE para Empresa Minera",
+      "company": "Adecco Argentina S.A.",
+      "location": "San Fernando, Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Litio",
       "modality": "No especificada",
-      "publishedAt": "2026-12-29T23:26:30Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/6025054197?utm_medium=api&utm_source=ba4a5334"
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/-7937858877817783741"
+    },
+    {
+      "id": "ab1acf2a2ece",
+      "title": "JEFE OPERACIONES PERFORACION",
+      "company": "YPF",
+      "location": "CAPITAL FEDERAL",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Federal-JEFE-OPERACIONES-PERFORACION-CAPI-1106/1454749500/"
+    },
+    {
+      "id": "26c3a907f922",
+      "title": "SUPERVISOR MANTENIMIENTO",
+      "company": "YPF",
+      "location": "NEUQUEN",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Neuquen-SUPERVISOR-MANTENIMIENTO-NEUQ-8305/1453878700/"
+    },
+    {
+      "id": "c5ce968354e8",
+      "title": "GESTOR REAL TIME EESS",
+      "company": "YPF",
+      "location": "BUENOS AIRES",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Buenos-Aires-GESTOR-REAL-TIME-EESS-BUEN-1106/1461819700/"
+    },
+    {
+      "id": "e92adb78c53f",
+      "title": "INGENIERO MANTENIMIENTO",
+      "company": "YPF",
+      "location": "BUENOS AIRES",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Buenos-Aires-INGENIERO-MANTENIMIENTO-BUEN-1925/1461826500/"
+    },
+    {
+      "id": "30493b6819b8",
+      "title": "INGENIERO EJECUCION TERMINACION",
+      "company": "YPF",
+      "location": "NEUQUEN",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Neuquen-INGENIERO-EJECUCION-TERMINACION-NEUQ-1106/1461892900/"
+    },
+    {
+      "id": "d6060c050921",
+      "title": "ANALISTA GESTION DE PERFORMANCE",
+      "company": "YPF",
+      "location": "CAPITAL FEDERAL",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Federal-ANALISTA-GESTION-DE-PERFORMANCE-CAPI-1106/1461927200/"
+    },
+    {
+      "id": "b843d81216b2",
+      "title": "LIDER PROYECTO",
+      "company": "YPF",
+      "location": "CAPITAL FEDERAL",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Federal-LIDER-PROYECTO-CAPI-1106/1461935800/"
     },
     {
       "id": "eeb703b30849",
@@ -541,6 +725,32 @@
       "publishedAt": "2026-12-29T21:31:48Z",
       "source": "Arbeitnow",
       "url": "https://www.arbeitnow.nl/jobs/companies/fastned/backend-engineer-payments-team-amsterdam-26365"
+    },
+    {
+      "id": "8342d2174779",
+      "title": "Analista Funcional para proyecto de Cobranzas",
+      "company": "ASAP Consulting",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-29T19:46:06.725978Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-2411788503107613154"
+    },
+    {
+      "id": "06b0ac8afc2b",
+      "title": "Vendedores para Estación de Servicio -Santo Domingo-",
+      "company": "EstudioIA: INNOVACION Y ARMONIA EN VÍNCULOS LABORALES",
+      "location": "Santo Domingo, Santa Fe",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-29T17:07:03.124791Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-978170383023682215"
     },
     {
       "id": "20ae63d45807",
@@ -647,6 +857,97 @@
       "url": "https://www.adzuna.ca/details/6024206012?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "6d5efc0e4aac",
+      "title": "Sales Representative Oil and Gas",
+      "company": "AVS People Solutions",
+      "location": "Villa Lugano, Capital Federal",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-29T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/6223432558410029260"
+    },
+    {
+      "id": "79e260021012",
+      "title": "Tecnico de servicio GLP con disponibilidad para viajar",
+      "company": "Aryes",
+      "location": "Venado Tuerto, Santa Fe",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-29T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/7573895640706688104"
+    },
+    {
+      "id": "22ec528d00fb",
+      "title": "Ingeniero de Equipo de Planta",
+      "company": "Capital Humano Global Andrea Marton - Agustina Castro",
+      "location": "Departamento de Susques, Jujuy",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Litio",
+      "modality": "Presencial",
+      "publishedAt": "2026-12-29T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-8695779107799167432"
+    },
+    {
+      "id": "da5e9044d4ac",
+      "title": "Ingeniero de Equipo de Planta para minera de Jujuy",
+      "company": "Capital Humano Global Andrea Marton Agustina Castro",
+      "location": "Susques, Jujuy",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Litio",
+      "modality": "Presencial",
+      "publishedAt": "2026-12-29T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/-8241895383257458724"
+    },
+    {
+      "id": "b64c0ef673a4",
+      "title": "Empalmador de telecomunicaciones cobre en Italia",
+      "company": "BTI LA SA.",
+      "location": "Morón, Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Cobre",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-29T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/-4361723917467007688"
+    },
+    {
+      "id": "2a374aad895a",
+      "title": "COORDINADOR INTEGRIDAD GIA",
+      "company": "YPF",
+      "location": "CAPITAL FEDERAL",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-29T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Federal-COORDINADOR-INTEGRIDAD-GIA-CAPI-1106/1461557100/"
+    },
+    {
+      "id": "c608d1f5395c",
+      "title": "INGENIERO OYC CONTROL REGULATORIO AVANZADO",
+      "company": "YPF",
+      "location": "BUENOS AIRES",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-29T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Buenos-Aires-INGENIERO-OYC-CONTROL-REGULATORIO-AVANZADO-BUEN-1925/1461564200/"
+    },
+    {
       "id": "a7cb357554ea",
       "title": "Energy Engineer",
       "company": "Magna International, Inc",
@@ -658,6 +959,32 @@
       "publishedAt": "2026-12-28T23:17:50Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.ca/details/6024134743?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "41997e7e1489",
+      "title": "Administrativo(a) de Soporte Minería",
+      "company": "Finning",
+      "location": "Santiago del Estero, Santiago del Estero",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-28T19:47:45.299713Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-6357813421121455111"
+    },
+    {
+      "id": "f9031e9a2eb3",
+      "title": "JP Pool 2 - RCNyVM #1",
+      "company": "Organización Techint",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-28T18:20:02.760000Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-8832422846216487850"
     },
     {
       "id": "cf9de127f205",
@@ -709,7 +1036,7 @@
       "modality": "Presencial",
       "publishedAt": "2026-12-28T12:19:19Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6023705409?se=xDuGsUcF8hGTd9Wf_bpZGA&utm_medium=api&utm_source=ba4a5334&v=302F4A139E071AD6ABD5B0D2CB34B6466FF2EF63"
+      "url": "https://www.adzuna.com/land/ad/6023705409?se=IPga4ksF8hGTd9Wf_bpZGA&utm_medium=api&utm_source=ba4a5334&v=302F4A139E071AD6ABD5B0D2CB34B6466FF2EF63"
     },
     {
       "id": "ff791cd3a4ff",
@@ -722,7 +1049,33 @@
       "modality": "Presencial",
       "publishedAt": "2026-12-28T12:18:59Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6023704659?se=SMPUsUcF8hG9v_p9ITC3vQ&utm_medium=api&utm_source=ba4a5334&v=3C1A67079EF8765915D472C89444B733A9F5902F"
+      "url": "https://www.adzuna.com/land/ad/6023704659?se=DuZw4ksF8hGNgcpXESgjaQ&utm_medium=api&utm_source=ba4a5334&v=3C1A67079EF8765915D472C89444B733A9F5902F"
+    },
+    {
+      "id": "f4e45a625590",
+      "title": "Oficial de Negocios - Vertical Minería, Oil and Gas",
+      "company": "Comafi",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-28T11:47:53.566611Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-2765460858857578689"
+    },
+    {
+      "id": "c21c0a6aa656",
+      "title": "Oficial de Negocios - Vertical Minería",
+      "company": "Comafi",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-28T11:47:53.558313Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-1350523400463058118"
     },
     {
       "id": "19735fc668f5",
@@ -803,6 +1156,32 @@
       "url": "https://www.adzuna.com.au/details/6022833331?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "23756d6f05fa",
+      "title": "Vendedor Técnico - Energías Renovables (La Tablada)",
+      "company": "Empresa no especificada",
+      "location": "La Tablada, Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-28T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/3691316947965839679"
+    },
+    {
+      "id": "6bd34081f96b",
+      "title": "COORDINADOR EJECUCION PROYECTOS",
+      "company": "YPF",
+      "location": "NEUQUEN",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-28T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Neuquen-COORDINADOR-EJECUCION-PROYECTOS-NEUQ-8300/1461410900/"
+    },
+    {
       "id": "f1bf403cd67f",
       "title": "HD Mechanic",
       "company": "Thoar Mining Management Ltd",
@@ -827,6 +1206,19 @@
       "publishedAt": "2026-12-27T12:14:08Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.ca/details/6022868623?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "e413d3facca4",
+      "title": "Gerente de Unidad de Negocio - Minería",
+      "company": "Michael Page Brazil & Argentina",
+      "location": "San Juan, San Juan",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-27T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/7153972045642611126"
     },
     {
       "id": "188877807d07",
@@ -956,7 +1348,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-25T12:27:23Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.ca/land/ad/6021023587?se=WG_3tEcF8hGwHs0WZF3oCw&utm_medium=api&utm_source=ba4a5334&v=A18CD0944F1F489BC6210998B9A98EA3A372EFC8"
+      "url": "https://www.adzuna.ca/land/ad/6021023587?se=HIV_5UsF8hGRdehcR2n-aA&utm_medium=api&utm_source=ba4a5334&v=A18CD0944F1F489BC6210998B9A98EA3A372EFC8"
     },
     {
       "id": "1b312894a8a9",
@@ -998,19 +1390,6 @@
       "url": "https://www.adzuna.com/details/6020810408?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "3804b894dedf",
-      "title": "Electrician (Oil & Gas)",
-      "company": "Aerotek",
-      "location": "Bethlehem, Ohio County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-25T08:23:19Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/6020804985?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
       "id": "98cc0fdd90e5",
       "title": "Light Vehicle Mechanic",
       "company": "Bellevue Gold",
@@ -1035,6 +1414,45 @@
       "publishedAt": "2026-12-25T02:11:18Z",
       "source": "Jobicy",
       "url": "https://jobicy.com/jobs/171351-senior-account-executive-downstream"
+    },
+    {
+      "id": "f63c73fec8d1",
+      "title": "AR004444 - Gerente Comercial",
+      "company": "VON DER HEIDE",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-24T11:41:29.944113Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-6319608381649307951"
+    },
+    {
+      "id": "7ea60edaf87d",
+      "title": "Jefe Comercial Minería - San Juan",
+      "company": "Growth HR",
+      "location": "San Juan, San Juan",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-24T11:31:17.600693Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-965408265434625792"
+    },
+    {
+      "id": "dfd03b2a6ebc",
+      "title": "Ejecutivo Comercial / Compañía aseguradora multinacional...",
+      "company": "FYG | For Your Growth",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-24T11:26:13.790603Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-3512742838723143316"
     },
     {
       "id": "b7b3f0cfdb8d",
@@ -1128,6 +1546,19 @@
       "url": "https://www.adzuna.com/details/6019520602?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "cb1f52f62413",
+      "title": "Ingeniería de Campo - Fractura",
+      "company": "Schlumberger",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-23T20:53:44.637000Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-1827427715660246608"
+    },
+    {
       "id": "ed712d5ef7aa",
       "title": "Lithium-Ion Battery Repair Technician (E-Bike Fleet) | New Jersey",
       "company": "Whizz",
@@ -1139,6 +1570,19 @@
       "publishedAt": "2026-12-23T18:01:46Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.com/details/6018857819?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "e99ad45b1469",
+      "title": "Ingeniero/a de Campo WIRELINE",
+      "company": "Superior Energy",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-23T17:07:04.810013Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-410415112981193246"
     },
     {
       "id": "e3db3a6b862c",
@@ -1219,6 +1663,58 @@
       "url": "https://www.adzuna.com.br/details/6017782176?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "adc03c32ec57",
+      "title": "supervisor operaciones",
+      "company": "Importante empresa del sector",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-23T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/8591586482285208787"
+    },
+    {
+      "id": "bb5daa5892b4",
+      "title": "Coordinador de Proyectos",
+      "company": "Weir Vulco Argentina S.A.",
+      "location": "San Juan, San Juan",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-23T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/6842398957639286043"
+    },
+    {
+      "id": "a3aa11cd8e3a",
+      "title": "Ejecutivo Comercial Técnico Oil y GAS",
+      "company": "Adecco Argentina S.A.",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-23T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/3910947038921870471"
+    },
+    {
+      "id": "1d65e2678076",
+      "title": "COORDINADOR MANTENIMIENTO",
+      "company": "YPF",
+      "location": "NEUQUEN",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-23T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Neuquen-COORDINADOR-MANTENIMIENTO-NEUQ-8305/1461106000/"
+    },
+    {
       "id": "14c24f197143",
       "title": "Principal Waste-to-Energy Engineer",
       "company": "WSP Canada",
@@ -1232,6 +1728,19 @@
       "url": "https://www.adzuna.ca/details/6017675406?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "13a837a649c7",
+      "title": "Personal de Limpieza Eventual",
+      "company": "Adecco Argentina S.A.",
+      "location": "Pico Truncado, Santa Cruz",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-22T15:24:11.377609Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/6510647974655363114"
+    },
+    {
       "id": "6a1952a1d7e7",
       "title": "Optimisation Engineer",
       "company": "Cammach Bryant Ltd",
@@ -1243,6 +1752,19 @@
       "publishedAt": "2026-12-22T14:16:45Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.co.uk/jobs/details/6017237953?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "4d533a8ce5cd",
+      "title": "Senior Software Engineer",
+      "company": "Kavak",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-22T05:25:14.593000Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/4089436857413498243"
     },
     {
       "id": "b68475d3768a",
@@ -1284,6 +1806,45 @@
       "url": "https://www.adzuna.es/details/6016473289?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "16c0ebcd66d8",
+      "title": "Senior Application Analyst",
+      "company": "Water Technologies",
+      "location": "Departamento de Capital, Tucumán",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-22T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-7678266217363465702"
+    },
+    {
+      "id": "f9642a7b87bc",
+      "title": "Supervisor/a de Operaciones - Salud en Oil & Gas",
+      "company": "IHSA International Health Services Argentina",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-22T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-2359019478317119492"
+    },
+    {
+      "id": "7020de49c40e",
+      "title": "COMPANY REPRESENTATIVE PERFORACION",
+      "company": "YPF",
+      "location": "NEUQUEN",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-22T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Neuquen-COMPANY-REPRESENTATIVE-PERFORACION-NEUQ-8300/1460778800/"
+    },
+    {
       "id": "a085bcebe957",
       "title": "Petroleum Health and Safety Manager, Multi Site",
       "company": "GXO Logistics",
@@ -1321,6 +1882,19 @@
       "publishedAt": "2026-12-21T13:54:19Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.com/details/6016165538?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "babdb84f227e",
+      "title": "Consultores/as SAP - Todos los Módulos (LatAm, USA & España)",
+      "company": "Talent Connect",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-21T11:50:48.461577Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-4403619990897658576"
     },
     {
       "id": "399a2999e038",
@@ -1399,6 +1973,71 @@
       "publishedAt": "2026-12-21T02:35:10Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.es/details/6014484433?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "769c0a3796f1",
+      "title": "Especialista HR",
+      "company": "Serial de la Torre",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-21T01:07:08.597000Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-6787028780308819564"
+    },
+    {
+      "id": "9e7b51cee066",
+      "title": "Tecnicatura Superior en Gas y Petróleo",
+      "company": "NQN Educa",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-21T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/4968195553055360600"
+    },
+    {
+      "id": "5b9858a943a0",
+      "title": "Analista de Soporte de Gestión para minera de Jujuy",
+      "company": "Capital Humano Global Andrea Marton Agustina Castro",
+      "location": "Susques, Jujuy",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Litio",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-21T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/8697962619718580858"
+    },
+    {
+      "id": "d3d05eb172ac",
+      "title": "Ingeniero/a de Integridad de Equipos estáticos y corrosión",
+      "company": "Capital Humano Global Andrea Marton - Agustina Castro",
+      "location": "Departamento de Susques, Jujuy",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Litio",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-21T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/1323479252109021644"
+    },
+    {
+      "id": "35d622c27747",
+      "title": "TECNICO SEGURIDAD OPERATIVA SP",
+      "company": "YPF",
+      "location": "NEUQUEN",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-21T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Neuquen-TECNICO-SEGURIDAD-OPERATIVA-SP-NEUQ-8305/1460262300/"
     },
     {
       "id": "91f3b8c501f7",
@@ -1503,6 +2142,19 @@
       "publishedAt": "2026-12-20T01:11:25Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.com.au/details/6011291530?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "def7c287a4ab",
+      "title": "Especialista HR",
+      "company": "Empresa no especificada",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-20T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/1637735036139616982"
     },
     {
       "id": "dba3fc9ce487",
@@ -1791,6 +2443,32 @@
       "url": "https://www.adzuna.com.au/details/6008582657?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "0bc627431e2e",
+      "title": "GESTOR PULLING REAL TIME",
+      "company": "YPF",
+      "location": "NEUQUEN",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-18T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Neuquen-GESTOR-PULLING-REAL-TIME-NEUQ-8300/1452198900/"
+    },
+    {
+      "id": "16259fbcc54f",
+      "title": "INGENIERO PLANIFICACION TERMINACION",
+      "company": "YPF",
+      "location": "CAPITAL FEDERAL",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-18T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Federal-INGENIERO-PLANIFICACION-TERMINACION-CAPI-8300/1459986300/"
+    },
+    {
       "id": "118581fd76e5",
       "title": "Industrial Engineer",
       "company": "Saltworks Technologies",
@@ -1801,7 +2479,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-17T23:45:41Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.ca/land/ad/6009155092?se=ZolqtUcF8hG9v_p9ITC3vQ&utm_medium=api&utm_source=ba4a5334&v=B9D1C3E70703F6C9C177CF8E83853693BB778991"
+      "url": "https://www.adzuna.ca/land/ad/6009155092?se=JJTl5UsF8hGRdehcR2n-aA&utm_medium=api&utm_source=ba4a5334&v=B9D1C3E70703F6C9C177CF8E83853693BB778991"
     },
     {
       "id": "54a0f9ed86ab",
@@ -1827,7 +2505,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-17T17:53:31Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.ca/land/ad/6008871423?se=WG_3tEcF8hGwHs0WZF3oCw&utm_medium=api&utm_source=ba4a5334&v=7EA8E8FAD6C9640D61EB451F655BF398D4B1C977"
+      "url": "https://www.adzuna.ca/land/ad/6008871423?se=HIV_5UsF8hGRdehcR2n-aA&utm_medium=api&utm_source=ba4a5334&v=7EA8E8FAD6C9640D61EB451F655BF398D4B1C977"
     },
     {
       "id": "55daaaacd6ad",
@@ -1882,19 +2560,6 @@
       "url": "https://www.adzuna.co.uk/jobs/details/6008069345?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "da90dd429bec",
-      "title": "Oil & Gas Title Attorney",
-      "company": "Gpac",
-      "location": "Oklahoma City, Oklahoma County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-17T08:28:16Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/6008360149?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
       "id": "626c316a5372",
       "title": "Senior Project Engineer, Wind Energy Advisory",
       "company": "UL, LLC",
@@ -1947,6 +2612,71 @@
       "url": "https://www.adzuna.com.au/details/6006592176?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "c71a60579fd1",
+      "title": "Gerente de Operaciones Industria Petróleo y Gas",
+      "company": "Importante empresa del sector",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-17T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/1717328749811406337"
+    },
+    {
+      "id": "da6b5914728c",
+      "title": "Aplication Engineer",
+      "company": "Water Technologies",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-17T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/1820711101501961663"
+    },
+    {
+      "id": "c0fa86a9fca7",
+      "title": "Supervisor de tanques",
+      "company": "Ingenieria y construcciones Alsina S.A.",
+      "location": "Ensenada, Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-17T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/5452905046627669795"
+    },
+    {
+      "id": "c05a44a9b075",
+      "title": "REFERENTE TECNICO GRANEL",
+      "company": "YPF",
+      "location": "BUENOS AIRES",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-17T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Buenos-Aires-REFERENTE-TECNICO-GRANEL-BUEN-1754/1444472700/"
+    },
+    {
+      "id": "5bdd05424db7",
+      "title": "GERENTE INGENIERIA Y MANTENIMIENTO",
+      "company": "YPF",
+      "location": "BUENOS AIRES",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-17T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Buenos-Aires-GERENTE-INGENIERIA-Y-MANTENIMIENTO-BUEN-1925/1459641500/"
+    },
+    {
       "id": "4c3349dbcaee",
       "title": "Sales Manager (Civils / Oil & Gas)",
       "company": "Ernest Gordon Recruitment Limited",
@@ -1970,7 +2700,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-16T19:24:14Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.de/land/ad/6007051266?se=4oI4uEcF8hG9v_p9ITC3vQ&utm_medium=api&utm_source=ba4a5334&v=B4AE25C7C490473B9BF35FF54F150FFB6DA7263E"
+      "url": "https://www.adzuna.de/land/ad/6007051266?se=4GO26EsF8hGNgcpXESgjaQ&utm_medium=api&utm_source=ba4a5334&v=B4AE25C7C490473B9BF35FF54F150FFB6DA7263E"
     },
     {
       "id": "e939b1f491a2",
@@ -1986,6 +2716,19 @@
       "url": "https://www.adzuna.com.au/details/6006051008?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "1f31611418cf",
+      "title": "Jefe de Exploraciones",
+      "company": "Mansfield Minera S.A.",
+      "location": "Salta, Salta",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Cobre",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-16T17:06:58.359048Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/5497501356297245880"
+    },
+    {
       "id": "de5f29c54968",
       "title": "Sales Manager (Civils / Oil & Gas)",
       "company": "Ernest Gordon Recruitment",
@@ -1997,6 +2740,19 @@
       "publishedAt": "2026-12-16T16:15:24Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.co.uk/jobs/details/6006881055?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "91aede881cf6",
+      "title": "Vendedor Tecnico",
+      "company": "Empresa no especificada",
+      "location": "Vicente López, Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Litio",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-16T15:45:52.923000Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-5804568891240739008"
     },
     {
       "id": "247e6f96f044",
@@ -2116,6 +2872,71 @@
       "url": "https://www.adzuna.com/details/6005886915?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "2f8250efd197",
+      "title": "INGENIERO/A DE COMPLETION & WORKOVER - OIL & GAS",
+      "company": "Human Consulting",
+      "location": "Comodoro Rivadavia, Chubut",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-16T01:07:00.990000Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-2300106455762642377"
+    },
+    {
+      "id": "52b114fb46b6",
+      "title": "Ejecutivo a Comercial B2B Alojamiento Corporativo Vaca Muerta Neuquén",
+      "company": "Estudio Sanchez Salas y Asoc. S.R.L.",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-16T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/8803391157840379408"
+    },
+    {
+      "id": "5f5edc633ab1",
+      "title": "Técnico de campo",
+      "company": "Empresa no especificada",
+      "location": "Villa Lynch, Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-16T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/3549762259272332359"
+    },
+    {
+      "id": "305b845a4149",
+      "title": "Supervisor Produccion Neuq",
+      "company": "YPF",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-16T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/4052260301517680730"
+    },
+    {
+      "id": "a6e01737152f",
+      "title": "JEFE LOGISTICA OPERATIVA",
+      "company": "YPF",
+      "location": "BUENOS AIRES",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-16T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Buenos-Aires-JEFE-LOGISTICA-OPERATIVA-BUEN-1925/1448501200/"
+    },
+    {
       "id": "7442e124dd71",
       "title": "Underground Electrician | 8:6/7:7 FIFO from Perth | Gold Mining | Full-Time",
       "company": "Catalyst Metals",
@@ -2129,6 +2950,19 @@
       "url": "https://www.adzuna.com.au/details/6005009970?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "00eef6c0f1fd",
+      "title": "Ingeniero/a en Petróleo",
+      "company": "Pamar",
+      "location": "Godoy Cruz, Mendoza",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-15T19:07:03.937000Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-2357940776522523107"
+    },
+    {
       "id": "51c88b15b1ad",
       "title": "Senior Internal Auditor (f/m/d)",
       "company": "Mabanaft & Co",
@@ -2140,6 +2974,71 @@
       "publishedAt": "2026-12-15T17:53:45Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.de/details/6005262839?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "8ac4bd0f28d5",
+      "title": "Supervisor SAS Perforación",
+      "company": "Clusterciar",
+      "location": "Añelo, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-15T11:07:07.516046Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/1799477008321104556"
+    },
+    {
+      "id": "463946cba4da",
+      "title": "Responsables de Arqueología y Paleontología Proyecto Oil Gas",
+      "company": "Oilfield Production Services S.R.L.",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-15T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/8593407173588142978"
+    },
+    {
+      "id": "1b59f191b81d",
+      "title": "Supervisor Estación de servicio (La Plata)",
+      "company": "Empresa no especificada",
+      "location": "La Plata, Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-15T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/7652594631679017361"
+    },
+    {
+      "id": "8fb51b4e99a7",
+      "title": "Tecnico Seguridad Operativa SP Neuq",
+      "company": "YPF",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-15T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-9000974378207915632"
+    },
+    {
+      "id": "988c5f3486d3",
+      "title": "TECNICO SEGUIMIENTO DE CONTRATOS",
+      "company": "YPF",
+      "location": "NEUQUEN",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-15T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Neuquen-TECNICO-SEGUIMIENTO-DE-CONTRATOS-NEUQ-8300/1458773100/"
     },
     {
       "id": "4d2f2a6bb7e9",
@@ -2166,6 +3065,32 @@
       "publishedAt": "2026-12-14T14:25:38Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.fr/details/6003785227?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "27624771ffe5",
+      "title": "biodiversity leader - cl4.",
+      "company": "Randstad",
+      "location": "Palermo, Capital Federal",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-14T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-8225334718133064829"
+    },
+    {
+      "id": "cb223530d548",
+      "title": "GERENTE CANALES DIGITALES",
+      "company": "YPF",
+      "location": "CAPITAL FEDERAL",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-14T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Federal-GERENTE-CANALES-DIGITALES-CAPI-1106/1458457000/"
     },
     {
       "id": "c22006611fb0",
@@ -2350,6 +3275,19 @@
       "url": "https://www.adzuna.com.au/details/5999819853?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "8878a5e3f239",
+      "title": "Gerente de Planta de Procesamiento de Oro",
+      "company": "N.V Goudkust",
+      "location": "San Juan, San Juan",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-11T21:38:28.480000Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/8034222113550802417"
+    },
+    {
       "id": "05ad1891a503",
       "title": "Senior Coordinator, Emergency Response",
       "company": "Teck Resources",
@@ -2387,6 +3325,19 @@
       "publishedAt": "2026-12-11T16:42:24Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.com.au/details/5999028824?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "da9157e7e1be",
+      "title": "Analista Semi Senior de Reclutamiento y Selección",
+      "company": "Velvet",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-11T16:26:33.608442Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/4143882371497649170"
     },
     {
       "id": "991ff348de14",
@@ -2519,6 +3470,19 @@
       "url": "https://www.adzuna.com.au/details/5997966778?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "9c6acd8a031e",
+      "title": "Representante Comercial Materiales Eléctricos e Iluminación LED Neuquén Alto Valle",
+      "company": "Estudio Sanchez Salas y Asoc. S.R.L.",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-11T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/-7362109398067011760"
+    },
+    {
       "id": "8e5de22cd38c",
       "title": "Senior Process Technician (Leading Hand) | 8:6/7:7 FIFO from Perth | Gold Mining",
       "company": "Catalyst Metals",
@@ -2623,6 +3587,45 @@
       "url": "https://www.adzuna.com/details/5997010382?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "bfb392a70290",
+      "title": "Sereno a",
+      "company": "Adecco Argentina S.A.",
+      "location": "Pico Truncado, Santa Cruz",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-10T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/2640436033509843368"
+    },
+    {
+      "id": "04ed1c05a8f2",
+      "title": "Referente Tecnico Granel Buen",
+      "company": "YPF",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-10T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/1460034232064655904"
+    },
+    {
+      "id": "026ea71870c2",
+      "title": "GESTOR DE RED",
+      "company": "YPF",
+      "location": "BUENOS AIRES",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-10T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Buenos-Aires-GESTOR-DE-RED-BUEN-1106/1457637200/"
+    },
+    {
       "id": "0e748f73bde2",
       "title": "Mill Operator Trainee",
       "company": "Freeport McMoRan",
@@ -2660,19 +3663,6 @@
       "publishedAt": "2026-12-09T23:11:17Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.com/details/5996876963?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
-      "id": "a71777118746",
-      "title": "Wellhead Field Service Technician - Oil & Gas Surface Pressure Control",
-      "company": "Great Lakes Wellhead, Inc.",
-      "location": "Wellsboro, Tioga County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "Presencial",
-      "publishedAt": "2026-12-09T22:46:10Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/5996820001?se=xDuGsUcF8hGTd9Wf_bpZGA&utm_medium=api&utm_source=ba4a5334&v=74ACB4F31FAB0EC556EA3468EE0A5DE0634649F2"
     },
     {
       "id": "b15349a57d42",
@@ -2740,6 +3730,32 @@
       "url": "https://www.adzuna.com.au/details/5994674934?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "021fa0694f89",
+      "title": "Programa de Pasantías YPF 2027",
+      "company": "Empresa no especificada",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-09T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-2809713901535919217"
+    },
+    {
+      "id": "f8ca55cf4fb2",
+      "title": "Jefe Logistica Operativa Buen",
+      "company": "YPF",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-09T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-768507406902376595"
+    },
+    {
       "id": "cc5ca831a756",
       "title": "Mecânico De Autos - Motocicletas Elétricas",
       "company": "TRAINEE RH",
@@ -2792,6 +3808,19 @@
       "url": "https://www.adzuna.com.au/details/5993457296?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "8d17ad4adb17",
+      "title": "Gerente Canales Digitales Capi",
+      "company": "YPF",
+      "location": "Federal, Entre Ríos",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-08T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/5173690072293048461"
+    },
+    {
       "id": "e4ce0e5d9ce0",
       "title": "Project Engineer",
       "company": "PageUp Results",
@@ -2803,6 +3832,32 @@
       "publishedAt": "2026-12-07T03:52:19Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.com.au/details/5992561192?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "fcf09fee4d3e",
+      "title": "Trainee de Tecnicatura",
+      "company": "Schlumberger",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-07T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-849732428795771710"
+    },
+    {
+      "id": "c44dd9f7a7c7",
+      "title": "Sales Coordinator - Technical sales (Directional Drilling Services)",
+      "company": "Baker Hughes Argentina, S.R.L.",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-07T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-3050672647860360588"
     },
     {
       "id": "ed1141d74589",
@@ -2829,6 +3884,19 @@
       "publishedAt": "2026-12-06T05:33:35Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.ca/details/5992246510?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "276d6fd1c6b0",
+      "title": "Drilling Engineer",
+      "company": "Schlumberger",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "Presencial",
+      "publishedAt": "2026-12-06T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/3234515958023729593"
     },
     {
       "id": "895fcc37d67d",
@@ -2919,7 +3987,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-04T22:31:48Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/5990359951?se=SMPUsUcF8hG9v_p9ITC3vQ&utm_medium=api&utm_source=ba4a5334&v=5AC9908429060463803249AE462739A8A11EFE77"
+      "url": "https://www.adzuna.com/land/ad/5990359951?se=DuZw4ksF8hGNgcpXESgjaQ&utm_medium=api&utm_source=ba4a5334&v=5AC9908429060463803249AE462739A8A11EFE77"
     },
     {
       "id": "3f4f08534af0",
@@ -3013,6 +4081,19 @@
       "url": "https://www.adzuna.com.au/details/5988156369?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "56d8ce660c36",
+      "title": "Jefe Operaciones Perforacion Capi",
+      "company": "YPF",
+      "location": "Federal, Entre Ríos",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-04T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/8677287401725545377"
+    },
+    {
       "id": "46cda43157a3",
       "title": "Petroleum Service Technician",
       "company": "US Tanx LLC",
@@ -3023,7 +4104,7 @@
       "modality": "Presencial",
       "publishedAt": "2026-12-03T22:32:16Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/5988942399?se=SMPUsUcF8hG9v_p9ITC3vQ&utm_medium=api&utm_source=ba4a5334&v=1728EC74B31F522C770ECA9BC512F47424E400B9"
+      "url": "https://www.adzuna.com/land/ad/5988942399?se=DuZw4ksF8hGNgcpXESgjaQ&utm_medium=api&utm_source=ba4a5334&v=1728EC74B31F522C770ECA9BC512F47424E400B9"
     },
     {
       "id": "96a6e28872af",
@@ -3062,7 +4143,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-03T17:29:45Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.ca/land/ad/5988663823?se=WG_3tEcF8hGwHs0WZF3oCw&utm_medium=api&utm_source=ba4a5334&v=41FF948493BAAB73234E8DD65F2E0A0086CFCA91"
+      "url": "https://www.adzuna.ca/land/ad/5988663823?se=HIV_5UsF8hGRdehcR2n-aA&utm_medium=api&utm_source=ba4a5334&v=41FF948493BAAB73234E8DD65F2E0A0086CFCA91"
     },
     {
       "id": "d57b9588b572",
@@ -3169,6 +4250,19 @@
       "url": "https://www.adzuna.co.uk/jobs/details/5987146242?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "79205015676e",
+      "title": "Supervisor/a de Mantenimiento Instrumental",
+      "company": "Empresa no especificada",
+      "location": "Rincon de Los Sauces, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "Presencial",
+      "publishedAt": "2026-12-03T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/7502844155781190593"
+    },
+    {
       "id": "b64cb3f59fd1",
       "title": "Post-doctoral Fellow – School of Photovoltaic and Renewable Energy Engineering (UNSW Sydney)",
       "company": "University of New South Wales",
@@ -3193,6 +4287,19 @@
       "publishedAt": "2026-12-02T17:53:37Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.de/details/5986478553?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "07247f076d12",
+      "title": "INGENIERO/A PRODUCCION NOC - OIL & GAS",
+      "company": "Human Consulting",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-02T17:06:55.821631Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/7400922107027873912"
     },
     {
       "id": "ac720cc19789",
@@ -3270,7 +4377,7 @@
       "modality": "Presencial",
       "publishedAt": "2026-12-02T10:39:54Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/5986423250?se=xDuGsUcF8hGTd9Wf_bpZGA&utm_medium=api&utm_source=ba4a5334&v=DE56B5C0D58EC897E2D505C2DF5AAE175BDE2099"
+      "url": "https://www.adzuna.com/land/ad/5986423250?se=IPga4ksF8hGTd9Wf_bpZGA&utm_medium=api&utm_source=ba4a5334&v=DE56B5C0D58EC897E2D505C2DF5AAE175BDE2099"
     },
     {
       "id": "e32fba28684c",
@@ -3310,6 +4417,45 @@
       "publishedAt": "2026-12-02T07:59:59Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.de/details/5985808823?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "b2ab41b6222e",
+      "title": "Operario de Almacén Piping",
+      "company": "Milicic S.A",
+      "location": "Añelo, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-02T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/-3599446625066650227"
+    },
+    {
+      "id": "a0b15ee73acf",
+      "title": "Argentina - Neuquen: Field Professional II MWD - Sperry Drilling",
+      "company": "Halliburton",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "Presencial",
+      "publishedAt": "2026-12-01T20:50:12.351824Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-6203410402191597396"
+    },
+    {
+      "id": "8b6f977adc79",
+      "title": "Argentina - Neuquen: Field Professional I MWD - Sperry Drilling",
+      "company": "Halliburton",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "Presencial",
+      "publishedAt": "2026-12-01T20:50:12.340103Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/4742995076181703169"
     },
     {
       "id": "bb8049da1d60",
