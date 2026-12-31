@@ -177,15 +177,16 @@ export default function MarketsView({ markets, currency, rates, isDark, isSimple
                 </div>
 
                 {/* 52-week range bar */}
-                <div className="my-2.5">
+                <div className="my-2.5" title={`Posición actual en el rango de 52 semanas: ${formatNumber(pct52, 0)}%`}>
                   <div className="flex justify-between text-[10px] text-lightMuted dark:text-darkMuted mb-1 tabular-nums">
                     <span>Mín {formatMoney(item.low52w, currency, rates, 1)}</span>
+                    <span className="text-amberOil font-medium">{formatNumber(pct52, 0)}%</span>
                     <span>Máx {formatMoney(item.high52w, currency, rates, 1)}</span>
                   </div>
-                  <div className="relative h-1.5 w-full rounded-full bg-lightBorder dark:bg-darkBorder">
+                  <div className="h-1.5 w-full rounded-full bg-lightBorder dark:bg-darkBorder overflow-hidden">
                     <div
-                      className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-2.5 w-2.5 rounded-full bg-amberOil border border-darkBg"
-                      style={{ left: `${pct52}%` }}
+                      className="h-full rounded-full bg-amberOil transition-all duration-300"
+                      style={{ width: `${pct52}%` }}
                     />
                   </div>
                 </div>
@@ -275,15 +276,31 @@ export default function MarketsView({ markets, currency, rates, isDark, isSimple
               {activeBenchmark?.description} · Fuente: {activeBenchmark?.source}
             </p>
           </div>
-          <div className="flex flex-wrap gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <div className="inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5">
+              {RANGE_OPTS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setHistoryRange(opt.id)}
+                  className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                    historyRange === opt.id
+                      ? 'bg-amberOil text-darkBg'
+                      : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+                  }`}
+                >
+                  {opt.id}
+                </button>
+              ))}
+            </div>
             <div className="rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder/80 dark:border-darkBorder/80 px-3 py-1.5">
-              <span className="text-lightMuted dark:text-darkMuted">Promedio período: </span>
+              <span className="text-lightMuted dark:text-darkMuted">Prom.: </span>
               <span className="font-semibold tabular-nums">
                 {formatMoney(activeStats.avg, currency, rates)}
               </span>
             </div>
             <div className="rounded-lg bg-lightBg dark:bg-darkBg border border-lightBorder/80 dark:border-darkBorder/80 px-3 py-1.5">
-              <span className="text-lightMuted dark:text-darkMuted">Volatilidad est.: </span>
+              <span className="text-lightMuted dark:text-darkMuted">Volat.: </span>
               <span className="font-semibold tabular-nums text-amberOil">
                 {formatNumber(activeStats.volatility, 1)}%
               </span>

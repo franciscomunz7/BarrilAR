@@ -420,6 +420,66 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
             </div>
           </div>
         </div>
+
+        <div className="mt-5 overflow-x-auto">
+          <table className="w-full text-xs">
+            <thead>
+              <tr className="border-b border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted">
+                <th className="sticky left-0 bg-lightCard dark:bg-darkCard text-left py-2 px-2 font-medium">Activo</th>
+                <th className="text-right py-2 px-2 font-medium">Inicial ({currency})</th>
+                <th className="text-right py-2 px-2 font-medium">Final est. ({currency})</th>
+                <th className="text-right py-2 px-2 font-medium">Ganancia / Pérdida</th>
+                <th className="text-right py-2 px-2 font-medium">Var. 1A</th>
+                <th className="text-right py-2 px-2 font-medium">Alpha vs Brent</th>
+                <th className="text-right py-2 px-2 font-medium">Alpha vs WTI</th>
+              </tr>
+            </thead>
+            <tbody>
+              {compData.map((row) => {
+                const netMoney = row.finalVal - compAmountCur;
+                const alphaBrent = row.pct - (brent?.change1y || 0);
+                const alphaWti = row.pct - (wti?.change1y || 0);
+                return (
+                  <tr
+                    key={row.name}
+                    className={`border-b border-lightBorder/60 dark:border-darkBorder/60 ${
+                      row.isBench ? 'bg-lightBg/50 dark:bg-darkBg/50' : ''
+                    }`}
+                  >
+                    <td className="sticky left-0 bg-lightCard dark:bg-darkCard py-2 px-2 whitespace-nowrap">
+                      <div className="flex items-center gap-2">
+                        {!row.isBench && <CompanyLogo ticker={row.name} name={row.name} size="sm" />}
+                        <span className={`font-bold ${row.isBench ? 'text-amberOil' : ''}`}>{row.name}</span>
+                      </div>
+                    </td>
+                    <td className="py-2 px-2 text-right tabular-nums text-lightMuted dark:text-darkMuted">
+                      {formatNumber(compAmountCur, 0)}
+                    </td>
+                    <td className="py-2 px-2 text-right font-semibold tabular-nums">
+                      {formatNumber(row.finalVal, 0)}
+                    </td>
+                    <td className={`py-2 px-2 text-right font-semibold tabular-nums ${netMoney >= 0 ? 'text-up' : 'text-down'}`}>
+                      {netMoney >= 0 ? '+' : ''}
+                      {formatNumber(netMoney, 0)}
+                    </td>
+                    <td className={`py-2 px-2 text-right font-semibold tabular-nums ${row.pct >= 0 ? 'text-up' : 'text-down'}`}>
+                      {row.pct >= 0 ? '+' : ''}
+                      {formatNumber(row.pct, 1)}%
+                    </td>
+                    <td className={`py-2 px-2 text-right tabular-nums ${alphaBrent >= 0 ? 'text-up' : 'text-down'}`}>
+                      {alphaBrent >= 0 ? '+' : ''}
+                      {formatNumber(alphaBrent, 1)} pp
+                    </td>
+                    <td className={`py-2 px-2 text-right tabular-nums ${alphaWti >= 0 ? 'text-up' : 'text-down'}`}>
+                      {alphaWti >= 0 ? '+' : ''}
+                      {formatNumber(alphaWti, 1)} pp
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       </section>
     </div>
   );

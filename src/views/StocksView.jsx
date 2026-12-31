@@ -29,7 +29,8 @@ export default function StocksView({
 }) {
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState('cards');
-  const [compareTickers, setCompareTickers] = useState(['YPF', 'VIST', 'PBR']);
+  const [subTab, setSubTab] = useState('directory'); // directory | compare
+  const [compareTickers, setCompareTickers] = useState([]);
 
   const list = Array.isArray(companies?.companies) ? companies.companies : [];
   const filtered = useMemo(() => {
@@ -49,7 +50,7 @@ export default function StocksView({
   const toggleCompare = (ticker) => {
     setCompareTickers((prev) => {
       if (prev.includes(ticker)) {
-        return prev.length > 1 ? prev.filter((t) => t !== ticker) : prev;
+        return prev.filter((t) => t !== ticker);
       }
       if (prev.length >= 4) {
         return [...prev.slice(1), ticker];
@@ -99,12 +100,75 @@ export default function StocksView({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Acciones & Comparador ({list.length})</h1>
-        <p className="text-sm text-lightMuted dark:text-darkMuted">
-          Directorio energético global y argentino, ficha financiera/operativa y comparación lado a lado de hasta 4 empresas
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Acciones & Comparador ({list.length})</h1>
+          <p className="text-sm text-lightMuted dark:text-darkMuted">
+            Seleccioná libremente hasta 4 empresas para comparar métricas y evolución lado a lado
+          </p>
+        </div>
+
+        <div className="inline-flex rounded-xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-1 self-start">
+          <button
+            type="button"
+            onClick={() => setSubTab('directory')}
+            className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+              subTab === 'directory'
+                ? 'bg-amberOil text-darkBg shadow-sm'
+                : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+            }`}
+          >
+            Directorio & Ficha
+          </button>
+          <button
+            type="button"
+            onClick={() => setSubTab('compare')}
+            className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+              subTab === 'compare'
+                ? 'bg-amberOil text-darkBg shadow-sm'
+                : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+            }`}
+          >
+            Comparador ({compareTickers.length}/4)
+          </button>
+        </div>
       </div>
+
+      {/* Sticky bar when >= 2 companies are selected in directory view */}
+      {subTab === 'directory' && compareTickers.length >= 2 && (
+        <div className="sticky top-16 z-30 rounded-xl border border-amberOil/50 bg-lightCard/95 dark:bg-darkCard/95 backdrop-blur-md px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-semibold text-amberOil">
+              Comparando {compareTickers.length} empresas:
+            </span>
+            {comparedCompanies.map((c) => (
+              <span
+                key={c.ticker}
+                className="inline-flex items-center gap-1 rounded-full border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-2 py-0.5 font-semibold"
+              >
+                <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
+                {c.ticker}
+              </span>
+            ))}
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCompareTickers([])}
+              className="rounded-lg border border-lightBorder dark:border-darkBorder px-3 py-1.5 text-xs font-medium text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText"
+            >
+              Limpiar
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubTab('compare')}
+              className="rounded-lg bg-amberOil hover:bg-amberOil-hover px-3.5 py-1.5 text-xs font-semibold text-darkBg"
+            >
+              Ver comparativa →
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Search & view toggle */}
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -135,15 +199,14 @@ export default function StocksView({
       {mode === 'cards' ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {filtered.map((c) => {
-            const isSelected = activeCompany?.ticker === c.ticker;
             const inCompare = compareTickers.includes(c.ticker);
             return (
               <div
                 key={c.ticker}
                 className={`rounded-2xl border p-4 transition-colors ${
-                  isSelected
+                  inCompare
                     ? 'border-amberOil bg-amberOil/5 dark:bg-amberOil/10'
-                    : 'border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard'
+                    : 'border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard hover:border-lightMuted/50'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2 mb-2">
@@ -426,22 +489,46 @@ export default function StocksView({
           <div>
             <h2 className="text-base font-semibold">Comparador lado a lado (hasta 4 empresas)</h2>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
-              Seleccioná con el botón Comparar en el listado superior · Gráfico normalizado base 100
+              Tocá cualquier empresa para agregarla o quitarla libremente · Gráfico normalizado base 100
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {comparedCompanies.map((c, idx) => (
-              <span
+          {compareTickers.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setCompareTickers([])}
+              className="self-start rounded-lg border border-lightBorder dark:border-darkBorder px-3 py-1.5 text-xs font-medium text-lightMuted dark:text-darkMuted hover:text-down hover:border-down/50 transition-colors"
+            >
+              Limpiar selección
+            </button>
+          )}
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {list.map((c) => {
+            const active = compareTickers.includes(c.ticker);
+            return (
+              <button
                 key={c.ticker}
-                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold border border-lightBorder dark:border-darkBorder"
-                style={{ color: COMPARE_COLORS[idx % COMPARE_COLORS.length] }}
+                type="button"
+                onClick={() => toggleCompare(c.ticker)}
+                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold border transition-colors ${
+                  active
+                    ? 'bg-amberOil/15 text-amberOil border-amberOil/60'
+                    : 'border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+                }`}
               >
                 <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
                 {c.ticker}
-              </span>
-            ))}
-          </div>
+              </button>
+            );
+          })}
         </div>
+
+        {comparedCompanies.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-lightBorder dark:border-darkBorder p-8 text-center text-xs text-lightMuted dark:text-darkMuted">
+            Seleccioná al menos 1 o 2 empresas arriba para visualizar la comparativa y el gráfico normalizado.
+          </div>
+        ) : null}
 
         <div className="overflow-x-auto">
           <div className="min-w-[600px]">

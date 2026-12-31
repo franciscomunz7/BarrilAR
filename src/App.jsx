@@ -2,11 +2,10 @@ import { useEffect, useState } from 'react';
 import {
   BarChart3,
   Calculator,
-  Flame,
-  Globe2,
   Home,
   Menu,
   Moon,
+  Newspaper,
   Search,
   Sun,
   TrendingUp,
@@ -24,17 +23,15 @@ import ContactModal from './components/ContactModal';
 import HomeView from './views/HomeView';
 import MarketsView from './views/MarketsView';
 import StocksView from './views/StocksView';
-import ArgentinaView from './views/ArgentinaView';
-import GlobalView from './views/GlobalView';
 import CalculatorsView from './views/CalculatorsView';
+import NoticiasView from './views/NoticiasView';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Inicio', icon: Home },
   { id: 'markets', label: 'Mercados & Energía', icon: BarChart3 },
   { id: 'stocks', label: 'Acciones & Comparador', icon: TrendingUp },
-  { id: 'argentina', label: 'Argentina & Vaca Muerta', icon: Flame },
   { id: 'calculators', label: 'Calculadoras', icon: Calculator },
-  { id: 'global', label: 'Global & Noticias', icon: Globe2 },
+  { id: 'noticias', label: 'Noticias', icon: Newspaper },
 ];
 
 const CURRENCY_OPTIONS = [
@@ -46,6 +43,7 @@ const CURRENCY_OPTIONS = [
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('home');
+  const [noticiasSection, setNoticiasSection] = useState('argentina');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currency, setCurrency] = useState('USD');
   const [selectedTicker, setSelectedTicker] = useState('YPF');
@@ -80,7 +78,15 @@ export default function App() {
   };
 
   const handleNavigate = (tab) => {
-    setActiveTab(tab);
+    if (tab === 'argentina') {
+      setNoticiasSection('argentina');
+      setActiveTab('noticias');
+    } else if (tab === 'global') {
+      setNoticiasSection('global');
+      setActiveTab('noticias');
+    } else {
+      setActiveTab(tab);
+    }
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -100,7 +106,7 @@ export default function App() {
           </button>
 
           {/* Desktop nav */}
-          <nav className="hidden xl:flex items-center gap-0.5" aria-label="Navegación principal">
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -109,7 +115,7 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavigate(item.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
                     isActive
                       ? 'bg-amberOil/15 text-amberOil'
                       : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText hover:bg-lightBg dark:hover:bg-darkBg'
@@ -162,7 +168,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="xl:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightText dark:text-darkText"
+              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightText dark:text-darkText"
               aria-label="Abrir menú"
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -172,7 +178,7 @@ export default function App() {
 
         {/* Mobile nav */}
         {mobileMenuOpen && (
-          <div className="xl:hidden border-t border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-3 space-y-1">
+          <div className="lg:hidden border-t border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-3 space-y-1">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -229,9 +235,6 @@ export default function App() {
             isDark={isDark}
           />
         )}
-        {activeTab === 'argentina' && (
-          <ArgentinaView argentina={argentinaData} isDark={isDark} />
-        )}
         {activeTab === 'calculators' && (
           <CalculatorsView
             markets={marketsData}
@@ -241,20 +244,24 @@ export default function App() {
             isDark={isDark}
           />
         )}
-        {activeTab === 'global' && (
-          <GlobalView globalData={globalData} isDark={isDark} />
+        {activeTab === 'noticias' && (
+          <NoticiasView
+            key={noticiasSection}
+            globalData={globalData}
+            argentina={argentinaData}
+            isDark={isDark}
+            initialSection={noticiasSection}
+          />
         )}
       </main>
 
-      {/* Modern Terminal Footer */}
-      <footer className="border-t border-lightBorder dark:border-darkBorder bg-lightCard/80 dark:bg-darkCard/80 mt-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      {/* Uniform, compact, formal 2-line footer */}
+      <footer className="border-t border-lightBorder dark:border-darkBorder bg-lightCard/60 dark:bg-darkCard/60 mt-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-[11px] font-normal text-lightMuted dark:text-darkMuted space-y-2">
           {/* Fila 1 */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-lightBorder dark:border-darkBorder">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-lightMuted dark:text-darkMuted">
-              <span className="text-[10px] font-semibold tracking-widest uppercase opacity-60">
-                FUENTES:
-              </span>
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 pb-2 border-b border-lightBorder/60 dark:border-darkBorder/60">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span className="uppercase tracking-wider opacity-70">Fuentes:</span>
               <a href="https://www.eia.gov/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
                 EIA
               </a>
@@ -274,18 +281,18 @@ export default function App() {
                 Rigzone
               </a>
             </div>
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-x-4 shrink-0">
               <button
                 type="button"
                 onClick={() => setGlossaryOpen(true)}
-                className="px-3 py-1.5 rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg/60 dark:bg-darkBg/60 text-xs font-medium text-lightText dark:text-darkText hover:border-amberOil hover:text-amberOil transition-colors whitespace-nowrap"
+                className="hover:text-amberOil transition-colors whitespace-nowrap"
               >
                 Glosario Técnico
               </button>
               <button
                 type="button"
                 onClick={() => setContactOpen(true)}
-                className="px-3 py-1.5 rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg/60 dark:bg-darkBg/60 text-xs font-medium text-lightText dark:text-darkText hover:border-amberOil hover:text-amberOil transition-colors whitespace-nowrap"
+                className="hover:text-amberOil transition-colors whitespace-nowrap"
               >
                 Contacto
               </button>
@@ -293,7 +300,7 @@ export default function App() {
           </div>
 
           {/* Fila 2 */}
-          <div className="pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-lightMuted dark:text-darkMuted opacity-75">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 opacity-80">
             <p>
               Información de carácter orientativo basada en fuentes públicas. No constituye asesoramiento financiero ni recomendación de inversión.
             </p>

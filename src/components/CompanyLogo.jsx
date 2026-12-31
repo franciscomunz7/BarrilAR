@@ -14,7 +14,12 @@ const COMPANY_BRANDS = {
   COP:  { domain: 'conocophillips.com',  bg: '#991B1B', fg: '#FFFFFF', label: 'COP' },
   SLB:  { domain: 'slb.com',             bg: '#001489', fg: '#FFFFFF', label: 'SLB' },
   HAL:  { domain: 'halliburton.com',     bg: '#B91C1C', fg: '#FFFFFF', label: 'HAL' },
+  OXY:  { domain: 'oxy.com',             bg: '#1E40AF', fg: '#EF4444', label: 'OXY' },
+  EQNR: { domain: 'equinor.com',         bg: '#EC4899', fg: '#FFFFFF', label: 'EQNR' },
 };
+
+// Tickers whose public favicon endpoints often return blank/generic/broken icons -> render crisp institutional SVG badge directly
+const FORCE_SVG_BADGE = new Set(['TGS', 'COP']);
 
 const SIZE_CLASSES = {
   sm: { box: 'h-6 w-6 rounded-md', text: 'text-[8px]' },
@@ -29,12 +34,14 @@ export default function CompanyLogo({ ticker = '', name = '', size = 'md', class
     domain: null,
     bg: '#1F2937',
     fg: '#D4A14E',
-    label: code.slice(0, 3) || '?',
+    label: code.slice(0, 4) || '?',
   };
   const sz = SIZE_CLASSES[size] || SIZE_CLASSES.md;
-  const logoUrl = brand.domain
-    ? `https://www.google.com/s2/favicons?domain=${brand.domain}&sz=64`
-    : null;
+  const useSvgDirectly = FORCE_SVG_BADGE.has(code);
+  const logoUrl =
+    !useSvgDirectly && brand.domain
+      ? `https://www.google.com/s2/favicons?domain=${brand.domain}&sz=128`
+      : null;
 
   if (logoUrl && !imgError) {
     return (
@@ -55,7 +62,7 @@ export default function CompanyLogo({ ticker = '', name = '', size = 'md', class
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center font-bold tracking-tight border border-white/10 select-none ${sz.box} ${sz.text} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center font-bold tracking-tight border border-white/15 select-none shadow-sm ${sz.box} ${sz.text} ${className}`}
       style={{ backgroundColor: brand.bg, color: brand.fg }}
       title={name || code}
       aria-label={name || code}

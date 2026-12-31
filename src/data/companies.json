@@ -1009,6 +1009,258 @@
           "price": 41.28
         }
       ]
+    },
+    {
+      "ticker": "HAL",
+      "name": "Halliburton",
+      "country": "Estados Unidos",
+      "exchange": "NYSE",
+      "sector": "Servicios Petroleros",
+      "priceUsd": 29.15,
+      "change1d": 0.92,
+      "change1m": -3.1,
+      "changeYtd": -16.4,
+      "change1y": -16.4,
+      "marketCapB": 25.8,
+      "peRatio": 10.4,
+      "evEbitdax": 6.1,
+      "revenueB": 23.1,
+      "ebitdaB": 5.3,
+      "netDebtB": 5.2,
+      "freeCashFlowB": 2.4,
+      "dividendYield": 2.33,
+      "debtToEbitda": 0.98,
+      "rocePct": 16.5,
+      "fcfYieldPct": 9.3,
+      "productionKboed": 0,
+      "oilGasMixPct": 0,
+      "reservesMmboe": 0,
+      "reserveLifeYears": 0,
+      "liftingCostUsd": 0,
+      "breakevenUsd": 0,
+      "capexB": 1.4,
+      "capexPerBoe": 0,
+      "refiningCapacityKbd": 0,
+      "nextEarnings": "2027-01-22",
+      "summary": "Gigante de servicios petroleros con liderazgo en estimulación hidráulica (fractura), completación y cementación en América y Vaca Muerta.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 34.86
+        },
+        {
+          "date": "2026-02",
+          "price": 34.34
+        },
+        {
+          "date": "2026-03",
+          "price": 33.82
+        },
+        {
+          "date": "2026-04",
+          "price": 33.3
+        },
+        {
+          "date": "2026-05",
+          "price": 32.78
+        },
+        {
+          "date": "2026-06",
+          "price": 32.26
+        },
+        {
+          "date": "2026-07",
+          "price": 31.75
+        },
+        {
+          "date": "2026-08",
+          "price": 31.23
+        },
+        {
+          "date": "2026-09",
+          "price": 30.71
+        },
+        {
+          "date": "2026-10",
+          "price": 30.19
+        },
+        {
+          "date": "2026-11",
+          "price": 29.67
+        },
+        {
+          "date": "2026-12",
+          "price": 29.15
+        }
+      ]
+    },
+    {
+      "ticker": "OXY",
+      "name": "Occidental Petroleum",
+      "country": "Estados Unidos",
+      "exchange": "NYSE",
+      "sector": "Upstream Independiente",
+      "priceUsd": 51.4,
+      "change1d": 1.15,
+      "change1m": -1.85,
+      "changeYtd": -13.2,
+      "change1y": -13.2,
+      "marketCapB": 48.2,
+      "peRatio": 14.1,
+      "evEbitdax": 5.2,
+      "revenueB": 28.4,
+      "ebitdaB": 13.2,
+      "netDebtB": 21.8,
+      "freeCashFlowB": 4.9,
+      "dividendYield": 1.71,
+      "debtToEbitda": 1.65,
+      "rocePct": 11.4,
+      "fcfYieldPct": 10.2,
+      "productionKboed": 1320,
+      "oilGasMixPct": 72,
+      "reservesMmboe": 4020,
+      "reserveLifeYears": 8.3,
+      "liftingCostUsd": 9.8,
+      "breakevenUsd": 41.0,
+      "capexB": 6.8,
+      "capexPerBoe": 14.1,
+      "refiningCapacityKbd": 0,
+      "nextEarnings": "2027-02-18",
+      "summary": "Productora estadounidense con gran presencia en la cuenca Pérmica, DJ Basin y proyectos de captura directa de carbono.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 59.22
+        },
+        {
+          "date": "2026-02",
+          "price": 58.51
+        },
+        {
+          "date": "2026-03",
+          "price": 57.8
+        },
+        {
+          "date": "2026-04",
+          "price": 57.09
+        },
+        {
+          "date": "2026-05",
+          "price": 56.38
+        },
+        {
+          "date": "2026-06",
+          "price": 55.67
+        },
+        {
+          "date": "2026-07",
+          "price": 54.95
+        },
+        {
+          "date": "2026-08",
+          "price": 54.24
+        },
+        {
+          "date": "2026-09",
+          "price": 53.53
+        },
+        {
+          "date": "2026-10",
+          "price": 52.82
+        },
+        {
+          "date": "2026-11",
+          "price": 52.11
+        },
+        {
+          "date": "2026-12",
+          "price": 51.4
+        }
+      ]
+    },
+    {
+      "ticker": "EQNR",
+      "name": "Equinor ASA",
+      "country": "Noruega",
+      "exchange": "NYSE",
+      "sector": "Integrada / Offshore",
+      "priceUsd": 24.85,
+      "change1d": 0.64,
+      "change1m": -2.4,
+      "changeYtd": -11.5,
+      "change1y": -11.5,
+      "marketCapB": 69.5,
+      "peRatio": 7.6,
+      "evEbitdax": 2.4,
+      "revenueB": 102.6,
+      "ebitdaB": 36.4,
+      "netDebtB": -8.5,
+      "freeCashFlowB": 14.2,
+      "dividendYield": 5.63,
+      "debtToEbitda": 0.0,
+      "rocePct": 19.2,
+      "fcfYieldPct": 20.4,
+      "productionKboed": 2080,
+      "oilGasMixPct": 46,
+      "reservesMmboe": 5210,
+      "reserveLifeYears": 6.9,
+      "liftingCostUsd": 6.2,
+      "breakevenUsd": 34.0,
+      "capexB": 12.5,
+      "capexPerBoe": 16.5,
+      "refiningCapacityKbd": 226,
+      "nextEarnings": "2027-02-07",
+      "summary": "Energética estatal noruega líder en gas europeo, offshore en el Mar del Norte y socia en bloques clave de Vaca Muerta (Bandurria Sur).",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 28.08
+        },
+        {
+          "date": "2026-02",
+          "price": 27.79
+        },
+        {
+          "date": "2026-03",
+          "price": 27.49
+        },
+        {
+          "date": "2026-04",
+          "price": 27.2
+        },
+        {
+          "date": "2026-05",
+          "price": 26.91
+        },
+        {
+          "date": "2026-06",
+          "price": 26.61
+        },
+        {
+          "date": "2026-07",
+          "price": 26.32
+        },
+        {
+          "date": "2026-08",
+          "price": 26.02
+        },
+        {
+          "date": "2026-09",
+          "price": 25.73
+        },
+        {
+          "date": "2026-10",
+          "price": 25.44
+        },
+        {
+          "date": "2026-11",
+          "price": 25.14
+        },
+        {
+          "date": "2026-12",
+          "price": 24.85
+        }
+      ]
     }
   ]
 }

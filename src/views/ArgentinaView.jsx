@@ -11,9 +11,10 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowUpDown, ChevronDown, ChevronUp, Layers, Route } from 'lucide-react';
+import { ArrowUpDown, ChevronDown, ChevronUp, Factory, Layers, Route } from 'lucide-react';
 import { ChangePill, ViewToggle } from '../components/UI';
 import { formatInteger, formatNumber } from '../utils/format';
+import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 
 export default function ArgentinaView({ argentina, isDark, isSimple }) {
   const [seriesMode, setSeriesMode] = useState('oil');
@@ -37,17 +38,21 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
     }
   };
 
+  const safeArg = argentina && typeof argentina === 'object' ? argentina : {};
+  const operatorsList = Array.isArray(safeArg.operators) ? safeArg.operators : [];
+  const monthlyProd = Array.isArray(safeArg.monthlyProduction) ? safeArg.monthlyProduction : [];
+  const basinsList = Array.isArray(safeArg.basins) ? safeArg.basins : [];
+  const s = safeArg.summary && typeof safeArg.summary === 'object' ? safeArg.summary : {};
+
   const sortedOperators = useMemo(() => {
-    const arr = [...(argentina.operators || [])];
+    const arr = [...operatorsList];
     arr.sort((a, b) => {
-      const av = a[sortBy] ?? 0;
-      const bv = b[sortBy] ?? 0;
+      const av = Number(a?.[sortBy] ?? 0);
+      const bv = Number(b?.[sortBy] ?? 0);
       return sortDir === 'desc' ? bv - av : av - bv;
     });
     return arr;
-  }, [argentina.operators, sortBy, sortDir]);
-
-  const s = argentina.summary;
+  }, [operatorsList, sortBy, sortDir]);
 
   return (
     <div className="space-y-6">
