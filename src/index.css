@@ -23,9 +23,12 @@
   scrollbar-width: none;
 }
 
-/* Dark theme filter applied only to OSM map tile pane (keeps markers/popups true color) */
+/* Monochrome theme filters applied only to OSM map tile pane (keeps markers/popups in BarrilAR palette) */
 .barrilar-dark-tiles {
-  filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(92%) saturate(75%);
+  filter: grayscale(100%) invert(100%) contrast(105%) brightness(86%);
+}
+.barrilar-light-tiles {
+  filter: grayscale(100%) contrast(92%) brightness(106%);
 }
 
 /* Light-mode-only contrast refinements (dark mode untouched) */

@@ -11,33 +11,88 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowUpDown, ChevronDown, ChevronUp, ExternalLink, Factory, Layers, Route, X } from 'lucide-react';
+import { ArrowUpDown, ChevronDown, ChevronUp, ExternalLink, Factory, Info, Layers, Route, X } from 'lucide-react';
 import { ChangePill, ViewToggle } from '../components/UI';
 import { formatInteger, formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 import CompanyLogo, { getOperatorTicker } from '../components/CompanyLogo';
 import VacaMuertaMap from '../components/VacaMuertaMap';
 
+const KPI_DETAILS = {
+  oil: {
+    title: 'Producción Nacional de Petróleo',
+    unit: 'kbbl/d (miles de barriles diarios)',
+    what: 'Mide el volumen promedio diario de petróleo crudo extraído en todas las cuencas productivas de Argentina (convencional y no convencional).',
+    why: 'Es el principal indicador del crecimiento energético local. El salto del shale oil en Vaca Muerta permitió revertir el declino histórico de las cuencas maduras y habilitar exportaciones crecientes.',
+    source: 'Secretaría de Energía de la Nación / IAPG',
+  },
+  gas: {
+    title: 'Producción Nacional de Gas Natural',
+    unit: 'MMm³/d (millones de metros cúbicos diarios)',
+    what: 'Refleja la producción diaria total de gas natural (shale, tight y convencional) disponible para consumo residencial, industrial, generación eléctrica y exportación.',
+    why: 'Resulta crítico para reemplazar importaciones costosas de GNL y gasoil durante el invierno, bajar costos eléctricos y sostener acuerdos de exportación regional a Chile y Brasil.',
+    source: 'Secretaría de Energía de la Nación / ENARGAS / IAPG',
+  },
+  shale: {
+    title: 'Participación No Convencional (Shale)',
+    unit: '% sobre la producción total',
+    what: 'Indica qué porcentaje de la producción total de hidrocarburos proviene de reservorios no convencionales (principalmente la formación Vaca Muerta).',
+    why: 'Muestra la transformación estructural de la matriz argentina: a mayor participación shale, mayor escalabilidad de pozos horizontales y potencial exportador de largo plazo.',
+    source: 'Secretaría de Energía de la Nación (Cap. IV)',
+  },
+  exports: {
+    title: 'Exportaciones de Petróleo Crudo',
+    unit: 'kbbl/d (miles de barriles diarios)',
+    what: 'Volumen diario promedio de crudo argentino despachado al exterior por vía marítima (Puerto Rosales / Atlántico) y por ducto hacia Chile (OTASA).',
+    why: 'Genera ingreso directo de divisas a precio internacional (referencia Brent menos diferencial de calidad y flete), consolidando al sector energético como motor exportador.',
+    source: 'Secretaría de Energía de la Nación / INDEC',
+  },
+  balance: {
+    title: 'Balanza Comercial Energética Estimada',
+    unit: 'US$ millones (referencia anual)',
+    what: 'Diferencia neta entre el valor de las exportaciones de energía (crudo, gas, combustibles) y las importaciones energéticas (GNL, combustibles, electricidad).',
+    why: 'Es una de las variables macroeconómicas más observadas del país: el paso de déficit crónico a superávit alivia la restricción externa y fortalece las reservas.',
+    source: 'INDEC (ICA) / Secretaría de Energía de la Nación',
+  },
+  wells: {
+    title: 'Pozos Activos en Producción',
+    unit: 'Cantidad de pozos',
+    what: 'Número de pozos de petróleo y gas que se encuentran actualmente en extracción efectiva (excluye pozos inactivos, abandonados o en espera de terminación).',
+    why: 'Combinado con la producción total, permite estimar la productividad media por pozo y comparar el rendimiento entre operadoras shale y cuencas convencionales.',
+    source: 'Secretaría de Energía de la Nación / IAPG',
+  },
+  frac: {
+    title: 'Etapas de Fractura Mensuales',
+    unit: 'Etapas / mes',
+    what: 'Cantidad total de operaciones de estimulación hidráulica (fracking) realizadas en un mes sobre pozos horizontales en Vaca Muerta.',
+    why: 'Es el mejor termómetro adelantado de actividad futura: más etapas de fractura hoy se traducen en nuevos pozos conectados y mayor producción en los meses siguientes.',
+    source: 'Fundación Contactos Energéticos / NCS Multistage / IAPG',
+  },
+};
+
 export default function ArgentinaView({ argentina, isDark, isSimple }) {
   const [seriesMode, setSeriesMode] = useState('oil');
   const [opMode, setOpMode] = useState('table');
+  const [rankTab, setRankTab] = useState('oil'); // oil | gas | energy
   const [sortBy, setSortBy] = useState('oilKbblD');
   const [sortDir, setSortDir] = useState('desc');
   const [expandedBasin, setExpandedBasin] = useState(null);
   const [showWhyVm, setShowWhyVm] = useState(false);
   const [selectedInfra, setSelectedInfra] = useState(null);
+  const [selectedKpi, setSelectedKpi] = useState(null);
 
   useEffect(() => {
-    if (!selectedInfra && !showWhyVm) return;
+    if (!selectedInfra && !showWhyVm && !selectedKpi) return;
     const onKey = (e) => {
       if (e.key === 'Escape') {
         setSelectedInfra(null);
         setShowWhyVm(false);
+        setSelectedKpi(null);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [selectedInfra, showWhyVm]);
+  }, [selectedInfra, showWhyVm, selectedKpi]);
 
   const { grid: gridColor, tick: tickColor } = getChartColors(isDark);
   const tooltipBg = isDark ? '#161A22' : '#FFFFFF';
@@ -52,21 +107,48 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
     }
   };
 
+  const handleRankTabChange = (tab) => {
+    setRankTab(tab);
+    setSortDir('desc');
+    if (tab === 'oil') setSortBy('oilKbblD');
+    else if (tab === 'gas') setSortBy('gasMMm3D');
+    else setSortBy('eqKboed');
+  };
+
   const safeArg = argentina && typeof argentina === 'object' ? argentina : {};
   const operatorsList = Array.isArray(safeArg.operators) ? safeArg.operators : [];
   const monthlyProd = Array.isArray(safeArg.monthlyProduction) ? safeArg.monthlyProduction : [];
   const basinsList = Array.isArray(safeArg.basins) ? safeArg.basins : [];
   const s = safeArg.summary && typeof safeArg.summary === 'object' ? safeArg.summary : {};
 
+  const enrichedOperators = useMemo(
+    () =>
+      operatorsList.map((op) => ({
+        ...op,
+        eqKboed: Number(((Number(op?.oilKbblD) || 0) + (Number(op?.gasMMm3D) || 0) * 6.29).toFixed(1)),
+      })),
+    [operatorsList]
+  );
+
   const sortedOperators = useMemo(() => {
-    const arr = [...operatorsList];
+    const arr = [...enrichedOperators];
     arr.sort((a, b) => {
       const av = Number(a?.[sortBy] ?? 0);
       const bv = Number(b?.[sortBy] ?? 0);
       return sortDir === 'desc' ? bv - av : av - bv;
     });
     return arr;
-  }, [operatorsList, sortBy, sortDir]);
+  }, [enrichedOperators, sortBy, sortDir]);
+
+  const kpiItems = [
+    { key: 'oil', label: 'Petróleo', val: `${formatNumber(s.oilKbblD, 1)} kbbl/d`, change: s.oilChangeYoY },
+    { key: 'gas', label: 'Gas natural', val: `${formatNumber(s.gasMMm3D, 1)} MMm³/d`, change: s.gasChangeYoY },
+    { key: 'shale', label: '% No Conv. (Shale)', val: `${formatNumber(s.vacaMuertaSharePct, 1)}%` },
+    { key: 'exports', label: 'Exportaciones', val: `${formatNumber(s.exportsKbblD, 1)} kbbl/d`, change: s.exportsChangeYoY },
+    { key: 'balance', label: 'Balanza est.', val: `US$ ${formatInteger(s.energyBalanceUsdM)}M` },
+    { key: 'wells', label: 'Pozos activos', val: formatInteger(s.activeWells) },
+    { key: 'frac', label: 'Etapas fractura/mes', val: formatInteger(s.fracStagesMonth) },
+  ];
 
   return (
     <div className="space-y-6">
@@ -95,23 +177,20 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
         </span>
       </button>
 
-      {/* Complete KPIs */}
+      {/* Complete clickable KPIs */}
       <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
-        {[
-          { label: 'Petróleo', val: `${formatNumber(s.oilKbblD, 1)} kbbl/d`, change: s.oilChangeYoY },
-          { label: 'Gas natural', val: `${formatNumber(s.gasMMm3D, 1)} MMm³/d`, change: s.gasChangeYoY },
-          { label: '% No Conv. (Shale)', val: `${formatNumber(s.vacaMuertaSharePct, 1)}%` },
-          { label: 'Exportaciones', val: `${formatNumber(s.exportsKbblD, 1)} kbbl/d`, change: s.exportsChangeYoY },
-          { label: 'Balanza est.', val: `US$ ${formatInteger(s.energyBalanceUsdM)}M` },
-          { label: 'Pozos activos', val: formatInteger(s.activeWells) },
-          { label: 'Etapas fractura/mes', val: formatInteger(s.fracStagesMonth) },
-        ].map((kpi) => (
-          <div
-            key={kpi.label}
-            className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3.5"
+        {kpiItems.map((kpi) => (
+          <button
+            key={kpi.key}
+            type="button"
+            onClick={() => setSelectedKpi({ ...KPI_DETAILS[kpi.key], label: kpi.label, val: kpi.val, change: kpi.change })}
+            className="text-left rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard hover:border-amberOil/70 p-3.5 transition-colors cursor-pointer group"
           >
-            <div className="text-[10px] font-medium uppercase tracking-wider text-lightMuted dark:text-darkMuted">
-              {kpi.label}
+            <div className="flex items-start justify-between gap-1.5">
+              <div className="text-[10px] font-medium uppercase tracking-wider text-lightMuted dark:text-darkMuted group-hover:text-amberOil transition-colors">
+                {kpi.label}
+              </div>
+              <Info className="h-3 w-3 text-lightMuted dark:text-darkMuted group-hover:text-amberOil opacity-60 shrink-0 mt-0.5" aria-hidden="true" />
             </div>
             <div className="text-base sm:text-lg font-bold tabular-nums mt-1">{kpi.val}</div>
             {kpi.change !== undefined && (
@@ -119,7 +198,7 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
                 <ChangePill value={kpi.change} compact />
               </div>
             )}
-          </div>
+          </button>
         ))}
       </section>
 
@@ -269,16 +348,42 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
         </div>
       </section>
 
-      {/* Operators ranking (9 operators) */}
-      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+      {/* Operators ranking with Petróleo / Gas Natural / Energía tabs */}
+      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold">Ranking de operadoras</h2>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
-              Hacé clic en los encabezados para ordenar por producción, pozos o variación interanual
+              {rankTab === 'oil'
+                ? 'Ordenado por producción de petróleo (kbbl/d) · Hacé clic en los encabezados para reordenar'
+                : rankTab === 'gas'
+                  ? 'Ordenado por producción de gas natural (MMm³/d) · Hacé clic en los encabezados para reordenar'
+                  : 'Referencia eq. (kboed est.): petróleo kbbl/d + gas MMm³/d × 6,29'}
             </p>
           </div>
-          <ViewToggle mode={opMode} onChange={setOpMode} />
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5">
+              {[
+                { id: 'oil', label: 'Petróleo' },
+                { id: 'gas', label: 'Gas Natural' },
+                { id: 'energy', label: 'Energía / General' },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => handleRankTabChange(t.id)}
+                  className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
+                    rankTab === t.id
+                      ? 'bg-amberOil text-darkBg'
+                      : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+                  }`}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <ViewToggle mode={opMode} onChange={setOpMode} />
+          </div>
         </div>
 
         {opMode === 'table' ? (
@@ -286,27 +391,41 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-lightBorder dark:border-darkBorder text-xs text-lightMuted dark:text-darkMuted">
-                  <th className="text-left py-2.5 px-2 font-medium">Operadora</th>
+                  <th className="text-center py-2.5 px-2 font-medium w-10">#</th>
+                  <th className="sticky left-0 z-10 bg-lightCard dark:bg-darkCard text-left py-2.5 px-2 font-medium">
+                    Operadora
+                  </th>
                   <th className="text-left py-2.5 px-2 font-medium">Bloques principales</th>
-                  <th className="text-right py-2.5 px-2 font-medium">
+                  {rankTab === 'energy' && (
+                    <th className="text-right py-2.5 px-2 font-medium whitespace-nowrap">
+                      <button
+                        type="button"
+                        onClick={() => handleSort('eqKboed')}
+                        className="inline-flex items-center gap-1 hover:text-amberOil text-amberOil"
+                      >
+                        Eq. (kboed est.) <ArrowUpDown className="h-3 w-3" />
+                      </button>
+                    </th>
+                  )}
+                  <th className="text-right py-2.5 px-2 font-medium whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => handleSort('oilKbblD')}
-                      className="inline-flex items-center gap-1 hover:text-amberOil"
+                      className={`inline-flex items-center gap-1 hover:text-amberOil ${rankTab === 'oil' ? 'text-amberOil' : ''}`}
                     >
-                      Petróleo <ArrowUpDown className="h-3 w-3" />
+                      Petróleo (kbbl/d) <ArrowUpDown className="h-3 w-3" />
                     </button>
                   </th>
-                  <th className="text-right py-2.5 px-2 font-medium">
+                  <th className="text-right py-2.5 px-2 font-medium whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => handleSort('gasMMm3D')}
-                      className="inline-flex items-center gap-1 hover:text-amberOil"
+                      className={`inline-flex items-center gap-1 hover:text-amberOil ${rankTab === 'gas' ? 'text-amberOil' : ''}`}
                     >
-                      Gas <ArrowUpDown className="h-3 w-3" />
+                      Gas (MMm³/d) <ArrowUpDown className="h-3 w-3" />
                     </button>
                   </th>
-                  <th className="text-right py-2.5 px-2 font-medium">
+                  <th className="text-right py-2.5 px-2 font-medium whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => handleSort('activeWells')}
@@ -315,8 +434,8 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
                       Pozos <ArrowUpDown className="h-3 w-3" />
                     </button>
                   </th>
-                  <th className="text-right py-2.5 px-2 font-medium">Part. %</th>
-                  <th className="text-right py-2.5 px-2 font-medium">
+                  <th className="text-right py-2.5 px-2 font-medium whitespace-nowrap">Part. %</th>
+                  <th className="text-right py-2.5 px-2 font-medium whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => handleSort('changeYoY')}
@@ -328,24 +447,32 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
                 </tr>
               </thead>
               <tbody>
-                {sortedOperators.map((op) => (
+                {sortedOperators.map((op, idx) => (
                   <tr
                     key={op.name}
                     className="border-b border-lightBorder/60 dark:border-darkBorder/60 hover:bg-lightBg dark:hover:bg-darkBg/60"
                   >
-                    <td className="py-2.5 px-2 font-semibold whitespace-nowrap">
+                    <td className="py-2.5 px-2 text-center text-xs font-bold tabular-nums text-amberOil">
+                      #{idx + 1}
+                    </td>
+                    <td className="sticky left-0 z-10 bg-lightCard dark:bg-darkCard py-2.5 px-2 font-semibold whitespace-nowrap">
                       <div className="flex items-center gap-2.5">
                         <CompanyLogo ticker={getOperatorTicker(op.name)} name={op.name} size="sm" />
                         <span>{op.name}</span>
                       </div>
                     </td>
-                    <td className="py-2.5 px-2 text-xs text-lightMuted dark:text-darkMuted">
+                    <td className="py-2.5 px-2 text-xs text-lightMuted dark:text-darkMuted whitespace-nowrap">
                       {op.flagshipBlock}
                     </td>
+                    {rankTab === 'energy' && (
+                      <td className="py-2.5 px-2 text-right font-bold tabular-nums text-amberOil">
+                        {formatNumber(op.eqKboed, 1)}
+                      </td>
+                    )}
                     <td className="py-2.5 px-2 text-right font-medium tabular-nums">
                       {formatNumber(op.oilKbblD, 1)}
                     </td>
-                    <td className="py-2.5 px-2 text-right tabular-nums">
+                    <td className="py-2.5 px-2 text-right font-medium tabular-nums">
                       {formatNumber(op.gasMMm3D, 1)}
                     </td>
                     <td className="py-2.5 px-2 text-right tabular-nums">
@@ -364,13 +491,16 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {sortedOperators.map((op) => (
+            {sortedOperators.map((op, idx) => (
               <div
                 key={op.name}
                 className="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 p-4"
               >
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="text-xs font-bold tabular-nums text-amberOil shrink-0">
+                      #{idx + 1}
+                    </span>
                     <CompanyLogo ticker={getOperatorTicker(op.name)} name={op.name} size="md" />
                     <div className="min-w-0">
                       <div className="text-sm font-bold truncate">{op.name}</div>
@@ -385,29 +515,58 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
                   Bloques: {op.flagshipBlock}
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-xs pt-2 border-t border-lightBorder/60 dark:border-darkBorder/60">
-                  <div>
-                    <span className="block text-lightMuted dark:text-darkMuted">Petróleo</span>
-                    <span className="font-semibold tabular-nums">
-                      {formatNumber(op.oilKbblD, 1)}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block text-lightMuted dark:text-darkMuted">Gas</span>
-                    <span className="font-semibold tabular-nums">
-                      {formatNumber(op.gasMMm3D, 1)}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block text-lightMuted dark:text-darkMuted">Part.</span>
-                    <span className="font-semibold tabular-nums">
-                      {formatNumber(op.sharePct, 1)}%
-                    </span>
-                  </div>
+                  {rankTab === 'energy' ? (
+                    <>
+                      <div>
+                        <span className="block text-lightMuted dark:text-darkMuted">Eq. est.</span>
+                        <span className="font-bold text-amberOil tabular-nums">
+                          {formatNumber(op.eqKboed, 1)}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-lightMuted dark:text-darkMuted">Petróleo</span>
+                        <span className="font-semibold tabular-nums">
+                          {formatNumber(op.oilKbblD, 1)}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-lightMuted dark:text-darkMuted">Gas</span>
+                        <span className="font-semibold tabular-nums">
+                          {formatNumber(op.gasMMm3D, 1)}
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div>
+                        <span className="block text-lightMuted dark:text-darkMuted">Petróleo</span>
+                        <span className={`font-semibold tabular-nums ${rankTab === 'oil' ? 'text-amberOil' : ''}`}>
+                          {formatNumber(op.oilKbblD, 1)}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-lightMuted dark:text-darkMuted">Gas</span>
+                        <span className={`font-semibold tabular-nums ${rankTab === 'gas' ? 'text-amberOil' : ''}`}>
+                          {formatNumber(op.gasMMm3D, 1)}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-lightMuted dark:text-darkMuted">Part.</span>
+                        <span className="font-semibold tabular-nums">
+                          {formatNumber(op.sharePct, 1)}%
+                        </span>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             ))}
           </div>
         )}
+
+        <p className="text-[11px] text-lightMuted dark:text-darkMuted">
+          * Datos públicos de referencia de período cerrado (Secretaría de Energía de la Nación / IAPG). La métrica «Eq. (kboed est.)» es una conversión referencial orientativa.
+        </p>
       </section>
 
       {/* Key Blocks & Infrastructure */}
@@ -763,6 +922,67 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
                   Financia obras clave como Oldelval Duplicar Plus/Norte, Vaca Muerta Oil Sur (VMOS),
                   terminales portuarias de aguas profundas, gasoductos troncales y rutas logísticas.
                 </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* KPI Info Modal */}
+      {selectedKpi && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+          onClick={() => setSelectedKpi(null)}
+        >
+          <div
+            className="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard shadow-2xl p-5 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className="inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold bg-amberOil/15 text-amberOil mb-1.5">
+                  Indicador nacional
+                </span>
+                <h3 className="text-base font-bold leading-snug">{selectedKpi.title}</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedKpi(null)}
+                className="h-8 w-8 rounded-lg inline-flex items-center justify-center border border-lightBorder dark:border-darkBorder hover:border-amberOil shrink-0"
+                aria-label="Cerrar detalle del indicador"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="rounded-xl border border-amberOil/30 bg-amberOil/10 p-3.5 flex items-center justify-between gap-3">
+              <div>
+                <div className="text-[10px] uppercase tracking-wider text-lightMuted dark:text-darkMuted font-medium">
+                  Valor de referencia
+                </div>
+                <div className="text-xl font-bold tabular-nums mt-0.5">{selectedKpi.val}</div>
+              </div>
+              {selectedKpi.change !== undefined && <ChangePill value={selectedKpi.change} />}
+            </div>
+
+            <div className="space-y-2.5 text-xs">
+              <div className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 p-3">
+                <strong className="block text-lightText dark:text-darkText mb-0.5">Qué mide</strong>
+                <p className="text-lightMuted dark:text-darkMuted leading-relaxed">{selectedKpi.what}</p>
+              </div>
+              <div className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 p-3">
+                <strong className="block text-lightText dark:text-darkText mb-0.5">Por qué es clave</strong>
+                <p className="text-lightMuted dark:text-darkMuted leading-relaxed">{selectedKpi.why}</p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 p-2.5">
+                  <span className="block text-[10px] text-lightMuted dark:text-darkMuted">Unidad</span>
+                  <span className="font-semibold text-[11px]">{selectedKpi.unit}</span>
+                </div>
+                <div className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 p-2.5">
+                  <span className="block text-[10px] text-lightMuted dark:text-darkMuted">Fuente oficial</span>
+                  <span className="font-semibold text-[11px]">{selectedKpi.source}</span>
+                </div>
               </div>
             </div>
           </div>

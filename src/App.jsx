@@ -3,6 +3,7 @@ import {
   BarChart3,
   Calculator,
   ChevronDown,
+  Flame,
   Home,
   Menu,
   Moon,
@@ -27,6 +28,7 @@ import HomeView from './views/HomeView';
 import MarketsView from './views/MarketsView';
 import StocksView from './views/StocksView';
 import CalculatorsView from './views/CalculatorsView';
+import ArgentinaView from './views/ArgentinaView';
 import NoticiasView from './views/NoticiasView';
 
 const NAV_ITEMS = [
@@ -34,6 +36,7 @@ const NAV_ITEMS = [
   { id: 'markets', label: 'Mercados & Energía', icon: BarChart3 },
   { id: 'stocks', label: 'Acciones & Comparador', icon: TrendingUp },
   { id: 'calculators', label: 'Calculadoras', icon: Calculator },
+  { id: 'vaca-muerta', label: 'Vaca Muerta', icon: Flame },
   { id: 'noticias', label: 'Noticias', icon: Newspaper },
 ];
 
@@ -83,20 +86,8 @@ export default function App() {
   };
 
   const handleNavigate = (tab) => {
-    if (tab === 'vaca-muerta') {
-      setNoticiasSection('argentina');
-      setActiveTab('noticias');
-      setMobileMenuOpen(false);
-      window.setTimeout(() => {
-        const el = document.getElementById('seccion-vaca-muerta');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        else window.scrollTo({ top: 0, behavior: 'smooth' });
-      }, 120);
-      return;
-    }
-    if (tab === 'argentina') {
-      setNoticiasSection('argentina');
-      setActiveTab('noticias');
+    if (tab === 'vaca-muerta' || tab === 'argentina') {
+      setActiveTab('vaca-muerta');
     } else if (tab === 'global') {
       setNoticiasSection('global');
       setActiveTab('noticias');
@@ -276,11 +267,13 @@ export default function App() {
             isDark={isDark}
           />
         )}
+        {activeTab === 'vaca-muerta' && (
+          <ArgentinaView argentina={argentinaData} isDark={isDark} />
+        )}
         {activeTab === 'noticias' && (
           <NoticiasView
             key={noticiasSection}
             globalData={globalData}
-            argentina={argentinaData}
             isDark={isDark}
             initialSection={noticiasSection}
           />

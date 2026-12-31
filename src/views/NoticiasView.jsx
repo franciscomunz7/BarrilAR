@@ -22,7 +22,6 @@ import {
   Search,
   X,
 } from 'lucide-react';
-import ArgentinaView from './ArgentinaView';
 import CountryFlag from '../components/CountryFlag';
 import WorldOilRanking from '../components/WorldOilRanking';
 import { formatDateAr, formatNewsDateAr, formatNumber, sortNewsDesc } from '../utils/format';
@@ -257,7 +256,6 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
 
 export default function NoticiasView({
   globalData,
-  argentina,
   isDark,
   initialSection = 'argentina',
 }) {
@@ -361,17 +359,12 @@ export default function NoticiasView({
       </div>
 
       {section === 'argentina' ? (
-        <div className="space-y-8">
-          <div className="space-y-3">
-            <h2 className="text-base font-semibold">Noticias de Argentina & Vaca Muerta ({argNews.length})</h2>
-            <EditorialNewsGrid
-              news={argNews}
-              emptyLabel="No hay noticias locales que coincidan con el filtro."
-            />
-          </div>
-          <div id="seccion-vaca-muerta" className="border-t border-lightBorder dark:border-darkBorder pt-8 scroll-mt-20">
-            <ArgentinaView argentina={argentina} isDark={isDark} />
-          </div>
+        <div className="space-y-3">
+          <h2 className="text-base font-semibold">Noticias de Argentina & Vaca Muerta ({argNews.length})</h2>
+          <EditorialNewsGrid
+            news={argNews}
+            emptyLabel="No hay noticias locales que coincidan con el filtro."
+          />
         </div>
       ) : (
         <div className="space-y-8">

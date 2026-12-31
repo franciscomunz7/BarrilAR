@@ -8,49 +8,61 @@ const ZONES = [
     id: 'neuquen',
     province: 'Neuquén',
     level: 'Núcleo / Principal',
-    levelColor: '#D4A14E',
+    levelColor: '#F59E0B',
+    badgeBg: 'rgba(245,158,11,0.18)',
+    badgeText: '#92400E',
     center: [-38.35, -68.92],
     radius: 68000,
-    focus: 'Shale Oil & Shale Gas',
+    focus: 'Shale Oil & Shale Gas (alta productividad)',
+    activity: 'Concentra ~85% del shale argentino, la mayor densidad de equipos de perforación y más de 1.500 etapas de fractura mensuales.',
     detail:
-      'Concentra la mayor parte de la producción no convencional del país. Bloques referentes: Loma Campana, Añelo, La Amarga Chica, Bandurria Sur, Bajada del Palo Oeste y Fortín de Piedra.',
-    infra: 'Cabecera de Oldelval, OTASA y Gasoducto Perito Moreno (ex GPNK).',
+      'Bloques núcleo: Loma Campana, Añelo, La Amarga Chica, Bandurria Sur, Bajada del Palo Oeste, Mata Mora Norte y Fortín de Piedra.',
+    infra: 'Cabecera de Oldelval, OTASA, Vaca Muerta Norte y Gasoducto Perito Moreno (ex GPNK).',
   },
   {
     id: 'rio-negro',
     province: 'Río Negro',
     level: 'Expansión / Intermedia',
-    levelColor: '#10B981',
+    levelColor: '#F97316',
+    badgeBg: 'rgba(249,115,22,0.18)',
+    badgeText: '#9A3412',
     center: [-39.12, -67.15],
     radius: 56000,
-    focus: 'Shale Oil, Gas & Evacuación',
+    focus: 'Shale Oil, Gas & Corredor de Evacuación',
+    activity: 'Actividad intermedia en crecimiento sobre el borde sudeste de la cuenca y rol central como corredor exportador hacia el Atlántico.',
     detail:
-      'Área en expansión sobre el flanco sudeste de la Cuenca Neuquina y corredor estratégico de transporte hacia la costa atlántica.',
-    infra: 'Traza de Oldelval Duplicar, Vaca Muerta Oil Sur (VMOS) y futura terminal Punta Colorada.',
+      'Proyectos y áreas de extensión: Confluencia Norte, Confluencia Sur, Cinco Saltos Norte y bloques fronterizos con Neuquén.',
+    infra: 'Traza de Oldelval Duplicar, Vaca Muerta Oil Sur (VMOS) y futura terminal de exportación Punta Colorada.',
   },
   {
     id: 'mendoza-sur',
     province: 'Mendoza (Sur)',
-    level: 'Expansión / Intermedia',
-    levelColor: '#38BDF8',
+    level: 'Piloto / Expansión',
+    levelColor: '#FBBF24',
+    badgeBg: 'rgba(251,191,36,0.2)',
+    badgeText: '#854D0E',
     center: [-36.68, -69.25],
     radius: 48000,
-    focus: 'Shale Oil & Convencional',
+    focus: 'Pilotos de Shale Oil & Convencional',
+    activity: 'Zona limitada en etapa piloto: menor cantidad de pozos horizontales y mayor profundidad/complejidad geológica frente al núcleo neuquino.',
     detail:
-      'Lengua mendocina de Vaca Muerta (Malargüe / Pata Mora). Proyectos piloto no convencionales junto con yacimientos convencionales históricos.',
-    infra: 'Conectada al circuito de Luján de Cuyo y corredores troncales de evacuación.',
+      'Lengua mendocina de Vaca Muerta (Malargüe / Pata Mora). Delimitada por los bloques Paso de las Bardas Norte, CN VII A y áreas convencionales de Cerro Fortunoso.',
+    infra: 'Conectada al circuito de refino Luján de Cuyo y corredores troncales hacia el sur de la cuenca.',
   },
   {
     id: 'la-pampa',
     province: 'La Pampa',
     level: 'Exploración / Periférica',
-    levelColor: '#94A3B8',
+    levelColor: '#CBD5E1',
+    badgeBg: 'rgba(148,163,184,0.24)',
+    badgeText: '#334155',
     center: [-37.82, -67.55],
     radius: 38000,
-    focus: 'Exploración & Convencional',
+    focus: 'Exploración Periférica & Convencional',
+    activity: 'Actividad reducida en el margen oriental de la formación: menor espesor útil de roca madre, orientada a evaluación exploratoria y recuperación secundaria convencional.',
     detail:
-      'Borde oriental de la Cuenca Neuquina (zona 25 de Mayo / El Medanito). Actividad centrada en convencional y evaluación periférica.',
-    infra: 'Proximidad a ductos de evacuación de la cuenca hacia el Atlántico.',
+      'Zona delimitada por 25 de Mayo, El Medanito y Jagüel de los Machos. Funciona como borde geográfico este de la Cuenca Neuquina con potencial selectivo de borde.',
+    infra: 'Proximidad inmediata a oleoductos troncales que evacuan crudo hacia Bahía Blanca y Punta Colorada.',
   },
 ];
 
@@ -80,29 +92,31 @@ export default function VacaMuertaMap({ isDark = true }) {
     ZONES.forEach((z) => {
       const circle = L.circle(z.center, {
         radius: z.radius,
-        color: z.levelColor,
-        weight: 2,
+        color: z.id === 'la-pampa' ? '#E2E8F0' : z.levelColor,
+        weight: z.id === 'neuquen' ? 2.5 : 1.8,
+        dashArray: z.id === 'la-pampa' ? '5 4' : undefined,
         fillColor: z.levelColor,
-        fillOpacity: z.id === 'neuquen' ? 0.34 : z.id === 'la-pampa' ? 0.18 : 0.25,
+        fillOpacity: z.id === 'neuquen' ? 0.36 : z.id === 'rio-negro' ? 0.28 : z.id === 'mendoza-sur' ? 0.24 : 0.16,
       }).addTo(map);
 
       const marker = L.circleMarker(z.center, {
         radius: z.id === 'neuquen' ? 8 : 6,
-        color: '#0B0D10',
-        weight: 1.5,
+        color: z.id === 'la-pampa' ? '#0B0D10' : '#FFFFFF',
+        weight: 1.8,
         fillColor: z.levelColor,
         fillOpacity: 1,
       }).addTo(map);
 
       const popupHtml = `
-        <div style="min-width:210px;max-width:260px;font-family:Inter,system-ui,sans-serif;line-height:1.4;color:#0F172A">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px">
+        <div style="min-width:225px;max-width:275px;font-family:Inter,system-ui,sans-serif;line-height:1.42;color:#0F172A">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px">
             <strong style="font-size:13px">${z.province}</strong>
-            <span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:9999px;background:${z.levelColor}26;color:${z.id === 'neuquen' ? '#9A6B16' : z.id === 'rio-negro' ? '#047857' : z.id === 'mendoza-sur' ? '#0369A1' : '#334155'}">${z.level}</span>
+            <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:9999px;background:${z.badgeBg};color:${z.badgeText};white-space:nowrap">${z.level}</span>
           </div>
-          <div style="font-size:11px;font-weight:600;margin-bottom:4px;opacity:0.9">${z.focus}</div>
-          <div style="font-size:11px;opacity:0.85;margin-bottom:4px">${z.detail}</div>
-          <div style="font-size:10px;opacity:0.75;border-top:1px solid rgba(148,163,184,0.35);padding-top:4px">${z.infra}</div>
+          <div style="font-size:11px;font-weight:600;margin-bottom:4px;color:#1E293B">${z.focus}</div>
+          <div style="font-size:11px;color:#334155;margin-bottom:5px">${z.activity}</div>
+          <div style="font-size:10.5px;color:#475569;margin-bottom:5px">${z.detail}</div>
+          <div style="font-size:10px;color:#475569;border-top:1px solid rgba(148,163,184,0.35);padding-top:4px">${z.infra}</div>
         </div>
       `;
 
@@ -121,12 +135,12 @@ export default function VacaMuertaMap({ isDark = true }) {
     };
   }, []);
 
-  // Toggle dark visual filter cleanly on OSM tile pane only (keeps markers & popups in true brand colors)
+  // Toggle pure monochrome CSS filter on OSM tile pane only (keeps amber/orange/white markers true color)
   useEffect(() => {
     const pane = mapRef.current?.getPane('tilePane');
     if (!pane) return;
-    if (isDark) pane.classList.add('barrilar-dark-tiles');
-    else pane.classList.remove('barrilar-dark-tiles');
+    pane.classList.toggle('barrilar-dark-tiles', isDark);
+    pane.classList.toggle('barrilar-light-tiles', !isDark);
   }, [isDark]);
 
   return (
@@ -138,33 +152,33 @@ export default function VacaMuertaMap({ isDark = true }) {
             <h2 className="text-base font-semibold">Mapa interactivo: Cuenca Neuquina & Vaca Muerta</h2>
           </div>
           <p className="text-xs text-lightMuted dark:text-darkMuted">
-            Tocá o pasá el mouse sobre cada provincia para ver su nivel de actividad, bloques referentes e infraestructura
+            Tocá o pasá el mouse sobre cada provincia para ver su nivel de actividad, bloques delimitantes e infraestructura
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-medium text-lightMuted dark:text-darkMuted">
           <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#D4A14E]" /> Núcleo
+            <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" /> Núcleo
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]" /> Expansión
+            <span className="h-2.5 w-2.5 rounded-full bg-[#F97316]" /> Expansión
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#38BDF8]" /> Piloto / Sur
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FBBF24]" /> Piloto / Sur
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#94A3B8]" /> Periférica
+            <span className="h-2.5 w-2.5 rounded-full bg-[#CBD5E1] border border-slate-400" /> Periférica
           </span>
         </div>
       </div>
 
       <div
         ref={containerRef}
-        className="w-full h-[300px] sm:h-[360px] rounded-xl overflow-hidden border border-lightBorder dark:border-darkBorder relative z-0"
+        className="w-full h-[300px] sm:h-[360px] rounded-xl overflow-hidden border border-lightBorder dark:border-darkBorder relative z-0 bg-[#111318] dark:bg-[#0B0D10]"
       />
 
       <p className="text-[11px] text-lightMuted dark:text-darkMuted">
-        * Las áreas y referencias son orientativas según información pública del sector (Secretaría de Energía de la Nación / IAPG).
+        * Las delimitaciones, polígonos y referencias son orientativas según información pública del sector (Secretaría de Energía de la Nación / IAPG).
       </p>
     </section>
   );
