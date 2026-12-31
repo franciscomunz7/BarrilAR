@@ -317,13 +317,12 @@ export default function App() {
             <p>
               Información de carácter orientativo basada en fuentes públicas. No constituye asesoramiento financiero ni recomendación de inversión.
             </p>
-            <p className="shrink-0 inline-flex items-center gap-1.5">
-              <span>© 2026</span>
-              <BarrilARLogo size="xs" compact />
+            <p className="shrink-0">
+              © 2026{' '}
               <span className="font-bold tracking-tight text-lightText dark:text-darkText">
                 Barril<span className="text-amberOil">AR</span>
-              </span>
-              <span>· Todos los derechos reservados.</span>
+              </span>{' '}
+              · Todos los derechos reservados.
             </p>
           </div>
         </div>
