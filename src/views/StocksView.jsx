@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -31,6 +31,19 @@ export default function StocksView({
   const [mode, setMode] = useState('cards');
   const [subTab, setSubTab] = useState('directory'); // directory | compare
   const [compareTickers, setCompareTickers] = useState([]);
+  const [detailTicker, setDetailTicker] = useState(null);
+  const [compareModalOpen, setCompareModalOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setDetailTicker(null);
+        setCompareModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const list = Array.isArray(companies?.companies) ? companies.companies : [];
   const filtered = useMemo(() => {
@@ -161,7 +174,7 @@ export default function StocksView({
             </button>
             <button
               type="button"
-              onClick={() => setSubTab('compare')}
+              onClick={() => setCompareModalOpen(true)}
               className="rounded-lg bg-amberOil hover:bg-amberOil-hover px-3.5 py-1.5 text-xs font-semibold text-darkBg"
             >
               Ver comparativa →
@@ -254,7 +267,10 @@ export default function StocksView({
                 <div className="flex items-center justify-between text-xs border-t border-lightBorder/60 dark:border-darkBorder/60 pt-2.5">
                   <button
                     type="button"
-                    onClick={() => onSelectCompany(c.ticker)}
+                    onClick={() => {
+                      onSelectCompany(c.ticker);
+                      setDetailTicker(c.ticker);
+                    }}
                     className="font-medium text-amberOil hover:text-amberOil-hover"
                   >
                     Ver ficha
@@ -310,7 +326,10 @@ export default function StocksView({
                   >
                     <td
                       className="sticky left-0 bg-lightCard dark:bg-darkCard py-2.5 px-2 cursor-pointer whitespace-nowrap"
-                      onClick={() => onSelectCompany(c.ticker)}
+                      onClick={() => {
+                        onSelectCompany(c.ticker);
+                        setDetailTicker(c.ticker);
+                      }}
                     >
                       <div className="flex items-center gap-2">
                         <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
@@ -599,6 +618,188 @@ export default function StocksView({
           </table>
         </div>
       </section>
+
+      {/* POP-UP MODAL: Ficha Completa de Empresa */}
+      {(() => {
+        const modalComp = list.find((c) => c.ticker === detailTicker);
+        if (!modalComp) return null;
+        return (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+            onClick={() => setDetailTicker(null)}
+          >
+            <div
+              className="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard shadow-2xl p-5 sm:p-6 space-y-5"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-start gap-3.5 min-w-0">
+                  <CompanyLogo ticker={modalComp.ticker} name={modalComp.name} size="lg" />
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-amberOil/15 text-amberOil">
+                        {modalComp.exchange}
+                      </span>
+                      <span className="text-xs text-lightMuted dark:text-darkMuted">
+                        {modalComp.sector} · {modalComp.country}
+                      </span>
+                    </div>
+                    <h2 className="text-xl font-bold">
+                      {modalComp.name} ({modalComp.ticker})
+                    </h2>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDetailTicker(null)}
+                  className="h-8 w-8 shrink-0 rounded-lg inline-flex items-center justify-center border border-lightBorder dark:border-darkBorder hover:border-amberOil"
+                  aria-label="Cerrar ficha"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-lightBg/60 dark:bg-darkBg/60 border border-lightBorder/70 dark:border-darkBorder/70 px-4 py-3">
+                <div className="text-2xl font-bold tabular-nums">
+                  {formatMoney(modalComp.priceUsd, currency, usdArsRate)}
+                </div>
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  <ChangePill value={modalComp.change1d} compact />
+                  <span className="text-lightMuted dark:text-darkMuted tabular-nums">
+                    1M: <strong className={modalComp.change1m >= 0 ? 'text-up' : 'text-down'}>{formatNumber(modalComp.change1m, 1)}%</strong>
+                  </span>
+                  <span className="text-lightMuted dark:text-darkMuted tabular-nums">
+                    YTD: <strong className={modalComp.changeYtd >= 0 ? 'text-up' : 'text-down'}>{formatNumber(modalComp.changeYtd, 1)}%</strong>
+                  </span>
+                  <span className="text-lightMuted dark:text-darkMuted tabular-nums">
+                    1A: <strong className={modalComp.change1y >= 0 ? 'text-up' : 'text-down'}>{formatNumber(modalComp.change1y, 1)}%</strong>
+                  </span>
+                </div>
+              </div>
+
+              <p className="text-xs sm:text-sm text-lightMuted dark:text-darkMuted leading-relaxed">
+                {modalComp.summary}
+              </p>
+
+              {/* 12m mini chart */}
+              {Array.isArray(modalComp.history) && modalComp.history.length > 0 && (
+                <div className="w-full h-52">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={modalComp.history} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                      <XAxis dataKey="date" tick={{ fill: tickColor, fontSize: 10 }} axisLine={false} tickLine={false} />
+                      <YAxis tick={{ fill: tickColor, fontSize: 10 }} axisLine={false} tickLine={false} domain={['auto', 'auto']} width={46} />
+                      <Tooltip {...lineTooltipProps} formatter={(v) => [formatMoney(v, currency, usdArsRate), modalComp.ticker]} />
+                      <Line type="monotone" dataKey="price" stroke="#D4A14E" strokeWidth={2.2} dot={false} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              )}
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+                {[
+                  { label: 'Market Cap', val: `USD ${formatNumber(modalComp.marketCapB, 1)}B` },
+                  { label: 'P/E', val: `${formatNumber(modalComp.peRatio, 1)}x` },
+                  { label: 'EV/EBITDAX', val: `${formatNumber(modalComp.evEbitdax, 1)}x` },
+                  { label: 'Div. Yield', val: `${formatNumber(modalComp.dividendYield, 2)}%` },
+                  { label: 'Deuda/EBITDA', val: `${formatNumber(modalComp.debtToEbitda, 2)}x` },
+                  { label: 'ROE / ROCE', val: `${formatNumber(modalComp.rocePct, 1)}%` },
+                  { label: 'FCF Yield', val: `${formatNumber(modalComp.fcfYieldPct, 1)}%` },
+                  { label: 'Producción', val: modalComp.productionKboed ? `${formatNumber(modalComp.productionKboed, 1)} kboe/d` : 'Midstream / Serv.' },
+                  { label: 'Lifting Cost', val: modalComp.liftingCostUsd ? `USD ${formatNumber(modalComp.liftingCostUsd, 1)}/boe` : '—' },
+                  { label: 'Breakeven', val: modalComp.breakevenUsd ? `USD ${formatNumber(modalComp.breakevenUsd, 1)}/bbl` : '—' },
+                  { label: 'Reservas 1P', val: modalComp.reservesMmboe ? `${formatNumber(modalComp.reservesMmboe, 0)} MMboe` : '—' },
+                  { label: 'Ratio R/P', val: modalComp.reserveLifeYears ? `${formatNumber(modalComp.reserveLifeYears, 1)} años` : '—' },
+                ].map((m) => (
+                  <div key={m.label} className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/40 dark:bg-darkBg/40 p-2.5">
+                    <div className="text-[10px] text-lightMuted dark:text-darkMuted">{m.label}</div>
+                    <div className="text-xs sm:text-sm font-semibold tabular-nums mt-0.5">{m.val}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+
+      {/* POP-UP MODAL: Comparativa Rápida (hasta 4 empresas) */}
+      {compareModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+          onClick={() => setCompareModalOpen(false)}
+        >
+          <div
+            className="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard shadow-2xl p-5 sm:p-6 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base sm:text-lg font-bold">
+                  Comparativa rápida ({comparedCompanies.length} empresas)
+                </h2>
+                <p className="text-xs text-lightMuted dark:text-darkMuted">
+                  Métricas clave lado a lado en {currency}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setCompareModalOpen(false)}
+                className="h-8 w-8 shrink-0 rounded-lg inline-flex items-center justify-center border border-lightBorder dark:border-darkBorder hover:border-amberOil"
+                aria-label="Cerrar comparativa"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-lightBorder dark:border-darkBorder text-xs text-lightMuted dark:text-darkMuted">
+                    <th className="sticky left-0 bg-lightCard dark:bg-darkCard text-left py-2.5 px-2 font-medium">Métrica</th>
+                    {comparedCompanies.map((c) => (
+                      <th key={c.ticker} className="text-right py-2.5 px-2">
+                        <div className="inline-flex items-center justify-end gap-1.5 font-bold text-lightText dark:text-darkText">
+                          <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
+                          {c.ticker}
+                        </div>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { label: `Precio (${currency})`, fn: (c) => formatMoney(c.priceUsd, currency, usdArsRate) },
+                    { label: 'Var. 1D', fn: (c) => `${formatNumber(c.change1d, 2)}%` },
+                    { label: 'Var. 1A', fn: (c) => `${formatNumber(c.change1y, 1)}%` },
+                    { label: 'Market Cap (B USD)', fn: (c) => formatNumber(c.marketCapB, 1) },
+                    { label: 'P/E', fn: (c) => `${formatNumber(c.peRatio, 1)}x` },
+                    { label: 'EV/EBITDAX', fn: (c) => `${formatNumber(c.evEbitdax, 1)}x` },
+                    { label: 'Deuda/EBITDA', fn: (c) => `${formatNumber(c.debtToEbitda, 2)}x` },
+                    { label: 'ROCE (%)', fn: (c) => `${formatNumber(c.rocePct, 1)}%` },
+                    { label: 'FCF Yield (%)', fn: (c) => `${formatNumber(c.fcfYieldPct, 1)}%` },
+                    { label: 'Div. Yield (%)', fn: (c) => `${formatNumber(c.dividendYield, 2)}%` },
+                    { label: 'Producción (kboe/d)', fn: (c) => (c.productionKboed ? formatNumber(c.productionKboed, 1) : '—') },
+                    { label: 'Lifting Cost (USD/boe)', fn: (c) => (c.liftingCostUsd ? formatNumber(c.liftingCostUsd, 1) : '—') },
+                    { label: 'Breakeven (USD/bbl)', fn: (c) => (c.breakevenUsd ? formatNumber(c.breakevenUsd, 1) : '—') },
+                    { label: 'Reservas 1P (MMboe)', fn: (c) => (c.reservesMmboe ? formatNumber(c.reservesMmboe, 0) : '—') },
+                  ].map((row) => (
+                    <tr key={row.label} className="border-b border-lightBorder/60 dark:border-darkBorder/60">
+                      <td className="sticky left-0 bg-lightCard dark:bg-darkCard py-2 px-2 text-lightMuted dark:text-darkMuted whitespace-nowrap">
+                        {row.label}
+                      </td>
+                      {comparedCompanies.map((c) => (
+                        <td key={c.ticker} className="py-2 px-2 text-right font-semibold tabular-nums whitespace-nowrap">
+                          {row.fn(c)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

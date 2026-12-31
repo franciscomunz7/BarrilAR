@@ -142,7 +142,7 @@ export default function HomeView({
             Ver comparador →
           </button>
         </div>
-        <AutoScrollTicker speed={0.45}>
+        <AutoScrollTicker speed={0.65}>
           {allCompanies.map((c) => {
             const up = Number(c.change1d || 0) >= 0;
             return (
@@ -153,14 +153,14 @@ export default function HomeView({
                   onSelectCompany(c.ticker);
                   onNavigate('stocks');
                 }}
-                className="shrink-0 flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amberOil/60 transition-colors"
+                className="shrink-0 h-[54px] min-w-[168px] flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amberOil/60 transition-colors"
               >
                 <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
-                <div className="text-left">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-xs font-bold">{c.ticker}</span>
+                <div className="text-left min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-xs font-bold truncate">{c.ticker}</span>
                     <span
-                      className={`inline-flex items-center text-[10px] font-semibold tabular-nums ${
+                      className={`inline-flex items-center text-[10px] font-semibold tabular-nums shrink-0 ${
                         up ? 'text-up' : 'text-down'
                       }`}
                     >
@@ -168,7 +168,7 @@ export default function HomeView({
                       {formatNumber(Math.abs(c.change1d || 0), 2)}%
                     </span>
                   </div>
-                  <div className="text-[11px] text-lightMuted dark:text-darkMuted tabular-nums">
+                  <div className="text-[11px] font-medium text-lightMuted dark:text-darkMuted tabular-nums">
                     {formatMoney(c.priceUsd, currency, rates)}
                   </div>
                 </div>
@@ -192,7 +192,7 @@ export default function HomeView({
             Ver mercados →
           </button>
         </div>
-        <AutoScrollTicker speed={0.38}>
+        <AutoScrollTicker speed={0.55}>
           {tickerBenchmarks.map((b) => {
             const up = Number(b.change1d || 0) >= 0;
             return (
@@ -200,23 +200,23 @@ export default function HomeView({
                 key={b.id}
                 type="button"
                 onClick={() => onNavigate('markets')}
-                className="shrink-0 flex flex-col justify-center rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3.5 py-2 hover:border-amberOil/60 transition-colors min-w-[140px] text-left"
+                className="shrink-0 h-[54px] min-w-[168px] flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amberOil/60 transition-colors text-left"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-lightMuted dark:text-darkMuted whitespace-nowrap">
-                    {b.name}
-                  </span>
-                  <span
-                    className={`inline-flex items-center text-[10px] font-semibold tabular-nums ${
-                      up ? 'text-up' : 'text-down'
-                    }`}
-                  >
-                    {up ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
-                    {formatNumber(Math.abs(b.change1d || 0), 2)}%
-                  </span>
-                </div>
-                <div className="text-sm font-bold tabular-nums mt-0.5">
-                  {formatMoney(b.priceUsd, currency, rates)}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-xs font-bold truncate">{b.name}</span>
+                    <span
+                      className={`inline-flex items-center text-[10px] font-semibold tabular-nums shrink-0 ${
+                        up ? 'text-up' : 'text-down'
+                      }`}
+                    >
+                      {up ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
+                      {formatNumber(Math.abs(b.change1d || 0), 2)}%
+                    </span>
+                  </div>
+                  <div className="text-[11px] font-medium text-lightMuted dark:text-darkMuted tabular-nums">
+                    {formatMoney(b.priceUsd, currency, rates)}
+                  </div>
                 </div>
               </button>
             );

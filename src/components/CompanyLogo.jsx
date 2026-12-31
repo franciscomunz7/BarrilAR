@@ -26,7 +26,7 @@ const COMPANY_BRANDS = {
   PETRONAS: { domain: 'petronas.com',        bg: '#0D9488', fg: '#FFFFFF', label: 'PTR' },
 };
 
-const FORCE_SVG_BADGE = new Set(['TGS', 'COP', 'PLUS', 'TECP', 'CAPX', 'CGC', 'HARB', 'PAE']);
+const FORCE_SVG_BADGE = new Set(['TGS', 'COP', 'BP', 'PLUS', 'TECP', 'CAPX', 'CGC', 'HARB', 'PAE']);
 
 export function getOperatorTicker(operatorName = '') {
   const n = String(operatorName || '').toLowerCase();
