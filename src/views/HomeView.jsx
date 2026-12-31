@@ -142,7 +142,7 @@ export default function HomeView({
             Ver comparador →
           </button>
         </div>
-        <AutoScrollTicker speed={0.65}>
+        <AutoScrollTicker speed={0.65} direction="left">
           {allCompanies.map((c) => {
             const up = Number(c.change1d || 0) >= 0;
             return (
@@ -192,7 +192,7 @@ export default function HomeView({
             Ver mercados →
           </button>
         </div>
-        <AutoScrollTicker speed={0.55}>
+        <AutoScrollTicker speed={0.55} direction="right">
           {tickerBenchmarks.map((b) => {
             const up = Number(b.change1d || 0) >= 0;
             return (

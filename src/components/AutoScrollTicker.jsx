@@ -1,8 +1,14 @@
 import { useEffect, useRef } from 'react';
 
-export default function AutoScrollTicker({ children, speed = 0.65, className = '' }) {
+export default function AutoScrollTicker({
+  children,
+  speed = 0.65,
+  direction = 'left',
+  className = '',
+}) {
   const containerRef = useRef(null);
   const posRef = useRef(0);
+  const initializedRef = useRef(false);
   const pausedRef = useRef(false);
   const draggingRef = useRef(false);
   const movedRef = useRef(false);
@@ -11,25 +17,45 @@ export default function AutoScrollTicker({ children, speed = 0.65, className = '
 
   useEffect(() => {
     let rafId = null;
-    const step = () => {
+    let lastTime = performance.now();
+    initializedRef.current = false;
+
+    const step = (now) => {
       const el = containerRef.current;
-      if (el && !pausedRef.current && !draggingRef.current) {
+      const dt = Math.min((now - lastTime) / 16.667, 3);
+      lastTime = now;
+
+      if (el) {
         const half = el.scrollWidth / 2;
         if (half > 0) {
-          posRef.current += speed;
-          if (posRef.current >= half) {
-            posRef.current -= half;
+          if (!initializedRef.current) {
+            posRef.current = direction === 'right' ? half : 0;
+            el.scrollLeft = posRef.current;
+            initializedRef.current = true;
+          } else if (!pausedRef.current && !draggingRef.current) {
+            if (direction === 'right') {
+              posRef.current -= speed * dt;
+              if (posRef.current <= 0) {
+                posRef.current += half;
+              }
+            } else {
+              posRef.current += speed * dt;
+              if (posRef.current >= half) {
+                posRef.current -= half;
+              }
+            }
+            el.scrollLeft = posRef.current;
           }
-          el.scrollLeft = posRef.current;
         }
       }
       rafId = window.requestAnimationFrame(step);
     };
+
     rafId = window.requestAnimationFrame(step);
     return () => {
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, [speed]);
+  }, [speed, direction]);
 
   const syncWrap = (el) => {
     const half = el.scrollWidth / 2;
