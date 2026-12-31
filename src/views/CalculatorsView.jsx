@@ -18,6 +18,7 @@ import {
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 import CompanyLogo from '../components/CompanyLogo';
 import CommodityIcon from '../components/CommodityIcon';
+import WellEconomicSimulator from '../components/WellEconomicSimulator';
 
 // Conversion factors relative to 1 barrel of oil equivalent (BOE ~ 158.987 L, ~ 5.8 MMBtu, ~ 1.7 MWh, ~ 0.1364 t)
 const UNIT_FACTORS = {
@@ -495,6 +496,13 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
           </table>
         </div>
       </section>
+
+      <WellEconomicSimulator
+        currency={currency}
+        rates={rates}
+        isDark={isDark}
+        defaultOilPrice={brentPriceUsd}
+      />
     </div>
   );
 }

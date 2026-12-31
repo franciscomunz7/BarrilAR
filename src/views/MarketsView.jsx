@@ -13,6 +13,7 @@ import {
 } from 'recharts';
 import { ChangePill, ViewToggle } from '../components/UI';
 import CommodityIcon from '../components/CommodityIcon';
+import CompanyLogo from '../components/CompanyLogo';
 import MarketsProPanels from '../components/MarketsProPanels';
 import WorldOilRanking from '../components/WorldOilRanking';
 import {
@@ -23,7 +24,18 @@ import {
   formatNumber,
 } from '../utils/format';
 
-const CATEGORIES = ['Todos', 'Crudos', 'Gas', 'Refinados'];
+const CATEGORY_TABS = [
+  { id: 'Todos', label: 'Todos' },
+  { id: 'Crudos', label: 'Petróleo Crudo' },
+  { id: 'Gas', label: 'Gas Natural & GNL' },
+  { id: 'Refinados', label: 'Gasoil & Refinados' },
+];
+const REFINED_UNITS = [
+  { id: 'orig', label: 'Original' },
+  { id: 'L', label: 'Litro' },
+  { id: 'gal', label: 'Galón' },
+  { id: 'bbl', label: 'Barril' },
+];
 const COMPARE_COLORS = [
   '#D4A14E', '#10B981', '#60A5FA', '#A78BFA',
   '#F97316', '#EC4899', '#14B8A6', '#EAB308',
@@ -43,16 +55,54 @@ function safeNum(val, fallback = 0) {
   return Number.isFinite(n) ? n : fallback;
 }
 
-export default function MarketsView({ markets, producers = [], currency, rates, isDark }) {
+function getExposure(company) {
+  const s = String(company?.sector || '').toLowerCase();
+  if (s.includes('servicio')) return 'Servicios';
+  if (s.includes('refin')) return 'Refino';
+  if (s.includes('midstream') || s.includes('infra')) return 'Midstream';
+  if (s.includes('gas')) return 'Gas';
+  if (s.includes('integrada') || s.includes('supermajor')) return 'Integrada';
+  return 'Crudo';
+}
+
+function convertBenchmarkUnit(priceUsd, currentUnit, targetUnit) {
+  const p = safeNum(priceUsd, 0);
+  if (targetUnit === 'orig' || currentUnit === 'MMBtu' || currentUnit === 'MMBtu eq.') {
+    return { price: p, unit: currentUnit };
+  }
+  // Convert to price per barrel first
+  let perBbl = p;
+  if (currentUnit === 'gal') perBbl = p * 42;
+  else if (currentUnit === 'L') perBbl = p * 158.987;
+
+  if (targetUnit === 'bbl') return { price: perBbl, unit: 'bbl' };
+  if (targetUnit === 'gal') return { price: perBbl / 42, unit: 'gal' };
+  if (targetUnit === 'L') return { price: perBbl / 158.987, unit: 'L' };
+  return { price: p, unit: currentUnit };
+}
+
+export default function MarketsView({
+  markets,
+  producers = [],
+  companies = [],
+  currency,
+  rates,
+  isDark,
+  onSelectCompany,
+  onNavigate,
+}) {
   const [category, setCategory] = useState('Todos');
   const [mode, setMode] = useState('cards');
   const [selectedId, setSelectedId] = useState('brent');
   const [historyRange, setHistoryRange] = useState('1A');
+  const [refinedUnit, setRefinedUnit] = useState('orig');
+  const [exposureFilter, setExposureFilter] = useState('Todas');
   const [compareIds, setCompareIds] = useState(['brent', 'wti', 'henry-hub']);
 
   const safeMarkets = markets && typeof markets === 'object' ? markets : {};
   const benchmarks = Array.isArray(safeMarkets.benchmarks) ? safeMarkets.benchmarks : [];
   const spreadHistory = Array.isArray(safeMarkets.spreadHistory) ? safeMarkets.spreadHistory : [];
+  const companyList = Array.isArray(companies) ? companies : [];
 
   const gridColor = isDark ? '#232833' : '#E3E6EC';
   const tickColor = isDark ? '#9AA2B1' : '#5B6474';
@@ -61,8 +111,19 @@ export default function MarketsView({ markets, producers = [], currency, rates, 
 
   const filtered = useMemo(() => {
     if (category === 'Todos') return benchmarks;
+    if (category === 'Refinados') {
+      return benchmarks.filter((b) => b?.category === 'Refinados' || b?.id === 'glp');
+    }
+    if (category === 'Gas') {
+      return benchmarks.filter((b) => b?.category === 'Gas' && b?.id !== 'glp');
+    }
     return benchmarks.filter((b) => b?.category === category);
   }, [benchmarks, category]);
+
+  const filteredCompanies = useMemo(() => {
+    if (exposureFilter === 'Todas') return companyList;
+    return companyList.filter((c) => getExposure(c) === exposureFilter);
+  }, [companyList, exposureFilter]);
 
   const activeBenchmark =
     benchmarks.find((b) => b?.id === selectedId) || benchmarks[0] || null;
@@ -583,6 +644,83 @@ export default function MarketsView({ markets, producers = [], currency, rates, 
       />
 
       <WorldOilRanking producers={producers} isDark={isDark} />
+
+      {/* Empresas & Acciones Energéticas vs. Commodities */}
+      {companyList.length > 0 && (
+        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 className="text-base font-semibold">
+                Empresas & Acciones Energéticas vs. Commodities ({filteredCompanies.length})
+              </h2>
+              <p className="text-xs text-lightMuted dark:text-darkMuted">
+                Exposición principal por segmento · Hacé clic para ver su ficha en Acciones & Comparador
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {['Todas', 'Integrada', 'Crudo', 'Gas', 'Refino', 'Midstream', 'Servicios'].map((exp) => (
+                <button
+                  key={exp}
+                  type="button"
+                  onClick={() => setExposureFilter(exp)}
+                  className={`rounded-md px-2.5 py-1 text-[11px] font-medium border transition-colors ${
+                    exposureFilter === exp
+                      ? 'bg-amberOil text-darkBg border-amberOil'
+                      : 'border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+                  }`}
+                >
+                  {exp}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {filteredCompanies.map((c) => {
+              const exposure = getExposure(c);
+              return (
+                <button
+                  key={c.ticker}
+                  type="button"
+                  onClick={() => {
+                    if (onSelectCompany) onSelectCompany(c.ticker);
+                    if (onNavigate) onNavigate('stocks');
+                  }}
+                  className="text-left rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/40 dark:bg-darkBg/40 p-3.5 hover:border-amberOil/60 transition-colors"
+                >
+                  <div className="flex items-start justify-between gap-2 mb-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold">{c.ticker}</div>
+                        <div className="text-[10px] text-lightMuted dark:text-darkMuted truncate">
+                          {c.name}
+                        </div>
+                      </div>
+                    </div>
+                    <span className="shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-semibold bg-amberOil/15 text-amberOil">
+                      {exposure}
+                    </span>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-sm font-bold tabular-nums">
+                      {formatMoney(c.priceUsd, currency, rates)}
+                    </span>
+                    <div className="flex items-center gap-1.5 text-[10px] tabular-nums">
+                      <span className={Number(c.change1d) >= 0 ? 'text-up font-semibold' : 'text-down font-semibold'}>
+                        1D {Number(c.change1d) >= 0 ? '+' : ''}{formatNumber(c.change1d, 1)}%
+                      </span>
+                      <span className={Number(c.changeYtd) >= 0 ? 'text-up' : 'text-down'}>
+                        YTD {Number(c.changeYtd) >= 0 ? '+' : ''}{formatNumber(c.changeYtd, 1)}%
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

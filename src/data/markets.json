@@ -2438,6 +2438,74 @@
           "price": 71.1
         }
       ]
+    },
+    {
+      "id": "plan-gas-ar",
+      "name": "Gas Plan Gas.Ar",
+      "symbol": "PGAR",
+      "category": "Gas",
+      "unit": "MMBtu",
+      "priceUsd": 3.56,
+      "change1d": 0.28,
+      "change1w": 0.56,
+      "change1m": 0.56,
+      "change3m": -0.56,
+      "changeYtd": 3.19,
+      "change1y": 3.19,
+      "high52w": 3.82,
+      "low52w": 3.38,
+      "source": "Secretaría de Energía (ref.)",
+      "description": "Precio de referencia ponderado en boca de pozo de contratos locales de gas natural en Argentina (Cuenca Neuquina).",
+      "history": [
+        {
+          "date": "2026-01-15",
+          "price": 3.45
+        },
+        {
+          "date": "2026-02-15",
+          "price": 3.48
+        },
+        {
+          "date": "2026-03-15",
+          "price": 3.5
+        },
+        {
+          "date": "2026-04-15",
+          "price": 3.52
+        },
+        {
+          "date": "2026-05-15",
+          "price": 3.65
+        },
+        {
+          "date": "2026-06-15",
+          "price": 3.72
+        },
+        {
+          "date": "2026-07-15",
+          "price": 3.7
+        },
+        {
+          "date": "2026-08-15",
+          "price": 3.68
+        },
+        {
+          "date": "2026-09-15",
+          "price": 3.58
+        },
+        {
+          "date": "2026-10-15",
+          "price": 3.55
+        },
+        {
+          "date": "2026-11-15",
+          "price": 3.54
+        },
+        {
+          "date": "2026-12-15",
+          "price": 3.56
+        }
+      ]
     }
   ],
   "spreadHistory": [

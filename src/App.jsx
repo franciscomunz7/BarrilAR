@@ -223,9 +223,12 @@ export default function App() {
           <MarketsView
             markets={marketsData}
             producers={globalData.topProducers}
+            companies={companiesData.companies}
             currency={currency}
             rates={rates}
             isDark={isDark}
+            onSelectCompany={setSelectedTicker}
+            onNavigate={handleNavigate}
           />
         )}
         {activeTab === 'stocks' && (

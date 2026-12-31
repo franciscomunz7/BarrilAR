@@ -229,6 +229,17 @@
       "region": "Sudamérica"
     },
     {
+      "country": "India",
+      "iso2": "in",
+      "mbblD": 0.78,
+      "consumptionMbblD": 5.45,
+      "exportMbblD": -4.67,
+      "reservesGbbl": 4.5,
+      "rpYears": 15.8,
+      "sharePct": 0.8,
+      "region": "Asia"
+    },
+    {
       "country": "Colombia",
       "iso2": "co",
       "mbblD": 0.77,
@@ -274,6 +285,17 @@
       "region": "Sudamérica"
     },
     {
+      "country": "Egipto",
+      "iso2": "eg",
+      "mbblD": 0.63,
+      "consumptionMbblD": 0.81,
+      "exportMbblD": -0.18,
+      "reservesGbbl": 3.3,
+      "rpYears": 14.3,
+      "sharePct": 0.6,
+      "region": "África"
+    },
+    {
       "country": "Indonesia",
       "iso2": "id",
       "mbblD": 0.61,
@@ -282,6 +304,39 @@
       "reservesGbbl": 2.4,
       "rpYears": 10.8,
       "sharePct": 0.6,
+      "region": "Asia"
+    },
+    {
+      "country": "Australia",
+      "iso2": "au",
+      "mbblD": 0.42,
+      "consumptionMbblD": 1.09,
+      "exportMbblD": -0.67,
+      "reservesGbbl": 2.4,
+      "rpYears": 15.6,
+      "sharePct": 0.4,
+      "region": "Oceanía"
+    },
+    {
+      "country": "Japón",
+      "iso2": "jp",
+      "mbblD": 0.01,
+      "consumptionMbblD": 3.25,
+      "exportMbblD": -2.5,
+      "reservesGbbl": 0.04,
+      "rpYears": 11.0,
+      "sharePct": 0.0,
+      "region": "Asia"
+    },
+    {
+      "country": "Corea del Sur",
+      "iso2": "kr",
+      "mbblD": 0.0,
+      "consumptionMbblD": 2.82,
+      "exportMbblD": -2.75,
+      "reservesGbbl": 0.0,
+      "rpYears": 0.0,
+      "sharePct": 0.0,
       "region": "Asia"
     }
   ],
