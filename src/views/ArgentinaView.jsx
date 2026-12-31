@@ -16,6 +16,7 @@ import { ChangePill, ViewToggle } from '../components/UI';
 import { formatInteger, formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 import CompanyLogo, { getOperatorTicker } from '../components/CompanyLogo';
+import VacaMuertaMap from '../components/VacaMuertaMap';
 
 export default function ArgentinaView({ argentina, isDark, isSimple }) {
   const [seriesMode, setSeriesMode] = useState('oil');
@@ -70,9 +71,9 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Argentina & Vaca Muerta</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Panorama Energético Nacional · Vaca Muerta</h1>
         <p className="text-sm text-lightMuted dark:text-darkMuted">
-          Producción nacional, operadoras, bloques clave e infraestructura exportadora · Fuente:{' '}
+          Cuenca Neuquina, producción nacional, operadoras, bloques clave e infraestructura exportadora · Fuente:{' '}
           {argentina.source}
         </p>
       </div>
@@ -121,6 +122,8 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
           </div>
         ))}
       </section>
+
+      <VacaMuertaMap isDark={isDark} />
 
       {/* Monthly chart: Petróleo / Gas / Exportaciones */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">

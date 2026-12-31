@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Area,
   AreaChart,
@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Activity, ArrowDownRight, ArrowRight, ArrowUpRight, ExternalLink, Flame, Newspaper } from 'lucide-react';
+import { Activity, ArrowDownRight, ArrowRight, ArrowUpRight, ExternalLink, Flame, Newspaper, X } from 'lucide-react';
 import { ChangePill, ViewToggle } from '../components/UI';
 import CompanyLogo from '../components/CompanyLogo';
 import CommodityIcon from '../components/CommodityIcon';
@@ -53,6 +53,16 @@ export default function HomeView({
 }) {
   const [range, setRange] = useState('1A');
   const [stocksMode, setStocksMode] = useState('cards');
+  const [selectedMover, setSelectedMover] = useState(null);
+
+  useEffect(() => {
+    if (!selectedMover) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setSelectedMover(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selectedMover]);
 
   const brent = markets.benchmarks.find((b) => b.id === 'brent');
   const wti = markets.benchmarks.find((b) => b.id === 'wti');
@@ -92,11 +102,19 @@ export default function HomeView({
     const all = [
       ...(markets.benchmarks || []).map((b) => ({
         name: b.name,
+        fullName: b.name,
         commodityId: b.id,
         category: b.category,
         ticker: null,
         tag: b.category,
+        priceUsd: Number(b.priceUsd || 0),
         change1d: Number(b.change1d || 0),
+        change1m: Number(b.change1m || 0),
+        change1y: Number(b.change1y || 0),
+        unit: b.unit || '',
+        source: b.source || '',
+        summary: b.description || '',
+        history: Array.isArray(b.history) ? b.history.slice(-12) : [],
         price: formatMoney(b.priceUsd, currency, rates),
         target: 'markets',
       })),
@@ -104,8 +122,16 @@ export default function HomeView({
         name: c.ticker,
         ticker: c.ticker,
         fullName: c.name,
-        tag: 'Acción',
+        tag: c.group === 'Minería & Litio' ? c.sector : 'Acción',
+        category: c.group === 'Minería & Litio' ? c.sector : (c.sector || 'Energía'),
+        priceUsd: Number(c.priceUsd || 0),
         change1d: Number(c.change1d || 0),
+        change1m: Number(c.change1m || 0),
+        change1y: Number(c.change1y || 0),
+        unit: 'acción',
+        source: c.exchange || '',
+        summary: c.summary || '',
+        history: Array.isArray(c.history) ? c.history.slice(-12) : [],
         price: formatMoney(c.priceUsd, currency, rates),
         target: 'stocks',
       })),
@@ -575,16 +601,7 @@ export default function HomeView({
                     <button
                       key={`g-${m.name}`}
                       type="button"
-                      onClick={() => {
-                        if (m.ticker) {
-                          onSelectCompany(m.ticker);
-                          onNavigate(m.target);
-                        } else if (m.commodityId && onSelectCommodity) {
-                          onSelectCommodity(m.commodityId);
-                        } else {
-                          onNavigate(m.target);
-                        }
-                      }}
+                      onClick={() => setSelectedMover(m)}
                       className="w-full flex items-center justify-between gap-2 text-xs rounded-lg px-2.5 py-1.5 bg-lightBg/50 dark:bg-darkBg/50 hover:bg-lightBg dark:hover:bg-darkBg transition-colors"
                     >
                       <span className="flex items-center gap-2 min-w-0">
@@ -615,16 +632,7 @@ export default function HomeView({
                     <button
                       key={`l-${m.name}`}
                       type="button"
-                      onClick={() => {
-                        if (m.ticker) {
-                          onSelectCompany(m.ticker);
-                          onNavigate(m.target);
-                        } else if (m.commodityId && onSelectCommodity) {
-                          onSelectCommodity(m.commodityId);
-                        } else {
-                          onNavigate(m.target);
-                        }
-                      }}
+                      onClick={() => setSelectedMover(m)}
                       className="w-full flex items-center justify-between gap-2 text-xs rounded-lg px-2.5 py-1.5 bg-lightBg/50 dark:bg-darkBg/50 hover:bg-lightBg dark:hover:bg-darkBg transition-colors"
                     >
                       <span className="flex items-center gap-2 min-w-0">
@@ -731,6 +739,7 @@ export default function HomeView({
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-lightBorder dark:border-darkBorder text-xs text-lightMuted dark:text-darkMuted">
+                  <th className="py-2.5 px-2 text-left font-medium w-10">#</th>
                   <th className="sticky left-0 bg-lightCard dark:bg-darkCard text-left py-2.5 px-2 font-medium">
                     Empresa
                   </th>
@@ -742,7 +751,7 @@ export default function HomeView({
                 </tr>
               </thead>
               <tbody>
-                {top5Featured.map((c) => {
+                {top5Featured.map((c, idx) => {
                   const badgeCls =
                     c.highlightTone === 'up'
                       ? 'bg-up/15 text-up'
@@ -760,6 +769,9 @@ export default function HomeView({
                       }}
                       className="border-b border-lightBorder/60 dark:border-darkBorder/60 hover:bg-lightBg dark:hover:bg-darkBg/60 cursor-pointer transition-colors"
                     >
+                      <td className="py-2.5 px-2 text-left font-bold text-amberOil tabular-nums">
+                        {idx + 1}
+                      </td>
                       <td className="sticky left-0 bg-lightCard dark:bg-darkCard py-2.5 px-2 whitespace-nowrap">
                         <div className="flex items-center gap-2.5">
                           <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
@@ -873,6 +885,131 @@ export default function HomeView({
             })}
           </div>
         </section>
+      )}
+
+      {/* Direct Termómetro del día Modal */}
+      {selectedMover && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+          onClick={() => setSelectedMover(null)}
+        >
+          <div
+            className="w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard shadow-2xl p-5 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                {selectedMover.ticker ? (
+                  <CompanyLogo ticker={selectedMover.ticker} name={selectedMover.fullName} size="lg" />
+                ) : (
+                  <CommodityIcon
+                    id={selectedMover.commodityId}
+                    name={selectedMover.name}
+                    category={selectedMover.category}
+                    size="lg"
+                  />
+                )}
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-base sm:text-lg font-bold truncate">
+                      {selectedMover.fullName || selectedMover.name}
+                    </h3>
+                    {selectedMover.ticker && (
+                      <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-amberOil/15 text-amberOil">
+                        {selectedMover.ticker}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-lightMuted dark:text-darkMuted">
+                    {selectedMover.category}
+                    {selectedMover.source ? ` · ${selectedMover.source}` : ''}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedMover(null)}
+                className="h-8 w-8 rounded-lg inline-flex items-center justify-center border border-lightBorder dark:border-darkBorder hover:border-amberOil shrink-0"
+                aria-label="Cerrar detalle"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <div className="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 p-3">
+                <span className="block text-[10px] uppercase tracking-wider text-lightMuted dark:text-darkMuted">
+                  Precio ({currency})
+                </span>
+                <span className="text-base font-bold tabular-nums">
+                  {formatMoney(selectedMover.priceUsd, currency, rates)}
+                </span>
+              </div>
+              <div className="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 p-3">
+                <span className="block text-[10px] uppercase tracking-wider text-lightMuted dark:text-darkMuted">
+                  Variación 1D
+                </span>
+                <div className="mt-0.5">
+                  <ChangePill value={selectedMover.change1d} compact />
+                </div>
+              </div>
+              <div className="col-span-2 sm:col-span-1 rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 p-3">
+                <span className="block text-[10px] uppercase tracking-wider text-lightMuted dark:text-darkMuted">
+                  Var. 1M / 1A
+                </span>
+                <span className="text-xs font-semibold tabular-nums">
+                  <span className={selectedMover.change1m >= 0 ? 'text-up' : 'text-down'}>
+                    {selectedMover.change1m >= 0 ? '+' : ''}{formatNumber(selectedMover.change1m, 1)}%
+                  </span>
+                  {' / '}
+                  <span className={selectedMover.change1y >= 0 ? 'text-up' : 'text-down'}>
+                    {selectedMover.change1y >= 0 ? '+' : ''}{formatNumber(selectedMover.change1y, 1)}%
+                  </span>
+                </span>
+              </div>
+            </div>
+
+            {selectedMover.summary && (
+              <p className="text-xs text-lightMuted dark:text-darkMuted leading-relaxed">
+                {selectedMover.summary}
+              </p>
+            )}
+
+            {Array.isArray(selectedMover.history) && selectedMover.history.length > 1 && (
+              <div className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 p-3">
+                <div className="text-[11px] font-semibold text-lightMuted dark:text-darkMuted mb-2">
+                  Evolución reciente ({currency})
+                </div>
+                <div className="w-full h-48">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart
+                      data={selectedMover.history.map((pt) => ({
+                        date: formatDateShort(pt.date),
+                        price: Number((convertFromUsd(Number(pt.price || 0), currency, rates) || 0).toFixed(currency === 'ARS' ? 0 : 2)),
+                      }))}
+                      margin={{ top: 6, right: 12, left: 0, bottom: 4 }}
+                    >
+                      <defs>
+                        <linearGradient id="moverModalGrad" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="#D4A14E" stopOpacity={0.3} />
+                          <stop offset="95%" stopColor="#D4A14E" stopOpacity={0} />
+                        </linearGradient>
+                      </defs>
+                      <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                      <XAxis dataKey="date" tick={{ fill: tickColor, fontSize: 10 }} axisLine={false} tickLine={false} minTickGap={28} />
+                      <YAxis tick={{ fill: tickColor, fontSize: 10 }} axisLine={false} tickLine={false} domain={['auto', 'auto']} width={currency === 'ARS' ? 68 : 48} />
+                      <Tooltip
+                        {...lineTooltipProps}
+                        formatter={(val) => [`${currency} ${formatNumber(val, currency === 'ARS' ? 0 : 2)}`, selectedMover.name]}
+                      />
+                      <Area type="monotone" dataKey="price" stroke="#D4A14E" strokeWidth={2} fill="url(#moverModalGrad)" />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );

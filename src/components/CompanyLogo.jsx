@@ -56,7 +56,7 @@ const COMPANY_BRANDS = {
 };
 
 const FORCE_SVG_BADGE = new Set([
-  'YPF', 'TGS', 'COP', 'BP', 'EC', 'VLO', 'MPC', 'PSX', 'EOG', 'CNQ', 'SU', 'ENB', 'BKR',
+  'YPF', 'VIST', 'TGS', 'COP', 'BP', 'EC', 'VLO', 'MPC', 'PSX', 'EOG', 'CNQ', 'SU', 'ENB', 'BKR',
   'PLUS', 'TECP', 'CAPX', 'CGC', 'HARB', 'PAE',
   'ALB', 'SQM', 'LAC', 'SGML', 'LIT', 'FCX', 'SCCO', 'BHP', 'RIO', 'VALE', 'TECK', 'COPX',
   'NEM', 'GOLD', 'PAAS', 'HL', 'CDE', 'GLD', 'SLV',
@@ -126,6 +126,22 @@ export default function CompanyLogo({ ticker = '', name = '', size = 'md', class
     );
   }
 
+  if (code === 'VIST') {
+    return (
+      <span
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-emerald-500/35 bg-[#0B1220] shadow-sm select-none ${sz.box} ${className}`}
+        title={name || 'Vista Energy'}
+        aria-label={name || 'Vista Energy'}
+      >
+        <svg viewBox="0 0 64 64" className="h-full w-full" role="img" aria-label="Vista Energy">
+          <rect width="64" height="64" fill="#0B1220" />
+          <path d="M16 20L32 46L48 20H40L32 34L24 20H16Z" fill="#22C55E" />
+          <circle cx="32" cy="18" r="3.5" fill="#4ADE80" />
+        </svg>
+      </span>
+    );
+  }
+
   const useSvgDirectly = FORCE_SVG_BADGE.has(code);
   const logoUrl =
     !useSvgDirectly && brand.domain
@@ -135,7 +151,7 @@ export default function CompanyLogo({ ticker = '', name = '', size = 'md', class
   if (logoUrl && !imgError) {
     return (
       <span
-        className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-lightBorder/80 dark:border-darkBorder/80 bg-white ${sz.box} ${className}`}
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-lightBorder/70 dark:border-darkBorder bg-white dark:bg-slate-200/95 ${sz.box} ${className}`}
         title={name || code}
       >
         <img
