@@ -15,10 +15,10 @@ export default function BrandWordmark({ size = 'md', className = '' }) {
 
   const dropCls =
     size === 'xs'
-      ? 'h-[5px] w-[4px] -top-[2px]'
+      ? 'h-[4px] w-[3px] -top-[1px]'
       : size === 'sm'
-        ? 'h-[6px] w-[5px] -top-[2.5px]'
-        : 'h-[7.5px] w-[6px] -top-[3px]';
+        ? 'h-[4.8px] w-[3.8px] -top-[1.5px]'
+        : 'h-[6px] w-[4.8px] -top-[2px]';
 
   return (
     <span

@@ -3,6 +3,7 @@ import json
 import logging
 import os
 import re
+import time
 import xml.etree.ElementTree as ET
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -339,10 +340,17 @@ def http_get_bytes(url: str, timeout: int = 20) -> bytes:
 def classify_sector(title: str, summary: str, default_sector: str = "Energía") -> str:
     txt = f"{title} {summary}".lower()
     macro_kw = (
+        # Internacional
         "opep", "opec", "sancion", "sanction", "arancel", "tariff", "guerra", "war",
-        "ormuz", "hormuz", "mar rojo", "red sea", "fed ", "tasas", "interest rate",
-        "geopolit", "geopolít", "embargo", "iran", "irán", "israel", "ucrania", "ukraine",
-        "flete", "ruta marítima", "shipping",
+        "ormuz", "hormuz", "mar rojo", "red sea", "fed ", "federal reserve", "tasas",
+        "interest rate", "geopolit", "geopolít", "embargo", "iran", "irán", "israel",
+        "ucrania", "ukraine", "flete", "ruta marítima", "shipping", "china demand",
+        "demanda de china", "ee.uu.", "u.s. economy", "dollar",
+        # Nacional (Argentina)
+        "rigi", "retenciones", "derechos de exportación", "dólar", "dolar", "tipo de cambio",
+        "inflación", "inflacion", "bcra", "banco central", "reservas", "balanza comercial",
+        "superávit comercial", "superavit comercial", "tarifas", "acuerdo provincial",
+        "gobernadores", "congreso", "decreto", "impuesto", "regalías", "regalias",
     )
     mining_kw = (
         "litio", "lithium", "cobre", "copper", "oro ", "gold", "plata ", "silver",
@@ -398,7 +406,7 @@ def fetch_rss_items(
                 "type": "Noticia",
                 "summary": desc or title,
                 "marketImpact": (
-                    "Impacto macroeconómico y geopolítico sobre precios de commodities."
+                    "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
                     if final_sector == "Macro / Geopolítica"
                     else "Seguimiento de oferta, demanda y proyectos de minería y litio."
                     if final_sector == "Minería"
@@ -410,39 +418,47 @@ def fetch_rss_items(
 
 
 def update_news(global_data: dict) -> bool:
-    """Descarga noticias reales desde RSS de Energía, Minería y Macro/Geopolítica, filtra 30 días, deduplica y ordena desc por UTC ISO."""
+    """Descarga noticias reales de Energía, Minería y Macro/Geopolítica (AR y Global), filtra 30 días, deduplica, equilibra (~54) y ordena desc."""
     collected: list[dict] = []
 
     feeds = [
-        # Energía — Vaca Muerta, Infraestructura & Empresas (Argentina)
-        ("https://econojournal.com.ar/feed/", "EconoJournal", "Argentina", "Vaca Muerta", "Energía", 20),
-        ("https://news.google.com/rss/search?q=Vaca+Muerta+OR+YPF+OR+Vista+Energy+OR+Pampa+Energia+OR+VMOS+OR+Oldelval&hl=es-419&gl=AR&ceid=AR:es-419", "Google News AR", "Argentina", "Vaca Muerta", "Energía", 20),
-        ("https://news.google.com/rss/search?q=gasoducto+OR+oleoducto+OR+GNL+Argentina+OR+nafta+OR+gasoil+OR+refinacion&hl=es-419&gl=AR&ceid=AR:es-419", "Google News AR Combustibles", "Argentina", "Gas & Combustibles", "Energía", 16),
-        ("https://news.google.com/rss/search?q=site:ambito.com+energia+OR+petroleo+OR+Vaca+Muerta+OR+litio&hl=es-419&gl=AR&ceid=AR:es-419", "Ámbito", "Argentina", "Argentina", "Energía", 15),
-        ("https://news.google.com/rss/search?q=site:masenergia.lmneuquen.com+OR+site:energiaonline.com.ar&hl=es-419&gl=AR&ceid=AR:es-419", "Más Energía", "Argentina", "Vaca Muerta", "Energía", 15),
+        # Energía — Argentina
+        ("https://econojournal.com.ar/feed/", "EconoJournal", "Argentina", "Vaca Muerta", "Energía", 15),
+        ("https://news.google.com/rss/search?q=Vaca+Muerta+OR+YPF+OR+Vista+Energy+OR+Pampa+Energia+OR+VMOS+OR+Oldelval&hl=es-419&gl=AR&ceid=AR:es-419", "Google News AR", "Argentina", "Vaca Muerta", "Energía", 16),
+        ("https://news.google.com/rss/search?q=gasoducto+OR+oleoducto+OR+GNL+Argentina+OR+nafta+OR+gasoil+OR+refinacion&hl=es-419&gl=AR&ceid=AR:es-419", "Google News AR Combustibles", "Argentina", "Gas & Combustibles", "Energía", 14),
+        ("https://news.google.com/rss/search?q=site:ambito.com+Vaca+Muerta+OR+petroleo+OR+YPF+OR+gasoducto+OR+litio&hl=es-419&gl=AR&ceid=AR:es-419", "Ámbito", "Argentina", "Argentina", "Energía", 12),
+        ("https://news.google.com/rss/search?q=site:masenergia.lmneuquen.com+OR+site:energiaonline.com.ar&hl=es-419&gl=AR&ceid=AR:es-419", "Más Energía", "Argentina", "Vaca Muerta", "Energía", 12),
         # Energía — Internacional
-        ("https://oilprice.com/rss/main", "OilPrice.com", "Global", "Mercados", "Energía", 16),
-        ("https://www.rigzone.com/news/rss/rigzone_latest.aspx", "Rigzone", "Global", "Mercados", "Energía", 14),
-        ("https://www.rigzone.com/news/rss/rigzone_production.aspx", "Rigzone", "Global", "Producción", "Energía", 10),
-        ("https://www.rigzone.com/news/rss/rigzone_finance.aspx", "Rigzone", "Global", "Empresas", "Energía", 10),
-        ("https://news.google.com/rss/search?q=Brent+crude+OR+WTI+oil+OR+natural+gas+OR+LNG+export&hl=en-US&gl=US&ceid=US:en", "Google News Global", "Global", "Mercados", "Energía", 16),
+        ("https://oilprice.com/rss/main", "OilPrice.com", "Global", "Mercados", "Energía", 14),
+        ("https://www.rigzone.com/news/rss/rigzone_latest.aspx", "Rigzone", "Global", "Mercados", "Energía", 12),
+        ("https://www.rigzone.com/news/rss/rigzone_production.aspx", "Rigzone", "Global", "Producción", "Energía", 8),
+        ("https://news.google.com/rss/search?q=Brent+crude+OR+WTI+oil+OR+natural+gas+OR+LNG+export&hl=en-US&gl=US&ceid=US:en", "Google News Global", "Global", "Mercados", "Energía", 14),
         # Minería, Litio & Cobre — Argentina y Global
-        ("https://news.google.com/rss/search?q=litio+Argentina+OR+cobre+San+Juan+OR+mineria+Salta+OR+Jujuy+OR+Catamarca+OR+RIGI+mineria&hl=es-419&gl=AR&ceid=AR:es-419", "Google News AR Minería", "Argentina", "Litio & Minería", "Minería", 20),
-        ("https://news.google.com/rss/search?q=oro+plata+mineria+Argentina+OR+exportaciones+mineras+Argentina&hl=es-419&gl=AR&ceid=AR:es-419", "Google News AR Metales", "Argentina", "Oro & Plata", "Minería", 14),
+        ("https://news.google.com/rss/search?q=litio+Argentina+OR+cobre+San+Juan+OR+mineria+Salta+OR+Jujuy+OR+Catamarca&hl=es-419&gl=AR&ceid=AR:es-419", "Google News AR Minería", "Argentina", "Litio & Minería", "Minería", 16),
+        ("https://news.google.com/rss/search?q=oro+plata+mineria+Argentina+OR+exportaciones+mineras+Argentina&hl=es-419&gl=AR&ceid=AR:es-419", "Google News AR Metales", "Argentina", "Oro & Plata", "Minería", 12),
         ("https://news.google.com/rss/search?q=lithium+OR+copper+mining+OR+gold+price+OR+silver+market&hl=en-US&gl=US&ceid=US:en", "Google News Global Mining", "Global", "Cobre & Metales", "Minería", 16),
-        ("https://www.mining.com/feed/", "Mining.com", "Global", "Litio & Minería", "Minería", 16),
-        # Macro & Geopolítica — Argentina y Global
-        ("https://news.google.com/rss/search?q=OPEP+OR+sanciones+petroleo+OR+guerra+petroleo+OR+aranceles+commodities+OR+tasas+Fed+oro&hl=es-419&gl=AR&ceid=AR:es-419", "Google News AR Macro", "Argentina", "Geopolítica & Macro", "Macro / Geopolítica", 18),
+        # Macro & Geopolítica — Nacional (Argentina)
+        ("https://news.google.com/rss/search?q=RIGI+energia+OR+RIGI+mineria+OR+retenciones+petroleo+OR+tarifas+gas+Argentina&hl=es-419&gl=AR&ceid=AR:es-419", "Google News AR Macro", "Argentina", "Geopolítica & Macro", "Macro / Geopolítica", 16),
+        ("https://news.google.com/rss/search?q=balanza+comercial+energetica+Argentina+OR+exportaciones+energia+dolar+BCRA+reservas&hl=es-419&gl=AR&ceid=AR:es-419", "Google News AR Economía", "Argentina", "Geopolítica & Macro", "Macro / Geopolítica", 14),
+        # Macro & Geopolítica — Internacional
         ("https://news.google.com/rss/search?q=OPEC+OR+oil+sanctions+OR+Strait+of+Hormuz+OR+Red+Sea+shipping+OR+copper+tariffs+OR+Fed+rates+gold&hl=en-US&gl=US&ceid=US:en", "Google News Macro Global", "Global", "Geopolítica & Macro", "Macro / Geopolítica", 18),
+        ("https://news.google.com/rss/search?q=China+oil+demand+OR+US+tariffs+commodities+OR+geopolitics+crude+oil&hl=en-US&gl=US&ceid=US:en", "Google News Geopolítica Global", "Global", "Geopolítica & Macro", "Macro / Geopolítica", 14),
     ]
 
+    failed_feeds = []
     for url, source_name, origin, topic, sector, limit in feeds:
+        if "news.google.com" in url:
+            time.sleep(0.6)
         try:
             items = fetch_rss_items(url, source_name, origin, topic, sector=sector, limit=limit)
             collected.extend(items)
             logger.info("RSS %s (%s): %d noticias obtenidas", source_name, sector, len(items))
         except Exception as exc:
+            failed_feeds.append(f"{source_name}: {exc}")
             logger.warning("No se pudo leer RSS %s: %s", source_name, exc)
+
+    if failed_feeds:
+        logger.warning("Feeds con fallo (ignorados de forma segura): %s", " | ".join(failed_feeds))
 
     if not collected:
         return False
@@ -471,12 +487,46 @@ def update_news(global_data: dict) -> bool:
         item["_ts"] = dt.timestamp()
         unique.append(item)
 
+    # Orden global descendente
     unique.sort(key=lambda x: x["_ts"], reverse=True)
+
+    # Mantener ~54 noticias equilibradas entre Energía, Minería y Macro/Geopolítica (AR + Global)
+    TARGET_TOTAL = 54
+    quotas = {
+        ("Energía", "Argentina"): 12,
+        ("Energía", "Global"): 10,
+        ("Minería", "Argentina"): 7,
+        ("Minería", "Global"): 7,
+        ("Macro / Geopolítica", "Argentina"): 9,
+        ("Macro / Geopolítica", "Global"): 9,
+    }
+    selected = []
+    selected_urls = set()
+    counts = {k: 0 for k in quotas}
+
     for item in unique:
+        key = (item.get("sector"), item.get("origin"))
+        if key in quotas and counts[key] < quotas[key]:
+            selected.append(item)
+            selected_urls.add(item["url"])
+            counts[key] += 1
+
+    # Rellenar hasta TARGET_TOTAL con las más recientes restantes si alguna cuota no llegó al tope
+    if len(selected) < TARGET_TOTAL:
+        for item in unique:
+            if len(selected) >= TARGET_TOTAL:
+                break
+            if item["url"] not in selected_urls:
+                selected.append(item)
+                selected_urls.add(item["url"])
+
+    # Reordenar lista final de forma estrictamente descendente global
+    selected.sort(key=lambda x: x["_ts"], reverse=True)
+    for item in selected:
         item.pop("_ts", None)
 
-    global_data["news"] = unique[:100]
-    logger.info("Noticias finales guardadas (ventana 30d, orden desc): %d", len(global_data["news"]))
+    global_data["news"] = selected
+    logger.info("Noticias finales guardadas (ventana 30d, equilibradas, orden desc): %d", len(global_data["news"]))
     return True
 
 
