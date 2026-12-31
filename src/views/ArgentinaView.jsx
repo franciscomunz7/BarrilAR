@@ -143,11 +143,11 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
   const kpiItems = [
     { key: 'oil', label: 'Petróleo', val: `${formatNumber(s.oilKbblD, 1)} kbbl/d`, change: s.oilChangeYoY },
     { key: 'gas', label: 'Gas natural', val: `${formatNumber(s.gasMMm3D, 1)} MMm³/d`, change: s.gasChangeYoY },
-    { key: 'shale', label: '% No Conv. (Shale)', val: `${formatNumber(s.vacaMuertaSharePct, 1)}%` },
+    { key: 'shale', label: 'No Convencional', val: `${formatNumber(s.vacaMuertaSharePct, 1)}%`, sub: 'Shale del total' },
     { key: 'exports', label: 'Exportaciones', val: `${formatNumber(s.exportsKbblD, 1)} kbbl/d`, change: s.exportsChangeYoY },
-    { key: 'balance', label: 'Balanza est.', val: `US$ ${formatInteger(s.energyBalanceUsdM)}M` },
-    { key: 'wells', label: 'Pozos activos', val: formatInteger(s.activeWells) },
-    { key: 'frac', label: 'Etapas fractura/mes', val: formatInteger(s.fracStagesMonth) },
+    { key: 'balance', label: 'Balanza est.', val: `US$ ${formatInteger(s.energyBalanceUsdM)}M`, sub: 'Saldo anual' },
+    { key: 'wells', label: 'Pozos activos', val: formatInteger(s.activeWells), sub: 'En extracción' },
+    { key: 'frac', label: 'Etapas fractura', val: formatInteger(s.fracStagesMonth), sub: 'Por mes' },
   ];
 
   return (
@@ -177,27 +177,33 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
         </span>
       </button>
 
-      {/* Complete clickable KPIs */}
-      <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+      {/* Complete clickable KPIs — uniform single-line header, value, and footer alignment */}
+      <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 items-stretch">
         {kpiItems.map((kpi) => (
           <button
             key={kpi.key}
             type="button"
             onClick={() => setSelectedKpi({ ...KPI_DETAILS[kpi.key], label: kpi.label, val: kpi.val, change: kpi.change })}
-            className="text-left rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard hover:border-amberOil/70 p-3.5 transition-colors cursor-pointer group"
+            className="h-full text-left rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard hover:border-amberOil/70 p-3.5 transition-colors cursor-pointer group flex flex-col justify-between gap-2 min-w-0"
           >
-            <div className="flex items-start justify-between gap-1.5">
-              <div className="text-[10px] font-medium uppercase tracking-wider text-lightMuted dark:text-darkMuted group-hover:text-amberOil transition-colors">
+            <div className="flex items-center justify-between gap-1.5 min-w-0">
+              <span className="text-[10px] font-medium uppercase tracking-wide text-lightMuted dark:text-darkMuted group-hover:text-amberOil transition-colors whitespace-nowrap truncate">
                 {kpi.label}
-              </div>
-              <Info className="h-3 w-3 text-lightMuted dark:text-darkMuted group-hover:text-amberOil opacity-60 shrink-0 mt-0.5" aria-hidden="true" />
+              </span>
+              <Info className="h-3 w-3 text-lightMuted dark:text-darkMuted group-hover:text-amberOil opacity-60 shrink-0" aria-hidden="true" />
             </div>
-            <div className="text-base sm:text-lg font-bold tabular-nums mt-1">{kpi.val}</div>
-            {kpi.change !== undefined && (
-              <div className="mt-1">
+            <div className="text-[15px] sm:text-base xl:text-[17px] font-bold tabular-nums leading-tight whitespace-nowrap truncate">
+              {kpi.val}
+            </div>
+            <div className="h-5 flex items-center">
+              {kpi.change !== undefined ? (
                 <ChangePill value={kpi.change} compact />
-              </div>
-            )}
+              ) : (
+                <span className="text-[10px] font-medium text-lightMuted dark:text-darkMuted whitespace-nowrap truncate">
+                  {kpi.sub}
+                </span>
+              )}
+            </div>
           </button>
         ))}
       </section>

@@ -16,6 +16,7 @@ import { ChangePill, ViewToggle } from '../components/UI';
 import CompanyLogo from '../components/CompanyLogo';
 import CommodityIcon from '../components/CommodityIcon';
 import AutoScrollTicker from '../components/AutoScrollTicker';
+import NewsSpotlightBar from '../components/NewsSpotlightBar';
 import {
   convertFromUsd,
   formatDateShort,
@@ -288,6 +289,12 @@ export default function HomeView({
           })}
         </AutoScrollTicker>
       </section>
+
+      {/* News Spotlight Slider (single headline, 5.5s auto-slide, pause on hover, arrows + swipe) */}
+      <NewsSpotlightBar
+        news={globalData?.news}
+        onOpenNewsTab={() => onNavigate('noticias')}
+      />
 
       {/* 4 KPIs */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

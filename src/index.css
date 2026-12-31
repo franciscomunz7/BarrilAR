@@ -31,6 +31,37 @@
   filter: grayscale(100%) contrast(92%) brightness(106%);
 }
 
+/* Smooth horizontal slide transitions for HomeView news spotlight slider */
+@keyframes newsSlideFromRight {
+  0% {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes newsSlideFromLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.news-slide-from-right {
+  animation: newsSlideFromRight 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.news-slide-from-left {
+  animation: newsSlideFromLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Light-mode-only contrast refinements (dark mode untouched) */
 html:not(.dark) .text-amberOil {
   color: #9A6B16;
