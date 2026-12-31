@@ -591,7 +591,7 @@ export default function HomeView({
         </div>
 
         {/* Top 3 Subas / Top 3 Bajas */}
-        <div className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 flex flex-col justify-between">
+        <div id="termometro" className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 flex flex-col justify-between scroll-mt-20">
           <div>
             <div className="flex items-center gap-2 mb-3">
               <Activity className="h-4 w-4 text-amberOil" />
@@ -666,7 +666,7 @@ export default function HomeView({
       </section>
 
       {/* Featured Companies Top 5 Dynamic */}
-      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
+      <section id="top-5-destacadas" className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 scroll-mt-20">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
           <div>
             <h2 className="text-base font-semibold">Empresas destacadas · Top 5 del día</h2>

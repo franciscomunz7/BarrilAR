@@ -355,7 +355,7 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
       </section>
 
       {/* Operators ranking with Petróleo / Gas Natural / Energía tabs */}
-      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-4">
+      <section id="ranking-operadoras" className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-4 scroll-mt-20">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
             <h2 className="text-base font-semibold">Ranking de operadoras</h2>

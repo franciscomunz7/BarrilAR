@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { GitCompare, Search, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronUp, GitCompare, Search, X } from 'lucide-react';
 import { ChangePill, ViewToggle } from '../components/UI';
 import CompanyLogo from '../components/CompanyLogo';
 import { formatDateAr, formatMoney, formatNumber } from '../utils/format';
@@ -34,6 +34,9 @@ export default function StocksView({
   const [compareTickers, setCompareTickers] = useState([]);
   const [detailTicker, setDetailTicker] = useState(null);
   const [compareModalOpen, setCompareModalOpen] = useState(false);
+  const [sortBy, setSortBy] = useState(null);
+  const [sortDir, setSortDir] = useState('desc');
+  const [visibleCount, setVisibleCount] = useState(12);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -45,6 +48,16 @@ export default function StocksView({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
+
+  const handleSort = (field) => {
+    if (sortBy === field) {
+      setSortDir((prev) => (prev === 'desc' ? 'asc' : 'desc'));
+    } else {
+      setSortBy(field);
+      setSortDir('desc');
+    }
+    setVisibleCount(12);
+  };
 
   const list = Array.isArray(companies?.companies) ? companies.companies : [];
   const filtered = useMemo(() => {
@@ -62,6 +75,32 @@ export default function StocksView({
       );
     });
   }, [list, query, groupFilter]);
+
+  const sortedFiltered = useMemo(() => {
+    if (!sortBy) return filtered;
+    const arr = [...filtered];
+    arr.sort((a, b) => {
+      if (sortBy === 'ticker') {
+        const av = String(a?.ticker ?? '');
+        const bv = String(b?.ticker ?? '');
+        return sortDir === 'desc' ? bv.localeCompare(av) : av.localeCompare(bv);
+      }
+      const avRaw = a?.[sortBy];
+      const bvRaw = b?.[sortBy];
+      const av = avRaw === null || avRaw === undefined || avRaw === '' ? NaN : Number(avRaw);
+      const bv = bvRaw === null || bvRaw === undefined || bvRaw === '' ? NaN : Number(bvRaw);
+      const aBad = !Number.isFinite(av) || (av === 0 && (sortBy === 'productionKboed' || sortBy === 'liftingCostUsd'));
+      const bBad = !Number.isFinite(bv) || (bv === 0 && (sortBy === 'productionKboed' || sortBy === 'liftingCostUsd'));
+      if (aBad && bBad) return 0;
+      if (aBad) return 1;
+      if (bBad) return -1;
+      return sortDir === 'desc' ? bv - av : av - bv;
+    });
+    return arr;
+  }, [filtered, sortBy, sortDir]);
+
+  const visibleCompanies = sortedFiltered.slice(0, visibleCount);
+  const remainingCompanies = Math.max(0, sortedFiltered.length - visibleCount);
 
   const activeCompany = list.find((c) => c.ticker === selectedTicker) || list[0];
 
@@ -195,14 +234,20 @@ export default function StocksView({
           <input
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setVisibleCount(12);
+            }}
             placeholder="Buscar por ticker, empresa, país o sector..."
             className="w-full rounded-xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard pl-9 pr-9 py-2 text-sm focus:outline-none focus:border-amberOil"
           />
           {query && (
             <button
               type="button"
-              onClick={() => setQuery('')}
+              onClick={() => {
+                setQuery('');
+                setVisibleCount(12);
+              }}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText"
               aria-label="Limpiar búsqueda"
             >
@@ -215,7 +260,10 @@ export default function StocksView({
             <button
               key={grp}
               type="button"
-              onClick={() => setGroupFilter(grp)}
+              onClick={() => {
+                setGroupFilter(grp);
+                setVisibleCount(12);
+              }}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors whitespace-nowrap ${
                 groupFilter === grp
                   ? 'bg-amberOil text-darkBg border-amberOil'
@@ -233,8 +281,9 @@ export default function StocksView({
 
       {/* Directory */}
       {mode === 'cards' ? (
+        <div className="space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {filtered.map((c) => {
+          {visibleCompanies.map((c) => {
             const inCompare = compareTickers.includes(c.ticker);
             return (
               <div
@@ -318,28 +367,84 @@ export default function StocksView({
             );
           })}
         </div>
+        {sortedFiltered.length > 12 && (
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 pt-1">
+            {remainingCompanies > 0 && (
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + 12)}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2 text-xs font-semibold hover:border-amberOil hover:text-amberOil transition-colors"
+              >
+                Mostrar más ({remainingCompanies} restantes) <ChevronDown className="h-3.5 w-3.5" />
+              </button>
+            )}
+            {visibleCount > 12 && (
+              <button
+                type="button"
+                onClick={() => setVisibleCount(12)}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2 text-xs font-medium text-lightMuted dark:text-darkMuted hover:border-amberOil hover:text-amberOil transition-colors"
+              >
+                Mostrar menos <ChevronUp className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        )}
+        </div>
       ) : (
+        <div className="space-y-4">
         <div className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-4 overflow-x-auto">
           <table className="w-full text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-lightBorder dark:border-darkBorder text-xs text-lightMuted dark:text-darkMuted">
-                <th className="sticky left-0 bg-lightCard dark:bg-darkCard text-left py-2.5 px-2 font-medium">
-                  Empresa
+                <th className="py-2.5 px-1.5 text-left font-medium w-8">#</th>
+                <th className="sticky left-0 z-10 bg-lightCard dark:bg-darkCard text-left py-2.5 px-2 font-medium whitespace-nowrap">
+                  <button
+                    type="button"
+                    onClick={() => handleSort('ticker')}
+                    className={`inline-flex items-center gap-1 hover:text-amberOil ${sortBy === 'ticker' ? 'text-amberOil font-semibold' : ''}`}
+                  >
+                    Empresa
+                    {sortBy === 'ticker' ? (
+                      sortDir === 'desc' ? <ArrowDown className="h-3 w-3" /> : <ArrowUp className="h-3 w-3" />
+                    ) : (
+                      <ArrowUpDown className="h-3 w-3 opacity-50" />
+                    )}
+                  </button>
                 </th>
-                <th className="text-right py-2.5 px-2 font-medium">Precio ({currency})</th>
-                <th className="text-right py-2.5 px-2 font-medium">1D</th>
-                <th className="text-right py-2.5 px-2 font-medium">1A</th>
-                <th className="text-right py-2.5 px-2 font-medium">Cap. (B)</th>
-                <th className="text-right py-2.5 px-2 font-medium">P/E</th>
-                <th className="text-right py-2.5 px-2 font-medium">EV/EBITDAX</th>
-                <th className="text-right py-2.5 px-2 font-medium">Div.</th>
-                <th className="text-right py-2.5 px-2 font-medium">Prod. (kboe/d)</th>
-                <th className="text-right py-2.5 px-2 font-medium">Lifting</th>
+                {[
+                  { id: 'priceUsd', label: `Precio (${currency})` },
+                  { id: 'change1d', label: '1D' },
+                  { id: 'change1y', label: '1A' },
+                  { id: 'marketCapB', label: 'Cap. (B)' },
+                  { id: 'peRatio', label: 'P/E' },
+                  { id: 'evEbitdax', label: 'EV/EBITDAX' },
+                  { id: 'dividendYield', label: 'Div.' },
+                  { id: 'productionKboed', label: 'Prod. (kboe/d)' },
+                  { id: 'liftingCostUsd', label: 'Lifting' },
+                ].map((col) => {
+                  const isActive = sortBy === col.id;
+                  return (
+                    <th key={col.id} className="text-right py-2.5 px-2 font-medium whitespace-nowrap">
+                      <button
+                        type="button"
+                        onClick={() => handleSort(col.id)}
+                        className={`inline-flex items-center gap-1 hover:text-amberOil ${isActive ? 'text-amberOil font-semibold' : ''}`}
+                      >
+                        {col.label}
+                        {isActive ? (
+                          sortDir === 'desc' ? <ArrowDown className="h-3 w-3" /> : <ArrowUp className="h-3 w-3" />
+                        ) : (
+                          <ArrowUpDown className="h-3 w-3 opacity-50" />
+                        )}
+                      </button>
+                    </th>
+                  );
+                })}
                 <th className="text-center py-2.5 px-2 font-medium">Comp.</th>
               </tr>
             </thead>
             <tbody>
-              {filtered.map((c) => {
+              {visibleCompanies.map((c, rowIdx) => {
                 const inCompare = compareTickers.includes(c.ticker);
                 return (
                   <tr
@@ -350,8 +455,11 @@ export default function StocksView({
                         : 'hover:bg-lightBg dark:hover:bg-darkBg/60'
                     }`}
                   >
+                    <td className="py-2.5 px-1.5 text-xs text-lightMuted dark:text-darkMuted tabular-nums">
+                      {rowIdx + 1}
+                    </td>
                     <td
-                      className="sticky left-0 bg-lightCard dark:bg-darkCard py-2.5 px-2 cursor-pointer whitespace-nowrap"
+                      className="sticky left-0 z-10 bg-lightCard dark:bg-darkCard py-2.5 px-2 cursor-pointer whitespace-nowrap"
                       onClick={() => {
                         onSelectCompany(c.ticker);
                         setDetailTicker(c.ticker);
@@ -402,6 +510,29 @@ export default function StocksView({
               })}
             </tbody>
           </table>
+        </div>
+        {sortedFiltered.length > 12 && (
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 pt-1">
+            {remainingCompanies > 0 && (
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + 12)}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2 text-xs font-semibold hover:border-amberOil hover:text-amberOil transition-colors"
+              >
+                Mostrar más ({remainingCompanies} restantes) <ChevronDown className="h-3.5 w-3.5" />
+              </button>
+            )}
+            {visibleCount > 12 && (
+              <button
+                type="button"
+                onClick={() => setVisibleCount(12)}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2 text-xs font-medium text-lightMuted dark:text-darkMuted hover:border-amberOil hover:text-amberOil transition-colors"
+              >
+                Mostrar menos <ChevronUp className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        )}
         </div>
       )}
 

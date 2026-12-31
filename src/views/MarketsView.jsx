@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowRight, ChevronDown, ChevronUp, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpDown, ChevronDown, ChevronUp, X } from 'lucide-react';
 import { ChangePill, ViewToggle } from '../components/UI';
 import CommodityIcon from '../components/CommodityIcon';
 import CompanyLogo from '../components/CompanyLogo';
@@ -140,6 +140,18 @@ export default function MarketsView({
   const tooltipBg = isDark ? '#161A22' : '#FFFFFF';
   const tooltipBorder = isDark ? '#2D3545' : '#D8DEE8';
 
+  const [tableSortBy, setTableSortBy] = useState(null);
+  const [tableSortDir, setTableSortDir] = useState('desc');
+
+  const handleTableSort = (field) => {
+    if (tableSortBy === field) {
+      setTableSortDir((prev) => (prev === 'desc' ? 'asc' : 'desc'));
+    } else {
+      setTableSortBy(field);
+      setTableSortDir('desc');
+    }
+  };
+
   const filtered = useMemo(() => {
     if (category === 'Todos') return benchmarks;
     if (category === 'Energía') {
@@ -156,6 +168,37 @@ export default function MarketsView({
     }
     return benchmarks.filter((b) => b?.category === category);
   }, [benchmarks, category]);
+
+  const sortedTableRows = useMemo(() => {
+    if (!tableSortBy) return filtered;
+    const arr = [...filtered];
+    arr.sort((a, b) => {
+      if (tableSortBy === 'name') {
+        const av = String(a?.name ?? '');
+        const bv = String(b?.name ?? '');
+        return tableSortDir === 'desc' ? bv.localeCompare(av) : av.localeCompare(bv);
+      }
+      const getVal = (item) => {
+        if (!item) return NaN;
+        if (tableSortBy === 'range52w') {
+          const lo = Number(item.low52w);
+          const hi = Number(item.high52w);
+          return Number.isFinite(lo) && Number.isFinite(hi) ? hi - lo : NaN;
+        }
+        const raw = item[tableSortBy];
+        return raw === null || raw === undefined || raw === '' ? NaN : Number(raw);
+      };
+      const av = getVal(a);
+      const bv = getVal(b);
+      const aBad = !Number.isFinite(av);
+      const bBad = !Number.isFinite(bv);
+      if (aBad && bBad) return 0;
+      if (aBad) return 1;
+      if (bBad) return -1;
+      return tableSortDir === 'desc' ? bv - av : av - bv;
+    });
+    return arr;
+  }, [filtered, tableSortBy, tableSortDir]);
 
   const topMoversCompanies = useMemo(() => {
     return [...companyList]
@@ -404,19 +447,53 @@ export default function MarketsView({
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-lightBorder dark:border-darkBorder text-xs text-lightMuted dark:text-darkMuted">
-                <th className="text-left py-2.5 px-2 font-medium">Referencia</th>
-                <th className="text-right py-2.5 px-2 font-medium">Precio ({currency})</th>
-                <th className="text-right py-2.5 px-2 font-medium">1D</th>
-                <th className="text-right py-2.5 px-2 font-medium">1S</th>
-                <th className="text-right py-2.5 px-2 font-medium">1M</th>
-                <th className="text-right py-2.5 px-2 font-medium">3M</th>
-                <th className="text-right py-2.5 px-2 font-medium">YTD</th>
-                <th className="text-right py-2.5 px-2 font-medium">1A</th>
-                <th className="text-right py-2.5 px-2 font-medium">Rango 52S ({currency})</th>
+                <th className="py-2.5 px-1.5 text-left font-medium w-8">#</th>
+                <th className="text-left py-2.5 px-2 font-medium whitespace-nowrap">
+                  <button
+                    type="button"
+                    onClick={() => handleTableSort('name')}
+                    className={`inline-flex items-center gap-1 hover:text-amberOil ${tableSortBy === 'name' ? 'text-amberOil font-semibold' : ''}`}
+                  >
+                    Referencia
+                    {tableSortBy === 'name' ? (
+                      tableSortDir === 'desc' ? <ArrowDown className="h-3 w-3" /> : <ArrowUp className="h-3 w-3" />
+                    ) : (
+                      <ArrowUpDown className="h-3 w-3 opacity-50" />
+                    )}
+                  </button>
+                </th>
+                {[
+                  { id: 'priceUsd', label: `Precio (${currency})` },
+                  { id: 'change1d', label: '1D' },
+                  { id: 'change1w', label: '1S' },
+                  { id: 'change1m', label: '1M' },
+                  { id: 'change3m', label: '3M' },
+                  { id: 'changeYtd', label: 'YTD' },
+                  { id: 'change1y', label: '1A' },
+                  { id: 'range52w', label: `Rango 52S (${currency})` },
+                ].map((col) => {
+                  const isActive = tableSortBy === col.id;
+                  return (
+                    <th key={col.id} className="text-right py-2.5 px-2 font-medium whitespace-nowrap">
+                      <button
+                        type="button"
+                        onClick={() => handleTableSort(col.id)}
+                        className={`inline-flex items-center gap-1 hover:text-amberOil ${isActive ? 'text-amberOil font-semibold' : ''}`}
+                      >
+                        {col.label}
+                        {isActive ? (
+                          tableSortDir === 'desc' ? <ArrowDown className="h-3 w-3" /> : <ArrowUp className="h-3 w-3" />
+                        ) : (
+                          <ArrowUpDown className="h-3 w-3 opacity-50" />
+                        )}
+                      </button>
+                    </th>
+                  );
+                })}
               </tr>
             </thead>
             <tbody>
-              {filtered.map((item) => {
+              {sortedTableRows.map((item, rowIdx) => {
                 if (!item) return null;
                 const disp = convertBenchmarkUnit(item.priceUsd, item.unit, category === 'Refinados' ? refinedUnit : 'orig');
                 const lowDisp = convertBenchmarkUnit(item.low52w, item.unit, category === 'Refinados' ? refinedUnit : 'orig');
@@ -431,6 +508,9 @@ export default function MarketsView({
                         : 'hover:bg-lightBg dark:hover:bg-darkBg/60'
                     }`}
                   >
+                    <td className="py-2.5 px-1.5 text-xs text-lightMuted dark:text-darkMuted tabular-nums">
+                      {rowIdx + 1}
+                    </td>
                     <td className="py-2.5 px-2 font-semibold whitespace-nowrap">
                       <div className="flex items-center gap-2">
                         <CommodityIcon id={item.id} name={item.name} category={item.category} size="sm" />

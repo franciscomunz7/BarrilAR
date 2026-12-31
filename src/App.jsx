@@ -47,9 +47,43 @@ const CURRENCY_OPTIONS = [
   { code: 'BRL', label: 'BRL' },
 ];
 
+const HASH_TO_TAB = {
+  inicio: { tab: 'home', noticias: 'argentina' },
+  home: { tab: 'home', noticias: 'argentina' },
+  mercados: { tab: 'markets', noticias: 'argentina' },
+  markets: { tab: 'markets', noticias: 'argentina' },
+  acciones: { tab: 'stocks', noticias: 'argentina' },
+  stocks: { tab: 'stocks', noticias: 'argentina' },
+  calculadoras: { tab: 'calculators', noticias: 'argentina' },
+  calculators: { tab: 'calculators', noticias: 'argentina' },
+  'vaca-muerta': { tab: 'vaca-muerta', noticias: 'argentina' },
+  argentina: { tab: 'vaca-muerta', noticias: 'argentina' },
+  noticias: { tab: 'noticias', noticias: 'argentina' },
+  'noticias-global': { tab: 'noticias', noticias: 'global' },
+  global: { tab: 'noticias', noticias: 'global' },
+};
+
+const TAB_TO_HASH = {
+  home: 'inicio',
+  markets: 'mercados',
+  stocks: 'acciones',
+  calculators: 'calculadoras',
+  'vaca-muerta': 'vaca-muerta',
+  noticias: 'noticias',
+};
+
+function readRouteFromHash() {
+  try {
+    const raw = (window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
+    return HASH_TO_TAB[raw] || { tab: 'home', noticias: 'argentina' };
+  } catch {
+    return { tab: 'home', noticias: 'argentina' };
+  }
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState('home');
-  const [noticiasSection, setNoticiasSection] = useState('argentina');
+  const [activeTab, setActiveTab] = useState(() => readRouteFromHash().tab);
+  const [noticiasSection, setNoticiasSection] = useState(() => readRouteFromHash().noticias);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currency, setCurrency] = useState('USD');
   const [selectedTicker, setSelectedTicker] = useState('YPF');
@@ -78,6 +112,17 @@ export default function App() {
     }
   }, [isDark]);
 
+  // Keep active tab synchronized with browser Back/Forward & manual hash changes
+  useEffect(() => {
+    const onHashChange = () => {
+      const route = readRouteFromHash();
+      setActiveTab(route.tab);
+      setNoticiasSection(route.noticias);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
   const rates = {
     usdArsRate: marketsData.usdArsRate,
     eurArsRate: marketsData.eurArsRate,
@@ -85,17 +130,45 @@ export default function App() {
     usdBrlRate: marketsData.usdBrlRate,
   };
 
-  const handleNavigate = (tab) => {
+  const handleNavigate = (tab, sectionId = null) => {
+    let nextTab = tab;
+    let nextNoticias = noticiasSection;
+    let nextHash = TAB_TO_HASH[tab] || 'inicio';
+
     if (tab === 'vaca-muerta' || tab === 'argentina') {
-      setActiveTab('vaca-muerta');
+      nextTab = 'vaca-muerta';
+      nextHash = 'vaca-muerta';
     } else if (tab === 'global') {
-      setNoticiasSection('global');
-      setActiveTab('noticias');
-    } else {
-      setActiveTab(tab);
+      nextTab = 'noticias';
+      nextNoticias = 'global';
+      nextHash = 'noticias-global';
+    } else if (tab === 'noticias') {
+      nextTab = 'noticias';
+      nextNoticias = 'argentina';
+      nextHash = 'noticias';
     }
+
+    setActiveTab(nextTab);
+    setNoticiasSection(nextNoticias);
     setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    try {
+      if (window.location.hash !== `#${nextHash}`) {
+        window.history.pushState(null, '', `#${nextHash}`);
+      }
+    } catch {
+      // ignore
+    }
+
+    if (sectionId) {
+      window.setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 120);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
@@ -365,7 +438,12 @@ export default function App() {
         glossary={glossaryData}
         onNavigate={handleNavigate}
         onSelectCompany={setSelectedTicker}
+        onSelectCommodity={(id) => {
+          setSelectedCommodityId(id);
+          handleNavigate('markets');
+        }}
         onOpenGlossary={() => setGlossaryOpen(true)}
+        onOpenContact={() => setContactOpen(true)}
       />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
       <LegalModal

@@ -56,9 +56,13 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [sectorFilter, setSectorFilter] = useState('Todas');
   const [topicFilter, setTopicFilter] = useState('Todos');
+  const [sortOrder, setSortOrder] = useState('desc'); // 'desc' = recientes | 'asc' = antiguas
   const [visibleCount, setVisibleCount] = useState(NEWS_BATCH);
 
-  const safeList = useMemo(() => sortNewsDesc(Array.isArray(news) ? news : []), [news]);
+  const safeList = useMemo(() => {
+    const desc = sortNewsDesc(Array.isArray(news) ? news : []);
+    return sortOrder === 'asc' ? [...desc].reverse() : desc;
+  }, [news, sortOrder]);
 
   const topics = useMemo(() => {
     const set = new Set(safeList.map((n) => n?.topic).filter(Boolean));
@@ -86,8 +90,8 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-        <div className="relative flex-1 max-w-xs">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+        <div className="relative flex-1 min-w-[200px] max-w-xs">
           <Search className="h-3.5 w-3.5 text-lightMuted dark:text-darkMuted absolute left-2.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -134,6 +138,18 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
             ))}
           </div>
         </div>
+        <button
+          type="button"
+          onClick={() => {
+            setSortOrder((prev) => (prev === 'desc' ? 'asc' : 'desc'));
+            setVisibleCount(NEWS_BATCH);
+          }}
+          className="inline-flex items-center gap-1.5 self-start rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-3 py-1.5 text-[11px] font-semibold hover:border-amberOil hover:text-amberOil transition-colors whitespace-nowrap"
+          aria-label="Cambiar orden cronológico de noticias"
+        >
+          <ArrowUpDown className="h-3.5 w-3.5 text-amberOil" />
+          {sortOrder === 'desc' ? 'Más recientes primero' : 'Más antiguas primero'}
+        </button>
         <div className="flex flex-wrap gap-1.5">
           {topics.map((t) => (
             <button
@@ -326,6 +342,11 @@ export default function NoticiasView({
             <span className="text-xs font-semibold uppercase tracking-wider">Centro Editorial & Datos</span>
           </div>
           <h1 className="text-2xl font-bold tracking-tight">Noticias & Análisis</h1>
+          {safeGlobal.lastUpdated && (
+            <p className="text-[11px] text-lightMuted dark:text-darkMuted mt-0.5 tabular-nums">
+              Última actualización: {formatDateAr(safeGlobal.lastUpdated)} · Hora Argentina (ART) · Actualización automática horaria
+            </p>
+          )}
         </div>
 
         <div className="max-w-full overflow-x-auto no-scrollbar self-start">
