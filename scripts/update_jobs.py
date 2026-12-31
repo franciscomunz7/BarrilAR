@@ -3,9 +3,11 @@
 BarrilAR - Actualizador automático de vacantes del sector Energía, Oil & Gas y Minería.
 Fuentes:
   1. Adzuna API (opcional, requiere ADZUNA_APP_ID y ADZUNA_APP_KEY en variables de entorno)
-  2. Remotive API (gratuita, sin API key)
-  3. Arbeitnow API (gratuita, sin API key)
-  4. Jobicy API (gratuita, sin API key)
+  2. Jooble REST API (opcional, requiere JOOBLE_API_KEY)
+  3. YPF Oficial (búsquedas activas server-rendered, sin API key)
+  4. Remotive API (gratuita, sin API key)
+  5. Arbeitnow API (gratuita, sin API key)
+  6. Jobicy API (gratuita, sin API key)
 
 Nunca inventa ni simula vacantes. Guarda el resultado en public/data/jobs.json.
 """
@@ -17,6 +19,7 @@ import json
 import os
 import re
 import sys
+from html import unescape
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -31,6 +34,10 @@ MAX_AGE_DAYS = 30
 
 USER_AGENT = "BarrilAR-JobsBot/1.0 (+https://barrilar.com.ar)"
 HEADERS = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+YPF_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml",
+}
 
 ADZUNA_COUNTRIES = [
     ("br", "Brasil", "Brasil"),
@@ -54,6 +61,21 @@ ADZUNA_QUERIES = [
 ]
 
 ADZUNA_QUERIES_BR = ["petroleo gas", "oleo e gas", "mineracao", "energia", "litio"]
+
+JOOBLE_QUERIES = [
+    ("petróleo", "Argentina"),
+    ("gas", "Argentina"),
+    ("Vaca Muerta", "Argentina"),
+    ("YPF", "Argentina"),
+    ("litio", "Argentina"),
+    ("minería", "Argentina"),
+    ("cobre", "Argentina"),
+    ("oro", "Argentina"),
+    ("energía", "Argentina"),
+    ("geología", "Argentina"),
+    ("Vaca Muerta", "Neuquén"),
+    ("YPF", "Neuquén"),
+]
 
 SECTOR_INCLUDE_RE = re.compile(
     r"\b("
@@ -211,6 +233,145 @@ def fetch_adzuna() -> tuple[list[dict[str, Any]], bool]:
                 print(f"[Adzuna:{code}:{q}] Error: {exc}")
     print(f"[Adzuna] {len(results)} vacantes relevantes obtenidas.")
     return results, True
+
+
+def fetch_jooble() -> tuple[list[dict[str, Any]], bool]:
+    api_key = os.environ.get("JOOBLE_API_KEY", "").strip()
+    if not api_key:
+        print("[Jooble AR] JOOBLE_API_KEY no configurada; se omite.")
+        return [], False
+
+    results: list[dict[str, Any]] = []
+    url = f"https://ar.jooble.org/api/{api_key}"
+    for keyword, location in JOOBLE_QUERIES:
+        try:
+            resp = requests.post(
+                url,
+                json={"keywords": keyword, "location": location},
+                headers=HEADERS,
+                timeout=TIMEOUT,
+            )
+            if resp.status_code != 200:
+                print(f"[Jooble AR:{keyword}:{location}] HTTP {resp.status_code}")
+                continue
+            payload = resp.json()
+            items = payload.get("jobs") or []
+            for item in items:
+                title = normalize_text(item.get("title"))
+                company = normalize_text(item.get("company")) or "Empresa no especificada"
+                job_location = normalize_text(item.get("location")) or location
+                link = str(item.get("link") or "").strip()
+                desc = str(item.get("snippet") or "")
+                pub = parse_iso_date(item.get("updated"))
+                if not title or not link or not is_sector_relevant(title, company, desc):
+                    continue
+                results.append(
+                    {
+                        "id": make_id(link, title, company),
+                        "title": title,
+                        "company": company,
+                        "location": job_location,
+                        "country": "Argentina",
+                        "region": "Argentina",
+                        "sector": classify_sector(f"{title} {desc[:500]}"),
+                        "modality": classify_modality(f"{title} {job_location} {desc[:500]}"),
+                        "publishedAt": pub or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+                        "source": "Jooble AR",
+                        "url": link,
+                    }
+                )
+        except Exception as exc:
+            print(f"[Jooble AR:{keyword}:{location}] Error: {exc}")
+    print(f"[Jooble AR] {len(results)} vacantes relevantes obtenidas.")
+    return results, True
+
+
+def parse_ypf_date(raw: str) -> str | None:
+    months = {
+        "ene": 1, "feb": 2, "mar": 3, "abr": 4, "may": 5, "jun": 6,
+        "jul": 7, "ago": 8, "sep": 9, "oct": 10, "nov": 11, "dic": 12,
+    }
+    match = re.search(r"(\d{1,2})\s+([a-záéíóú]+)\s+(\d{4})", raw.lower())
+    if not match:
+        return None
+    month = months.get(match.group(2)[:3])
+    if month is None:
+        return None
+    try:
+        dt = datetime(int(match.group(3)), month, int(match.group(1)), tzinfo=timezone.utc)
+        return dt.isoformat().replace("+00:00", "Z")
+    except Exception:
+        return None
+
+
+def fetch_ypf() -> list[dict[str, Any]]:
+    results: list[dict[str, Any]] = []
+    try:
+        resp = requests.get(
+            "https://oportunidades.ypf.com/search",
+            headers=YPF_HEADERS,
+            timeout=TIMEOUT,
+        )
+        if resp.status_code != 200:
+            print(f"[YPF Oficial] HTTP {resp.status_code}")
+            return []
+        html = resp.text
+        tile_re = re.compile(
+            r'<li class="job-tile[^"]*"[^>]*data-url="([^"]+)".*?</li>',
+            re.DOTALL | re.IGNORECASE,
+        )
+        title_re = re.compile(
+            r'<a class="jobTitle-link[^"]*"[^>]+href="([^"]+)"[^>]*>\s*(.*?)\s*</a>',
+            re.DOTALL | re.IGNORECASE,
+        )
+        location_re = re.compile(
+            r'id="job-\d+-desktop-section-customfield3-value">([^<]+)',
+            re.DOTALL | re.IGNORECASE,
+        )
+        date_re = re.compile(
+            r'id="job-\d+-desktop-section-date-value">([^<]+)',
+            re.DOTALL | re.IGNORECASE,
+        )
+        for tile in tile_re.findall(html):
+            data_url = tile
+            tile_html = re.search(
+                rf'<li class="job-tile[^"]*"[^>]*data-url="{re.escape(data_url)}".*?</li>',
+                html,
+                re.DOTALL | re.IGNORECASE,
+            )
+            if not tile_html:
+                continue
+            block = tile_html.group(0)
+            title_match = title_re.search(block)
+            location_match = location_re.search(block)
+            date_match = date_re.search(block)
+            if not title_match:
+                continue
+            title = normalize_text(unescape(re.sub(r"<[^>]+>", " ", title_match.group(2))))
+            location = normalize_text(unescape(location_match.group(1))) if location_match else "Argentina"
+            link = f"https://oportunidades.ypf.com{title_match.group(1)}"
+            pub = parse_ypf_date(unescape(date_match.group(1))) if date_match else None
+            if not title or not link:
+                continue
+            results.append(
+                {
+                    "id": make_id(link, title, "YPF"),
+                    "title": title,
+                    "company": "YPF",
+                    "location": location,
+                    "country": "Argentina",
+                    "region": "Argentina",
+                    "sector": classify_sector(title),
+                    "modality": classify_modality(title),
+                    "publishedAt": pub or datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+                    "source": "YPF Oficial",
+                    "url": link,
+                }
+            )
+    except Exception as exc:
+        print(f"[YPF Oficial] Error: {exc}")
+    print(f"[YPF Oficial] {len(results)} vacantes reales obtenidas.")
+    return results
 
 
 def fetch_remotive() -> list[dict[str, Any]]:
@@ -386,6 +547,19 @@ def main() -> int:
     all_jobs.extend(adzuna_jobs)
     if adzuna_enabled:
         sources_used.append("Adzuna")
+
+    jooble_jobs, jooble_enabled = fetch_jooble()
+    all_jobs.extend(jooble_jobs)
+    if jooble_enabled:
+        sources_used.append("Jooble AR")
+
+    try:
+        ypf_jobs = fetch_ypf()
+        all_jobs.extend(ypf_jobs)
+        if ypf_jobs:
+            sources_used.append("YPF Oficial")
+    except Exception as exc:
+        print(f"[YPF Oficial] Error inesperado: {exc}")
 
     for name, fn in (("Remotive", fetch_remotive), ("Arbeitnow", fetch_arbeitnow), ("Jobicy", fetch_jobicy)):
         try:

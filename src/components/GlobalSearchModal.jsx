@@ -145,6 +145,12 @@ export default function GlobalSearchModal({
         action: () => onNavigate('jobs'),
       },
       {
+        title: t.jobs.tendersTitle,
+        sub: t.jobs.tendersSub,
+        keywords: 'licitaciones proveedores compras enarsa ypf pampa compr.ar neuquen neuquen gyp licitacion proveedores compras tender',
+        action: () => onNavigate('jobs', 'licitaciones-proveedores'),
+      },
+      {
         title: t.footer.glossary,
         sub: 'Enciclopedia técnica de petróleo, gas, minería y finanzas',
         keywords: 'glosario glossary glossario diccionario terminos definiciones api gor eur fracking lce',

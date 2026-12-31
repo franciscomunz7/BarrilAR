@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronUp,
   ExternalLink,
+  FileText,
   Info,
   MapPin,
   Search,
@@ -19,6 +20,15 @@ const JOBS_BATCH = 12;
 const REGIONS = ['Todas', 'Argentina', 'Brasil', 'EE. UU.', 'Europa', 'Global / Otros'];
 const SECTORS = ['Todos', 'Petróleo y Gas', 'Litio', 'Cobre', 'Oro / Minería', 'Energía / Otros'];
 const MODALITIES = ['Todas', 'Remoto', 'Híbrido', 'Presencial'];
+
+const TENDER_PORTALS = [
+  { key: 'ypf', url: 'https://proveedores.ypf.com/' },
+  { key: 'enarsa', url: 'https://www.energia-argentina.com.ar/concursos-licitaciones-publicas/' },
+  { key: 'comprar', url: 'https://comprar.gob.ar/' },
+  { key: 'pampa', url: 'https://pampa.com/proveedores/' },
+  { key: 'neuquen', url: 'https://hidrocarburos.energianeuquen.gob.ar/' },
+  { key: 'gyp', url: 'https://www.gypnqn.com.ar/' },
+];
 
 const OFFICIAL_PORTALS_AR = [
   {
@@ -547,6 +557,44 @@ export default function JobsView() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Tenders & Suppliers */}
+      <section id="licitaciones-proveedores" className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-5 scroll-mt-24">
+        <div>
+          <h2 className="text-base font-semibold">{t.jobs.tendersTitle}</h2>
+          <p className="text-xs text-lightMuted dark:text-darkMuted">{t.jobs.tendersSub}</p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {TENDER_PORTALS.map((portal) => {
+            const item = t.jobs.tendersItems[portal.key];
+            return (
+              <a
+                key={portal.key}
+                href={portal.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 hover:border-amberOil/60 p-3.5 flex items-start justify-between gap-2.5 transition-colors group"
+              >
+                <div className="flex items-start gap-2.5 min-w-0">
+                  <FileText className="h-4 w-4 text-amberOil shrink-0 mt-0.5" />
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold leading-snug group-hover:text-amberOil transition-colors">
+                      {item.title}
+                    </div>
+                    <span className="inline-block mt-1 rounded-full border border-lightBorder dark:border-darkBorder px-1.5 py-0.5 text-[10px] font-medium text-lightMuted dark:text-darkMuted">
+                      {item.badge}
+                    </span>
+                    <div className="text-[11px] text-lightMuted dark:text-darkMuted leading-snug mt-1">
+                      {item.description}
+                    </div>
+                  </div>
+                </div>
+                <ExternalLink className="h-3.5 w-3.5 text-lightMuted dark:text-darkMuted group-hover:text-amberOil shrink-0 mt-0.5" />
+              </a>
+            );
+          })}
         </div>
       </section>
 
