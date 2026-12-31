@@ -17,6 +17,14 @@ const COMPANY_BRANDS = {
   OXY:      { domain: 'oxy.com',             bg: '#1E40AF', fg: '#EF4444', label: 'OXY' },
   EQNR:     { domain: 'equinor.com',         bg: '#EC4899', fg: '#FFFFFF', label: 'EQNR' },
   EC:       { domain: 'ecopetrol.com.co',    bg: '#166534', fg: '#FACC15', label: 'EC' },
+  VLO:      { domain: 'valero.com',          bg: '#003865', fg: '#F59E0B', label: 'VLO' },
+  MPC:      { domain: 'marathonpetroleum.com', bg: '#1D4ED8', fg: '#FFFFFF', label: 'MPC' },
+  PSX:      { domain: 'phillips66.com',      bg: '#DC2626', fg: '#FFFFFF', label: 'PSX' },
+  EOG:      { domain: 'eogresources.com',    bg: '#0F172A', fg: '#38BDF8', label: 'EOG' },
+  CNQ:      { domain: 'cnrl.com',            bg: '#0369A1', fg: '#FFFFFF', label: 'CNQ' },
+  SU:       { domain: 'suncor.com',          bg: '#EA580C', fg: '#FFFFFF', label: 'SU' },
+  ENB:      { domain: 'enbridge.com',        bg: '#D97706', fg: '#0F172A', label: 'ENB' },
+  BKR:      { domain: 'bakerhughes.com',     bg: '#065F46', fg: '#34D399', label: 'BKR' },
   // Argentina Operators
   PAE:      { domain: 'pan-energy.com',      bg: '#0F766E', fg: '#FFFFFF', label: 'PAE' },
   PLUS:     { domain: 'pluspetrol.net',      bg: '#B45309', fg: '#FFFFFF', label: 'PLUS' },
@@ -27,7 +35,10 @@ const COMPANY_BRANDS = {
   PETRONAS: { domain: 'petronas.com',        bg: '#0D9488', fg: '#FFFFFF', label: 'PTR' },
 };
 
-const FORCE_SVG_BADGE = new Set(['TGS', 'COP', 'BP', 'EC', 'PLUS', 'TECP', 'CAPX', 'CGC', 'HARB', 'PAE']);
+const FORCE_SVG_BADGE = new Set([
+  'TGS', 'COP', 'BP', 'EC', 'VLO', 'MPC', 'PSX', 'EOG', 'CNQ', 'SU', 'ENB', 'BKR',
+  'PLUS', 'TECP', 'CAPX', 'CGC', 'HARB', 'PAE',
+]);
 
 export function getOperatorTicker(operatorName = '') {
   const n = String(operatorName || '').toLowerCase();

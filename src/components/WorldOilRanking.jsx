@@ -21,16 +21,13 @@ const METRIC_LABELS = {
 };
 
 function getBarColor(entry, chartMetric) {
-  const isArgentina = Boolean(entry?.highlight || String(entry?.country || '').toLowerCase() === 'argentina');
   if (chartMetric === 'mbblD') {
-    return isArgentina ? '#38BDF8' : '#D4A14E';
+    return '#D4A14E';
   }
   if (chartMetric === 'reservesGbbl') {
-    return isArgentina ? '#FACC15' : '#38BDF8';
+    return '#38BDF8';
   }
-  // Balance (exportMbblD)
   const val = Number(entry?.exportMbblD ?? 0);
-  if (isArgentina) return '#38BDF8';
   return val >= 0 ? '#10B981' : '#EF4444';
 }
 
@@ -71,14 +68,7 @@ export default function WorldOilRanking({
   const chartProducers = useMemo(() => {
     const arr = [...rawProducers];
     arr.sort((a, b) => Number(b?.[chartMetric] ?? 0) - Number(a?.[chartMetric] ?? 0));
-    const top = arr.slice(0, 12);
-    // Ensure Argentina is always visible in the chart for immediate reference
-    const hasArg = top.some((p) => p?.highlight || String(p?.country || '').toLowerCase() === 'argentina');
-    if (!hasArg) {
-      const arg = arr.find((p) => p?.highlight || String(p?.country || '').toLowerCase() === 'argentina');
-      if (arg) top.push(arg);
-    }
-    return top;
+    return arr.slice(0, 12);
   }, [rawProducers, chartMetric]);
 
   const { grid: gridColor, tick: tickColor } = getChartColors(isDark);
@@ -98,7 +88,7 @@ export default function WorldOilRanking({
             </h2>
           </div>
           <p className="text-xs text-lightMuted dark:text-darkMuted">
-            Hacé clic en los encabezados para ordenar · Argentina destacada en el gráfico y la tabla
+            Hacé clic en los encabezados para ordenar por cualquier métrica
           </p>
         </div>
         <div className="inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5 self-start">
@@ -126,28 +116,16 @@ export default function WorldOilRanking({
       {/* Color legend */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-lightMuted dark:text-darkMuted">
         {chartMetric === 'mbblD' && (
-          <>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#D4A14E]" />
-              Producción (MMbbl/d)
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#38BDF8]" />
-              Argentina destacada
-            </span>
-          </>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm bg-[#D4A14E]" />
+            Producción (MMbbl/d)
+          </span>
         )}
         {chartMetric === 'reservesGbbl' && (
-          <>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#38BDF8]" />
-              Reservas probadas (Gbbl)
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#FACC15]" />
-              Argentina destacada
-            </span>
-          </>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm bg-[#38BDF8]" />
+            Reservas probadas (Gbbl)
+          </span>
         )}
         {chartMetric === 'exportMbblD' && (
           <>
@@ -158,10 +136,6 @@ export default function WorldOilRanking({
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-sm bg-[#EF4444]" />
               Importador neto (−)
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-sm bg-[#38BDF8]" />
-              Argentina destacada
             </span>
           </>
         )}
@@ -233,19 +207,12 @@ export default function WorldOilRanking({
               }}
             />
             <Bar dataKey={chartMetric} maxBarSize={18} radius={[0, 4, 4, 0]}>
-              {chartProducers.map((entry, idx) => {
-                const isArg = Boolean(
-                  entry?.highlight || String(entry?.country || '').toLowerCase() === 'argentina'
-                );
-                return (
-                  <Cell
-                    key={entry?.country ?? idx}
-                    fill={getBarColor(entry, chartMetric)}
-                    stroke={isArg ? (isDark ? '#E0F2FE' : '#0284C7') : 'none'}
-                    strokeWidth={isArg ? 1.5 : 0}
-                  />
-                );
-              })}
+              {chartProducers.map((entry, idx) => (
+                <Cell
+                  key={entry?.country ?? idx}
+                  fill={getBarColor(entry, chartMetric)}
+                />
+              ))}
             </Bar>
           </BarChart>
         </ResponsiveContainer>
@@ -286,28 +253,15 @@ export default function WorldOilRanking({
           <tbody>
             {visibleProducers.map((p, idx) => {
               const bal = Number(p?.exportMbblD ?? 0);
-              const isArg = Boolean(
-                p?.highlight || String(p?.country || '').toLowerCase() === 'argentina'
-              );
               return (
                 <tr
                   key={p?.country ?? idx}
-                  className={`border-b border-lightBorder/60 dark:border-darkBorder/60 ${
-                    isArg
-                      ? 'bg-sky-400/10'
-                      : 'hover:bg-lightBg dark:hover:bg-darkBg/60'
-                  }`}
+                  className="border-b border-lightBorder/60 dark:border-darkBorder/60 hover:bg-lightBg dark:hover:bg-darkBg/60 transition-colors"
                 >
                   <td className="py-2 px-1.5 tabular-nums text-lightMuted dark:text-darkMuted">
                     #{idx + 1}
                   </td>
-                  <td
-                    className={`sticky left-0 py-2 px-2 whitespace-nowrap ${
-                      isArg
-                        ? 'bg-sky-400/10 text-sky-600 dark:text-sky-300 font-bold'
-                        : 'bg-lightCard dark:bg-darkCard font-semibold'
-                    }`}
-                  >
+                  <td className="sticky left-0 bg-lightCard dark:bg-darkCard py-2 px-2 whitespace-nowrap font-semibold">
                     <div className="flex items-center gap-2">
                       <CountryFlag iso2={p?.iso2} country={p?.country} />
                       <span>{p?.country ?? '—'}</span>
