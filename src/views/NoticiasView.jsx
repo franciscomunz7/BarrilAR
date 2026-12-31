@@ -114,24 +114,26 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
             </button>
           )}
         </div>
-        <div className="inline-flex flex-wrap rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-0.5 self-start">
-          {['Todas', 'Energía', 'Minería', 'Macro / Geopolítica'].map((sec) => (
-            <button
-              key={sec}
-              type="button"
-              onClick={() => {
-                setSectorFilter(sec);
-                setVisibleCount(NEWS_BATCH);
-              }}
-              className={`rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap ${
-                sectorFilter === sec
-                  ? 'bg-amberOil text-darkBg'
-                  : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
-              }`}
-            >
-              {sec}
-            </button>
-          ))}
+        <div className="max-w-full overflow-x-auto no-scrollbar self-start">
+          <div className="inline-flex flex-nowrap rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-0.5">
+            {['Todas', 'Energía', 'Minería', 'Macro / Geopolítica'].map((sec) => (
+              <button
+                key={sec}
+                type="button"
+                onClick={() => {
+                  setSectorFilter(sec);
+                  setVisibleCount(NEWS_BATCH);
+                }}
+                className={`rounded-md px-2.5 py-1.5 text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  sectorFilter === sec
+                    ? 'bg-amberOil text-darkBg'
+                    : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+                }`}
+              >
+                {sec}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {topics.map((t) => (
@@ -228,12 +230,12 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
       )}
 
       {filtered.length > NEWS_BATCH && (
-        <div className="flex items-center justify-center gap-2 pt-1">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-2 pt-1">
           {remaining > 0 && (
             <button
               type="button"
               onClick={() => setVisibleCount((prev) => prev + NEWS_BATCH)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2 text-xs font-semibold hover:border-amberOil hover:text-amberOil transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2.5 sm:py-2 text-xs font-semibold hover:border-amberOil hover:text-amberOil transition-colors"
             >
               Mostrar más ({remaining} restantes) <ChevronDown className="h-3.5 w-3.5" />
             </button>
@@ -242,7 +244,7 @@ function EditorialNewsGrid({ news = [], emptyLabel }) {
             <button
               type="button"
               onClick={() => setVisibleCount(NEWS_BATCH)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2 text-xs font-medium text-lightMuted dark:text-darkMuted hover:border-amberOil hover:text-amberOil transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2.5 sm:py-2 text-xs font-medium text-lightMuted dark:text-darkMuted hover:border-amberOil hover:text-amberOil transition-colors"
             >
               Mostrar menos <ChevronUp className="h-3.5 w-3.5" />
             </button>
@@ -328,31 +330,33 @@ export default function NoticiasView({
           <h1 className="text-2xl font-bold tracking-tight">Noticias & Análisis</h1>
         </div>
 
-        <div className="inline-flex rounded-xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-1 self-start">
-          <button
-            type="button"
-            onClick={() => setSection('argentina')}
-            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
-              section === 'argentina'
-                ? 'bg-amberOil text-darkBg shadow-sm'
-                : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
-            }`}
-          >
-            <Flame className="h-3.5 w-3.5" />
-            Argentina & Vaca Muerta
-          </button>
-          <button
-            type="button"
-            onClick={() => setSection('global')}
-            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
-              section === 'global'
-                ? 'bg-amberOil text-darkBg shadow-sm'
-                : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
-            }`}
-          >
-            <Globe2 className="h-3.5 w-3.5" />
-            Internacional & Global
-          </button>
+        <div className="max-w-full overflow-x-auto no-scrollbar self-start">
+          <div className="inline-flex flex-nowrap rounded-xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-1">
+            <button
+              type="button"
+              onClick={() => setSection('argentina')}
+              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                section === 'argentina'
+                  ? 'bg-amberOil text-darkBg shadow-sm'
+                  : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+              }`}
+            >
+              <Flame className="h-3.5 w-3.5" />
+              Argentina & Vaca Muerta
+            </button>
+            <button
+              type="button"
+              onClick={() => setSection('global')}
+              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                section === 'global'
+                  ? 'bg-amberOil text-darkBg shadow-sm'
+                  : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+              }`}
+            >
+              <Globe2 className="h-3.5 w-3.5" />
+              Internacional & Global
+            </button>
+          </div>
         </div>
       </div>
 
@@ -365,7 +369,7 @@ export default function NoticiasView({
               emptyLabel="No hay noticias locales que coincidan con el filtro."
             />
           </div>
-          <div className="border-t border-lightBorder dark:border-darkBorder pt-8">
+          <div id="seccion-vaca-muerta" className="border-t border-lightBorder dark:border-darkBorder pt-8 scroll-mt-20">
             <ArgentinaView argentina={argentina} isDark={isDark} />
           </div>
         </div>

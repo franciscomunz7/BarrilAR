@@ -249,13 +249,13 @@ export default function MarketsView({
 
       {/* Filters */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2 flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap max-w-full pb-0.5 sm:pb-0">
           {CATEGORY_TABS.map((cat) => (
             <button
               key={cat.id}
               type="button"
               onClick={() => setCategory(cat.id)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors ${
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 ${
                 category === cat.id
                   ? 'bg-amberOil text-darkBg border-amberOil'
                   : 'border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'

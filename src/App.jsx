@@ -83,6 +83,17 @@ export default function App() {
   };
 
   const handleNavigate = (tab) => {
+    if (tab === 'vaca-muerta') {
+      setNoticiasSection('argentina');
+      setActiveTab('noticias');
+      setMobileMenuOpen(false);
+      window.setTimeout(() => {
+        const el = document.getElementById('seccion-vaca-muerta');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 120);
+      return;
+    }
     if (tab === 'argentina') {
       setNoticiasSection('argentina');
       setActiveTab('noticias');
@@ -97,14 +108,14 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-lightBg dark:bg-darkBg text-lightText dark:text-darkText">
+    <div className="min-h-screen flex flex-col bg-lightBg dark:bg-darkBg text-lightText dark:text-darkText overflow-x-clip">
       {/* Header */}
       <header className="sticky top-0 z-40 border-b border-lightBorder dark:border-darkBorder bg-lightCard/90 dark:bg-darkCard/90 backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => handleNavigate('home')}
-            className="focus:outline-none shrink-0"
+            className="focus:outline-none shrink-0 min-w-0"
             aria-label="Ir a inicio de BarrilAR"
           >
             <BarrilARLogo />
@@ -134,26 +145,26 @@ export default function App() {
           </nav>
 
           {/* Right tools */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightMuted dark:text-darkMuted hover:text-amberOil hover:border-amberOil/50 transition-colors"
+              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightMuted dark:text-darkMuted hover:text-amberOil hover:border-amberOil/50 transition-colors shrink-0"
               aria-label="Buscar en BarrilAR"
               title="Buscar"
             >
-              <Search className="h-4 w-4" />
+              <Search className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </button>
 
             <label className="sr-only" htmlFor="currency-select">
               Seleccionar moneda
             </label>
-            <div className="relative inline-flex items-center">
+            <div className="relative inline-flex items-center shrink-0">
               <select
                 id="currency-select"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="h-9 appearance-none rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg pl-3 pr-8 text-xs font-semibold text-lightText dark:text-darkText focus:outline-none focus:border-amberOil cursor-pointer"
+                className="h-8 sm:h-9 appearance-none rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg pl-2 pr-6 sm:pl-3 sm:pr-8 text-[11px] sm:text-xs font-semibold text-lightText dark:text-darkText focus:outline-none focus:border-amberOil cursor-pointer"
               >
                 {CURRENCY_OPTIONS.map((opt) => (
                   <option key={opt.code} value={opt.code}>
@@ -162,7 +173,7 @@ export default function App() {
                 ))}
               </select>
               <ChevronDown
-                className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-lightMuted dark:text-darkMuted"
+                className="pointer-events-none absolute right-1.5 sm:right-2.5 h-3 w-3 sm:h-3.5 sm:w-3.5 text-lightMuted dark:text-darkMuted"
                 aria-hidden="true"
               />
             </div>
@@ -170,10 +181,10 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsDark((prev) => !prev)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightMuted dark:text-darkMuted hover:text-amberOil hover:border-amberOil/50 transition-colors"
+              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightMuted dark:text-darkMuted hover:text-amberOil hover:border-amberOil/50 transition-colors shrink-0"
               aria-label={isDark ? 'Activar modo claro' : 'Activar modo oscuro'}
             >
-              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {isDark ? <Sun className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> : <Moon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
             </button>
 
             <button

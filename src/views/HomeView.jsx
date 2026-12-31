@@ -269,28 +269,28 @@ export default function HomeView({
             value: formatMoney(brent?.priceUsd, currency, rates),
             sub: `${currency} / bbl · Ref. global`,
             change: brent?.change1d,
-            onClick: () => onNavigate('markets'),
+            onClick: () => (onSelectCommodity ? onSelectCommodity('brent') : onNavigate('markets')),
           },
           {
             label: 'WTI Spot',
             value: formatMoney(wti?.priceUsd, currency, rates),
             sub: `${currency} / bbl · Ref. EE.UU.`,
             change: wti?.change1d,
-            onClick: () => onNavigate('markets'),
+            onClick: () => (onSelectCommodity ? onSelectCommodity('wti') : onNavigate('markets')),
           },
           {
             label: 'Henry Hub',
             value: formatMoney(henryHub?.priceUsd, currency, rates),
             sub: 'Gas natural · MMBtu',
             change: henryHub?.change1d,
-            onClick: () => onNavigate('markets'),
+            onClick: () => (onSelectCommodity ? onSelectCommodity('henry-hub') : onNavigate('markets')),
           },
           {
             label: 'Vaca Muerta',
             value: `${formatNumber(argentina.summary.vacaMuertaSharePct, 1)}%`,
             sub: `${formatNumber(argentina.summary.oilKbblD, 1)} kbbl/d totales`,
             change: argentina.summary.oilChangeYoY,
-            onClick: () => onNavigate('argentina'),
+            onClick: () => onNavigate('vaca-muerta'),
           },
         ].map((kpi) => (
           <button
@@ -490,7 +490,7 @@ export default function HomeView({
 
           <button
             type="button"
-            onClick={() => onNavigate('argentina')}
+            onClick={() => onNavigate('vaca-muerta')}
             className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amberOil hover:bg-amberOil-hover px-4 py-2.5 text-sm font-semibold text-darkBg transition-colors"
           >
             Ver Argentina & Vaca Muerta
