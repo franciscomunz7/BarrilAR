@@ -11,14 +11,18 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Activity, ArrowRight, Flame, Newspaper } from 'lucide-react';
+import { Activity, ArrowRight, ExternalLink, Flame, Newspaper } from 'lucide-react';
 import { ChangePill, ViewToggle } from '../components/UI';
+import CompanyLogo from '../components/CompanyLogo';
 import {
   convertFromUsd,
+  formatDateAr,
   formatDateShort,
+  formatInteger,
   formatMoney,
   formatNumber,
 } from '../utils/format';
+import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 
 const RANGE_OPTIONS = [
   { id: '3M', label: '3M', slice: 4 },
@@ -28,10 +32,15 @@ const RANGE_OPTIONS = [
 
 const COMPANY_COLORS = ['#D4A14E', '#10B981', '#60A5FA', '#A78BFA'];
 
+function isSafeUrl(url) {
+  return typeof url === 'string' && /^https?:\/\//i.test(url.trim());
+}
+
 export default function HomeView({
   markets,
   companies,
   argentina,
+  globalData,
   currency,
   rates,
   onNavigate,
@@ -44,6 +53,8 @@ export default function HomeView({
   const brent = markets.benchmarks.find((b) => b.id === 'brent');
   const wti = markets.benchmarks.find((b) => b.id === 'wti');
   const henryHub = markets.benchmarks.find((b) => b.id === 'henry-hub');
+  const allCompanies = Array.isArray(companies?.companies) ? companies.companies : [];
+  const latestNews = Array.isArray(globalData?.news) ? globalData.news.slice(0, 6) : [];
 
   const chartData = useMemo(() => {
     const opt = RANGE_OPTIONS.find((o) => o.id === range) || RANGE_OPTIONS[2];
@@ -55,34 +66,35 @@ export default function HomeView({
     }));
   }, [markets.spreadHistory, range, currency, rates]);
 
-  // Mini-chart normalized performance (base 100) for top 4 companies
-  const topCompanies = companies.companies.slice(0, 4);
+  const topCompanies = allCompanies.slice(0, 4);
   const companyPerfData = useMemo(() => {
-    if (!topCompanies.length) return [];
+    if (!topCompanies.length || !topCompanies[0]?.history?.length) return [];
     const dates = topCompanies[0].history.map((h) => h.date);
     return dates.map((d, idx) => {
       const row = { date: d };
       topCompanies.forEach((c) => {
-        const first = c.history[0]?.price || 1;
-        const curr = c.history[idx]?.price || first;
+        const first = c.history?.[0]?.price || 1;
+        const curr = c.history?.[idx]?.price || first;
         row[c.ticker] = Number(((curr / first) * 100).toFixed(1));
       });
       return row;
     });
-  }, [companies.companies]);
+  }, [allCompanies]);
 
-  // Daily movers thermometer (commodities + stocks)
   const movers = useMemo(() => {
     const all = [
-      ...markets.benchmarks.map((b) => ({
+      ...(markets.benchmarks || []).map((b) => ({
         name: b.name,
+        ticker: null,
         tag: b.category,
         change1d: Number(b.change1d || 0),
         price: formatMoney(b.priceUsd, currency, rates),
         target: 'markets',
       })),
-      ...companies.companies.map((c) => ({
+      ...allCompanies.map((c) => ({
         name: c.ticker,
+        ticker: c.ticker,
+        fullName: c.name,
         tag: 'Acción',
         change1d: Number(c.change1d || 0),
         price: formatMoney(c.priceUsd, currency, rates),
@@ -94,7 +106,7 @@ export default function HomeView({
       gainers: all.slice(0, 3),
       losers: all.slice(-3).reverse(),
     };
-  }, [markets.benchmarks, companies.companies, currency, rates]);
+  }, [markets.benchmarks, allCompanies, currency, rates]);
 
   const latestProd = argentina.monthlyProduction[argentina.monthlyProduction.length - 1] || {};
   const oilTotal = (latestProd.oilShale || 0) + (latestProd.oilConv || 0) || 1;
@@ -102,10 +114,8 @@ export default function HomeView({
   const gasTotal = (latestProd.gasShale || 0) + (latestProd.gasConv || 0) || 1;
   const gasShalePct = ((latestProd.gasShale || 0) / gasTotal) * 100;
 
-  const gridColor = isDark ? '#232833' : '#E3E6EC';
-  const tickColor = isDark ? '#9AA2B1' : '#5B6474';
-  const tooltipBg = isDark ? '#161A22' : '#FFFFFF';
-  const tooltipBorder = isDark ? '#2D3545' : '#D8DEE8';
+  const { grid: gridColor, tick: tickColor } = getChartColors(isDark);
+  const lineTooltipProps = getTooltipProps(isDark, false);
 
   return (
     <div className="space-y-6">
@@ -159,42 +169,54 @@ export default function HomeView({
         ))}
       </section>
 
-      {/* 30-second summary strip (ATP friendly) */}
-      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-4 sm:p-5">
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-amberOil mb-3">
-          Entendé el petróleo hoy en 30 segundos
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-          <div className="rounded-xl bg-lightBg/50 dark:bg-darkBg/50 border border-lightBorder/60 dark:border-darkBorder/60 p-3.5">
-            <div className="font-semibold mb-1">1. El precio del barril</div>
-            <p className="text-lightMuted dark:text-darkMuted leading-relaxed">
-              El Brent cotiza en <strong className="text-lightText dark:text-darkText tabular-nums">{formatMoney(brent?.priceUsd, currency, rates)}</strong> ({brent?.change1d >= 0 ? 'subiendo' : 'bajando'} {formatNumber(Math.abs(brent?.change1d || 0), 2)}% en el día). Mueve el precio de exportación y las acciones petroleras.
-            </p>
-          </div>
-          <div className="rounded-xl bg-lightBg/50 dark:bg-darkBg/50 border border-lightBorder/60 dark:border-darkBorder/60 p-3.5">
-            <div className="font-semibold mb-1">2. Vaca Muerta hoy</div>
-            <p className="text-lightMuted dark:text-darkMuted leading-relaxed">
-              Ya explica el <strong className="text-amberOil tabular-nums">{formatNumber(argentina.summary.vacaMuertaSharePct, 1)}%</strong> del petróleo no convencional y sostiene exportaciones por <strong className="text-lightText dark:text-darkText tabular-nums">{formatNumber(argentina.summary.exportsKbblD, 1)} kbbl/d</strong>.
-            </p>
-          </div>
-          <div className="rounded-xl bg-lightBg/50 dark:bg-darkBg/50 border border-lightBorder/60 dark:border-darkBorder/60 p-3.5">
-            <div className="font-semibold mb-1">3. Destacada en la rueda</div>
-            <p className="text-lightMuted dark:text-darkMuted leading-relaxed">
-              {(() => {
-                const best = [...companies.companies].sort((a, b) => (b.change1d || 0) - (a.change1d || 0))[0];
-                if (!best) return 'Seguimiento de las principales energéticas.';
-                return (
-                  <>
-                    <strong className="text-up">{best.ticker} ({best.name})</strong> lidera el día con {best.change1d >= 0 ? '+' : ''}{formatNumber(best.change1d, 2)}% ({formatMoney(best.priceUsd, currency, rates)}).
-                  </>
-                );
-              })()}
-            </p>
-          </div>
+      {/* Strip of 12 Energy Companies with Logos */}
+      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3.5">
+        <div className="flex items-center justify-between mb-2.5 px-1">
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
+            Energéticas globales y argentinas ({allCompanies.length})
+          </span>
+          <button
+            type="button"
+            onClick={() => onNavigate('stocks')}
+            className="text-[11px] font-medium text-amberOil hover:text-amberOil-hover"
+          >
+            Ver comparador →
+          </button>
+        </div>
+        <div className="flex gap-2.5 overflow-x-auto pb-1">
+          {allCompanies.map((c) => (
+            <button
+              key={c.ticker}
+              type="button"
+              onClick={() => {
+                onSelectCompany(c.ticker);
+                onNavigate('stocks');
+              }}
+              className="shrink-0 flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 px-3 py-2 hover:border-amberOil/60 transition-colors"
+            >
+              <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
+              <div className="text-left">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-bold">{c.ticker}</span>
+                  <span
+                    className={`text-[10px] font-semibold tabular-nums ${
+                      c.change1d >= 0 ? 'text-up' : 'text-down'
+                    }`}
+                  >
+                    {c.change1d >= 0 ? '+' : ''}
+                    {formatNumber(c.change1d, 2)}%
+                  </span>
+                </div>
+                <div className="text-[11px] text-lightMuted dark:text-darkMuted tabular-nums">
+                  {formatMoney(c.priceUsd, currency, rates)}
+                </div>
+              </div>
+            </button>
+          ))}
         </div>
       </section>
 
-      {/* Main chart + Vaca Muerta Executive Summary */}
+      {/* Main chart + Snapshot Vaca Muerta */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
@@ -254,15 +276,7 @@ export default function HomeView({
                       width={currency === 'ARS' ? 72 : 52}
                     />
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: tooltipBg,
-                        borderColor: tooltipBorder,
-                        borderRadius: '0.75rem',
-                        fontSize: '12px',
-                      }}
-                      labelStyle={{ color: isDark ? '#F4F5F7' : '#111318', fontWeight: 600, marginBottom: '4px' }}
-                      itemStyle={{ color: isDark ? '#E5E7EB' : '#374151' }}
-                      cursor={{ fill: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)', stroke: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)' }}
+                      {...lineTooltipProps}
                       formatter={(val, name) => [
                         `${currency} ${formatNumber(val, currency === 'ARS' ? 0 : 2)}`,
                         name === 'brent' ? 'Brent' : 'WTI',
@@ -291,21 +305,20 @@ export default function HomeView({
           </div>
         </div>
 
-        {/* Vaca Muerta Executive Summary */}
+        {/* Snapshot Vaca Muerta */}
         <div className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 text-amberOil mb-2">
               <Flame className="h-4 w-4" />
               <span className="text-xs font-semibold uppercase tracking-wider">
-                Resumen ejecutivo
+                Snapshot Vaca Muerta
               </span>
             </div>
-            <h2 className="text-lg font-semibold mb-1">Vaca Muerta hoy</h2>
+            <h2 className="text-lg font-semibold mb-1">Pulso energético local</h2>
             <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
               {argentina.source}
             </p>
 
-            {/* Quick shale vs conventional bars */}
             <div className="space-y-4 mb-5">
               <div>
                 <div className="flex items-center justify-between text-xs mb-1">
@@ -314,12 +327,12 @@ export default function HomeView({
                     {formatNumber(oilShalePct, 1)}% shale
                   </span>
                 </div>
-                <div className="h-2.5 w-full rounded-full bg-slate-500/30 overflow-hidden flex">
+                <div className="h-2 w-full rounded-full bg-slate-500/30 overflow-hidden">
                   <div className="h-full bg-amberOil" style={{ width: `${oilShalePct}%` }} />
                 </div>
-                <div className="flex justify-between text-[11px] text-lightMuted dark:text-darkMuted mt-1">
-                  <span>{latestProd.oilShale} kbbl/d shale</span>
-                  <span>{latestProd.oilConv} kbbl/d conv.</span>
+                <div className="flex justify-between text-[11px] text-lightMuted dark:text-darkMuted mt-1 tabular-nums">
+                  <span>{formatNumber(argentina.summary.oilKbblD, 1)} kbbl/d total</span>
+                  <span>{latestProd.oilShale} shale</span>
                 </div>
               </div>
 
@@ -330,12 +343,12 @@ export default function HomeView({
                     {formatNumber(gasShalePct, 1)}% shale
                   </span>
                 </div>
-                <div className="h-2.5 w-full rounded-full bg-slate-500/30 overflow-hidden flex">
+                <div className="h-2 w-full rounded-full bg-slate-500/30 overflow-hidden">
                   <div className="h-full bg-up" style={{ width: `${gasShalePct}%` }} />
                 </div>
-                <div className="flex justify-between text-[11px] text-lightMuted dark:text-darkMuted mt-1">
-                  <span>{latestProd.gasShale} MMm³/d shale</span>
-                  <span>{latestProd.gasConv} MMm³/d conv.</span>
+                <div className="flex justify-between text-[11px] text-lightMuted dark:text-darkMuted mt-1 tabular-nums">
+                  <span>{formatNumber(argentina.summary.gasMMm3D, 1)} MMm³/d total</span>
+                  <span>{latestProd.gasShale} shale</span>
                 </div>
               </div>
             </div>
@@ -348,9 +361,9 @@ export default function HomeView({
                 </div>
               </div>
               <div className="rounded-xl bg-lightBg/60 dark:bg-darkBg/60 p-2.5 border border-lightBorder/60 dark:border-darkBorder/60">
-                <div className="text-lightMuted dark:text-darkMuted">Balanza est.</div>
-                <div className="font-bold text-sm tabular-nums mt-0.5 text-up">
-                  {formatMoney(argentina.summary.energyBalanceUsdM, currency, rates, 0)}M
+                <div className="text-lightMuted dark:text-darkMuted">Fracturas/mes</div>
+                <div className="font-bold text-sm tabular-nums mt-0.5 text-amberOil">
+                  {formatInteger(argentina.summary.fracStagesMonth)}
                 </div>
               </div>
             </div>
@@ -367,94 +380,7 @@ export default function HomeView({
         </div>
       </section>
 
-      {/* Featured Companies Strip */}
-      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-          <div>
-            <h2 className="text-base font-semibold">Empresas destacadas</h2>
-            <p className="text-xs text-lightMuted dark:text-darkMuted">
-              Hacé clic en una compañía para ver su ficha financiera y operativa
-            </p>
-          </div>
-          <ViewToggle mode={stocksMode} onChange={setStocksMode} />
-        </div>
-
-        {stocksMode === 'cards' ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {companies.companies.map((c) => (
-              <button
-                key={c.ticker}
-                type="button"
-                onClick={() => {
-                  onSelectCompany(c.ticker);
-                  onNavigate('stocks');
-                }}
-                className="text-left rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 p-4 hover:border-amberOil/60 transition-colors"
-              >
-                <div className="flex items-start justify-between mb-2">
-                  <div>
-                    <div className="text-sm font-bold">{c.ticker}</div>
-                    <div className="text-xs text-lightMuted dark:text-darkMuted">{c.name}</div>
-                  </div>
-                  <ChangePill value={c.change1d} compact />
-                </div>
-                <div className="flex items-baseline justify-between mt-3">
-                  <span className="text-lg font-bold tabular-nums">
-                    {formatMoney(c.priceUsd, currency, rates)}
-                  </span>
-                  <span className="text-[11px] text-lightMuted dark:text-darkMuted">
-                    {c.country}
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-lightBorder dark:border-darkBorder text-xs text-lightMuted dark:text-darkMuted">
-                  <th className="text-left py-2.5 px-2 font-medium">Ticker</th>
-                  <th className="text-left py-2.5 px-2 font-medium">Empresa</th>
-                  <th className="text-right py-2.5 px-2 font-medium">Precio ({currency})</th>
-                  <th className="text-right py-2.5 px-2 font-medium">Día</th>
-                  <th className="text-right py-2.5 px-2 font-medium">1A</th>
-                  <th className="text-right py-2.5 px-2 font-medium">Cap. (B USD)</th>
-                </tr>
-              </thead>
-              <tbody>
-                {companies.companies.map((c) => (
-                  <tr
-                    key={c.ticker}
-                    onClick={() => {
-                      onSelectCompany(c.ticker);
-                      onNavigate('stocks');
-                    }}
-                    className="border-b border-lightBorder/60 dark:border-darkBorder/60 hover:bg-lightBg dark:hover:bg-darkBg/60 cursor-pointer transition-colors"
-                  >
-                    <td className="py-2.5 px-2 font-bold text-amberOil">{c.ticker}</td>
-                    <td className="py-2.5 px-2">{c.name}</td>
-                    <td className="py-2.5 px-2 text-right font-medium tabular-nums">
-                      {formatMoney(c.priceUsd, currency, rates)}
-                    </td>
-                    <td className="py-2.5 px-2 text-right">
-                      <ChangePill value={c.change1d} compact />
-                    </td>
-                    <td className="py-2.5 px-2 text-right">
-                      <ChangePill value={c.change1y} compact />
-                    </td>
-                    <td className="py-2.5 px-2 text-right tabular-nums">
-                      {formatNumber(c.marketCapB, 1)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
-
-      {/* Value panel replacing duplicate news: Performance mini-chart + Daily thermometer + News CTA */}
+      {/* Performance mini-chart + Top 3 Subas / Bajas */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
           <div className="flex items-center justify-between gap-2 mb-4">
@@ -469,7 +395,7 @@ export default function HomeView({
               onClick={() => onNavigate('stocks')}
               className="text-xs font-medium text-amberOil hover:text-amberOil-hover shrink-0"
             >
-              Comparar todas →
+              Comparar las {allCompanies.length} →
             </button>
           </div>
           <div className="overflow-x-auto">
@@ -491,17 +417,7 @@ export default function HomeView({
                       tickLine={false}
                       width={44}
                     />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: tooltipBg,
-                        borderColor: tooltipBorder,
-                        borderRadius: '0.75rem',
-                        fontSize: '12px',
-                      }}
-                      labelStyle={{ color: isDark ? '#F4F5F7' : '#111318', fontWeight: 600, marginBottom: '4px' }}
-                      itemStyle={{ color: isDark ? '#E5E7EB' : '#374151' }}
-                      cursor={{ fill: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)', stroke: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)' }}
-                    />
+                    <Tooltip {...lineTooltipProps} />
                     <Legend wrapperStyle={{ fontSize: '12px' }} />
                     {topCompanies.map((c, idx) => (
                       <Line
@@ -520,7 +436,7 @@ export default function HomeView({
           </div>
         </div>
 
-        {/* Daily Thermometer */}
+        {/* Top 3 Subas / Top 3 Bajas */}
         <div className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-2 mb-3">
@@ -531,20 +447,26 @@ export default function HomeView({
             <div className="space-y-4">
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-up mb-2">
-                  Mayores subas
+                  Top 3 Subas
                 </div>
                 <div className="space-y-1.5">
                   {movers.gainers.map((m) => (
                     <button
                       key={`g-${m.name}`}
                       type="button"
-                      onClick={() => onNavigate(m.target)}
-                      className="w-full flex items-center justify-between text-xs rounded-lg px-2.5 py-1.5 bg-lightBg/50 dark:bg-darkBg/50 hover:bg-lightBg dark:hover:bg-darkBg transition-colors"
+                      onClick={() => {
+                        if (m.ticker) onSelectCompany(m.ticker);
+                        onNavigate(m.target);
+                      }}
+                      className="w-full flex items-center justify-between gap-2 text-xs rounded-lg px-2.5 py-1.5 bg-lightBg/50 dark:bg-darkBg/50 hover:bg-lightBg dark:hover:bg-darkBg transition-colors"
                     >
-                      <span className="font-medium truncate">
-                        {m.name}{' '}
-                        <span className="text-lightMuted dark:text-darkMuted text-[10px]">
-                          · {m.tag}
+                      <span className="flex items-center gap-2 min-w-0">
+                        {m.ticker && <CompanyLogo ticker={m.ticker} name={m.fullName} size="sm" />}
+                        <span className="font-medium truncate">
+                          {m.name}{' '}
+                          <span className="text-lightMuted dark:text-darkMuted text-[10px]">
+                            · {m.tag}
+                          </span>
                         </span>
                       </span>
                       <ChangePill value={m.change1d} compact />
@@ -555,20 +477,26 @@ export default function HomeView({
 
               <div>
                 <div className="text-[11px] font-semibold uppercase tracking-wider text-down mb-2">
-                  Mayores bajas
+                  Top 3 Bajas
                 </div>
                 <div className="space-y-1.5">
                   {movers.losers.map((m) => (
                     <button
                       key={`l-${m.name}`}
                       type="button"
-                      onClick={() => onNavigate(m.target)}
-                      className="w-full flex items-center justify-between text-xs rounded-lg px-2.5 py-1.5 bg-lightBg/50 dark:bg-darkBg/50 hover:bg-lightBg dark:hover:bg-darkBg transition-colors"
+                      onClick={() => {
+                        if (m.ticker) onSelectCompany(m.ticker);
+                        onNavigate(m.target);
+                      }}
+                      className="w-full flex items-center justify-between gap-2 text-xs rounded-lg px-2.5 py-1.5 bg-lightBg/50 dark:bg-darkBg/50 hover:bg-lightBg dark:hover:bg-darkBg transition-colors"
                     >
-                      <span className="font-medium truncate">
-                        {m.name}{' '}
-                        <span className="text-lightMuted dark:text-darkMuted text-[10px]">
-                          · {m.tag}
+                      <span className="flex items-center gap-2 min-w-0">
+                        {m.ticker && <CompanyLogo ticker={m.ticker} name={m.fullName} size="sm" />}
+                        <span className="font-medium truncate">
+                          {m.name}{' '}
+                          <span className="text-lightMuted dark:text-darkMuted text-[10px]">
+                            · {m.tag}
+                          </span>
                         </span>
                       </span>
                       <ChangePill value={m.change1d} compact />
@@ -578,17 +506,181 @@ export default function HomeView({
               </div>
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => onNavigate('global')}
-            className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-xl border border-amberOil/50 bg-amberOil/10 hover:bg-amberOil/20 px-4 py-2.5 text-xs font-semibold text-amberOil transition-colors"
-          >
-            <Newspaper className="h-3.5 w-3.5" />
-            Ver noticias y análisis →
-          </button>
         </div>
       </section>
+
+      {/* Featured Companies Grid / Table with Logos */}
+      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 className="text-base font-semibold">Empresas destacadas ({allCompanies.length})</h2>
+            <p className="text-xs text-lightMuted dark:text-darkMuted">
+              Hacé clic en cualquier compañía para abrir su ficha financiera y operativa
+            </p>
+          </div>
+          <ViewToggle mode={stocksMode} onChange={setStocksMode} />
+        </div>
+
+        {stocksMode === 'cards' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {allCompanies.map((c) => (
+              <button
+                key={c.ticker}
+                type="button"
+                onClick={() => {
+                  onSelectCompany(c.ticker);
+                  onNavigate('stocks');
+                }}
+                className="text-left rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 p-3.5 hover:border-amberOil/60 transition-colors"
+              >
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <CompanyLogo ticker={c.ticker} name={c.name} size="md" />
+                    <div className="min-w-0">
+                      <div className="text-sm font-bold">{c.ticker}</div>
+                      <div className="text-[11px] text-lightMuted dark:text-darkMuted truncate">
+                        {c.name}
+                      </div>
+                    </div>
+                  </div>
+                  <ChangePill value={c.change1d} compact />
+                </div>
+                <div className="flex items-baseline justify-between mt-2.5">
+                  <span className="text-base font-bold tabular-nums">
+                    {formatMoney(c.priceUsd, currency, rates)}
+                  </span>
+                  <span className="text-[10px] text-lightMuted dark:text-darkMuted">
+                    {c.country}
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-lightBorder dark:border-darkBorder text-xs text-lightMuted dark:text-darkMuted">
+                  <th className="sticky left-0 bg-lightCard dark:bg-darkCard text-left py-2.5 px-2 font-medium">
+                    Empresa
+                  </th>
+                  <th className="text-left py-2.5 px-2 font-medium">Sector</th>
+                  <th className="text-right py-2.5 px-2 font-medium">Precio ({currency})</th>
+                  <th className="text-right py-2.5 px-2 font-medium">Día</th>
+                  <th className="text-right py-2.5 px-2 font-medium">1A</th>
+                  <th className="text-right py-2.5 px-2 font-medium">Cap. (B USD)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {allCompanies.map((c) => (
+                  <tr
+                    key={c.ticker}
+                    onClick={() => {
+                      onSelectCompany(c.ticker);
+                      onNavigate('stocks');
+                    }}
+                    className="border-b border-lightBorder/60 dark:border-darkBorder/60 hover:bg-lightBg dark:hover:bg-darkBg/60 cursor-pointer transition-colors"
+                  >
+                    <td className="sticky left-0 bg-lightCard dark:bg-darkCard py-2.5 px-2 whitespace-nowrap">
+                      <div className="flex items-center gap-2.5">
+                        <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
+                        <span className="font-bold text-amberOil">{c.ticker}</span>
+                        <span className="hidden sm:inline text-xs text-lightMuted dark:text-darkMuted">
+                          {c.name}
+                        </span>
+                      </div>
+                    </td>
+                    <td className="py-2.5 px-2 text-xs text-lightMuted dark:text-darkMuted whitespace-nowrap">
+                      {c.sector}
+                    </td>
+                    <td className="py-2.5 px-2 text-right font-medium tabular-nums whitespace-nowrap">
+                      {formatMoney(c.priceUsd, currency, rates)}
+                    </td>
+                    <td className="py-2.5 px-2 text-right">
+                      <ChangePill value={c.change1d} compact />
+                    </td>
+                    <td className="py-2.5 px-2 text-right">
+                      <ChangePill value={c.change1y} compact />
+                    </td>
+                    <td className="py-2.5 px-2 text-right tabular-nums">
+                      {formatNumber(c.marketCapB, 1)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      {/* Latest 6 key news */}
+      {latestNews.length > 0 && (
+        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <div className="flex items-center gap-2">
+              <Newspaper className="h-4 w-4 text-amberOil" />
+              <h2 className="text-base font-semibold">Últimas 6 noticias clave</h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('global')}
+              className="text-xs font-semibold text-amberOil hover:text-amberOil-hover whitespace-nowrap"
+            >
+              Ver todas las noticias →
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {latestNews.map((item, idx) => {
+              const safeUrl = isSafeUrl(item?.url) ? item.url : null;
+              return (
+                <article
+                  key={item?.id ?? idx}
+                  className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/40 dark:bg-darkBg/40 p-4 flex flex-col justify-between gap-3"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2 text-[10px]">
+                      <span
+                        className={`font-semibold px-2 py-0.5 rounded-full ${
+                          item?.origin === 'Argentina'
+                            ? 'bg-amberOil/15 text-amberOil'
+                            : 'bg-slate-500/20 text-lightMuted dark:text-darkMuted'
+                        }`}
+                      >
+                        {item?.origin || 'Global'}
+                      </span>
+                      <span className="text-lightMuted dark:text-darkMuted">
+                        {formatDateAr(item?.date)}
+                      </span>
+                    </div>
+                    <h3 className="text-xs sm:text-sm font-semibold leading-snug mb-1.5">
+                      {item?.title || 'Sin título'}
+                    </h3>
+                    <p className="text-[11px] text-lightMuted dark:text-darkMuted line-clamp-2">
+                      {item?.summary || ''}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-lightBorder/60 dark:border-darkBorder/60">
+                    <span className="text-[11px] text-lightMuted dark:text-darkMuted">
+                      {item?.source || 'Fuente'}
+                    </span>
+                    {safeUrl && (
+                      <a
+                        href={safeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-amberOil hover:text-amberOil-hover"
+                      >
+                        Leer
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

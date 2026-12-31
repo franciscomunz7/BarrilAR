@@ -542,6 +542,76 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
           })}
         </div>
       </section>
+
+      {/* Productividad relativa por operadora + Refinerías de Argentina */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
+          <h2 className="text-base font-semibold mb-1">Productividad relativa por operadora</h2>
+          <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
+            Barriles de petróleo diarios promedio por pozo activo (bbl/d por pozo)
+          </p>
+          <div className="w-full h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={[...(argentina.operators || [])]
+                  .filter((o) => o.activeWells > 0)
+                  .map((o) => ({
+                    name: o.name.split(' ')[0],
+                    fullName: o.name,
+                    prodPerWell: Number(((o.oilKbblD * 1000) / o.activeWells).toFixed(0)),
+                  }))
+                  .sort((a, b) => b.prodPerWell - a.prodPerWell)}
+                layout="vertical"
+                margin={{ top: 4, right: 20, left: 10, bottom: 4 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" stroke={getChartColors(isDark).grid} horizontal={false} />
+                <XAxis type="number" tick={{ fill: getChartColors(isDark).tick, fontSize: 10 }} axisLine={false} tickLine={false} />
+                <YAxis type="category" dataKey="name" tick={{ fill: getChartColors(isDark).tick, fontSize: 11 }} axisLine={false} tickLine={false} width={86} />
+                <Tooltip
+                  {...getTooltipProps(isDark, true)}
+                  formatter={(val, _n, props) => [`${formatInteger(val)} bbl/d`, props.payload.fullName]}
+                />
+                <Bar dataKey="prodPerWell" fill="#D4A14E" maxBarSize={16} radius={[0, 4, 4, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </section>
+
+        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
+          <div className="flex items-center gap-2 mb-1">
+            <Factory className="h-4 w-4 text-amberOil" />
+            <h2 className="text-base font-semibold">Refinerías de Argentina</h2>
+          </div>
+          <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
+            Capacidad de procesamiento instalada (miles de barriles diarios)
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead>
+                <tr className="border-b border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted">
+                  <th className="sticky left-0 bg-lightCard dark:bg-darkCard text-left py-2 px-2 font-medium">Refinería</th>
+                  <th className="text-left py-2 px-2 font-medium">Operadora</th>
+                  <th className="text-right py-2 px-2 font-medium">Cap. (kbbl/d)</th>
+                  <th className="text-right py-2 px-2 font-medium">Part. %</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(argentina.refineries || []).map((r) => (
+                  <tr key={r.name} className="border-b border-lightBorder/60 dark:border-darkBorder/60">
+                    <td className="sticky left-0 bg-lightCard dark:bg-darkCard py-2 px-2">
+                      <div className="font-semibold">{r.name}</div>
+                      <div className="text-[10px] text-lightMuted dark:text-darkMuted">{r.location}</div>
+                    </td>
+                    <td className="py-2 px-2 text-lightMuted dark:text-darkMuted whitespace-nowrap">{r.operator}</td>
+                    <td className="py-2 px-2 text-right font-semibold tabular-nums">{formatInteger(r.capacityKbd)}</td>
+                    <td className="py-2 px-2 text-right tabular-nums text-amberOil">{formatNumber(r.sharePct, 1)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

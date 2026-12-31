@@ -4,6 +4,7 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  Legend,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -32,12 +33,13 @@ export default function GlobalView({ globalData, isDark }) {
   const [topicFilter, setTopicFilter] = useState('Todos');
   const [originFilter, setOriginFilter] = useState('Todas');
   const [searchQuery, setSearchQuery] = useState('');
-  const [newsViewMode, setNewsViewMode] = useState('cards'); // cards | list
   const [expandedNewsId, setExpandedNewsId] = useState(null);
+  const [showAllNews, setShowAllNews] = useState(false);
 
   const safeData = globalData && typeof globalData === 'object' ? globalData : {};
   const newsList = Array.isArray(safeData.news) ? safeData.news : [];
   const topProducers = Array.isArray(safeData.topProducers) ? safeData.topProducers : [];
+  const quarterlySD = Array.isArray(safeData.quarterlySupplyDemand) ? safeData.quarterlySupplyDemand : [];
   const calendarList = Array.isArray(safeData.calendar) ? safeData.calendar : [];
   const sd = safeData.supplyDemand && typeof safeData.supplyDemand === 'object' ? safeData.supplyDemand : {};
   const tradeFlows = safeData.tradeFlows && typeof safeData.tradeFlows === 'object' ? safeData.tradeFlows : null;
@@ -64,6 +66,8 @@ export default function GlobalView({ globalData, isDark }) {
     });
   }, [newsList, topicFilter, originFilter, searchQuery]);
 
+  const visibleNews = showAllNews ? filteredNews : filteredNews.slice(0, 12);
+
   const { grid: gridColor, tick: tickColor } = getChartColors(isDark);
   const barTooltipProps = getTooltipProps(isDark, true);
 
@@ -72,11 +76,11 @@ export default function GlobalView({ globalData, isDark }) {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Global, Noticias & Balance</h1>
         <p className="text-sm text-lightMuted dark:text-darkMuted">
-          Balance mundial de petróleo, principales productores y noticias con enlaces directos al medio original
+          Balance mundial de petróleo, Top 12 productores y noticias con enlaces directos al medio original
         </p>
       </div>
 
-      {/* Supply vs Demand strip */}
+      {/* Supply vs Demand KPI strip */}
       <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: 'Oferta mundial', val: `${formatNumber(sd.globalSupplyMbblD, 1)} MMbbl/d` },
@@ -99,55 +103,61 @@ export default function GlobalView({ globalData, isDark }) {
         ))}
       </section>
 
-      {/* Expandable News Feed */}
+      {/* Quarterly Supply vs Demand Chart */}
+      {quarterlySD.length > 0 && (
+        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
+          <h2 className="text-base font-semibold mb-1">Balance Mundial Oferta vs. Demanda (trimestral)</h2>
+          <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
+            Millones de barriles diarios (MMbbl/d)
+          </p>
+          <div className="overflow-x-auto">
+            <div className="min-w-[600px]">
+              <div className="w-full h-72">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={quarterlySD} barGap={6} margin={{ top: 12, right: 20, left: 4, bottom: 8 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                    <XAxis dataKey="quarter" tick={{ fill: tickColor, fontSize: 11 }} axisLine={false} tickLine={false} />
+                    <YAxis domain={[100, 'auto']} tick={{ fill: tickColor, fontSize: 11 }} axisLine={false} tickLine={false} width={48} />
+                    <Tooltip {...barTooltipProps} formatter={(val, name) => [`${formatNumber(val, 1)} MMbbl/d`, name]} />
+                    <Legend wrapperStyle={{ fontSize: '12px' }} />
+                    <Bar dataKey="supply" name="Oferta" fill="#D4A14E" maxBarSize={28} radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="demand" name="Demanda" fill="#10B981" maxBarSize={28} radius={[4, 4, 0, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Expandable News Feed (single clean view, no Tarjetas/Lista toggle) */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
         <div className="flex flex-col gap-3 mb-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div className="flex items-center gap-2">
               <Newspaper className="h-4 w-4 text-amberOil" />
-              <h2 className="text-base font-semibold">Noticias y análisis</h2>
+              <h2 className="text-base font-semibold">
+                Noticias y análisis ({filteredNews.length})
+              </h2>
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5">
-                {ORIGIN_FILTERS.map((orig) => (
-                  <button
-                    key={orig}
-                    type="button"
-                    onClick={() => setOriginFilter(orig)}
-                    className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
-                      originFilter === orig
-                        ? 'bg-amberOil text-darkBg'
-                        : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
-                    }`}
-                  >
-                    {orig}
-                  </button>
-                ))}
-              </div>
-              <div className="inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5">
+            <div className="inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5 self-start">
+              {ORIGIN_FILTERS.map((orig) => (
                 <button
+                  key={orig}
                   type="button"
-                  onClick={() => setNewsViewMode('cards')}
-                  className={`rounded-md px-2.5 py-1 text-xs font-medium ${
-                    newsViewMode === 'cards'
-                      ? 'bg-lightCard dark:bg-darkCard text-lightText dark:text-darkText shadow-sm'
-                      : 'text-lightMuted dark:text-darkMuted'
+                  onClick={() => {
+                    setOriginFilter(orig);
+                    setShowAllNews(false);
+                  }}
+                  className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                    originFilter === orig
+                      ? 'bg-amberOil text-darkBg'
+                      : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
                   }`}
                 >
-                  Tarjetas
+                  {orig}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setNewsViewMode('list')}
-                  className={`rounded-md px-2.5 py-1 text-xs font-medium ${
-                    newsViewMode === 'list'
-                      ? 'bg-lightCard dark:bg-darkCard text-lightText dark:text-darkText shadow-sm'
-                      : 'text-lightMuted dark:text-darkMuted'
-                  }`}
-                >
-                  Lista
-                </button>
-              </div>
+              ))}
             </div>
           </div>
 
@@ -177,7 +187,10 @@ export default function GlobalView({ globalData, isDark }) {
                 <button
                   key={t}
                   type="button"
-                  onClick={() => setTopicFilter(t)}
+                  onClick={() => {
+                    setTopicFilter(t);
+                    setShowAllNews(false);
+                  }}
                   className={`rounded-lg px-2.5 py-1 text-xs font-medium border transition-colors ${
                     topicFilter === t
                       ? 'bg-amberOil/15 text-amberOil border-amberOil/50'
@@ -191,13 +204,13 @@ export default function GlobalView({ globalData, isDark }) {
           </div>
         </div>
 
-        <div className="space-y-2">
-          {filteredNews.length === 0 ? (
+        <div className="space-y-2.5">
+          {visibleNews.length === 0 ? (
             <p className="text-xs text-lightMuted dark:text-darkMuted py-4 text-center">
               No hay noticias que coincidan con los filtros seleccionados.
             </p>
           ) : (
-            filteredNews.map((item, idx) => {
+            visibleNews.map((item, idx) => {
               const id = item.id ?? `news-${idx}`;
               const isOpen = expandedNewsId === id;
               const safeUrl = isSafeUrl(item.url) ? item.url : null;
@@ -209,12 +222,19 @@ export default function GlobalView({ globalData, isDark }) {
                   <button
                     type="button"
                     onClick={() => setExpandedNewsId(isOpen ? null : id)}
-                    className={`w-full text-left flex items-start justify-between gap-3 hover:bg-lightBg dark:hover:bg-darkBg/70 transition-colors ${
-                      newsViewMode === 'list' ? 'px-3.5 py-2.5' : 'p-4'
-                    }`}
+                    className="w-full text-left p-4 flex items-start justify-between gap-3 hover:bg-lightBg dark:hover:bg-darkBg/70 transition-colors"
                   >
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                            item.origin === 'Argentina'
+                              ? 'bg-amberOil/15 text-amberOil'
+                              : 'bg-slate-500/20 text-lightMuted dark:text-darkMuted'
+                          }`}
+                        >
+                          {item.origin || 'Global'}
+                        </span>
                         <span
                           className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
                             item.type === 'Noticia' || item.type === 'Hecho confirmado'
@@ -225,8 +245,8 @@ export default function GlobalView({ globalData, isDark }) {
                           {item.type || 'Noticia'}
                         </span>
                         <span className="text-[11px] text-lightMuted dark:text-darkMuted">
-                          {item.origin || 'Global'} · {item.topic || 'Mercados'} ·{' '}
-                          {formatDateAr(item.date)} · {item.source || 'Fuente externa'}
+                          {item.topic || 'Mercados'} · {formatDateAr(item.date)} ·{' '}
+                          {item.source || 'Fuente externa'}
                         </span>
                       </div>
                       <h3 className="text-sm font-semibold leading-snug">
@@ -271,15 +291,35 @@ export default function GlobalView({ globalData, isDark }) {
             })
           )}
         </div>
+
+        {filteredNews.length > 12 && (
+          <div className="mt-4 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAllNews((v) => !v)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder px-4 py-2 text-xs font-medium hover:border-amberOil hover:text-amberOil transition-colors"
+            >
+              {showAllNews ? (
+                <>
+                  Ver menos <ChevronUp className="h-3.5 w-3.5" />
+                </>
+              ) : (
+                <>
+                  Ver más noticias ({filteredNews.length - 12} restantes) <ChevronDown className="h-3.5 w-3.5" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </section>
 
-      {/* Top 10 Producers + Calendar */}
+      {/* Top 12 Producers + Calendar */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <section className="lg:col-span-2 rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
               <Globe2 className="h-4 w-4 text-amberOil" />
-              <h2 className="text-base font-semibold">Top 10 productores mundiales</h2>
+              <h2 className="text-base font-semibold">Top 12 productores mundiales</h2>
             </div>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
               Millones de barriles diarios (MMbbl/d) · Argentina destacada en ámbar
@@ -312,7 +352,7 @@ export default function GlobalView({ globalData, isDark }) {
                   {...barTooltipProps}
                   formatter={(val) => [`${formatNumber(val, 2)} MMbbl/d`, 'Producción']}
                 />
-                <Bar dataKey="mbblD" maxBarSize={22} radius={[0, 4, 4, 0]}>
+                <Bar dataKey="mbblD" maxBarSize={20} radius={[0, 4, 4, 0]}>
                   {topProducers.map((entry, idx) => (
                     <Cell
                       key={entry?.country ?? idx}

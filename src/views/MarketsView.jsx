@@ -495,7 +495,7 @@ export default function MarketsView({ markets, currency, rates, isDark, isSimple
         markets={markets}
         currency={currency}
         rates={rates}
-        isSimple={isSimple}
+        isDark={isDark}
       />
     </div>
   );

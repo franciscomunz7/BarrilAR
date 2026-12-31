@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
+  Bar,
+  BarChart,
   CartesianGrid,
   Legend,
   Line,
@@ -10,10 +12,12 @@ import {
   YAxis,
 } from 'recharts';
 import { GitCompare, Search, X } from 'lucide-react';
-import { ChangePill, DataStatusBadge, ViewToggle } from '../components/UI';
+import { ChangePill, ViewToggle } from '../components/UI';
+import CompanyLogo from '../components/CompanyLogo';
 import { formatDateAr, formatMoney, formatNumber } from '../utils/format';
+import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 
-const COMPARE_COLORS = ['#D4A14E', '#10B981', '#60A5FA'];
+const COMPARE_COLORS = ['#D4A14E', '#10B981', '#60A5FA', '#A78BFA'];
 
 export default function StocksView({
   companies,
@@ -25,18 +29,18 @@ export default function StocksView({
 }) {
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState('cards');
-  const [compareTickers, setCompareTickers] = useState(['YPF', 'VIST']);
+  const [compareTickers, setCompareTickers] = useState(['YPF', 'VIST', 'PBR']);
 
-  const list = companies.companies || [];
+  const list = Array.isArray(companies?.companies) ? companies.companies : [];
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return list;
     return list.filter(
       (c) =>
-        c.ticker.toLowerCase().includes(q) ||
-        c.name.toLowerCase().includes(q) ||
-        c.country.toLowerCase().includes(q) ||
-        c.sector.toLowerCase().includes(q)
+        String(c.ticker ?? '').toLowerCase().includes(q) ||
+        String(c.name ?? '').toLowerCase().includes(q) ||
+        String(c.country ?? '').toLowerCase().includes(q) ||
+        String(c.sector ?? '').toLowerCase().includes(q)
     );
   }, [list, query]);
 
@@ -47,7 +51,7 @@ export default function StocksView({
       if (prev.includes(ticker)) {
         return prev.length > 1 ? prev.filter((t) => t !== ticker) : prev;
       }
-      if (prev.length >= 3) {
+      if (prev.length >= 4) {
         return [...prev.slice(1), ticker];
       }
       return [...prev, ticker];
@@ -59,36 +63,47 @@ export default function StocksView({
     [compareTickers, list]
   );
 
-  // Normalized performance base 100 for side-by-side comparison
   const comparisonChartData = useMemo(() => {
-    if (comparedCompanies.length === 0) return [];
+    if (comparedCompanies.length === 0 || !comparedCompanies[0]?.history?.length) return [];
     const dates = comparedCompanies[0].history.map((h) => h.date);
     return dates.map((date, idx) => {
       const row = { date };
       comparedCompanies.forEach((c) => {
-        const first = c.history[0]?.price || 1;
-        const curr = c.history[idx]?.price || first;
+        const first = c.history?.[0]?.price || 1;
+        const curr = c.history?.[idx]?.price || first;
         row[c.ticker] = Number(((curr / first) * 100).toFixed(1));
       });
       return row;
     });
   }, [comparedCompanies]);
 
-  const gridColor = isDark ? '#232833' : '#E3E6EC';
-  const tickColor = isDark ? '#9AA2B1' : '#5B6474';
-  const tooltipBg = isDark ? '#161A22' : '#FFFFFF';
-  const tooltipBorder = isDark ? '#2D3545' : '#D8DEE8';
+  const marketCapRank = useMemo(
+    () => [...list].sort((a, b) => (b.marketCapB || 0) - (a.marketCapB || 0)),
+    [list]
+  );
+  const liftingRank = useMemo(
+    () =>
+      [...list]
+        .filter((c) => (c.liftingCostUsd || 0) > 0)
+        .sort((a, b) => (a.liftingCostUsd || 0) - (b.liftingCostUsd || 0)),
+    [list]
+  );
+  const divRank = useMemo(
+    () => [...list].sort((a, b) => (b.dividendYield || 0) - (a.dividendYield || 0)),
+    [list]
+  );
+
+  const { grid: gridColor, tick: tickColor } = getChartColors(isDark);
+  const lineTooltipProps = getTooltipProps(isDark, false);
+  const barTooltipProps = getTooltipProps(isDark, true);
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Acciones & Comparador</h1>
-          <p className="text-sm text-lightMuted dark:text-darkMuted">
-            Directorio de energéticas clave, ficha financiera/operativa y comparación lado a lado
-          </p>
-        </div>
-        <DataStatusBadge isSample={companies.isSample} lastUpdated={companies.lastUpdated} />
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight">Acciones & Comparador ({list.length})</h1>
+        <p className="text-sm text-lightMuted dark:text-darkMuted">
+          Directorio energético global y argentino, ficha financiera/operativa y comparación lado a lado de hasta 4 empresas
+        </p>
       </div>
 
       {/* Search & view toggle */}
@@ -118,7 +133,7 @@ export default function StocksView({
 
       {/* Directory */}
       {mode === 'cards' ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {filtered.map((c) => {
             const isSelected = activeCompany?.ticker === c.ticker;
             const inCompare = compareTickers.includes(c.ticker);
@@ -135,18 +150,42 @@ export default function StocksView({
                   <button
                     type="button"
                     onClick={() => onSelectCompany(c.ticker)}
-                    className="text-left"
+                    className="flex items-center gap-2.5 text-left min-w-0"
                   >
-                    <div className="text-base font-bold">{c.ticker}</div>
-                    <div className="text-xs text-lightMuted dark:text-darkMuted">
-                      {c.name} · {c.country}
+                    <CompanyLogo ticker={c.ticker} name={c.name} size="md" />
+                    <div className="min-w-0">
+                      <div className="text-sm font-bold">{c.ticker}</div>
+                      <div className="text-[11px] text-lightMuted dark:text-darkMuted truncate">
+                        {c.name}
+                      </div>
                     </div>
                   </button>
                   <ChangePill value={c.change1d} compact />
                 </div>
 
-                <div className="text-2xl font-bold tabular-nums mb-3">
+                <div className="text-xl font-bold tabular-nums mb-2">
                   {formatMoney(c.priceUsd, currency, usdArsRate)}
+                </div>
+
+                <div className="grid grid-cols-3 gap-1 text-[10px] text-lightMuted dark:text-darkMuted mb-3">
+                  <div>
+                    <span className="block">P/E</span>
+                    <span className="font-semibold text-lightText dark:text-darkText tabular-nums">
+                      {formatNumber(c.peRatio, 1)}x
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block">Div.</span>
+                    <span className="font-semibold text-lightText dark:text-darkText tabular-nums">
+                      {formatNumber(c.dividendYield, 1)}%
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block">1A</span>
+                    <span className={`font-semibold tabular-nums ${(c.change1y || 0) >= 0 ? 'text-up' : 'text-down'}`}>
+                      {formatNumber(c.change1y, 1)}%
+                    </span>
+                  </div>
                 </div>
 
                 <div className="flex items-center justify-between text-xs border-t border-lightBorder/60 dark:border-darkBorder/60 pt-2.5">
@@ -155,7 +194,7 @@ export default function StocksView({
                     onClick={() => onSelectCompany(c.ticker)}
                     className="font-medium text-amberOil hover:text-amberOil-hover"
                   >
-                    Ver ficha completa
+                    Ver ficha
                   </button>
                   <button
                     type="button"
@@ -176,17 +215,22 @@ export default function StocksView({
         </div>
       ) : (
         <div className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-4 overflow-x-auto">
-          <table className="w-full text-sm">
+          <table className="w-full text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-lightBorder dark:border-darkBorder text-xs text-lightMuted dark:text-darkMuted">
-                <th className="text-left py-2.5 px-2 font-medium">Ticker</th>
-                <th className="text-left py-2.5 px-2 font-medium">Empresa</th>
+                <th className="sticky left-0 bg-lightCard dark:bg-darkCard text-left py-2.5 px-2 font-medium">
+                  Empresa
+                </th>
                 <th className="text-right py-2.5 px-2 font-medium">Precio ({currency})</th>
-                <th className="text-right py-2.5 px-2 font-medium">Día</th>
+                <th className="text-right py-2.5 px-2 font-medium">1D</th>
                 <th className="text-right py-2.5 px-2 font-medium">1A</th>
+                <th className="text-right py-2.5 px-2 font-medium">Cap. (B)</th>
+                <th className="text-right py-2.5 px-2 font-medium">P/E</th>
+                <th className="text-right py-2.5 px-2 font-medium">EV/EBITDAX</th>
+                <th className="text-right py-2.5 px-2 font-medium">Div.</th>
                 <th className="text-right py-2.5 px-2 font-medium">Prod. (kboe/d)</th>
-                <th className="text-right py-2.5 px-2 font-medium">Lifting (USD)</th>
-                <th className="text-center py-2.5 px-2 font-medium">Comparar</th>
+                <th className="text-right py-2.5 px-2 font-medium">Lifting</th>
+                <th className="text-center py-2.5 px-2 font-medium">Comp.</th>
               </tr>
             </thead>
             <tbody>
@@ -202,18 +246,18 @@ export default function StocksView({
                     }`}
                   >
                     <td
-                      className="py-2.5 px-2 font-bold text-amberOil cursor-pointer"
+                      className="sticky left-0 bg-lightCard dark:bg-darkCard py-2.5 px-2 cursor-pointer whitespace-nowrap"
                       onClick={() => onSelectCompany(c.ticker)}
                     >
-                      {c.ticker}
+                      <div className="flex items-center gap-2">
+                        <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
+                        <span className="font-bold text-amberOil">{c.ticker}</span>
+                        <span className="hidden md:inline text-xs text-lightMuted dark:text-darkMuted">
+                          {c.name}
+                        </span>
+                      </div>
                     </td>
-                    <td
-                      className="py-2.5 px-2 cursor-pointer"
-                      onClick={() => onSelectCompany(c.ticker)}
-                    >
-                      {c.name}
-                    </td>
-                    <td className="py-2.5 px-2 text-right font-medium tabular-nums">
+                    <td className="py-2.5 px-2 text-right font-medium tabular-nums whitespace-nowrap">
                       {formatMoney(c.priceUsd, currency, usdArsRate)}
                     </td>
                     <td className="py-2.5 px-2 text-right">
@@ -222,11 +266,15 @@ export default function StocksView({
                     <td className="py-2.5 px-2 text-right">
                       <ChangePill value={c.change1y} compact />
                     </td>
+                    <td className="py-2.5 px-2 text-right tabular-nums">{formatNumber(c.marketCapB, 1)}</td>
+                    <td className="py-2.5 px-2 text-right tabular-nums">{formatNumber(c.peRatio, 1)}x</td>
+                    <td className="py-2.5 px-2 text-right tabular-nums">{formatNumber(c.evEbitdax, 1)}x</td>
+                    <td className="py-2.5 px-2 text-right tabular-nums">{formatNumber(c.dividendYield, 1)}%</td>
                     <td className="py-2.5 px-2 text-right tabular-nums">
-                      {formatNumber(c.productionKboed, 0)}
+                      {c.productionKboed ? formatNumber(c.productionKboed, 0) : '—'}
                     </td>
                     <td className="py-2.5 px-2 text-right tabular-nums">
-                      {formatNumber(c.liftingCostUsd, 1)}
+                      {c.liftingCostUsd ? `USD ${formatNumber(c.liftingCostUsd, 1)}` : '—'}
                     </td>
                     <td className="py-2.5 px-2 text-center">
                       <button
@@ -253,21 +301,24 @@ export default function StocksView({
       {activeCompany && (
         <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 sm:p-6">
           <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-5">
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-semibold px-2 py-0.5 rounded bg-amberOil/15 text-amberOil">
-                  {activeCompany.exchange}
-                </span>
-                <span className="text-xs text-lightMuted dark:text-darkMuted">
-                  {activeCompany.sector} · {activeCompany.country}
-                </span>
+            <div className="flex items-start gap-3.5">
+              <CompanyLogo ticker={activeCompany.ticker} name={activeCompany.name} size="lg" />
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded bg-amberOil/15 text-amberOil">
+                    {activeCompany.exchange}
+                  </span>
+                  <span className="text-xs text-lightMuted dark:text-darkMuted">
+                    {activeCompany.sector} · {activeCompany.country}
+                  </span>
+                </div>
+                <h2 className="text-xl font-bold">
+                  {activeCompany.name} ({activeCompany.ticker})
+                </h2>
+                <p className="text-sm text-lightMuted dark:text-darkMuted mt-1 max-w-3xl">
+                  {activeCompany.summary}
+                </p>
               </div>
-              <h2 className="text-xl font-bold">
-                {activeCompany.name} ({activeCompany.ticker})
-              </h2>
-              <p className="text-sm text-lightMuted dark:text-darkMuted mt-1 max-w-3xl">
-                {activeCompany.summary}
-              </p>
             </div>
             <div className="text-left md:text-right shrink-0">
               <div className="text-2xl font-bold tabular-nums">
@@ -275,7 +326,7 @@ export default function StocksView({
               </div>
               <div className="mt-1 flex md:justify-end gap-2">
                 <ChangePill value={activeCompany.change1d} compact />
-                <span className="text-xs text-lightMuted dark:text-darkMuted self-center">
+                <span className="text-xs text-lightMuted dark:text-darkMuted self-center tabular-nums">
                   1A: {formatNumber(activeCompany.change1y, 1)}%
                 </span>
               </div>
@@ -285,14 +336,19 @@ export default function StocksView({
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             {[
               { label: 'Cap. bursátil', val: `USD ${formatNumber(activeCompany.marketCapB, 1)}B` },
-              { label: 'Ingresos', val: `USD ${formatNumber(activeCompany.revenueB, 1)}B` },
-              { label: 'EBITDA', val: `USD ${formatNumber(activeCompany.ebitdaB, 2)}B` },
-              { label: 'Deuda neta', val: `USD ${formatNumber(activeCompany.netDebtB, 2)}B` },
-              { label: 'Flujo de caja libre', val: `USD ${formatNumber(activeCompany.freeCashFlowB, 2)}B` },
+              { label: 'P/E', val: `${formatNumber(activeCompany.peRatio, 1)}x` },
+              { label: 'EV / EBITDAX', val: `${formatNumber(activeCompany.evEbitdax, 1)}x` },
+              { label: 'Deuda / EBITDA', val: `${formatNumber(activeCompany.debtToEbitda, 2)}x` },
+              { label: 'ROE / ROCE', val: `${formatNumber(activeCompany.rocePct, 1)}%` },
+              { label: 'FCF Yield', val: `${formatNumber(activeCompany.fcfYieldPct, 1)}%` },
               { label: 'Dividendo anual', val: `${formatNumber(activeCompany.dividendYield, 2)}%` },
-              { label: 'Producción', val: `${formatNumber(activeCompany.productionKboed, 1)} kboe/d` },
-              { label: 'Reservas 1P', val: `${formatNumber(activeCompany.reservesMmboe, 0)} MMboe` },
-              { label: 'Lifting cost', val: `USD ${formatNumber(activeCompany.liftingCostUsd, 1)}/boe` },
+              { label: 'Producción', val: activeCompany.productionKboed ? `${formatNumber(activeCompany.productionKboed, 1)} kboe/d` : 'Midstream / Servicios' },
+              { label: '% Petróleo / Gas', val: activeCompany.oilGasMixPct ? `${activeCompany.oilGasMixPct}% / ${100 - activeCompany.oilGasMixPct}%` : '—' },
+              { label: 'Lifting cost', val: activeCompany.liftingCostUsd ? `USD ${formatNumber(activeCompany.liftingCostUsd, 1)}/boe` : '—' },
+              { label: 'Breakeven est.', val: activeCompany.breakevenUsd ? `USD ${formatNumber(activeCompany.breakevenUsd, 1)}/bbl` : '—' },
+              { label: 'Reservas 1P', val: activeCompany.reservesMmboe ? `${formatNumber(activeCompany.reservesMmboe, 0)} MMboe` : '—' },
+              { label: 'Ratio R/P', val: activeCompany.reserveLifeYears ? `${formatNumber(activeCompany.reserveLifeYears, 1)} años` : '—' },
+              { label: 'Capex / boe', val: activeCompany.capexPerBoe ? `USD ${formatNumber(activeCompany.capexPerBoe, 1)}` : '—' },
               { label: 'Próximo balance', val: formatDateAr(activeCompany.nextEarnings) },
             ].map((item) => (
               <div
@@ -307,11 +363,68 @@ export default function StocksView({
         </section>
       )}
 
-      {/* Side-by-side Comparator */}
+      {/* Horizontal Visual Rankings (Market Cap, Lifting Cost, Dividend Yield) */}
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
+          <h3 className="text-sm font-semibold mb-1">Ranking Market Cap (B USD)</h3>
+          <p className="text-[11px] text-lightMuted dark:text-darkMuted mb-3">
+            Valor de mercado de las {list.length} energéticas
+          </p>
+          <div className="w-full h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={marketCapRank} layout="vertical" margin={{ top: 4, right: 16, left: 4, bottom: 4 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke={gridColor} horizontal={false} />
+                <XAxis type="number" tick={{ fill: tickColor, fontSize: 10 }} axisLine={false} tickLine={false} />
+                <YAxis type="category" dataKey="ticker" tick={{ fill: tickColor, fontSize: 11 }} axisLine={false} tickLine={false} width={48} />
+                <Tooltip {...barTooltipProps} formatter={(v) => [`USD ${formatNumber(v, 1)}B`, 'Market Cap']} />
+                <Bar dataKey="marketCapB" fill="#D4A14E" maxBarSize={16} radius={[0, 4, 4, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
+          <h3 className="text-sm font-semibold mb-1">Ranking Lifting Cost (USD/boe)</h3>
+          <p className="text-[11px] text-lightMuted dark:text-darkMuted mb-3">
+            Menor costo operativo de extracción primero
+          </p>
+          <div className="w-full h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={liftingRank} layout="vertical" margin={{ top: 4, right: 16, left: 4, bottom: 4 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke={gridColor} horizontal={false} />
+                <XAxis type="number" tick={{ fill: tickColor, fontSize: 10 }} axisLine={false} tickLine={false} />
+                <YAxis type="category" dataKey="ticker" tick={{ fill: tickColor, fontSize: 11 }} axisLine={false} tickLine={false} width={48} />
+                <Tooltip {...barTooltipProps} formatter={(v) => [`USD ${formatNumber(v, 1)}/boe`, 'Lifting Cost']} />
+                <Bar dataKey="liftingCostUsd" fill="#10B981" maxBarSize={16} radius={[0, 4, 4, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
+          <h3 className="text-sm font-semibold mb-1">Ranking Dividend Yield (%)</h3>
+          <p className="text-[11px] text-lightMuted dark:text-darkMuted mb-3">
+            Rendimiento anual estimado por dividendos
+          </p>
+          <div className="w-full h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={divRank} layout="vertical" margin={{ top: 4, right: 16, left: 4, bottom: 4 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke={gridColor} horizontal={false} />
+                <XAxis type="number" tick={{ fill: tickColor, fontSize: 10 }} axisLine={false} tickLine={false} />
+                <YAxis type="category" dataKey="ticker" tick={{ fill: tickColor, fontSize: 11 }} axisLine={false} tickLine={false} width={48} />
+                <Tooltip {...barTooltipProps} formatter={(v) => [`${formatNumber(v, 2)}%`, 'Dividend Yield']} />
+                <Bar dataKey="dividendYield" fill="#60A5FA" maxBarSize={16} radius={[0, 4, 4, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </section>
+
+      {/* Side-by-side Comparator (up to 4) */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
-            <h2 className="text-base font-semibold">Comparador lado a lado (hasta 3 empresas)</h2>
+            <h2 className="text-base font-semibold">Comparador lado a lado (hasta 4 empresas)</h2>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
               Seleccioná con el botón Comparar en el listado superior · Gráfico normalizado base 100
             </p>
@@ -323,6 +436,7 @@ export default function StocksView({
                 className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold border border-lightBorder dark:border-darkBorder"
                 style={{ color: COMPARE_COLORS[idx % COMPARE_COLORS.length] }}
               >
+                <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
                 {c.ticker}
               </span>
             ))}
@@ -335,29 +449,9 @@ export default function StocksView({
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={comparisonChartData} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
                   <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                  <XAxis
-                    dataKey="date"
-                    tick={{ fill: tickColor, fontSize: 11 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    tick={{ fill: tickColor, fontSize: 11 }}
-                    axisLine={false}
-                    tickLine={false}
-                    width={46}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      backgroundColor: tooltipBg,
-                      borderColor: tooltipBorder,
-                      borderRadius: '0.75rem',
-                      fontSize: '12px',
-                    }}
-                      labelStyle={{ color: isDark ? '#F4F5F7' : '#111318', fontWeight: 600, marginBottom: '4px' }}
-                      itemStyle={{ color: isDark ? '#E5E7EB' : '#374151' }}
-                      cursor={{ fill: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)', stroke: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)' }}
-                  />
+                  <XAxis dataKey="date" tick={{ fill: tickColor, fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <YAxis tick={{ fill: tickColor, fontSize: 11 }} axisLine={false} tickLine={false} width={46} />
+                  <Tooltip {...lineTooltipProps} />
                   <Legend wrapperStyle={{ fontSize: '12px' }} />
                   {comparedCompanies.map((c, idx) => (
                     <Line
@@ -379,7 +473,9 @@ export default function StocksView({
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-lightBorder dark:border-darkBorder text-xs text-lightMuted dark:text-darkMuted">
-                <th className="text-left py-2 px-2 font-medium">Métrica</th>
+                <th className="sticky left-0 bg-lightCard dark:bg-darkCard text-left py-2 px-2 font-medium">
+                  Métrica
+                </th>
                 {comparedCompanies.map((c) => (
                   <th key={c.ticker} className="text-right py-2 px-2 font-semibold">
                     {c.ticker}
@@ -392,19 +488,21 @@ export default function StocksView({
                 { label: `Precio (${currency})`, fn: (c) => formatMoney(c.priceUsd, currency, usdArsRate) },
                 { label: 'Variación 1A', fn: (c) => `${formatNumber(c.change1y, 1)}%` },
                 { label: 'Cap. bursátil (B USD)', fn: (c) => formatNumber(c.marketCapB, 1) },
-                { label: 'EBITDA (B USD)', fn: (c) => formatNumber(c.ebitdaB, 2) },
-                { label: 'Deuda neta (B USD)', fn: (c) => formatNumber(c.netDebtB, 2) },
+                { label: 'P/E', fn: (c) => `${formatNumber(c.peRatio, 1)}x` },
+                { label: 'EV/EBITDAX', fn: (c) => `${formatNumber(c.evEbitdax, 1)}x` },
+                { label: 'Deuda/EBITDA', fn: (c) => `${formatNumber(c.debtToEbitda, 2)}x` },
+                { label: 'ROCE (%)', fn: (c) => `${formatNumber(c.rocePct, 1)}%` },
                 { label: 'Dividendo (%)', fn: (c) => `${formatNumber(c.dividendYield, 2)}%` },
-                { label: 'Producción (kboe/d)', fn: (c) => formatNumber(c.productionKboed, 1) },
-                { label: 'Lifting cost (USD/boe)', fn: (c) => formatNumber(c.liftingCostUsd, 1) },
+                { label: 'Producción (kboe/d)', fn: (c) => (c.productionKboed ? formatNumber(c.productionKboed, 1) : '—') },
+                { label: 'Lifting cost (USD/boe)', fn: (c) => (c.liftingCostUsd ? formatNumber(c.liftingCostUsd, 1) : '—') },
+                { label: 'Breakeven (USD/bbl)', fn: (c) => (c.breakevenUsd ? formatNumber(c.breakevenUsd, 1) : '—') },
               ].map((row) => (
-                <tr
-                  key={row.label}
-                  className="border-b border-lightBorder/60 dark:border-darkBorder/60"
-                >
-                  <td className="py-2 px-2 text-lightMuted dark:text-darkMuted">{row.label}</td>
+                <tr key={row.label} className="border-b border-lightBorder/60 dark:border-darkBorder/60">
+                  <td className="sticky left-0 bg-lightCard dark:bg-darkCard py-2 px-2 text-lightMuted dark:text-darkMuted whitespace-nowrap">
+                    {row.label}
+                  </td>
                   {comparedCompanies.map((c) => (
-                    <td key={c.ticker} className="py-2 px-2 text-right font-medium tabular-nums">
+                    <td key={c.ticker} className="py-2 px-2 text-right font-medium tabular-nums whitespace-nowrap">
                       {row.fn(c)}
                     </td>
                   ))}

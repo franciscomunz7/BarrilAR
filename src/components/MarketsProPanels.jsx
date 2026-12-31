@@ -1,9 +1,20 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpDown, Flame } from 'lucide-react';
-import { formatMoney, formatNumber } from '../utils/format';
+import {
+  CartesianGrid,
+  Legend,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { ArrowUpDown, Flame, TrendingDown } from 'lucide-react';
+import { convertFromUsd, formatMoney, formatNumber } from '../utils/format';
+import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 import InfoTip from './InfoTip';
 
-export default function MarketsProPanels({ markets, currency, rates, isSimple }) {
+export default function MarketsProPanels({ markets, currency, rates, isDark }) {
   const [sortBy, setSortBy] = useState('api');
   const [sortDir, setSortDir] = useState('desc');
 
@@ -15,7 +26,6 @@ export default function MarketsProPanels({ markets, currency, rates, isSimple })
   const [gasolineGal, setGasolineGal] = useState(rbobDefault);
   const [dieselGal, setDieselGal] = useState(ulsdDefault);
 
-  // Crack Spread 3-2-1: (2 * gasoline*42 + 1 * diesel*42 - 3 * crude) / 3
   const crackSpreadUsd = (2 * gasolineGal * 42 + dieselGal * 42 - 3 * crudeUsd) / 3;
 
   const handleSort = (field) => {
@@ -36,6 +46,24 @@ export default function MarketsProPanels({ markets, currency, rates, isSimple })
     return arr;
   }, [markets.crudeQualities, sortBy, sortDir]);
 
+  const futuresData = useMemo(() => {
+    const raw = Array.isArray(markets.futuresCurve) ? markets.futuresCurve : [];
+    return raw.map((pt) => ({
+      tenor: pt.tenor,
+      brent: Number((convertFromUsd(pt.brent, currency, rates) || 0).toFixed(currency === 'ARS' ? 0 : 2)),
+      wti: Number((convertFromUsd(pt.wti, currency, rates) || 0).toFixed(currency === 'ARS' ? 0 : 2)),
+    }));
+  }, [markets.futuresCurve, currency, rates]);
+
+  const curveIsBackwardation = useMemo(() => {
+    const raw = markets.futuresCurve || [];
+    if (raw.length < 2) return false;
+    return Number(raw[raw.length - 1].brent) < Number(raw[0].brent);
+  }, [markets.futuresCurve]);
+
+  const { grid: gridColor, tick: tickColor } = getChartColors(isDark);
+  const lineTooltipProps = getTooltipProps(isDark, false);
+
   return (
     <div className="space-y-6">
       {/* Crack Spread 3-2-1 Calculator */}
@@ -48,9 +76,7 @@ export default function MarketsProPanels({ markets, currency, rates, isSimple })
           </h2>
         </div>
         <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
-          {isSimple
-            ? 'Estima cuánto gana una refinería al transformar petróleo crudo en nafta y gasoil.'
-            : 'Fórmula estándar NYMEX: (2 × Gasolina×42 + 1 × Diésel×42 − 3 × Crudo) / 3'}
+          Fórmula estándar NYMEX: (2 × Gasolina×42 + 1 × Diésel×42 − 3 × Crudo) / 3
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
@@ -112,6 +138,97 @@ export default function MarketsProPanels({ markets, currency, rates, isSimple })
         </div>
       </section>
 
+      {/* Futures Curve (Contango vs Backwardation) */}
+      {futuresData.length > 0 && (
+        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <div className="flex items-center gap-2">
+                <TrendingDown className="h-4 w-4 text-amberOil" />
+                <h2 className="text-base font-semibold">
+                  Curva de Futuros estimada ({currency})
+                  <InfoTip text="Backwardation: contratos futuros más baratos que el spot (suele indicar oferta física ajustada). Contango: futuros más caros que el spot." />
+                </h2>
+              </div>
+              <p className="text-xs text-lightMuted dark:text-darkMuted">
+                Estructura Spot a M+12 para Brent y WTI
+              </p>
+            </div>
+            <span
+              className={`self-start rounded-full px-2.5 py-1 text-[11px] font-semibold border ${
+                curveIsBackwardation
+                  ? 'bg-up/15 text-up border-up/30'
+                  : 'bg-amberOil/15 text-amberOil border-amberOil/30'
+              }`}
+            >
+              {curveIsBackwardation ? 'Backwardation (mercado ajustado)' : 'Contango'}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-center">
+            <div className="lg:col-span-2 overflow-x-auto">
+              <div className="min-w-[540px]">
+                <div className="w-full h-64">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={futuresData} margin={{ top: 12, right: 20, left: 6, bottom: 8 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                      <XAxis
+                        dataKey="tenor"
+                        tick={{ fill: tickColor, fontSize: 11 }}
+                        axisLine={false}
+                        tickLine={false}
+                      />
+                      <YAxis
+                        tick={{ fill: tickColor, fontSize: 11 }}
+                        axisLine={false}
+                        tickLine={false}
+                        domain={['auto', 'auto']}
+                        width={currency === 'ARS' ? 72 : 52}
+                      />
+                      <Tooltip
+                        {...lineTooltipProps}
+                        formatter={(val, name) => [
+                          `${currency} ${formatNumber(val, currency === 'ARS' ? 0 : 2)}`,
+                          name === 'brent' ? 'Brent' : 'WTI',
+                        ]}
+                      />
+                      <Legend wrapperStyle={{ fontSize: '12px' }} />
+                      <Line type="monotone" dataKey="brent" name="Brent" stroke="#D4A14E" strokeWidth={2.4} dot={{ r: 3 }} />
+                      <Line type="monotone" dataKey="wti" name="WTI" stroke="#10B981" strokeWidth={2.4} dot={{ r: 3 }} />
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs">
+                <thead>
+                  <tr className="border-b border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted">
+                    <th className="text-left py-2 px-2 font-medium">Venc.</th>
+                    <th className="text-right py-2 px-2 font-medium">Brent</th>
+                    <th className="text-right py-2 px-2 font-medium">WTI</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {futuresData.map((row) => (
+                    <tr key={row.tenor} className="border-b border-lightBorder/60 dark:border-darkBorder/60">
+                      <td className="py-2 px-2 font-semibold">{row.tenor}</td>
+                      <td className="py-2 px-2 text-right tabular-nums text-amberOil">
+                        {formatNumber(row.brent, currency === 'ARS' ? 0 : 2)}
+                      </td>
+                      <td className="py-2 px-2 text-right tabular-nums text-up">
+                        {formatNumber(row.wti, currency === 'ARS' ? 0 : 2)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Crude Qualities Table */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
         <div className="mb-4">
@@ -150,7 +267,8 @@ export default function MarketsProPanels({ markets, currency, rates, isSimple })
                     % Azufre <ArrowUpDown className="h-3 w-3" />
                   </button>
                 </th>
-                <th className="text-left py-2.5 px-2 font-medium">Clasificación</th>
+                <th className="text-left py-2.5 px-2 font-medium">Tipo</th>
+                <th className="text-right py-2.5 px-2 font-medium">Dif. vs Brent</th>
                 <th className="text-right py-2.5 px-2 font-medium">
                   <button
                     type="button"
@@ -160,7 +278,7 @@ export default function MarketsProPanels({ markets, currency, rates, isSimple })
                     Precio ref. <ArrowUpDown className="h-3 w-3" />
                   </button>
                 </th>
-                <th className="text-left py-2.5 px-2 font-medium">Uso típico en refinería</th>
+                <th className="text-left py-2.5 px-2 font-medium">Refinería típica</th>
               </tr>
             </thead>
             <tbody>
@@ -193,6 +311,14 @@ export default function MarketsProPanels({ markets, currency, rates, isSimple })
                       <span className="rounded-full px-2 py-0.5 text-[10px] font-medium border border-lightBorder dark:border-darkBorder">
                         {q.classification}
                       </span>
+                    </td>
+                    <td
+                      className={`py-2.5 px-2 text-right tabular-nums whitespace-nowrap ${
+                        q.differentialUsd < 0 ? 'text-down' : 'text-lightMuted dark:text-darkMuted'
+                      }`}
+                    >
+                      {q.differentialUsd > 0 ? '+' : ''}
+                      {formatMoney(q.differentialUsd, currency, rates)}
                     </td>
                     <td className="py-2.5 px-2 text-right font-semibold tabular-nums whitespace-nowrap">
                       {formatMoney(q.priceUsd, currency, rates)}

@@ -250,6 +250,9 @@ def update_stocks(companies: dict) -> bool:
             div = info.get("dividendYield")
             if div is not None:
                 comp["dividendYield"] = round(float(div) * 100, 2)
+            pe = info.get("trailingPE") or info.get("forwardPE")
+            if pe is not None and float(pe) > 0:
+                comp["peRatio"] = round(float(pe), 1)
 
             updated = True
             logger.info("Acción actualizada %s: USD %.2f", ticker_symbol, latest)
@@ -303,22 +306,43 @@ def update_news(global_data: dict) -> bool:
             "https://econojournal.com.ar/feed/",
             "EconoJournal",
             "Argentina",
-            "Argentina / Vaca Muerta",
+            "Vaca Muerta",
             8,
         ),
         (
-            "https://news.google.com/rss/search?q=Vaca+Muerta+OR+petroleo+Argentina&hl=es-419&gl=AR&ceid=AR:es-419",
+            "https://news.google.com/rss/search?q=Vaca+Muerta+OR+YPF+OR+petroleo+Argentina&hl=es-419&gl=AR&ceid=AR:es-419",
             "Google News AR",
             "Argentina",
-            "Argentina / Vaca Muerta",
-            6,
+            "Argentina",
+            8,
         ),
         (
             "https://oilprice.com/rss/main",
             "OilPrice.com",
             "Global",
             "Mercados",
-            10,
+            8,
+        ),
+        (
+            "https://www.rigzone.com/news/rss/rigzone_latest.aspx",
+            "Rigzone",
+            "Global",
+            "Mercados",
+            6,
+        ),
+        (
+            "https://www.rigzone.com/news/rss/rigzone_production.aspx",
+            "Rigzone",
+            "Global",
+            "Producción",
+            6,
+        ),
+        (
+            "https://www.rigzone.com/news/rss/rigzone_finance.aspx",
+            "Rigzone",
+            "Global",
+            "Empresas",
+            6,
         ),
     ]
 
@@ -333,7 +357,7 @@ def update_news(global_data: dict) -> bool:
     if not collected:
         return False
 
-    # Deduplicate by URL and sort by date descending, keep up to 24
+    # Deduplicate by URL and sort by date descending, keep up to 36
     seen_urls = set()
     unique = []
     for item in collected:
@@ -343,7 +367,7 @@ def update_news(global_data: dict) -> bool:
         unique.append(item)
 
     unique.sort(key=lambda x: x.get("date", ""), reverse=True)
-    global_data["news"] = unique[:24]
+    global_data["news"] = unique[:36]
     return True
 
 

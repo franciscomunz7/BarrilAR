@@ -82,7 +82,9 @@
       "oilGasMixPct": 58,
       "refiningCapacityKbd": 328,
       "rocePct": 11.2,
-      "fcfYieldPct": 5.1
+      "fcfYieldPct": 5.1,
+      "peRatio": 8.4,
+      "changeYtd": -4.42
     },
     {
       "ticker": "VIST",
@@ -164,7 +166,9 @@
       "oilGasMixPct": 88,
       "refiningCapacityKbd": 0,
       "rocePct": 19.4,
-      "fcfYieldPct": 4.6
+      "fcfYieldPct": 4.6,
+      "peRatio": 10.6,
+      "changeYtd": -14.63
     },
     {
       "ticker": "PBR",
@@ -246,7 +250,177 @@
       "oilGasMixPct": 80,
       "refiningCapacityKbd": 1980,
       "rocePct": 18.8,
-      "fcfYieldPct": 27.7
+      "fcfYieldPct": 27.7,
+      "peRatio": 4.8,
+      "changeYtd": 18.04
+    },
+    {
+      "ticker": "PAMP",
+      "name": "Pampa Energía",
+      "country": "Argentina",
+      "exchange": "NYSE",
+      "sector": "Integrada / Gas",
+      "priceUsd": 78.4,
+      "change1d": 1.62,
+      "change1m": 6.45,
+      "changeYtd": 48.2,
+      "change1y": 48.2,
+      "marketCapB": 4.26,
+      "peRatio": 9.8,
+      "evEbitdax": 5.4,
+      "revenueB": 1.92,
+      "ebitdaB": 0.94,
+      "netDebtB": 0.58,
+      "freeCashFlowB": 0.31,
+      "dividendYield": 0.0,
+      "debtToEbitda": 0.62,
+      "rocePct": 14.8,
+      "fcfYieldPct": 7.3,
+      "productionKboed": 81.5,
+      "oilGasMixPct": 14,
+      "reservesMmboe": 218,
+      "reserveLifeYears": 7.3,
+      "liftingCostUsd": 6.1,
+      "breakevenUsd": 39.5,
+      "capexB": 0.72,
+      "capexPerBoe": 24.2,
+      "refiningCapacityKbd": 0,
+      "nextEarnings": "2027-03-04",
+      "summary": "Líder energética argentina en generación eléctrica y producción de gas natural en Vaca Muerta (El Mangrullo), en expansión hacia shale oil en Rincón de Aranda.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 52.9
+        },
+        {
+          "date": "2026-02",
+          "price": 54.84
+        },
+        {
+          "date": "2026-03",
+          "price": 57.6
+        },
+        {
+          "date": "2026-04",
+          "price": 60.24
+        },
+        {
+          "date": "2026-05",
+          "price": 62.11
+        },
+        {
+          "date": "2026-06",
+          "price": 64.68
+        },
+        {
+          "date": "2026-07",
+          "price": 67.13
+        },
+        {
+          "date": "2026-08",
+          "price": 69.25
+        },
+        {
+          "date": "2026-09",
+          "price": 71.32
+        },
+        {
+          "date": "2026-10",
+          "price": 74.02
+        },
+        {
+          "date": "2026-11",
+          "price": 75.89
+        },
+        {
+          "date": "2026-12",
+          "price": 78.4
+        }
+      ]
+    },
+    {
+      "ticker": "TGS",
+      "name": "Transportadora de Gas del Sur",
+      "country": "Argentina",
+      "exchange": "NYSE",
+      "sector": "Midstream / Gas",
+      "priceUsd": 28.95,
+      "change1d": 1.18,
+      "change1m": 4.8,
+      "changeYtd": 62.4,
+      "change1y": 62.4,
+      "marketCapB": 4.35,
+      "peRatio": 11.4,
+      "evEbitdax": 7.2,
+      "revenueB": 1.12,
+      "ebitdaB": 0.62,
+      "netDebtB": 0.24,
+      "freeCashFlowB": 0.28,
+      "dividendYield": 0.0,
+      "debtToEbitda": 0.39,
+      "rocePct": 16.2,
+      "fcfYieldPct": 6.4,
+      "productionKboed": 0,
+      "oilGasMixPct": 0,
+      "reservesMmboe": 0,
+      "reserveLifeYears": 0,
+      "liftingCostUsd": 0,
+      "breakevenUsd": 0,
+      "capexB": 0.48,
+      "capexPerBoe": 0,
+      "refiningCapacityKbd": 0,
+      "nextEarnings": "2027-03-06",
+      "summary": "Mayor transportista de gas natural de Argentina y pieza clave del midstream de Vaca Muerta (acondicionamiento, líquidos de gas y exportación).",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 17.8
+        },
+        {
+          "date": "2026-02",
+          "price": 18.65
+        },
+        {
+          "date": "2026-03",
+          "price": 19.86
+        },
+        {
+          "date": "2026-04",
+          "price": 21.01
+        },
+        {
+          "date": "2026-05",
+          "price": 21.83
+        },
+        {
+          "date": "2026-06",
+          "price": 22.95
+        },
+        {
+          "date": "2026-07",
+          "price": 24.02
+        },
+        {
+          "date": "2026-08",
+          "price": 24.95
+        },
+        {
+          "date": "2026-09",
+          "price": 25.85
+        },
+        {
+          "date": "2026-10",
+          "price": 27.03
+        },
+        {
+          "date": "2026-11",
+          "price": 27.85
+        },
+        {
+          "date": "2026-12",
+          "price": 28.95
+        }
+      ]
     },
     {
       "ticker": "XOM",
@@ -328,7 +502,9 @@
       "oilGasMixPct": 69,
       "refiningCapacityKbd": 4000,
       "rocePct": 14.5,
-      "fcfYieldPct": 7.1
+      "fcfYieldPct": 7.1,
+      "peRatio": 13.8,
+      "changeYtd": 17.47
     },
     {
       "ticker": "CVX",
@@ -410,7 +586,9 @@
       "oilGasMixPct": 62,
       "refiningCapacityKbd": 1800,
       "rocePct": 12.1,
-      "fcfYieldPct": 7.0
+      "fcfYieldPct": 7.0,
+      "peRatio": 14.5,
+      "changeYtd": 24.87
     },
     {
       "ticker": "SHEL",
@@ -492,7 +670,345 @@
       "oilGasMixPct": 52,
       "refiningCapacityKbd": 1600,
       "rocePct": 13.0,
-      "fcfYieldPct": 14.9
+      "fcfYieldPct": 14.9,
+      "peRatio": 9.1,
+      "changeYtd": 32.83
+    },
+    {
+      "ticker": "TTE",
+      "name": "TotalEnergies",
+      "country": "Francia",
+      "exchange": "NYSE",
+      "sector": "Supermajor",
+      "priceUsd": 59.84,
+      "change1d": 0.74,
+      "change1m": -2.1,
+      "changeYtd": -5.4,
+      "change1y": -5.4,
+      "marketCapB": 139.6,
+      "peRatio": 8.9,
+      "evEbitdax": 4.0,
+      "revenueB": 212.4,
+      "ebitdaB": 41.8,
+      "netDebtB": 19.2,
+      "freeCashFlowB": 19.4,
+      "dividendYield": 5.42,
+      "debtToEbitda": 0.46,
+      "rocePct": 13.6,
+      "fcfYieldPct": 13.9,
+      "productionKboed": 2440,
+      "oilGasMixPct": 51,
+      "reservesMmboe": 9580,
+      "reserveLifeYears": 10.8,
+      "liftingCostUsd": 6.9,
+      "breakevenUsd": 35.0,
+      "capexB": 17.5,
+      "capexPerBoe": 19.6,
+      "refiningCapacityKbd": 1520,
+      "nextEarnings": "2027-02-05",
+      "summary": "Supermajor europea con fuerte liderazgo global en GNL, petróleo de bajo costo y presencia estratégica en gas de Cuenca Austral y Vaca Muerta.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 63.25
+        },
+        {
+          "date": "2026-02",
+          "price": 62.99
+        },
+        {
+          "date": "2026-03",
+          "price": 62.62
+        },
+        {
+          "date": "2026-04",
+          "price": 62.27
+        },
+        {
+          "date": "2026-05",
+          "price": 62.02
+        },
+        {
+          "date": "2026-06",
+          "price": 61.67
+        },
+        {
+          "date": "2026-07",
+          "price": 61.35
+        },
+        {
+          "date": "2026-08",
+          "price": 61.06
+        },
+        {
+          "date": "2026-09",
+          "price": 60.79
+        },
+        {
+          "date": "2026-10",
+          "price": 60.43
+        },
+        {
+          "date": "2026-11",
+          "price": 60.18
+        },
+        {
+          "date": "2026-12",
+          "price": 59.84
+        }
+      ]
+    },
+    {
+      "ticker": "BP",
+      "name": "BP plc",
+      "country": "Reino Unido",
+      "exchange": "NYSE",
+      "sector": "Supermajor",
+      "priceUsd": 30.62,
+      "change1d": -0.35,
+      "change1m": -3.4,
+      "changeYtd": -12.8,
+      "change1y": -12.8,
+      "marketCapB": 83.2,
+      "peRatio": 10.2,
+      "evEbitdax": 3.6,
+      "revenueB": 194.8,
+      "ebitdaB": 35.6,
+      "netDebtB": 24.3,
+      "freeCashFlowB": 11.8,
+      "dividendYield": 6.18,
+      "debtToEbitda": 0.68,
+      "rocePct": 10.4,
+      "fcfYieldPct": 14.2,
+      "productionKboed": 2360,
+      "oilGasMixPct": 53,
+      "reservesMmboe": 5620,
+      "reserveLifeYears": 6.5,
+      "liftingCostUsd": 7.8,
+      "breakevenUsd": 40.0,
+      "capexB": 16.0,
+      "capexPerBoe": 18.6,
+      "refiningCapacityKbd": 1450,
+      "nextEarnings": "2027-02-11",
+      "summary": "Energética británica integrada con activos globales de upstream, trading energético y participación indirecta en Argentina a través de Pan American Energy.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 35.12
+        },
+        {
+          "date": "2026-02",
+          "price": 34.78
+        },
+        {
+          "date": "2026-03",
+          "price": 34.29
+        },
+        {
+          "date": "2026-04",
+          "price": 33.83
+        },
+        {
+          "date": "2026-05",
+          "price": 33.49
+        },
+        {
+          "date": "2026-06",
+          "price": 33.04
+        },
+        {
+          "date": "2026-07",
+          "price": 32.61
+        },
+        {
+          "date": "2026-08",
+          "price": 32.23
+        },
+        {
+          "date": "2026-09",
+          "price": 31.87
+        },
+        {
+          "date": "2026-10",
+          "price": 31.39
+        },
+        {
+          "date": "2026-11",
+          "price": 31.06
+        },
+        {
+          "date": "2026-12",
+          "price": 30.62
+        }
+      ]
+    },
+    {
+      "ticker": "COP",
+      "name": "ConocoPhillips",
+      "country": "Estados Unidos",
+      "exchange": "NYSE",
+      "sector": "Upstream Independiente",
+      "priceUsd": 103.4,
+      "change1d": 0.88,
+      "change1m": -2.75,
+      "changeYtd": -8.2,
+      "change1y": -8.2,
+      "marketCapB": 134.8,
+      "peRatio": 12.1,
+      "evEbitdax": 5.5,
+      "revenueB": 57.6,
+      "ebitdaB": 24.8,
+      "netDebtB": 16.2,
+      "freeCashFlowB": 9.4,
+      "dividendYield": 3.02,
+      "debtToEbitda": 0.65,
+      "rocePct": 13.8,
+      "fcfYieldPct": 7.0,
+      "productionKboed": 1940,
+      "oilGasMixPct": 67,
+      "reservesMmboe": 6840,
+      "reserveLifeYears": 9.7,
+      "liftingCostUsd": 8.1,
+      "breakevenUsd": 35.5,
+      "capexB": 12.8,
+      "capexPerBoe": 18.1,
+      "refiningCapacityKbd": 0,
+      "nextEarnings": "2027-02-06",
+      "summary": "La mayor productora independiente pura de exploración y producción de EE.UU., con activos de muy bajo costo en la cuenca Pérmica, Eagle Ford, Alaska y Bakken.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 112.64
+        },
+        {
+          "date": "2026-02",
+          "price": 111.94
+        },
+        {
+          "date": "2026-03",
+          "price": 110.94
+        },
+        {
+          "date": "2026-04",
+          "price": 109.98
+        },
+        {
+          "date": "2026-05",
+          "price": 109.3
+        },
+        {
+          "date": "2026-06",
+          "price": 108.37
+        },
+        {
+          "date": "2026-07",
+          "price": 107.48
+        },
+        {
+          "date": "2026-08",
+          "price": 106.71
+        },
+        {
+          "date": "2026-09",
+          "price": 105.97
+        },
+        {
+          "date": "2026-10",
+          "price": 104.99
+        },
+        {
+          "date": "2026-11",
+          "price": 104.31
+        },
+        {
+          "date": "2026-12",
+          "price": 103.4
+        }
+      ]
+    },
+    {
+      "ticker": "SLB",
+      "name": "SLB (Schlumberger)",
+      "country": "Estados Unidos",
+      "exchange": "NYSE",
+      "sector": "Servicios Petroleros",
+      "priceUsd": 41.28,
+      "change1d": 1.05,
+      "change1m": -4.15,
+      "changeYtd": -18.6,
+      "change1y": -18.6,
+      "marketCapB": 58.6,
+      "peRatio": 13.2,
+      "evEbitdax": 8.4,
+      "revenueB": 36.4,
+      "ebitdaB": 8.9,
+      "netDebtB": 8.4,
+      "freeCashFlowB": 4.1,
+      "dividendYield": 2.66,
+      "debtToEbitda": 0.94,
+      "rocePct": 15.6,
+      "fcfYieldPct": 7.0,
+      "productionKboed": 0,
+      "oilGasMixPct": 0,
+      "reservesMmboe": 0,
+      "reserveLifeYears": 0,
+      "liftingCostUsd": 0,
+      "breakevenUsd": 0,
+      "capexB": 2.6,
+      "capexPerBoe": 0,
+      "refiningCapacityKbd": 0,
+      "nextEarnings": "2027-01-24",
+      "summary": "Principal empresa mundial de tecnología y servicios petroleros: perforación direccional, perfilaje, fractura y software de reservorios en Vaca Muerta y offshore.",
+      "history": [
+        {
+          "date": "2026-01",
+          "price": 50.71
+        },
+        {
+          "date": "2026-02",
+          "price": 49.99
+        },
+        {
+          "date": "2026-03",
+          "price": 48.97
+        },
+        {
+          "date": "2026-04",
+          "price": 48.0
+        },
+        {
+          "date": "2026-05",
+          "price": 47.3
+        },
+        {
+          "date": "2026-06",
+          "price": 46.35
+        },
+        {
+          "date": "2026-07",
+          "price": 45.45
+        },
+        {
+          "date": "2026-08",
+          "price": 44.66
+        },
+        {
+          "date": "2026-09",
+          "price": 43.9
+        },
+        {
+          "date": "2026-10",
+          "price": 42.9
+        },
+        {
+          "date": "2026-11",
+          "price": 42.21
+        },
+        {
+          "date": "2026-12",
+          "price": 41.28
+        }
+      ]
     }
   ]
 }

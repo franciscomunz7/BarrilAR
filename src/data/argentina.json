@@ -271,6 +271,39 @@
       "flagshipBlock": "Cuenca Austral / Golfo San Jorge",
       "changeYoY": 3.2,
       "liftingCostUsd": 12.4
+    },
+    {
+      "name": "Total Austral (TotalEnergies)",
+      "oilKbblD": 11.4,
+      "gasMMm3D": 19.2,
+      "activeWells": 54,
+      "sharePct": 1.5,
+      "focus": "Gas Offshore & Shale",
+      "flagshipBlock": "Cuenca Austral / Aguada Pichana Este",
+      "changeYoY": 5.1,
+      "liftingCostUsd": 5.8
+    },
+    {
+      "name": "Capex S.A.",
+      "oilKbblD": 10.6,
+      "gasMMm3D": 4.5,
+      "activeWells": 48,
+      "sharePct": 1.4,
+      "focus": "Convencional & Tight",
+      "flagshipBlock": "Agua del Cajón / Pampa del Castillo",
+      "changeYoY": 2.4,
+      "liftingCostUsd": 11.9
+    },
+    {
+      "name": "Wintershall / Harbour Energy",
+      "oilKbblD": 9.8,
+      "gasMMm3D": 12.1,
+      "activeWells": 41,
+      "sharePct": 1.3,
+      "focus": "Gas & Offshore",
+      "flagshipBlock": "Fénix / San Roque",
+      "changeYoY": 8.6,
+      "liftingCostUsd": 6.3
     }
   ],
   "keyBlocks": [
@@ -394,6 +427,28 @@
       "fracStagesPerWell": 45,
       "output": "26 kbbl/d",
       "province": "Neuquén"
+    },
+    {
+      "name": "Aguada del Chañar",
+      "operator": "YPF",
+      "partners": "100% YPF",
+      "type": "Oil",
+      "stage": "Desarrollo",
+      "lateralM": 2950,
+      "fracStagesPerWell": 47,
+      "output": "18 kbbl/d",
+      "province": "Neuquén"
+    },
+    {
+      "name": "Sierras Blancas",
+      "operator": "Shell",
+      "partners": "GyP (10%)",
+      "type": "Oil",
+      "stage": "Desarrollo masivo",
+      "lateralM": 2900,
+      "fracStagesPerWell": 46,
+      "output": "22 kbbl/d",
+      "province": "Neuquén"
     }
   ],
   "infrastructure": [
@@ -468,6 +523,64 @@
       "capacityProjected": "Hasta 30 MTPA",
       "status": "En desarrollo",
       "detail": "Unidades flotantes FLNG y licuefacción en tierra para exportar gas globalmente."
+    }
+  ],
+  "refineries": [
+    {
+      "name": "Complejo Industrial La Plata",
+      "operator": "YPF",
+      "location": "Ensenada, Buenos Aires",
+      "capacityKbd": 189,
+      "sharePct": 30.2,
+      "note": "La mayor refinería del país; complejo integrado con petroquímica."
+    },
+    {
+      "name": "Complejo Industrial Luján de Cuyo",
+      "operator": "YPF",
+      "location": "Luján de Cuyo, Mendoza",
+      "capacityKbd": 105,
+      "sharePct": 16.8,
+      "note": "Abastece Cuyo y el centro del país con crudo neuquino y mendocino."
+    },
+    {
+      "name": "Refinería Campana",
+      "operator": "Axion Energy (PAE)",
+      "location": "Campana, Buenos Aires",
+      "capacityKbd": 102,
+      "sharePct": 16.3,
+      "note": "Recientemente ampliada para producir combustibles ultra bajos en azufre."
+    },
+    {
+      "name": "Refinería Dock Sud",
+      "operator": "Raízen (Shell)",
+      "location": "Avellaneda, Buenos Aires",
+      "capacityKbd": 100,
+      "sharePct": 16.0,
+      "note": "Fuerte foco en diésel premium y logística en el AMBA."
+    },
+    {
+      "name": "Refinería Bahía Blanca",
+      "operator": "Trafigura (Puma)",
+      "location": "Bahía Blanca, Buenos Aires",
+      "capacityKbd": 32,
+      "sharePct": 5.1,
+      "note": "Ubicación estratégica junto al puerto y ductos de la Cuenca Neuquina."
+    },
+    {
+      "name": "Refinería Plaza Huincul",
+      "operator": "YPF",
+      "location": "Plaza Huincul, Neuquén",
+      "capacityKbd": 25,
+      "sharePct": 4.0,
+      "note": "Proximidad directa a Vaca Muerta; abastece la Patagonia Norte."
+    },
+    {
+      "name": "Refinería Campo Durán",
+      "operator": "Refinor",
+      "location": "Aguaray, Salta",
+      "capacityKbd": 26,
+      "sharePct": 4.2,
+      "note": "Procesa crudo y gas de la Cuenca Noroeste para el NOA."
     }
   ]
 }

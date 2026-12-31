@@ -203,6 +203,7 @@ export default function App() {
             markets={marketsData}
             companies={companiesData}
             argentina={argentinaData}
+            globalData={globalData}
             currency={currency}
             rates={rates}
             onNavigate={handleNavigate}
@@ -245,49 +246,59 @@ export default function App() {
         )}
       </main>
 
-      {/* Clean 2-line footer */}
-      <footer className="border-t border-lightBorder dark:border-darkBorder bg-lightCard/80 dark:bg-darkCard/80 mt-8">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 py-4 space-y-2 text-[11px] text-lightMuted dark:text-darkMuted">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
-            <a href="https://www.eia.gov/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
-              EIA
-            </a>
-            <span aria-hidden="true">·</span>
-            <a href="https://www.argentina.gob.ar/economia/energia" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
-              Secretaría de Energía
-            </a>
-            <span aria-hidden="true">·</span>
-            <a href="https://www.iapg.org.ar/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
-              IAPG
-            </a>
-            <span aria-hidden="true">·</span>
-            <a href="https://econojournal.com.ar/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
-              EconoJournal
-            </a>
-            <span aria-hidden="true">·</span>
-            <a href="https://oilprice.com/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
-              OilPrice
-            </a>
-            <span aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => setGlossaryOpen(true)}
-              className="font-medium text-lightText dark:text-darkText hover:text-amberOil transition-colors"
-            >
-              Glosario Técnico
-            </button>
-            <span aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => setContactOpen(true)}
-              className="font-medium text-lightText dark:text-darkText hover:text-amberOil transition-colors"
-            >
-              Contacto
-            </button>
+      {/* Modern Terminal Footer */}
+      <footer className="border-t border-lightBorder dark:border-darkBorder bg-lightCard/80 dark:bg-darkCard/80 mt-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          {/* Fila 1 */}
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-4 border-b border-lightBorder dark:border-darkBorder">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-lightMuted dark:text-darkMuted">
+              <span className="text-[10px] font-semibold tracking-widest uppercase opacity-60">
+                FUENTES:
+              </span>
+              <a href="https://www.eia.gov/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
+                EIA
+              </a>
+              <a href="https://www.argentina.gob.ar/economia/energia" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
+                Secretaría de Energía
+              </a>
+              <a href="https://www.iapg.org.ar/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
+                IAPG
+              </a>
+              <a href="https://econojournal.com.ar/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
+                EconoJournal
+              </a>
+              <a href="https://oilprice.com/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
+                OilPrice
+              </a>
+              <a href="https://www.rigzone.com/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
+                Rigzone
+              </a>
+            </div>
+            <div className="flex items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setGlossaryOpen(true)}
+                className="px-3 py-1.5 rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg/60 dark:bg-darkBg/60 text-xs font-medium text-lightText dark:text-darkText hover:border-amberOil hover:text-amberOil transition-colors whitespace-nowrap"
+              >
+                Glosario Técnico
+              </button>
+              <button
+                type="button"
+                onClick={() => setContactOpen(true)}
+                className="px-3 py-1.5 rounded-md border border-lightBorder dark:border-darkBorder bg-lightBg/60 dark:bg-darkBg/60 text-xs font-medium text-lightText dark:text-darkText hover:border-amberOil hover:text-amberOil transition-colors whitespace-nowrap"
+              >
+                Contacto
+              </button>
+            </div>
           </div>
-          <p className="text-center sm:text-left text-lightMuted/80 dark:text-darkMuted/80">
-            Información de carácter orientativo basada en fuentes públicas. No constituye asesoramiento financiero ni recomendación de inversión.
-          </p>
+
+          {/* Fila 2 */}
+          <div className="pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] text-lightMuted dark:text-darkMuted opacity-75">
+            <p>
+              Información de carácter orientativo basada en fuentes públicas. No constituye asesoramiento financiero ni recomendación de inversión.
+            </p>
+            <p className="shrink-0">© 2026 · Datos actualizados automáticamente</p>
+          </div>
         </div>
       </footer>
 

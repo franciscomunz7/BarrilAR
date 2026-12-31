@@ -1556,6 +1556,142 @@
       ]
     },
     {
+      "id": "oman",
+      "name": "Oman Crude",
+      "symbol": "OMAN",
+      "category": "Crudos",
+      "unit": "bbl",
+      "priceUsd": 73.42,
+      "change1d": 0.85,
+      "change1w": 1.92,
+      "change1m": -1.25,
+      "change3m": 2.95,
+      "changeYtd": -3.88,
+      "change1y": -3.88,
+      "high52w": 89.6,
+      "low52w": 67.8,
+      "source": "DME",
+      "description": "Crudo de referencia en futuros para las exportaciones del Golfo Pérsico hacia Asia.",
+      "history": [
+        {
+          "date": "2026-01-15",
+          "price": 76.38
+        },
+        {
+          "date": "2026-02-15",
+          "price": 76.16
+        },
+        {
+          "date": "2026-03-15",
+          "price": 75.83
+        },
+        {
+          "date": "2026-04-15",
+          "price": 75.53
+        },
+        {
+          "date": "2026-05-15",
+          "price": 75.31
+        },
+        {
+          "date": "2026-06-15",
+          "price": 75.01
+        },
+        {
+          "date": "2026-07-15",
+          "price": 74.73
+        },
+        {
+          "date": "2026-08-15",
+          "price": 74.48
+        },
+        {
+          "date": "2026-09-15",
+          "price": 74.24
+        },
+        {
+          "date": "2026-10-15",
+          "price": 73.93
+        },
+        {
+          "date": "2026-11-15",
+          "price": 73.71
+        },
+        {
+          "date": "2026-12-15",
+          "price": 73.42
+        }
+      ]
+    },
+    {
+      "id": "maya",
+      "name": "Maya Heavy",
+      "symbol": "MAYA",
+      "category": "Crudos",
+      "unit": "bbl",
+      "priceUsd": 65.62,
+      "change1d": 0.61,
+      "change1w": 1.4,
+      "change1m": -2.05,
+      "change3m": 1.88,
+      "changeYtd": -6.12,
+      "change1y": -6.12,
+      "high52w": 80.1,
+      "low52w": 60.2,
+      "source": "PMI / Pemex",
+      "description": "Crudo pesado y ácido de México, referencia clave para refinerías de alta conversión en el Golfo de EE.UU.",
+      "history": [
+        {
+          "date": "2026-01-15",
+          "price": 69.9
+        },
+        {
+          "date": "2026-02-15",
+          "price": 69.58
+        },
+        {
+          "date": "2026-03-15",
+          "price": 69.11
+        },
+        {
+          "date": "2026-04-15",
+          "price": 68.67
+        },
+        {
+          "date": "2026-05-15",
+          "price": 68.35
+        },
+        {
+          "date": "2026-06-15",
+          "price": 67.92
+        },
+        {
+          "date": "2026-07-15",
+          "price": 67.51
+        },
+        {
+          "date": "2026-08-15",
+          "price": 67.15
+        },
+        {
+          "date": "2026-09-15",
+          "price": 66.81
+        },
+        {
+          "date": "2026-10-15",
+          "price": 66.36
+        },
+        {
+          "date": "2026-11-15",
+          "price": 66.04
+        },
+        {
+          "date": "2026-12-15",
+          "price": 65.62
+        }
+      ]
+    },
+    {
       "id": "opec",
       "name": "Canasta OPEP",
       "symbol": "OPEC",
@@ -1620,6 +1756,142 @@
         {
           "date": "2026-12-31",
           "price": 73.96
+        }
+      ]
+    },
+    {
+      "id": "medanito",
+      "name": "Medanito (AR)",
+      "symbol": "MED",
+      "category": "Crudos",
+      "unit": "bbl",
+      "priceUsd": 72.22,
+      "change1d": 1.15,
+      "change1w": 2.4,
+      "change1m": -1.2,
+      "change3m": 3.45,
+      "changeYtd": -2.85,
+      "change1y": -2.85,
+      "high52w": 86.5,
+      "low52w": 66.1,
+      "source": "Ref. Vaca Muerta",
+      "description": "Principal crudo liviano dulce de la Cuenca Neuquina (Argentina), muy valorado para refinación local y exportación.",
+      "history": [
+        {
+          "date": "2026-01-15",
+          "price": 74.34
+        },
+        {
+          "date": "2026-02-15",
+          "price": 74.18
+        },
+        {
+          "date": "2026-03-15",
+          "price": 73.95
+        },
+        {
+          "date": "2026-04-15",
+          "price": 73.73
+        },
+        {
+          "date": "2026-05-15",
+          "price": 73.57
+        },
+        {
+          "date": "2026-06-15",
+          "price": 73.36
+        },
+        {
+          "date": "2026-07-15",
+          "price": 73.16
+        },
+        {
+          "date": "2026-08-15",
+          "price": 72.98
+        },
+        {
+          "date": "2026-09-15",
+          "price": 72.81
+        },
+        {
+          "date": "2026-10-15",
+          "price": 72.58
+        },
+        {
+          "date": "2026-11-15",
+          "price": 72.43
+        },
+        {
+          "date": "2026-12-15",
+          "price": 72.22
+        }
+      ]
+    },
+    {
+      "id": "escalante",
+      "name": "Escalante (AR)",
+      "symbol": "ESC",
+      "category": "Crudos",
+      "unit": "bbl",
+      "priceUsd": 73.02,
+      "change1d": 0.96,
+      "change1w": 2.05,
+      "change1m": -0.98,
+      "change3m": 3.12,
+      "changeYtd": -2.4,
+      "change1y": -2.4,
+      "high52w": 87.2,
+      "low52w": 67.0,
+      "source": "Ref. Golfo S.J.",
+      "description": "Crudo mediano de muy bajo azufre de Chubut y Santa Cruz, demandado para exportación de mezcla limpia.",
+      "history": [
+        {
+          "date": "2026-01-15",
+          "price": 74.82
+        },
+        {
+          "date": "2026-02-15",
+          "price": 74.68
+        },
+        {
+          "date": "2026-03-15",
+          "price": 74.49
+        },
+        {
+          "date": "2026-04-15",
+          "price": 74.3
+        },
+        {
+          "date": "2026-05-15",
+          "price": 74.17
+        },
+        {
+          "date": "2026-06-15",
+          "price": 73.99
+        },
+        {
+          "date": "2026-07-15",
+          "price": 73.82
+        },
+        {
+          "date": "2026-08-15",
+          "price": 73.67
+        },
+        {
+          "date": "2026-09-15",
+          "price": 73.52
+        },
+        {
+          "date": "2026-10-15",
+          "price": 73.33
+        },
+        {
+          "date": "2026-11-15",
+          "price": 73.2
+        },
+        {
+          "date": "2026-12-15",
+          "price": 73.02
         }
       ]
     },
@@ -1756,6 +2028,142 @@
         {
           "date": "2026-12-31",
           "price": 13.85
+        }
+      ]
+    },
+    {
+      "id": "jkm",
+      "name": "JKM Asia (GNL)",
+      "symbol": "JKM",
+      "category": "Gas",
+      "unit": "MMBtu",
+      "priceUsd": 14.35,
+      "change1d": 1.78,
+      "change1w": 3.45,
+      "change1m": 6.1,
+      "change3m": 16.4,
+      "changeYtd": 24.8,
+      "change1y": 24.8,
+      "high52w": 15.6,
+      "low52w": 8.4,
+      "source": "Platts / CME",
+      "description": "Referencia de precios spot de gas natural licuado (GNL) entregado en Japón, Corea y el noreste asiático.",
+      "history": [
+        {
+          "date": "2026-01-15",
+          "price": 11.5
+        },
+        {
+          "date": "2026-02-15",
+          "price": 11.72
+        },
+        {
+          "date": "2026-03-15",
+          "price": 12.03
+        },
+        {
+          "date": "2026-04-15",
+          "price": 12.32
+        },
+        {
+          "date": "2026-05-15",
+          "price": 12.53
+        },
+        {
+          "date": "2026-06-15",
+          "price": 12.82
+        },
+        {
+          "date": "2026-07-15",
+          "price": 13.09
+        },
+        {
+          "date": "2026-08-15",
+          "price": 13.33
+        },
+        {
+          "date": "2026-09-15",
+          "price": 13.56
+        },
+        {
+          "date": "2026-10-15",
+          "price": 13.86
+        },
+        {
+          "date": "2026-11-15",
+          "price": 14.07
+        },
+        {
+          "date": "2026-12-15",
+          "price": 14.35
+        }
+      ]
+    },
+    {
+      "id": "glp",
+      "name": "GLP Propano",
+      "symbol": "LPG",
+      "category": "Gas",
+      "unit": "gal",
+      "priceUsd": 0.81,
+      "change1d": 0.45,
+      "change1w": 1.25,
+      "change1m": 3.85,
+      "change3m": 9.46,
+      "changeYtd": 6.58,
+      "change1y": 6.58,
+      "high52w": 0.92,
+      "low52w": 0.64,
+      "source": "Mont Belvieu",
+      "description": "Gas licuado de petróleo de amplia demanda residencial y petroquímica.",
+      "history": [
+        {
+          "date": "2026-01-15",
+          "price": 0.76
+        },
+        {
+          "date": "2026-02-15",
+          "price": 0.78
+        },
+        {
+          "date": "2026-03-15",
+          "price": 0.74
+        },
+        {
+          "date": "2026-04-15",
+          "price": 0.71
+        },
+        {
+          "date": "2026-05-15",
+          "price": 0.68
+        },
+        {
+          "date": "2026-06-15",
+          "price": 0.72
+        },
+        {
+          "date": "2026-07-15",
+          "price": 0.75
+        },
+        {
+          "date": "2026-08-15",
+          "price": 0.73
+        },
+        {
+          "date": "2026-09-15",
+          "price": 0.74
+        },
+        {
+          "date": "2026-10-15",
+          "price": 0.77
+        },
+        {
+          "date": "2026-11-15",
+          "price": 0.79
+        },
+        {
+          "date": "2026-12-31",
+          "price": 0.81
         }
       ]
     },
@@ -1964,70 +2372,70 @@
       ]
     },
     {
-      "id": "glp",
-      "name": "GLP Propano",
-      "symbol": "LPG",
-      "category": "Gas",
-      "unit": "gal",
-      "priceUsd": 0.81,
-      "change1d": 0.45,
-      "change1w": 1.25,
-      "change1m": 3.85,
-      "change3m": 9.46,
-      "changeYtd": 6.58,
-      "change1y": 6.58,
-      "high52w": 0.92,
-      "low52w": 0.64,
-      "source": "Mont Belvieu",
-      "description": "Gas licuado de petróleo de amplia demanda residencial y petroquímica.",
+      "id": "nafta",
+      "name": "Nafta Petroq.",
+      "symbol": "NAP",
+      "category": "Refinados",
+      "unit": "bbl",
+      "priceUsd": 71.1,
+      "change1d": 0.52,
+      "change1w": 1.15,
+      "change1m": -1.8,
+      "change3m": 2.15,
+      "changeYtd": -4.9,
+      "change1y": -4.9,
+      "high52w": 84.4,
+      "low52w": 64.9,
+      "source": "Platts",
+      "description": "Insumo liviano clave para la industria petroquímica y formulación de gasolinas.",
       "history": [
         {
           "date": "2026-01-15",
-          "price": 0.76
+          "price": 74.76
         },
         {
           "date": "2026-02-15",
-          "price": 0.78
+          "price": 74.48
         },
         {
           "date": "2026-03-15",
-          "price": 0.74
+          "price": 74.09
         },
         {
           "date": "2026-04-15",
-          "price": 0.71
+          "price": 73.71
         },
         {
           "date": "2026-05-15",
-          "price": 0.68
+          "price": 73.44
         },
         {
           "date": "2026-06-15",
-          "price": 0.72
+          "price": 73.07
         },
         {
           "date": "2026-07-15",
-          "price": 0.75
+          "price": 72.72
         },
         {
           "date": "2026-08-15",
-          "price": 0.73
+          "price": 72.41
         },
         {
           "date": "2026-09-15",
-          "price": 0.74
+          "price": 72.12
         },
         {
           "date": "2026-10-15",
-          "price": 0.77
+          "price": 71.73
         },
         {
           "date": "2026-11-15",
-          "price": 0.79
+          "price": 71.46
         },
         {
-          "date": "2026-12-31",
-          "price": 0.81
+          "date": "2026-12-15",
+          "price": 71.1
         }
       ]
     }
@@ -3204,6 +3612,33 @@
       "differentialUsd": -14.8,
       "priceUsd": 60.02,
       "use": "Refinerías pesadas, asfaltos y blending"
+    }
+  ],
+  "futuresCurve": [
+    {
+      "tenor": "Spot",
+      "brent": 74.82,
+      "wti": 70.94
+    },
+    {
+      "tenor": "M+1",
+      "brent": 74.47,
+      "wti": 70.66
+    },
+    {
+      "tenor": "M+3",
+      "brent": 73.72,
+      "wti": 70.02
+    },
+    {
+      "tenor": "M+6",
+      "brent": 72.77,
+      "wti": 69.16
+    },
+    {
+      "tenor": "M+12",
+      "brent": 71.62,
+      "wti": 68.09
     }
   ]
 }

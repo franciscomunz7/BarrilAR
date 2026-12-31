@@ -16,6 +16,7 @@ import {
   getCurrencyMultiplier,
 } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
+import CompanyLogo from '../components/CompanyLogo';
 
 // Conversion factors relative to 1 barrel of oil equivalent (BOE ~ 158.987 L, ~ 5.8 MMBtu, ~ 1.7 MWh)
 const UNIT_FACTORS = {
@@ -301,11 +302,14 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
               className="w-full rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-amberOil"
             />
           </div>
-          <div className="rounded-xl bg-lightBg/60 dark:bg-darkBg/60 border border-lightBorder/80 dark:border-darkBorder/80 px-3 py-2 flex flex-col justify-center">
-            <span className="text-[10px] text-lightMuted dark:text-darkMuted">Dividend Yield actual</span>
-            <span className="text-base font-bold text-amberOil tabular-nums">
-              {formatNumber(selectedComp?.dividendYield, 2)}% anual
-            </span>
+          <div className="rounded-xl bg-lightBg/60 dark:bg-darkBg/60 border border-lightBorder/80 dark:border-darkBorder/80 px-3 py-2 flex items-center gap-2.5">
+            <CompanyLogo ticker={selectedComp?.ticker} name={selectedComp?.name} size="md" />
+            <div>
+              <span className="block text-[10px] text-lightMuted dark:text-darkMuted">Dividend Yield actual</span>
+              <span className="text-base font-bold text-amberOil tabular-nums">
+                {formatNumber(selectedComp?.dividendYield, 2)}% anual
+              </span>
+            </div>
           </div>
         </div>
 
