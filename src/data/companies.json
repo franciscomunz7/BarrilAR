@@ -1,5 +1,5 @@
 {
-  "isSample": true,
+  "isSample": false,
   "lastUpdated": "2026-12-31",
   "companies": [
     {
@@ -8,15 +8,15 @@
       "country": "Argentina",
       "exchange": "NYSE",
       "sector": "Integrada",
-      "priceUsd": 41.85,
-      "change1d": 2.15,
-      "change1m": 8.42,
-      "change1y": 142.3,
-      "marketCapB": 16.45,
-      "revenueB": 18.2,
-      "ebitdaB": 4.95,
+      "priceUsd": 38.03,
+      "change1d": -0.13,
+      "change1m": 14.86,
+      "change1y": -4.42,
+      "marketCapB": 14.96,
+      "revenueB": 32736.31,
+      "ebitdaB": 11567.31,
       "netDebtB": 7.12,
-      "freeCashFlowB": 0.84,
+      "freeCashFlowB": 841.81,
       "dividendYield": 0.0,
       "productionKboed": 548,
       "reservesMmboe": 1072,
@@ -25,18 +25,54 @@
       "nextEarnings": "2027-03-05",
       "summary": "Principal energética integrada de Argentina, líder en producción de shale en Vaca Muerta, refinación y red de estaciones de servicio.",
       "history": [
-        { "date": "2026-01", "price": 17.30 },
-        { "date": "2026-02", "price": 19.40 },
-        { "date": "2026-03", "price": 21.10 },
-        { "date": "2026-04", "price": 23.80 },
-        { "date": "2026-05", "price": 22.45 },
-        { "date": "2026-06", "price": 24.90 },
-        { "date": "2026-07", "price": 26.75 },
-        { "date": "2026-08", "price": 28.90 },
-        { "date": "2026-09", "price": 31.20 },
-        { "date": "2026-10", "price": 34.50 },
-        { "date": "2026-11", "price": 38.60 },
-        { "date": "2026-12", "price": 41.85 }
+        {
+          "date": "2026-01",
+          "price": 39.79
+        },
+        {
+          "date": "2026-02",
+          "price": 35.39
+        },
+        {
+          "date": "2026-03",
+          "price": 46.22
+        },
+        {
+          "date": "2026-04",
+          "price": 45.16
+        },
+        {
+          "date": "2026-05",
+          "price": 53.01
+        },
+        {
+          "date": "2026-06",
+          "price": 45.47
+        },
+        {
+          "date": "2026-07",
+          "price": 52.54
+        },
+        {
+          "date": "2026-08",
+          "price": 51.58
+        },
+        {
+          "date": "2026-09",
+          "price": 50.13
+        },
+        {
+          "date": "2026-10",
+          "price": 47.0
+        },
+        {
+          "date": "2026-11",
+          "price": 33.11
+        },
+        {
+          "date": "2026-12",
+          "price": 38.03
+        }
       ]
     },
     {
@@ -45,15 +81,15 @@
       "country": "Argentina",
       "exchange": "NYSE",
       "sector": "Upstream Shale",
-      "priceUsd": 54.62,
-      "change1d": 1.84,
-      "change1m": 5.91,
-      "change1y": 78.4,
-      "marketCapB": 5.21,
-      "revenueB": 1.58,
-      "ebitdaB": 1.09,
+      "priceUsd": 51.64,
+      "change1d": -1.71,
+      "change1m": -0.56,
+      "change1y": -14.63,
+      "marketCapB": 5.66,
+      "revenueB": 4.11,
+      "ebitdaB": 2.54,
       "netDebtB": 0.68,
-      "freeCashFlowB": 0.24,
+      "freeCashFlowB": 0.77,
       "dividendYield": 0.0,
       "productionKboed": 72.8,
       "reservesMmboe": 318.5,
@@ -62,18 +98,54 @@
       "nextEarnings": "2027-02-24",
       "summary": "Operadora independiente enfocada en petróleo no convencional en Vaca Muerta, destacada por su bajo costo de extracción y crecimiento acelerado.",
       "history": [
-        { "date": "2026-01", "price": 30.60 },
-        { "date": "2026-02", "price": 33.40 },
-        { "date": "2026-03", "price": 37.80 },
-        { "date": "2026-04", "price": 43.10 },
-        { "date": "2026-05", "price": 41.90 },
-        { "date": "2026-06", "price": 44.50 },
-        { "date": "2026-07", "price": 46.20 },
-        { "date": "2026-08", "price": 48.10 },
-        { "date": "2026-09", "price": 49.40 },
-        { "date": "2026-10", "price": 50.85 },
-        { "date": "2026-11", "price": 51.57 },
-        { "date": "2026-12", "price": 54.62 }
+        {
+          "date": "2026-01",
+          "price": 60.49
+        },
+        {
+          "date": "2026-02",
+          "price": 57.74
+        },
+        {
+          "date": "2026-03",
+          "price": 75.47
+        },
+        {
+          "date": "2026-04",
+          "price": 74.32
+        },
+        {
+          "date": "2026-05",
+          "price": 74.2
+        },
+        {
+          "date": "2026-06",
+          "price": 63.8
+        },
+        {
+          "date": "2026-07",
+          "price": 70.45
+        },
+        {
+          "date": "2026-08",
+          "price": 71.46
+        },
+        {
+          "date": "2026-09",
+          "price": 65.35
+        },
+        {
+          "date": "2026-10",
+          "price": 70.45
+        },
+        {
+          "date": "2026-11",
+          "price": 51.93
+        },
+        {
+          "date": "2026-12",
+          "price": 51.64
+        }
       ]
     },
     {
@@ -82,16 +154,16 @@
       "country": "Brasil",
       "exchange": "NYSE",
       "sector": "Integrada",
-      "priceUsd": 13.74,
-      "change1d": -0.43,
-      "change1m": -2.18,
-      "change1y": -8.6,
-      "marketCapB": 88.4,
-      "revenueB": 97.6,
-      "ebitdaB": 44.2,
+      "priceUsd": 16.49,
+      "change1d": -1.08,
+      "change1m": 3.45,
+      "change1y": 18.04,
+      "marketCapB": 106.27,
+      "revenueB": 589.94,
+      "ebitdaB": 269.58,
       "netDebtB": 43.8,
-      "freeCashFlowB": 24.5,
-      "dividendYield": 12.8,
+      "freeCashFlowB": 115.58,
+      "dividendYield": 1340.0,
       "productionKboed": 2720,
       "reservesMmboe": 10910,
       "liftingCostUsd": 6.4,
@@ -99,18 +171,54 @@
       "nextEarnings": "2027-02-26",
       "summary": "Gigante energética brasileña con fuerte ventaja competitiva en aguas ultraprofundas (Pre-Sal) y elevada generación de dividendos.",
       "history": [
-        { "date": "2026-01", "price": 15.05 },
-        { "date": "2026-02", "price": 15.80 },
-        { "date": "2026-03", "price": 14.90 },
-        { "date": "2026-04", "price": 16.20 },
-        { "date": "2026-05", "price": 15.40 },
-        { "date": "2026-06", "price": 14.30 },
-        { "date": "2026-07", "price": 14.75 },
-        { "date": "2026-08", "price": 15.10 },
-        { "date": "2026-09", "price": 14.60 },
-        { "date": "2026-10", "price": 14.20 },
-        { "date": "2026-11", "price": 14.05 },
-        { "date": "2026-12", "price": 13.74 }
+        {
+          "date": "2026-01",
+          "price": 13.97
+        },
+        {
+          "date": "2026-02",
+          "price": 15.15
+        },
+        {
+          "date": "2026-03",
+          "price": 18.9
+        },
+        {
+          "date": "2026-04",
+          "price": 20.18
+        },
+        {
+          "date": "2026-05",
+          "price": 17.2
+        },
+        {
+          "date": "2026-06",
+          "price": 14.92
+        },
+        {
+          "date": "2026-07",
+          "price": 17.91
+        },
+        {
+          "date": "2026-08",
+          "price": 18.39
+        },
+        {
+          "date": "2026-09",
+          "price": 19.83
+        },
+        {
+          "date": "2026-10",
+          "price": 20.96
+        },
+        {
+          "date": "2026-11",
+          "price": 15.94
+        },
+        {
+          "date": "2026-12",
+          "price": 16.49
+        }
       ]
     },
     {
@@ -119,16 +227,16 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Supermajor",
-      "priceUsd": 112.48,
-      "change1d": 0.62,
-      "change1m": -3.15,
-      "change1y": 11.4,
-      "marketCapB": 495.2,
-      "revenueB": 348.5,
-      "ebitdaB": 72.4,
+      "priceUsd": 161.81,
+      "change1d": -0.63,
+      "change1m": 0.19,
+      "change1y": 17.47,
+      "marketCapB": 660.06,
+      "revenueB": 388.23,
+      "ebitdaB": 77.96,
       "netDebtB": 16.8,
-      "freeCashFlowB": 35.1,
-      "dividendYield": 3.45,
+      "freeCashFlowB": 28.32,
+      "dividendYield": 265.0,
       "productionKboed": 4580,
       "reservesMmboe": 16900,
       "liftingCostUsd": 8.9,
@@ -136,18 +244,54 @@
       "nextEarnings": "2027-01-31",
       "summary": "La mayor supermajor estadounidense, con activos clave en la cuenca Pérmica, Guyana y refinación global a gran escala.",
       "history": [
-        { "date": "2026-01", "price": 100.95 },
-        { "date": "2026-02", "price": 104.20 },
-        { "date": "2026-03", "price": 115.60 },
-        { "date": "2026-04", "price": 118.90 },
-        { "date": "2026-05", "price": 116.10 },
-        { "date": "2026-06", "price": 114.80 },
-        { "date": "2026-07", "price": 117.40 },
-        { "date": "2026-08", "price": 116.20 },
-        { "date": "2026-09", "price": 115.05 },
-        { "date": "2026-10", "price": 119.40 },
-        { "date": "2026-11", "price": 116.14 },
-        { "date": "2026-12", "price": 112.48 }
+        {
+          "date": "2026-01",
+          "price": 137.75
+        },
+        {
+          "date": "2026-02",
+          "price": 149.55
+        },
+        {
+          "date": "2026-03",
+          "price": 166.38
+        },
+        {
+          "date": "2026-04",
+          "price": 151.35
+        },
+        {
+          "date": "2026-05",
+          "price": 143.42
+        },
+        {
+          "date": "2026-06",
+          "price": 134.99
+        },
+        {
+          "date": "2026-07",
+          "price": 153.47
+        },
+        {
+          "date": "2026-08",
+          "price": 159.94
+        },
+        {
+          "date": "2026-09",
+          "price": 161.73
+        },
+        {
+          "date": "2026-10",
+          "price": 186.08
+        },
+        {
+          "date": "2026-11",
+          "price": 161.5
+        },
+        {
+          "date": "2026-12",
+          "price": 161.81
+        }
       ]
     },
     {
@@ -156,16 +300,16 @@
       "country": "Estados Unidos",
       "exchange": "NYSE",
       "sector": "Supermajor",
-      "priceUsd": 148.92,
-      "change1d": 0.48,
-      "change1m": -4.02,
-      "change1y": 0.9,
-      "marketCapB": 268.3,
-      "revenueB": 198.4,
-      "ebitdaB": 43.8,
+      "priceUsd": 213.12,
+      "change1d": -0.93,
+      "change1m": 0.53,
+      "change1y": 24.87,
+      "marketCapB": 415.85,
+      "revenueB": 227.18,
+      "ebitdaB": 58.09,
       "netDebtB": 19.4,
-      "freeCashFlowB": 18.9,
-      "dividendYield": 4.38,
+      "freeCashFlowB": 26.05,
+      "dividendYield": 334.0,
       "productionKboed": 3340,
       "reservesMmboe": 11100,
       "liftingCostUsd": 9.4,
@@ -173,18 +317,54 @@
       "nextEarnings": "2027-01-31",
       "summary": "Compañía integrada global con presencia destacada en EE.UU., Kazajistán y activos no convencionales en Vaca Muerta (Loma Campana).",
       "history": [
-        { "date": "2026-01", "price": 147.60 },
-        { "date": "2026-02", "price": 152.30 },
-        { "date": "2026-03", "price": 156.90 },
-        { "date": "2026-04", "price": 161.20 },
-        { "date": "2026-05", "price": 157.80 },
-        { "date": "2026-06", "price": 155.40 },
-        { "date": "2026-07", "price": 158.10 },
-        { "date": "2026-08", "price": 147.90 },
-        { "date": "2026-09", "price": 146.30 },
-        { "date": "2026-10", "price": 151.80 },
-        { "date": "2026-11", "price": 155.16 },
-        { "date": "2026-12", "price": 148.92 }
+        {
+          "date": "2026-01",
+          "price": 170.68
+        },
+        {
+          "date": "2026-02",
+          "price": 181.95
+        },
+        {
+          "date": "2026-03",
+          "price": 201.57
+        },
+        {
+          "date": "2026-04",
+          "price": 188.33
+        },
+        {
+          "date": "2026-05",
+          "price": 179.39
+        },
+        {
+          "date": "2026-06",
+          "price": 162.97
+        },
+        {
+          "date": "2026-07",
+          "price": 193.52
+        },
+        {
+          "date": "2026-08",
+          "price": 204.44
+        },
+        {
+          "date": "2026-09",
+          "price": 202.53
+        },
+        {
+          "date": "2026-10",
+          "price": 233.58
+        },
+        {
+          "date": "2026-11",
+          "price": 211.99
+        },
+        {
+          "date": "2026-12",
+          "price": 213.12
+        }
       ]
     },
     {
@@ -193,16 +373,16 @@
       "country": "Reino Unido",
       "exchange": "NYSE",
       "sector": "Supermajor",
-      "priceUsd": 64.35,
-      "change1d": 0.91,
-      "change1m": -1.84,
-      "change1y": -1.2,
-      "marketCapB": 199.7,
-      "revenueB": 292.1,
-      "ebitdaB": 58.6,
+      "priceUsd": 98.8,
+      "change1d": -0.45,
+      "change1m": 3.13,
+      "change1y": 32.83,
+      "marketCapB": 276.19,
+      "revenueB": 321.29,
+      "ebitdaB": 67.56,
       "netDebtB": 35.2,
-      "freeCashFlowB": 29.8,
-      "dividendYield": 4.25,
+      "freeCashFlowB": 29.05,
+      "dividendYield": 316.0,
       "productionKboed": 2810,
       "reservesMmboe": 9650,
       "liftingCostUsd": 8.6,
@@ -210,18 +390,54 @@
       "nextEarnings": "2027-01-30",
       "summary": "Líder mundial en comercio de GNL y fuerte presencia en exploración offshore y bloques clave de shale oil en Vaca Muerta.",
       "history": [
-        { "date": "2026-01", "price": 65.15 },
-        { "date": "2026-02", "price": 66.80 },
-        { "date": "2026-03", "price": 70.40 },
-        { "date": "2026-04", "price": 73.20 },
-        { "date": "2026-05", "price": 71.50 },
-        { "date": "2026-06", "price": 70.90 },
-        { "date": "2026-07", "price": 71.65 },
-        { "date": "2026-08", "price": 69.80 },
-        { "date": "2026-09", "price": 66.40 },
-        { "date": "2026-10", "price": 67.90 },
-        { "date": "2026-11", "price": 65.56 },
-        { "date": "2026-12", "price": 64.35 }
+        {
+          "date": "2026-01",
+          "price": 74.38
+        },
+        {
+          "date": "2026-02",
+          "price": 81.39
+        },
+        {
+          "date": "2026-03",
+          "price": 90.64
+        },
+        {
+          "date": "2026-04",
+          "price": 88.37
+        },
+        {
+          "date": "2026-05",
+          "price": 82.73
+        },
+        {
+          "date": "2026-06",
+          "price": 76.26
+        },
+        {
+          "date": "2026-07",
+          "price": 90.46
+        },
+        {
+          "date": "2026-08",
+          "price": 90.73
+        },
+        {
+          "date": "2026-09",
+          "price": 94.3
+        },
+        {
+          "date": "2026-10",
+          "price": 107.83
+        },
+        {
+          "date": "2026-11",
+          "price": 95.8
+        },
+        {
+          "date": "2026-12",
+          "price": 98.8
+        }
       ]
     }
   ]
