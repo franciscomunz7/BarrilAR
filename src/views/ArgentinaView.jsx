@@ -15,6 +15,7 @@ import { ArrowUpDown, ChevronDown, ChevronUp, Factory, Layers, Route } from 'luc
 import { ChangePill, ViewToggle } from '../components/UI';
 import { formatInteger, formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
+import CompanyLogo, { getOperatorTicker } from '../components/CompanyLogo';
 
 export default function ArgentinaView({ argentina, isDark, isSimple }) {
   const [seriesMode, setSeriesMode] = useState('oil');
@@ -336,7 +337,12 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
                     key={op.name}
                     className="border-b border-lightBorder/60 dark:border-darkBorder/60 hover:bg-lightBg dark:hover:bg-darkBg/60"
                   >
-                    <td className="py-2.5 px-2 font-semibold">{op.name}</td>
+                    <td className="py-2.5 px-2 font-semibold whitespace-nowrap">
+                      <div className="flex items-center gap-2.5">
+                        <CompanyLogo ticker={getOperatorTicker(op.name)} name={op.name} size="sm" />
+                        <span>{op.name}</span>
+                      </div>
+                    </td>
                     <td className="py-2.5 px-2 text-xs text-lightMuted dark:text-darkMuted">
                       {op.flagshipBlock}
                     </td>
@@ -368,10 +374,13 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
                 className="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 p-4"
               >
                 <div className="flex items-start justify-between gap-2 mb-2">
-                  <div>
-                    <div className="text-sm font-bold">{op.name}</div>
-                    <div className="text-[11px] text-lightMuted dark:text-darkMuted">
-                      {op.focus} · {formatInteger(op.activeWells)} pozos
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <CompanyLogo ticker={getOperatorTicker(op.name)} name={op.name} size="md" />
+                    <div className="min-w-0">
+                      <div className="text-sm font-bold truncate">{op.name}</div>
+                      <div className="text-[11px] text-lightMuted dark:text-darkMuted">
+                        {op.focus} · {formatInteger(op.activeWells)} pozos
+                      </div>
                     </div>
                   </div>
                   <ChangePill value={op.changeYoY} compact />

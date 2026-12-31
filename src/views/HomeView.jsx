@@ -11,9 +11,10 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Activity, ArrowRight, ExternalLink, Flame, Newspaper } from 'lucide-react';
+import { Activity, ArrowDownRight, ArrowRight, ArrowUpRight, ExternalLink, Flame, Newspaper } from 'lucide-react';
 import { ChangePill, ViewToggle } from '../components/UI';
 import CompanyLogo from '../components/CompanyLogo';
+import AutoScrollTicker from '../components/AutoScrollTicker';
 import {
   convertFromUsd,
   formatDateAr,
@@ -117,8 +118,112 @@ export default function HomeView({
   const { grid: gridColor, tick: tickColor } = getChartColors(isDark);
   const lineTooltipProps = getTooltipProps(isDark, false);
 
+  const tickerBenchIds = [
+    'brent', 'wti', 'henry-hub', 'medanito', 'escalante',
+    'ttf', 'jkm', 'rbob', 'ulsd', 'opec',
+  ];
+  const tickerBenchmarks = tickerBenchIds
+    .map((id) => (markets.benchmarks || []).find((b) => b.id === id))
+    .filter(Boolean);
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
+      {/* 1. TOP TICKER: Energéticas Globales y Argentinas (Auto-scroll + pause + drag) */}
+      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3">
+        <div className="flex items-center justify-between mb-2 px-1">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
+            Energéticas Globales y Argentinas ({allCompanies.length})
+          </span>
+          <button
+            type="button"
+            onClick={() => onNavigate('stocks')}
+            className="text-[11px] font-medium text-amberOil hover:text-amberOil-hover"
+          >
+            Ver comparador →
+          </button>
+        </div>
+        <AutoScrollTicker speed={0.45}>
+          {allCompanies.map((c) => {
+            const up = Number(c.change1d || 0) >= 0;
+            return (
+              <button
+                key={c.ticker}
+                type="button"
+                onClick={() => {
+                  onSelectCompany(c.ticker);
+                  onNavigate('stocks');
+                }}
+                className="shrink-0 flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amberOil/60 transition-colors"
+              >
+                <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
+                <div className="text-left">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-xs font-bold">{c.ticker}</span>
+                    <span
+                      className={`inline-flex items-center text-[10px] font-semibold tabular-nums ${
+                        up ? 'text-up' : 'text-down'
+                      }`}
+                    >
+                      {up ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
+                      {formatNumber(Math.abs(c.change1d || 0), 2)}%
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-lightMuted dark:text-darkMuted tabular-nums">
+                    {formatMoney(c.priceUsd, currency, rates)}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </AutoScrollTicker>
+      </section>
+
+      {/* 2. SECOND TICKER: Commodities & Referencias (Auto-scroll + pause + drag) */}
+      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3">
+        <div className="flex items-center justify-between mb-2 px-1">
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
+            Commodities & Referencias ({currency})
+          </span>
+          <button
+            type="button"
+            onClick={() => onNavigate('markets')}
+            className="text-[11px] font-medium text-amberOil hover:text-amberOil-hover"
+          >
+            Ver mercados →
+          </button>
+        </div>
+        <AutoScrollTicker speed={0.38}>
+          {tickerBenchmarks.map((b) => {
+            const up = Number(b.change1d || 0) >= 0;
+            return (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() => onNavigate('markets')}
+                className="shrink-0 flex flex-col justify-center rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3.5 py-2 hover:border-amberOil/60 transition-colors min-w-[140px] text-left"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-lightMuted dark:text-darkMuted whitespace-nowrap">
+                    {b.name}
+                  </span>
+                  <span
+                    className={`inline-flex items-center text-[10px] font-semibold tabular-nums ${
+                      up ? 'text-up' : 'text-down'
+                    }`}
+                  >
+                    {up ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
+                    {formatNumber(Math.abs(b.change1d || 0), 2)}%
+                  </span>
+                </div>
+                <div className="text-sm font-bold tabular-nums mt-0.5">
+                  {formatMoney(b.priceUsd, currency, rates)}
+                </div>
+              </button>
+            );
+          })}
+        </AutoScrollTicker>
+      </section>
+
       {/* 4 KPIs */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
@@ -167,53 +272,6 @@ export default function HomeView({
             <div className="text-xs text-lightMuted dark:text-darkMuted mt-1">{kpi.sub}</div>
           </button>
         ))}
-      </section>
-
-      {/* Strip of 12 Energy Companies with Logos */}
-      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3.5">
-        <div className="flex items-center justify-between mb-2.5 px-1">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
-            Energéticas globales y argentinas ({allCompanies.length})
-          </span>
-          <button
-            type="button"
-            onClick={() => onNavigate('stocks')}
-            className="text-[11px] font-medium text-amberOil hover:text-amberOil-hover"
-          >
-            Ver comparador →
-          </button>
-        </div>
-        <div className="flex gap-2.5 overflow-x-auto pb-1">
-          {allCompanies.map((c) => (
-            <button
-              key={c.ticker}
-              type="button"
-              onClick={() => {
-                onSelectCompany(c.ticker);
-                onNavigate('stocks');
-              }}
-              className="shrink-0 flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 px-3 py-2 hover:border-amberOil/60 transition-colors"
-            >
-              <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
-              <div className="text-left">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-bold">{c.ticker}</span>
-                  <span
-                    className={`text-[10px] font-semibold tabular-nums ${
-                      c.change1d >= 0 ? 'text-up' : 'text-down'
-                    }`}
-                  >
-                    {c.change1d >= 0 ? '+' : ''}
-                    {formatNumber(c.change1d, 2)}%
-                  </span>
-                </div>
-                <div className="text-[11px] text-lightMuted dark:text-darkMuted tabular-nums">
-                  {formatMoney(c.priceUsd, currency, rates)}
-                </div>
-              </div>
-            </button>
-          ))}
-        </div>
       </section>
 
       {/* Main chart + Snapshot Vaca Muerta */}

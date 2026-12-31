@@ -20,6 +20,7 @@ import BarrilARLogo from './components/BarrilARLogo';
 import GlossaryDrawer from './components/GlossaryDrawer';
 import GlobalSearchModal from './components/GlobalSearchModal';
 import ContactModal from './components/ContactModal';
+import LegalModal from './components/LegalModal';
 import HomeView from './views/HomeView';
 import MarketsView from './views/MarketsView';
 import StocksView from './views/StocksView';
@@ -50,6 +51,7 @@ export default function App() {
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+  const [legalOpen, setLegalOpen] = useState(false);
   const [isDark, setIsDark] = useState(() => {
     try {
       const saved = window.localStorage.getItem('barrilar-theme');
@@ -281,13 +283,20 @@ export default function App() {
                 Rigzone
               </a>
             </div>
-            <div className="flex items-center gap-x-4 shrink-0">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 shrink-0">
               <button
                 type="button"
                 onClick={() => setGlossaryOpen(true)}
                 className="hover:text-amberOil transition-colors whitespace-nowrap"
               >
                 Glosario Técnico
+              </button>
+              <button
+                type="button"
+                onClick={() => setLegalOpen(true)}
+                className="hover:text-amberOil transition-colors whitespace-nowrap"
+              >
+                Uso de Datos y Aviso Legal
               </button>
               <button
                 type="button"
@@ -304,7 +313,7 @@ export default function App() {
             <p>
               Información de carácter orientativo basada en fuentes públicas. No constituye asesoramiento financiero ni recomendación de inversión.
             </p>
-            <p className="shrink-0">© 2026 · Datos actualizados automáticamente</p>
+            <p className="shrink-0">© 2026 BarrilAR · Todos los derechos reservados.</p>
           </div>
         </div>
       </footer>
@@ -328,6 +337,11 @@ export default function App() {
         onOpenGlossary={() => setGlossaryOpen(true)}
       />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
+      <LegalModal
+        open={legalOpen}
+        onClose={() => setLegalOpen(false)}
+        onOpenContact={() => setContactOpen(true)}
+      />
     </div>
   );
 }

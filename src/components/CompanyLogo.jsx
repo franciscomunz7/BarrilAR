@@ -1,28 +1,55 @@
 import { useState } from 'react';
 
 const COMPANY_BRANDS = {
-  YPF:  { domain: 'ypf.com',             bg: '#0056A6', fg: '#FFFFFF', label: 'YPF' },
-  VIST: { domain: 'vistaenergy.com',     bg: '#0F172A', fg: '#22C55E', label: 'VIST' },
-  PBR:  { domain: 'petrobras.com.br',    bg: '#008542', fg: '#FFD100', label: 'PBR' },
-  PAMP: { domain: 'pampa.com',           bg: '#1E3A8A', fg: '#FDE047', label: 'PAMP' },
-  TGS:  { domain: 'tgs.com.ar',          bg: '#0E7490', fg: '#FFFFFF', label: 'TGS' },
-  XOM:  { domain: 'exxonmobil.com',      bg: '#DC2626', fg: '#FFFFFF', label: 'XOM' },
-  CVX:  { domain: 'chevron.com',         bg: '#1D4ED8', fg: '#F87171', label: 'CVX' },
-  SHEL: { domain: 'shell.com',           bg: '#FACC15', fg: '#B91C1C', label: 'SHEL' },
-  TTE:  { domain: 'totalenergies.com',   bg: '#EF4444', fg: '#FFFFFF', label: 'TTE' },
-  BP:   { domain: 'bp.com',              bg: '#15803D', fg: '#FDE047', label: 'BP' },
-  COP:  { domain: 'conocophillips.com',  bg: '#991B1B', fg: '#FFFFFF', label: 'COP' },
-  SLB:  { domain: 'slb.com',             bg: '#001489', fg: '#FFFFFF', label: 'SLB' },
-  HAL:  { domain: 'halliburton.com',     bg: '#B91C1C', fg: '#FFFFFF', label: 'HAL' },
-  OXY:  { domain: 'oxy.com',             bg: '#1E40AF', fg: '#EF4444', label: 'OXY' },
-  EQNR: { domain: 'equinor.com',         bg: '#EC4899', fg: '#FFFFFF', label: 'EQNR' },
+  YPF:      { domain: 'ypf.com',             bg: '#0056A6', fg: '#FFFFFF', label: 'YPF' },
+  VIST:     { domain: 'vistaenergy.com',     bg: '#0F172A', fg: '#22C55E', label: 'VIST' },
+  PBR:      { domain: 'petrobras.com.br',    bg: '#008542', fg: '#FFD100', label: 'PBR' },
+  PAMP:     { domain: 'pampa.com',           bg: '#1E3A8A', fg: '#FDE047', label: 'PAMP' },
+  TGS:      { domain: 'tgs.com.ar',          bg: '#0E7490', fg: '#FFFFFF', label: 'TGS' },
+  XOM:      { domain: 'exxonmobil.com',      bg: '#DC2626', fg: '#FFFFFF', label: 'XOM' },
+  CVX:      { domain: 'chevron.com',         bg: '#1D4ED8', fg: '#F87171', label: 'CVX' },
+  SHEL:     { domain: 'shell.com',           bg: '#FACC15', fg: '#B91C1C', label: 'SHEL' },
+  TTE:      { domain: 'totalenergies.com',   bg: '#EF4444', fg: '#FFFFFF', label: 'TTE' },
+  BP:       { domain: 'bp.com',              bg: '#15803D', fg: '#FDE047', label: 'BP' },
+  COP:      { domain: 'conocophillips.com',  bg: '#991B1B', fg: '#FFFFFF', label: 'COP' },
+  SLB:      { domain: 'slb.com',             bg: '#001489', fg: '#FFFFFF', label: 'SLB' },
+  HAL:      { domain: 'halliburton.com',     bg: '#B91C1C', fg: '#FFFFFF', label: 'HAL' },
+  OXY:      { domain: 'oxy.com',             bg: '#1E40AF', fg: '#EF4444', label: 'OXY' },
+  EQNR:     { domain: 'equinor.com',         bg: '#EC4899', fg: '#FFFFFF', label: 'EQNR' },
+  // Argentina Operators
+  PAE:      { domain: 'pan-energy.com',      bg: '#0F766E', fg: '#FFFFFF', label: 'PAE' },
+  PLUS:     { domain: 'pluspetrol.net',      bg: '#B45309', fg: '#FFFFFF', label: 'PLUS' },
+  TECP:     { domain: 'tecpetrol.com',       bg: '#334155', fg: '#38BDF8', label: 'TECP' },
+  CGC:      { domain: 'cgc.energy',          bg: '#7C2D12', fg: '#FDBA74', label: 'CGC' },
+  CAPX:     { domain: 'capex.com.ar',        bg: '#4338CA', fg: '#FFFFFF', label: 'CAPX' },
+  HARB:     { domain: 'harbourenergy.com',   bg: '#0369A1', fg: '#FFFFFF', label: 'HARB' },
+  PETRONAS: { domain: 'petronas.com',        bg: '#0D9488', fg: '#FFFFFF', label: 'PTR' },
 };
 
-// Tickers whose public favicon endpoints often return blank/generic/broken icons -> render crisp institutional SVG badge directly
-const FORCE_SVG_BADGE = new Set(['TGS', 'COP']);
+const FORCE_SVG_BADGE = new Set(['TGS', 'COP', 'PLUS', 'TECP', 'CAPX', 'CGC', 'HARB', 'PAE']);
+
+export function getOperatorTicker(operatorName = '') {
+  const n = String(operatorName || '').toLowerCase();
+  if (n.includes('ypf')) return 'YPF';
+  if (n.includes('vista')) return 'VIST';
+  if (n.includes('pan american') || n.includes('pae')) return 'PAE';
+  if (n.includes('shell')) return 'SHEL';
+  if (n.includes('pluspetrol')) return 'PLUS';
+  if (n.includes('chevron')) return 'CVX';
+  if (n.includes('tecpetrol')) return 'TECP';
+  if (n.includes('pampa')) return 'PAMP';
+  if (n.includes('total')) return 'TTE';
+  if (n.includes('exxon')) return 'XOM';
+  if (n.includes('petronas')) return 'PETRONAS';
+  if (n.includes('equinor')) return 'EQNR';
+  if (n.includes('capex')) return 'CAPX';
+  if (n.includes('cgc')) return 'CGC';
+  if (n.includes('harbour') || n.includes('wintershall')) return 'HARB';
+  return n.slice(0, 4).toUpperCase();
+}
 
 const SIZE_CLASSES = {
-  sm: { box: 'h-6 w-6 rounded-md', text: 'text-[8px]' },
+  sm: { box: 'h-6 w-6 rounded-md', text: 'text-[7.5px]' },
   md: { box: 'h-8 w-8 rounded-lg', text: 'text-[9px]' },
   lg: { box: 'h-11 w-11 rounded-xl', text: 'text-[11px]' },
 };

@@ -22,7 +22,12 @@ import {
 } from '../utils/format';
 
 const CATEGORIES = ['Todos', 'Crudos', 'Gas', 'Refinados'];
-const COMPARE_COLORS = ['#D4A14E', '#10B981', '#60A5FA'];
+const COMPARE_COLORS = [
+  '#D4A14E', '#10B981', '#60A5FA', '#A78BFA',
+  '#F97316', '#EC4899', '#14B8A6', '#EAB308',
+  '#EF4444', '#84CC16', '#06B6D4', '#8B5CF6',
+  '#F43F5E', '#3B82F6', '#22C55E', '#94A3B8',
+];
 const RANGE_OPTS = [
   { id: '1S', slice: 2 },
   { id: '1M', slice: 3 },
@@ -82,15 +87,9 @@ export default function MarketsView({ markets, currency, rates, isDark }) {
   }, [activeBenchmark, currency, rates, historyRange]);
 
   const toggleCompareId = (id) => {
-    setCompareIds((prev) => {
-      if (prev.includes(id)) {
-        return prev.length > 1 ? prev.filter((x) => x !== id) : prev;
-      }
-      if (prev.length >= 3) {
-        return [...prev.slice(1), id];
-      }
-      return [...prev, id];
-    });
+    setCompareIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
   };
 
   const comparedItems = useMemo(
@@ -395,14 +394,32 @@ export default function MarketsView({ markets, currency, rates, isDark }) {
       {/* Multi-line comparative chart + Expanded Spread panel */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <section className="lg:col-span-2 rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
-          <div className="mb-3">
-            <h2 className="text-base font-semibold">Comparador multi-línea (Base 100)</h2>
-            <p className="text-xs text-lightMuted dark:text-darkMuted">
-              Elegí hasta 3 commodities para comparar su rendimiento porcentual
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+            <div>
+              <h2 className="text-base font-semibold">Comparador multi-línea (Base 100)</h2>
+              <p className="text-xs text-lightMuted dark:text-darkMuted">
+                Activá o desactivá cualquier commodity libremente ({compareIds.length} seleccionados)
+              </p>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setCompareIds(benchmarks.map((b) => b.id))}
+                className="rounded-md border border-lightBorder dark:border-darkBorder px-2.5 py-1 text-[11px] font-medium hover:border-amberOil hover:text-amberOil transition-colors"
+              >
+                Todos
+              </button>
+              <button
+                type="button"
+                onClick={() => setCompareIds([])}
+                className="rounded-md border border-lightBorder dark:border-darkBorder px-2.5 py-1 text-[11px] font-medium hover:border-down hover:text-down transition-colors"
+              >
+                Limpiar
+              </button>
+            </div>
           </div>
           <div className="flex flex-wrap gap-1.5 mb-4">
-            {markets.benchmarks.map((b) => {
+            {benchmarks.map((b) => {
               const active = compareIds.includes(b.id);
               return (
                 <button
@@ -421,54 +438,61 @@ export default function MarketsView({ markets, currency, rates, isDark }) {
             })}
           </div>
 
-          <div className="overflow-x-auto">
-            <div className="min-w-[680px]">
-              <div className="w-full h-80">
-                <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={compareChartData} margin={{ top: 16, right: 24, left: 8, bottom: 12 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
-                    <XAxis
-                      dataKey="date"
-                      tick={{ fill: tickColor, fontSize: 11 }}
-                      axisLine={false}
-                      tickLine={false}
-                      minTickGap={40}
-                      interval="preserveStartEnd"
-                    />
-                    <YAxis
-                      tick={{ fill: tickColor, fontSize: 11 }}
-                      axisLine={false}
-                      tickLine={false}
-                      width={48}
-                    />
-                    <Tooltip
-                      contentStyle={{
-                        backgroundColor: tooltipBg,
-                        borderColor: tooltipBorder,
-                        borderRadius: '0.75rem',
-                        fontSize: '12px',
-                      }}
-                      labelStyle={{ color: isDark ? '#F4F5F7' : '#111318', fontWeight: 600, marginBottom: '4px' }}
-                      itemStyle={{ color: isDark ? '#E5E7EB' : '#374151' }}
-                      cursor={{ fill: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)', stroke: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)' }}
-                    />
-                    <Legend wrapperStyle={{ fontSize: '12px' }} />
-                    {comparedItems.map((b, idx) => (
-                      <Line
-                        key={b.id}
-                        type="monotone"
-                        dataKey={b.id}
-                        name={b.name}
-                        stroke={COMPARE_COLORS[idx % COMPARE_COLORS.length]}
-                        strokeWidth={2.2}
-                        dot={false}
+          {comparedItems.length === 0 ? (
+            <div className="h-80 flex items-center justify-center rounded-xl border border-dashed border-lightBorder dark:border-darkBorder text-xs text-lightMuted dark:text-darkMuted">
+              Seleccioná uno o más commodities arriba para comparar su rendimiento en Base 100.
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <div className="min-w-[680px]">
+                <div className="w-full h-80">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={compareChartData} margin={{ top: 16, right: 24, left: 8, bottom: 12 }}>
+                      <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
+                      <XAxis
+                        dataKey="date"
+                        tick={{ fill: tickColor, fontSize: 11 }}
+                        axisLine={false}
+                        tickLine={false}
+                        minTickGap={28}
+                        tickMargin={8}
+                        interval="preserveStartEnd"
                       />
-                    ))}
-                  </LineChart>
-                </ResponsiveContainer>
+                      <YAxis
+                        tick={{ fill: tickColor, fontSize: 11 }}
+                        axisLine={false}
+                        tickLine={false}
+                        width={48}
+                      />
+                      <Tooltip
+                        contentStyle={{
+                          backgroundColor: tooltipBg,
+                          borderColor: tooltipBorder,
+                          borderRadius: '0.75rem',
+                          fontSize: '12px',
+                        }}
+                        labelStyle={{ color: isDark ? '#F4F5F7' : '#111318', fontWeight: 600, marginBottom: '4px' }}
+                        itemStyle={{ color: isDark ? '#E5E7EB' : '#374151' }}
+                        cursor={{ fill: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)', stroke: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.15)' }}
+                      />
+                      <Legend wrapperStyle={{ fontSize: '11px' }} />
+                      {comparedItems.map((b, idx) => (
+                        <Line
+                          key={b.id}
+                          type="monotone"
+                          dataKey={b.id}
+                          name={b.name}
+                          stroke={COMPARE_COLORS[idx % COMPARE_COLORS.length]}
+                          strokeWidth={2}
+                          dot={false}
+                        />
+                      ))}
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </section>
 
         <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 flex flex-col">

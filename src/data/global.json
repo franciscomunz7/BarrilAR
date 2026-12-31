@@ -10,96 +10,106 @@
   "topProducers": [
     {
       "country": "Estados Unidos",
+      "iso2": "us",
       "mbblD": 13.4,
       "consumptionMbblD": 20.3,
       "exportMbblD": 4.1,
-      "region": "Norteamérica",
       "reservesGbbl": 45.0,
       "rpYears": 9.2,
-      "sharePct": 13.0
+      "sharePct": 13.0,
+      "region": "Norteamérica"
     },
     {
       "country": "Rusia",
+      "iso2": "ru",
       "mbblD": 9.2,
       "consumptionMbblD": 3.6,
       "exportMbblD": 5.0,
-      "region": "Eurasia",
       "reservesGbbl": 80.0,
       "rpYears": 23.8,
-      "sharePct": 8.9
+      "sharePct": 8.9,
+      "region": "Eurasia"
     },
     {
       "country": "Arabia Saudita",
+      "iso2": "sa",
       "mbblD": 9.0,
       "consumptionMbblD": 3.6,
       "exportMbblD": 6.4,
-      "region": "Medio Oriente",
       "reservesGbbl": 267.2,
       "rpYears": 81.3,
-      "sharePct": 8.7
+      "sharePct": 8.7,
+      "region": "Medio Oriente"
     },
     {
       "country": "Canadá",
+      "iso2": "ca",
       "mbblD": 5.1,
       "consumptionMbblD": 2.4,
       "exportMbblD": 4.0,
-      "region": "Norteamérica",
       "reservesGbbl": 163.0,
       "rpYears": 87.6,
-      "sharePct": 4.9
+      "sharePct": 4.9,
+      "region": "Norteamérica"
     },
     {
       "country": "China",
+      "iso2": "cn",
       "mbblD": 4.3,
       "consumptionMbblD": 16.2,
-      "exportMbblD": 0.1,
-      "region": "Asia",
+      "exportMbblD": -11.2,
       "reservesGbbl": 27.0,
       "rpYears": 17.2,
-      "sharePct": 4.2
+      "sharePct": 4.2,
+      "region": "Asia"
     },
     {
       "country": "Irak",
+      "iso2": "iq",
       "mbblD": 4.1,
       "consumptionMbblD": 0.9,
       "exportMbblD": 3.4,
-      "region": "Medio Oriente",
       "reservesGbbl": 145.0,
       "rpYears": 96.9,
-      "sharePct": 4.0
+      "sharePct": 4.0,
+      "region": "Medio Oriente"
     },
     {
       "country": "Brasil",
+      "iso2": "br",
       "mbblD": 3.5,
       "consumptionMbblD": 2.5,
       "exportMbblD": 1.7,
-      "region": "Sudamérica",
       "reservesGbbl": 15.9,
       "rpYears": 12.4,
-      "sharePct": 3.4
+      "sharePct": 3.4,
+      "region": "Sudamérica"
     },
     {
       "country": "Emiratos Árabes",
+      "iso2": "ae",
       "mbblD": 3.2,
       "consumptionMbblD": 1.1,
       "exportMbblD": 2.6,
-      "region": "Medio Oriente",
       "reservesGbbl": 113.0,
       "rpYears": 96.7,
-      "sharePct": 3.1
+      "sharePct": 3.1,
+      "region": "Medio Oriente"
     },
     {
       "country": "Irán",
+      "iso2": "ir",
       "mbblD": 3.1,
       "consumptionMbblD": 1.8,
       "exportMbblD": 1.5,
-      "region": "Medio Oriente",
       "reservesGbbl": 208.6,
       "rpYears": 184.4,
-      "sharePct": 3.0
+      "sharePct": 3.0,
+      "region": "Medio Oriente"
     },
     {
       "country": "Kuwait",
+      "iso2": "kw",
       "mbblD": 2.6,
       "consumptionMbblD": 0.4,
       "exportMbblD": 2.0,
@@ -109,18 +119,152 @@
       "region": "Medio Oriente"
     },
     {
+      "country": "Noruega",
+      "iso2": "no",
+      "mbblD": 1.85,
+      "consumptionMbblD": 0.22,
+      "exportMbblD": 1.63,
+      "reservesGbbl": 7.9,
+      "rpYears": 11.7,
+      "sharePct": 1.8,
+      "region": "Europa"
+    },
+    {
+      "country": "Kazajistán",
+      "iso2": "kz",
+      "mbblD": 1.82,
+      "consumptionMbblD": 0.35,
+      "exportMbblD": 1.47,
+      "reservesGbbl": 30.0,
+      "rpYears": 45.2,
+      "sharePct": 1.8,
+      "region": "Asia Central"
+    },
+    {
+      "country": "Qatar",
+      "iso2": "qa",
+      "mbblD": 1.82,
+      "consumptionMbblD": 0.34,
+      "exportMbblD": 1.15,
+      "reservesGbbl": 25.2,
+      "rpYears": 37.9,
+      "sharePct": 1.8,
+      "region": "Medio Oriente"
+    },
+    {
+      "country": "México",
+      "iso2": "mx",
+      "mbblD": 1.78,
+      "consumptionMbblD": 1.82,
+      "exportMbblD": 0.85,
+      "reservesGbbl": 5.8,
+      "rpYears": 8.9,
+      "sharePct": 1.7,
+      "region": "Norteamérica"
+    },
+    {
+      "country": "Nigeria",
+      "iso2": "ng",
+      "mbblD": 1.48,
+      "consumptionMbblD": 0.48,
+      "exportMbblD": 1.28,
+      "reservesGbbl": 37.5,
+      "rpYears": 69.4,
+      "sharePct": 1.4,
+      "region": "África"
+    },
+    {
+      "country": "Libia",
+      "iso2": "ly",
+      "mbblD": 1.18,
+      "consumptionMbblD": 0.24,
+      "exportMbblD": 0.94,
+      "reservesGbbl": 48.4,
+      "rpYears": 112.4,
+      "sharePct": 1.1,
+      "region": "África"
+    },
+    {
+      "country": "Argelia",
+      "iso2": "dz",
+      "mbblD": 1.15,
+      "consumptionMbblD": 0.42,
+      "exportMbblD": 0.58,
+      "reservesGbbl": 12.2,
+      "rpYears": 29.1,
+      "sharePct": 1.1,
+      "region": "África"
+    },
+    {
+      "country": "Angola",
+      "iso2": "ao",
+      "mbblD": 1.12,
+      "consumptionMbblD": 0.14,
+      "exportMbblD": 0.98,
+      "reservesGbbl": 7.8,
+      "rpYears": 19.1,
+      "sharePct": 1.1,
+      "region": "África"
+    },
+    {
+      "country": "Omán",
+      "iso2": "om",
+      "mbblD": 1.01,
+      "consumptionMbblD": 0.25,
+      "exportMbblD": 0.76,
+      "reservesGbbl": 5.4,
+      "rpYears": 14.6,
+      "sharePct": 1.0,
+      "region": "Medio Oriente"
+    },
+    {
+      "country": "Venezuela",
+      "iso2": "ve",
+      "mbblD": 0.92,
+      "consumptionMbblD": 0.35,
+      "exportMbblD": 0.65,
+      "reservesGbbl": 303.2,
+      "rpYears": 903.0,
+      "sharePct": 0.9,
+      "region": "Sudamérica"
+    },
+    {
+      "country": "Colombia",
+      "iso2": "co",
+      "mbblD": 0.77,
+      "consumptionMbblD": 0.36,
+      "exportMbblD": 0.49,
+      "reservesGbbl": 2.0,
+      "rpYears": 7.1,
+      "sharePct": 0.7,
+      "region": "Sudamérica"
+    },
+    {
       "country": "Argentina",
+      "iso2": "ar",
       "mbblD": 0.75,
       "consumptionMbblD": 0.54,
       "exportMbblD": 0.21,
-      "region": "Sudamérica",
-      "highlight": true,
       "reservesGbbl": 3.0,
       "rpYears": 11.0,
-      "sharePct": 0.7
+      "sharePct": 0.7,
+      "region": "Sudamérica",
+      "highlight": true
+    },
+    {
+      "country": "Reino Unido",
+      "iso2": "gb",
+      "mbblD": 0.68,
+      "consumptionMbblD": 1.32,
+      "exportMbblD": -0.64,
+      "reservesGbbl": 2.5,
+      "rpYears": 10.1,
+      "sharePct": 0.7,
+      "region": "Europa"
     },
     {
       "country": "Guyana",
+      "iso2": "gy",
       "mbblD": 0.65,
       "consumptionMbblD": 0.03,
       "exportMbblD": 0.62,
@@ -128,6 +272,17 @@
       "rpYears": 46.3,
       "sharePct": 0.6,
       "region": "Sudamérica"
+    },
+    {
+      "country": "Indonesia",
+      "iso2": "id",
+      "mbblD": 0.61,
+      "consumptionMbblD": 1.62,
+      "exportMbblD": -1.01,
+      "reservesGbbl": 2.4,
+      "rpYears": 10.8,
+      "sharePct": 0.6,
+      "region": "Asia"
     }
   ],
   "tradeFlows": {
@@ -469,71 +624,131 @@
   "calendar": [
     {
       "date": "2027-01-08",
-      "event": "Reporte semanal de inventarios de crudo (EIA)",
+      "event": "Inventarios semanales de crudo y refinados (EIA)",
       "category": "EIA",
-      "importance": "Alta"
+      "impact": "Alto",
+      "description": "Mide la variación semanal de existencias comerciales en EE.UU. y Cushing. Una caída mayor a la esperada suele impulsar el WTI y el Brent.",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/"
+    },
+    {
+      "date": "2027-01-10",
+      "event": "Rig Count semanal (Baker Hughes)",
+      "category": "Baker Hughes",
+      "impact": "Medio",
+      "description": "Cuenta los equipos de perforación activos en Norteamérica y el mundo. Anticipa el ritmo de oferta futura de shale oil y gas.",
+      "url": "https://rigcount.bakerhughes.com/"
+    },
+    {
+      "date": "2027-01-14",
+      "event": "Short-Term Energy Outlook (EIA STEO)",
+      "category": "EIA",
+      "impact": "Alto",
+      "description": "Proyección mensual de la EIA sobre precios de crudo, gas, oferta mundial y demanda para los próximos dos años.",
+      "url": "https://www.eia.gov/outlooks/steo/"
     },
     {
       "date": "2027-01-15",
       "event": "Informe mensual de producción nacional (IAPG / Energía)",
       "category": "Argentina",
-      "importance": "Alta"
+      "impact": "Alto",
+      "description": "Publica producción oficial de petróleo, gas y etapas de fractura por cuenca y operadora en Argentina y Vaca Muerta.",
+      "url": "https://www.argentina.gob.ar/economia/energia"
+    },
+    {
+      "date": "2027-01-16",
+      "event": "Monthly Oil Market Report (OPEC MOMR)",
+      "category": "OPEP+",
+      "impact": "Alto",
+      "description": "Reporte mensual de la OPEP con estimaciones de crecimiento de la demanda global, producción miembro y balance del mercado.",
+      "url": "https://www.opec.org/opec_web/en/publications/338.htm"
     },
     {
       "date": "2027-01-31",
       "event": "Resultados trimestrales ExxonMobil (XOM) y Chevron (CVX)",
       "category": "Resultados",
-      "importance": "Alta"
+      "impact": "Medio",
+      "description": "Presentación de ganancias, flujo de caja libre, dividendos y guía de CAPEX de las mayores supermajors de EE.UU.",
+      "url": "https://investor.exxonmobil.com/"
     },
     {
       "date": "2027-02-03",
-      "event": "Comité Ministerial de Monitoreo Conjunto OPEP+",
+      "event": "Comité Ministerial de Monitoreo Conjunto OPEP+ (JMMC)",
       "category": "OPEP+",
-      "importance": "Alta"
+      "impact": "Alto",
+      "description": "Evalúa cumplimiento de cuotas y posibles ajustes a los recortes voluntarios de producción que impactan directamente el Brent.",
+      "url": "https://www.opec.org/"
     },
     {
       "date": "2027-02-24",
       "event": "Resultados anuales Vista Energy (VIST)",
       "category": "Resultados",
-      "importance": "Media"
+      "impact": "Medio",
+      "description": "Balance y guía operativa de la principal petrolera independiente enfocada en shale oil en Vaca Muerta.",
+      "url": "https://www.vistaenergy.com/inversores"
     },
     {
       "date": "2027-03-05",
       "event": "Resultados anuales YPF S.A. (YPF)",
       "category": "Resultados",
-      "importance": "Alta"
+      "impact": "Alto",
+      "description": "Resultados financieros, EBITDA, deuda neta, lifting cost y plan de inversiones en Vaca Muerta y GNL.",
+      "url": "https://inversores.ypf.com/"
     }
   ],
   "quarterlySupplyDemand": [
     {
       "quarter": "Q1 25",
       "supply": 102.1,
-      "demand": 101.6
+      "opecPlus": 40.9,
+      "nonOpec": 61.2,
+      "demand": 101.6,
+      "balance": 0.5,
+      "brentAvg": 75.4
     },
     {
       "quarter": "Q2 25",
       "supply": 102.4,
-      "demand": 102.2
+      "opecPlus": 41.0,
+      "nonOpec": 61.4,
+      "demand": 102.2,
+      "balance": 0.2,
+      "brentAvg": 76.8
     },
     {
       "quarter": "Q3 25",
       "supply": 102.8,
-      "demand": 103.0
+      "opecPlus": 41.1,
+      "nonOpec": 61.7,
+      "demand": 103.0,
+      "balance": -0.2,
+      "brentAvg": 79.2
     },
     {
       "quarter": "Q4 25",
       "supply": 103.1,
-      "demand": 103.2
+      "opecPlus": 41.3,
+      "nonOpec": 61.8,
+      "demand": 103.2,
+      "balance": -0.1,
+      "brentAvg": 77.1
     },
     {
       "quarter": "Q1 26",
       "supply": 103.2,
-      "demand": 102.5
+      "opecPlus": 41.2,
+      "nonOpec": 62.0,
+      "demand": 102.5,
+      "balance": 0.7,
+      "brentAvg": 74.3
     },
     {
       "quarter": "Q2 26",
       "supply": 103.4,
-      "demand": 102.9
+      "opecPlus": 41.3,
+      "nonOpec": 62.1,
+      "demand": 102.9,
+      "balance": 0.5,
+      "brentAvg": 75.1
     }
   ]
 }

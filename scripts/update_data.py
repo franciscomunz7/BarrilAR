@@ -274,20 +274,27 @@ def fetch_rss_items(
     root = ET.fromstring(resp.content)
     items = []
     for idx, node in enumerate(root.findall(".//item")[:limit]):
-        title = strip_html(node.findtext("title") or "", max_len=160)
+        title = strip_html(node.findtext("title") or "", max_len=170)
         link = (node.findtext("link") or "").strip()
         pub_date = parse_rss_date(node.findtext("pubDate") or "")
         desc = strip_html(node.findtext("description") or "", max_len=280)
+        # Google News RSS exposes real media name in <source>
+        node_source = strip_html(node.findtext("source") or "", max_len=60)
+        final_source = node_source if node_source else source_name
+        # Strip trailing " - Media" from Google News titles if duplicate
+        if node_source and title.endswith(f" - {node_source}"):
+            title = title[: -(len(node_source) + 3)].strip()
         if not title or not link:
             continue
         items.append(
             {
-                "id": f"{origin.lower()}-{source_name.lower().replace('.', '').replace(' ', '-')}-{idx}",
+                "id": f"{origin.lower()}-{idx}-{abs(hash(link)) % 100000}",
                 "title": title,
-                "source": source_name,
+                "source": final_source,
                 "url": link,
                 "date": pub_date,
                 "origin": origin,
+                "region": origin,
                 "topic": topic,
                 "type": "Noticia",
                 "summary": desc or title,
@@ -298,24 +305,40 @@ def fetch_rss_items(
 
 
 def update_news(global_data: dict) -> bool:
-    """Descarga noticias reales desde RSS de Argentina (EconoJournal / Google News) y Global (OilPrice)."""
+    """Descarga noticias reales desde RSS de Argentina y Global con deduplicación por título y URL."""
     collected: list[dict] = []
 
     feeds = [
+        # Argentina
         (
             "https://econojournal.com.ar/feed/",
             "EconoJournal",
             "Argentina",
             "Vaca Muerta",
+            10,
+        ),
+        (
+            "https://news.google.com/rss/search?q=Vaca+Muerta+OR+YPF+OR+petroleo+OR+GNL+Argentina&hl=es-419&gl=AR&ceid=AR:es-419",
+            "Google News AR",
+            "Argentina",
+            "Vaca Muerta",
+            10,
+        ),
+        (
+            "https://news.google.com/rss/search?q=site:ambito.com+energia+OR+petroleo+OR+Vaca+Muerta&hl=es-419&gl=AR&ceid=AR:es-419",
+            "Ámbito",
+            "Argentina",
+            "Argentina",
             8,
         ),
         (
-            "https://news.google.com/rss/search?q=Vaca+Muerta+OR+YPF+OR+petroleo+Argentina&hl=es-419&gl=AR&ceid=AR:es-419",
-            "Google News AR",
+            "https://news.google.com/rss/search?q=site:masenergia.lmneuquen.com+OR+site:energiaonline.com.ar&hl=es-419&gl=AR&ceid=AR:es-419",
+            "Más Energía",
             "Argentina",
-            "Argentina",
+            "Vaca Muerta",
             8,
         ),
+        # Internacional
         (
             "https://oilprice.com/rss/main",
             "OilPrice.com",
@@ -344,6 +367,13 @@ def update_news(global_data: dict) -> bool:
             "Empresas",
             6,
         ),
+        (
+            "https://news.google.com/rss/search?q=OPEC+OR+Brent+crude+OR+WTI+oil+OR+LNG+market&hl=en-US&gl=US&ceid=US:en",
+            "Google News Global",
+            "Global",
+            "Mercados",
+            8,
+        ),
     ]
 
     for url, source_name, origin, topic, limit in feeds:
@@ -357,17 +387,20 @@ def update_news(global_data: dict) -> bool:
     if not collected:
         return False
 
-    # Deduplicate by URL and sort by date descending, keep up to 36
     seen_urls = set()
+    seen_titles = set()
     unique = []
     for item in collected:
-        if item["url"] in seen_urls:
+        norm_title = re.sub(r"[^a-z0-9]+", " ", item["title"].lower()).strip()
+        if item["url"] in seen_urls or (norm_title and norm_title in seen_titles):
             continue
         seen_urls.add(item["url"])
+        if norm_title:
+            seen_titles.add(norm_title)
         unique.append(item)
 
     unique.sort(key=lambda x: x.get("date", ""), reverse=True)
-    global_data["news"] = unique[:36]
+    global_data["news"] = unique[:48]
     return True
 
 
