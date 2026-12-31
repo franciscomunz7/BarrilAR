@@ -214,21 +214,39 @@ export default function MarketsView({
 
       {/* Filters */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div className="flex flex-wrap gap-2">
-          {CATEGORIES.map((cat) => (
+        <div className="flex flex-wrap items-center gap-2">
+          {CATEGORY_TABS.map((cat) => (
             <button
-              key={cat}
+              key={cat.id}
               type="button"
-              onClick={() => setCategory(cat)}
+              onClick={() => setCategory(cat.id)}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold border transition-colors ${
-                category === cat
+                category === cat.id
                   ? 'bg-amberOil text-darkBg border-amberOil'
                   : 'border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
               }`}
             >
-              {cat}
+              {cat.label}
             </button>
           ))}
+          {category === 'Refinados' && (
+            <div className="inline-flex items-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5 ml-1">
+              {REFINED_UNITS.map((u) => (
+                <button
+                  key={u.id}
+                  type="button"
+                  onClick={() => setRefinedUnit(u.id)}
+                  className={`rounded-md px-2 py-1 text-[11px] font-semibold transition-colors ${
+                    refinedUnit === u.id
+                      ? 'bg-amberOil text-darkBg'
+                      : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+                  }`}
+                >
+                  {u.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         <ViewToggle mode={mode} onChange={setMode} />
       </div>
@@ -237,12 +255,20 @@ export default function MarketsView({
       {mode === 'cards' ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
           {filtered.map((item) => {
+            if (!item) return null;
             const pct52 = getRangePct(item);
-            const prevCloseUsd = item.priceUsd / (1 + (item.change1d || 0) / 100);
-            const diffUsd = item.priceUsd - prevCloseUsd;
+            const rawPrice = safeNum(item.priceUsd, 0);
+            const chg1d = safeNum(item.change1d, 0);
+            const denom = 1 + chg1d / 100;
+            const prevCloseUsd = denom !== 0 ? rawPrice / denom : rawPrice;
+            const diffUsd = rawPrice - prevCloseUsd;
+            const disp = convertBenchmarkUnit(rawPrice, item.unit, category === 'Refinados' ? refinedUnit : 'orig');
+            const diffDisp = convertBenchmarkUnit(diffUsd, item.unit, category === 'Refinados' ? refinedUnit : 'orig');
+            const lowDisp = convertBenchmarkUnit(item.low52w, item.unit, category === 'Refinados' ? refinedUnit : 'orig');
+            const highDisp = convertBenchmarkUnit(item.high52w, item.unit, category === 'Refinados' ? refinedUnit : 'orig');
             return (
               <button
-                key={item.id}
+                key={item.id ?? item.name}
                 type="button"
                 onClick={() => setSelectedId(item.id)}
                 className={`text-left rounded-2xl border p-4 transition-colors ${
@@ -255,31 +281,31 @@ export default function MarketsView({
                   <div className="flex items-center gap-2.5 min-w-0">
                     <CommodityIcon id={item.id} name={item.name} category={item.category} size="md" />
                     <div className="min-w-0">
-                      <div className="text-sm font-bold truncate">{item.name}</div>
+                      <div className="text-sm font-bold truncate">{item.name ?? '—'}</div>
                       <div className="text-[11px] text-lightMuted dark:text-darkMuted">
-                        {item.category} · {item.unit}
+                        {item.category ?? 'Mercado'} · {disp.unit ?? ''}
                       </div>
                     </div>
                   </div>
-                  <ChangePill value={item.change1d} compact />
+                  <ChangePill value={chg1d} compact />
                 </div>
 
                 <div className="flex items-baseline justify-between gap-2 my-2">
                   <span className="text-xl font-bold tabular-nums">
-                    {formatMoney(item.priceUsd, currency, rates)}
+                    {formatMoney(disp.price, currency, rates, disp.unit === 'L' ? 3 : 2)}
                   </span>
-                  <span className={`text-[11px] tabular-nums ${diffUsd >= 0 ? 'text-up' : 'text-down'}`}>
-                    {diffUsd >= 0 ? '+' : ''}
-                    {formatMoney(diffUsd, currency, rates)}
+                  <span className={`text-[11px] tabular-nums ${diffDisp.price >= 0 ? 'text-up' : 'text-down'}`}>
+                    {diffDisp.price >= 0 ? '+' : ''}
+                    {formatMoney(diffDisp.price, currency, rates, disp.unit === 'L' ? 3 : 2)}
                   </span>
                 </div>
 
                 {/* 52-week range bar */}
                 <div className="my-2.5" title={`Posición actual en el rango de 52 semanas: ${formatNumber(pct52, 0)}%`}>
                   <div className="flex justify-between text-[10px] text-lightMuted dark:text-darkMuted mb-1 tabular-nums">
-                    <span>Mín {formatMoney(item.low52w, currency, rates, 1)}</span>
+                    <span>Mín {formatMoney(lowDisp.price, currency, rates, disp.unit === 'L' ? 2 : 1)}</span>
                     <span className="text-amberOil font-medium">{formatNumber(pct52, 0)}%</span>
-                    <span>Máx {formatMoney(item.high52w, currency, rates, 1)}</span>
+                    <span>Máx {formatMoney(highDisp.price, currency, rates, disp.unit === 'L' ? 2 : 1)}</span>
                   </div>
                   <div className="h-1.5 w-full rounded-full bg-lightBorder dark:bg-darkBorder overflow-hidden">
                     <div
@@ -291,11 +317,11 @@ export default function MarketsView({
 
                 <div className="grid grid-cols-5 gap-1 text-[10px] text-lightMuted dark:text-darkMuted border-t border-lightBorder/60 dark:border-darkBorder/60 pt-2">
                   {[
-                    { l: '1S', v: item.change1w },
-                    { l: '1M', v: item.change1m },
-                    { l: '3M', v: item.change3m },
-                    { l: 'YTD', v: item.changeYtd },
-                    { l: '1A', v: item.change1y },
+                    { l: '1S', v: safeNum(item.change1w, 0) },
+                    { l: '1M', v: safeNum(item.change1m, 0) },
+                    { l: '3M', v: safeNum(item.change3m, 0) },
+                    { l: 'YTD', v: safeNum(item.changeYtd, 0) },
+                    { l: '1A', v: safeNum(item.change1y, 0) },
                   ].map((x) => (
                     <div key={x.l}>
                       <span className="block">{x.l}</span>
@@ -326,43 +352,55 @@ export default function MarketsView({
               </tr>
             </thead>
             <tbody>
-              {filtered.map((item) => (
-                <tr
-                  key={item.id}
-                  onClick={() => setSelectedId(item.id)}
-                  className={`border-b border-lightBorder/60 dark:border-darkBorder/60 cursor-pointer transition-colors ${
-                    selectedId === item.id
-                      ? 'bg-amberOil/10'
-                      : 'hover:bg-lightBg dark:hover:bg-darkBg/60'
-                  }`}
-                >
-                  <td className="py-2.5 px-2 font-semibold whitespace-nowrap">
-                    <div className="flex items-center gap-2">
-                      <CommodityIcon id={item.id} name={item.name} category={item.category} size="sm" />
-                      <span>{item.name}</span>
-                    </div>
-                  </td>
-                  <td className="py-2.5 px-2 text-right font-medium tabular-nums">
-                    {formatMoney(item.priceUsd, currency, rates)}
-                  </td>
-                  <td className="py-2.5 px-2 text-right">
-                    <ChangePill value={item.change1d} compact />
-                  </td>
-                  {[item.change1w, item.change1m, item.change3m, item.changeYtd, item.change1y].map(
-                    (val, idx) => (
-                      <td key={idx} className="py-2.5 px-2 text-right text-xs tabular-nums">
-                        <span className={val >= 0 ? 'text-up' : 'text-down'}>
-                          {formatNumber(val, 1)}%
+              {filtered.map((item) => {
+                if (!item) return null;
+                const disp = convertBenchmarkUnit(item.priceUsd, item.unit, category === 'Refinados' ? refinedUnit : 'orig');
+                const lowDisp = convertBenchmarkUnit(item.low52w, item.unit, category === 'Refinados' ? refinedUnit : 'orig');
+                const highDisp = convertBenchmarkUnit(item.high52w, item.unit, category === 'Refinados' ? refinedUnit : 'orig');
+                return (
+                  <tr
+                    key={item.id ?? item.name}
+                    onClick={() => setSelectedId(item.id)}
+                    className={`border-b border-lightBorder/60 dark:border-darkBorder/60 cursor-pointer transition-colors ${
+                      selectedId === item.id
+                        ? 'bg-amberOil/10'
+                        : 'hover:bg-lightBg dark:hover:bg-darkBg/60'
+                    }`}
+                  >
+                    <td className="py-2.5 px-2 font-semibold whitespace-nowrap">
+                      <div className="flex items-center gap-2">
+                        <CommodityIcon id={item.id} name={item.name} category={item.category} size="sm" />
+                        <span>{item.name ?? '—'}</span>
+                        <span className="text-[10px] font-normal text-lightMuted dark:text-darkMuted">
+                          ({disp.unit})
                         </span>
-                      </td>
-                    )
-                  )}
-                  <td className="py-2.5 px-2 text-right text-xs text-lightMuted dark:text-darkMuted tabular-nums">
-                    {formatMoney(item.low52w, currency, rates, 1)} –{' '}
-                    {formatMoney(item.high52w, currency, rates, 1)}
-                  </td>
-                </tr>
-              ))}
+                      </div>
+                    </td>
+                    <td className="py-2.5 px-2 text-right font-medium tabular-nums">
+                      {formatMoney(disp.price, currency, rates, disp.unit === 'L' ? 3 : 2)}
+                    </td>
+                    <td className="py-2.5 px-2 text-right">
+                      <ChangePill value={safeNum(item.change1d, 0)} compact />
+                    </td>
+                    {[item.change1w, item.change1m, item.change3m, item.changeYtd, item.change1y].map(
+                      (val, idx) => {
+                        const n = safeNum(val, 0);
+                        return (
+                          <td key={idx} className="py-2.5 px-2 text-right text-xs tabular-nums">
+                            <span className={n >= 0 ? 'text-up' : 'text-down'}>
+                              {formatNumber(n, 1)}%
+                            </span>
+                          </td>
+                        );
+                      }
+                    )}
+                    <td className="py-2.5 px-2 text-right text-xs text-lightMuted dark:text-darkMuted tabular-nums">
+                      {formatMoney(lowDisp.price, currency, rates, disp.unit === 'L' ? 2 : 1)} –{' '}
+                      {formatMoney(highDisp.price, currency, rates, disp.unit === 'L' ? 2 : 1)}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
