@@ -270,7 +270,7 @@ export default function App() {
 
       {/* Uniform, compact, formal 2-line footer */}
       <footer className="border-t border-lightBorder dark:border-darkBorder bg-lightCard/60 dark:bg-darkCard/60 mt-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-[11px] font-normal text-lightMuted dark:text-darkMuted space-y-2">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 py-4 text-[11px] font-normal text-lightMuted dark:text-darkMuted space-y-2">
           {/* Fila 1 */}
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 pb-2 border-b border-lightBorder/60 dark:border-darkBorder/60">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
