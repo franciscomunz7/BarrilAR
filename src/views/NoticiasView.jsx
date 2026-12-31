@@ -25,7 +25,7 @@ import {
 import ArgentinaView from './ArgentinaView';
 import CountryFlag from '../components/CountryFlag';
 import WorldOilRanking from '../components/WorldOilRanking';
-import { formatNewsDateAr, formatNumber, sortNewsDesc } from '../utils/format';
+import { formatDateAr, formatNewsDateAr, formatNumber, sortNewsDesc } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 
 const NEWS_BATCH = 12;

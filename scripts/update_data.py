@@ -327,14 +327,24 @@ def update_stocks(companies: dict) -> bool:
     return updated
 
 
-def http_get_bytes(url: str, timeout: int = 20) -> bytes:
-    if requests is not None:
-        resp = requests.get(url, headers=HEADERS, timeout=timeout)
-        resp.raise_for_status()
-        return resp.content
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
+def http_get_bytes(url: str, timeout: int = 20, retries: int = 2) -> bytes:
+    last_exc = None
+    for attempt in range(retries + 1):
+        try:
+            if requests is not None:
+                resp = requests.get(url, headers=HEADERS, timeout=timeout)
+                resp.raise_for_status()
+                return resp.content
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.read()
+        except Exception as exc:
+            last_exc = exc
+            if "429" in str(exc) and attempt < retries:
+                time.sleep(2.5 * (attempt + 1))
+                continue
+            raise last_exc
+    raise last_exc
 
 
 def classify_sector(title: str, summary: str, default_sector: str = "Energía") -> str:
@@ -448,7 +458,7 @@ def update_news(global_data: dict) -> bool:
     failed_feeds = []
     for url, source_name, origin, topic, sector, limit in feeds:
         if "news.google.com" in url:
-            time.sleep(0.6)
+            time.sleep(1.0)
         try:
             items = fetch_rss_items(url, source_name, origin, topic, sector=sector, limit=limit)
             collected.extend(items)
@@ -490,13 +500,13 @@ def update_news(global_data: dict) -> bool:
     # Orden global descendente
     unique.sort(key=lambda x: x["_ts"], reverse=True)
 
-    # Mantener ~54 noticias equilibradas entre Energía, Minería y Macro/Geopolítica (AR + Global)
-    TARGET_TOTAL = 54
+    # Mantener ~55 noticias equilibradas entre Energía, Minería y Macro/Geopolítica (AR + Global)
+    TARGET_TOTAL = 55
     quotas = {
-        ("Energía", "Argentina"): 12,
+        ("Energía", "Argentina"): 11,
         ("Energía", "Global"): 10,
-        ("Minería", "Argentina"): 7,
-        ("Minería", "Global"): 7,
+        ("Minería", "Argentina"): 8,
+        ("Minería", "Global"): 8,
         ("Macro / Geopolítica", "Argentina"): 9,
         ("Macro / Geopolítica", "Global"): 9,
     }

@@ -388,7 +388,7 @@
   },
   "news": [
     {
-      "id": "global-0-54042",
+      "id": "global-0-56533",
       "title": "Central Asia Courts Global Investors as Its Energy Crisis Deepens",
       "source": "OilPrice.com",
       "url": "https://oilprice.com/Energy/Energy-General/Central-Asia-Courts-Global-Investors-as-Its-Energy-Crisis-Deepens.html",
@@ -403,7 +403,67 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "argentina-5-13543",
+      "id": "global-10-78305",
+      "title": "Chile vows to raise concerns with US over Trump’s copper tariffs",
+      "source": "Mining.com",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPUnpfWWE2dkZjWU9KQjV1T25BWHo2TVd6YlZDN2dfZm5pWjNRaTI2azQ2aHJ0MW1tS2lfcUJnR3YxeTA0aGVmQ2xYb3c2Y2k1RmtBUmZadnl2SkFnQ0dNZTJ4ZkJiYWw1cHFZRmdGenlXczdLdUZ3TUdtTnhleTRvN2F5V1lMMmotUUxnWlVMWVJGUjlEMXc?oc=5",
+      "date": "2026-12-31T15:52:30Z",
+      "publishedAt": "2026-12-31T15:52:30Z",
+      "origin": "Global",
+      "region": "Global",
+      "sector": "Macro / Geopolítica",
+      "topic": "Cobre & Metales",
+      "type": "Noticia",
+      "summary": "Chile vows to raise concerns with US over Trump’s copper tariffs Mining.com",
+      "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
+    },
+    {
+      "id": "global-15-79270",
+      "title": "Core Lithium eyes 12-year Finniss underground mine",
+      "source": "Mining.com",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5Hbi1LbnRSOVRwT2EzS3pveEJLRHNqbnQ5VWFXaFlaemF2S2wxMElaaUMzbzl2cFZfamliM2c3dzRnYnpKV2pZQWFqVGR3a1BNX1FmRDEyakYwQVpZMUFITWxvYzlvWmt4akNqY08xRm5QZ0lBcXJqNXhZTXQ0Nm8?oc=5",
+      "date": "2026-12-31T15:45:01Z",
+      "publishedAt": "2026-12-31T15:45:01Z",
+      "origin": "Global",
+      "region": "Global",
+      "sector": "Minería",
+      "topic": "Cobre & Metales",
+      "type": "Noticia",
+      "summary": "Core Lithium eyes 12-year Finniss underground mine Mining.com",
+      "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
+    },
+    {
+      "id": "global-0-69659",
+      "title": "Copper price soars in New York as Trump imposes tariff on refined metal",
+      "source": "Mining.com",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNSjA2Q1QwaGtRVS1Gb21OVnRKOEJvVkJvYldCX0tGdVVZbFMwd2RiSGZtV1VHRHI3VVAxaDdQa092SVNHd3FLVGJQQjlhRE40UEZZZWZyelFvUmdvMGZJSml0b3F4RW1vYS1HazNOUmgtUW5UQjZXczc0NGdUaHdYcGNUMkprY0VuaDAySmVQMWwzNTBvMXR4eWNHM0M2SXc?oc=5",
+      "date": "2026-12-31T15:42:29Z",
+      "publishedAt": "2026-12-31T15:42:29Z",
+      "origin": "Global",
+      "region": "Global",
+      "sector": "Macro / Geopolítica",
+      "topic": "Cobre & Metales",
+      "type": "Noticia",
+      "summary": "Copper price soars in New York as Trump imposes tariff on refined metal Mining.com",
+      "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
+    },
+    {
+      "id": "global-12-70210",
+      "title": "Gold price dip spurs buying in India and China",
+      "source": "Mining.com",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE15SXhEWW5xSmVNOGlYY21EQU5PMnQ1bnNFYzlNZjMwamhqWU1PcWZXNzV3aXJuTzh2cF9jNFA2a3pZdzY1YS1RT3ZGTUxFVXI5X2ZKLS1FSVN3aHdveTVsMU1vNzdMLUtvRjRKSHRJdHgyUElBUDMwWVBnMnpTY3c?oc=5",
+      "date": "2026-12-31T15:26:46Z",
+      "publishedAt": "2026-12-31T15:26:46Z",
+      "origin": "Global",
+      "region": "Global",
+      "sector": "Minería",
+      "topic": "Cobre & Metales",
+      "type": "Noticia",
+      "summary": "Gold price dip spurs buying in India and China Mining.com",
+      "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
+    },
+    {
+      "id": "argentina-5-86669",
       "title": "Clausuraron el principal hospital de PAMI en Mendoza tras un brote de meningitis que dejó dos muertos",
       "source": "Ambito",
       "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOQ3N4ZEliQjVkb1MyUGkwWmxYZnNGOUY5NG9Gd1Q0ZERQdjZZTHpPZHlIenlHRWxEYzJLSGlYNXNna1NXZ2lwVmFhU1ZiM2tJaEk0RjVrLUZIUVkyVV91UzVma0gzWExJWi1ETmswYnhZaFhqVEJSZVFvazRITWpsVjk4d3hHSGVsMEJCQ2UxejJPZl91a0dRbVlHb21MZUg4QThGY3R2Z1BhUUtYa0JOUUJZcXNtUVkzR1c5b2NpZmJudDdkbTFTSjBCLWNfYTl6eEd1TGln0gHbAUFVX3lxTE5vQUozd2xpTGhNb2lIcXVablg0T3gwT0dNR3pBWHhhX1d3UDVJOEYzXzhoRkJNaVRwMXpQaVBocWFSbU45d0NZaGU4eFZvbXJpNFQtM1d6YkxlZzlmVVNSaHZMaFl1TEtIbTNHTlpEX0psdDh0c0kxVlJVR05IVV9Jc3pQTzdzd3c0ZWdwbGNfMFlqVXlGeml3VkZfVGFSZS1SR05XSHhvanlid0ZwWGRtT2F6TGxmQ0xoUXIwc0FtXzF6ZmZ5d2YyZEtPQ3lUVXBUUTg2WlJwd05OOA?oc=5",
@@ -418,7 +478,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "global-0-8659",
+      "id": "global-0-53294",
       "title": "Rigzone Lists Top 10 2026 Articles",
       "source": "Rigzone",
       "url": "https://www.rigzone.com/news/rigzone_lists_top_10_2026_articles-31-dec-2026-185449-article/?rss=true",
@@ -433,7 +493,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "global-1-84668",
+      "id": "global-1-59224",
       "title": "Europe Is Importing LNG at Record Levels",
       "source": "Rigzone",
       "url": "https://www.rigzone.com/news/wire/europe_is_importing_lng_at_record_levels-31-dec-2026-185448-article/?rss=true",
@@ -448,7 +508,37 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "argentina-0-79759",
+      "id": "global-8-98196",
+      "title": "Fed rate hike fears drag gold price towards worst annual loss since 2013",
+      "source": "Mining.com",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxONl9xRHR4SkJ6VGU2T3dkaUFKdmk3SHpoZU1PVzdELUZJU3Z5WkNYSE1VUmx0M01NQlhkem5CN3RUbjNhWEJTc2NHSHN6TkJpeDAxOU51dmNRT09rQzkwTHluYnNHMUxkcXV6R25taDc3YmlLbks0cXcyU0gxUXQyQXVqVWRwaVkxRXVvS3cwRGYybmh2eG1oWkNING5ITTM3LWc?oc=5",
+      "date": "2026-12-31T14:03:45Z",
+      "publishedAt": "2026-12-31T14:03:45Z",
+      "origin": "Global",
+      "region": "Global",
+      "sector": "Macro / Geopolítica",
+      "topic": "Cobre & Metales",
+      "type": "Noticia",
+      "summary": "Fed rate hike fears drag gold price towards worst annual loss since 2013 Mining.com",
+      "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
+    },
+    {
+      "id": "global-1-16224",
+      "title": "Precious metals rally as U.S. jobless claims rise, copper surges on new import tariffs – Kitco AM Report",
+      "source": "Kitco",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNYjRreW56YnlFeFhjRDR6d0FZQVIyMU1oREZCVGdvS215Unl5TTJ5VnFLUnpHR3diSXpwT2JmdDhYMVctVXJqYllxZmFySlV0Mjk4V3NJVEVlMExESFBodUdTaEd5dDhTYmdDZ2FaeDZRazNlUXlJa1pYcXJuX3dYbERoNGNhMTBSV1B4LWh5NnlzOHJTbGFUU0Z5THc0dXg3TDVSLXh6ZWxSRjVTVjJ2Sk1sS3lMZw?oc=5",
+      "date": "2026-12-31T13:55:34Z",
+      "publishedAt": "2026-12-31T13:55:34Z",
+      "origin": "Global",
+      "region": "Global",
+      "sector": "Macro / Geopolítica",
+      "topic": "Cobre & Metales",
+      "type": "Noticia",
+      "summary": "Precious metals rally as U.S. jobless claims rise, copper surges on new import tariffs – Kitco AM Report Kitco",
+      "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
+    },
+    {
+      "id": "argentina-0-85908",
       "title": "El Niño golpea a la región y el sector eléctrico reclama un nuevo paradigma regulatorio para blindar las redes",
       "source": "EconoJournal",
       "url": "https://econojournal.com.ar/energia/el-nino-golpea-a-la-region-y-el-sector-electrico-reclama-un-nuevo-paradigma-regulatorio-para-blindar-las-redes/",
@@ -463,7 +553,22 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "global-2-6147",
+      "id": "global-14-56633",
+      "title": "Oil top gainer among commodities in 2026, precious metals take a beating",
+      "source": "Mining.com",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQVF5amxDRWhNaTVYMVZHS2VFM25fM0tfYU9YZUZnY1JkNGtvam9mQ3RiZVFSU0xsb1pxVk0xTVM2V2VVdldNM3N0MTBWdzFDOFFrUmpxeHM4ekZ0Si1tX01Fd3NQU3hXSEc3SEtvVDNCSHg1dnJpejRTM0ltRWxTbFpLM1lvUGUtV3pSUURhckFSSGN2RHlleGdwbkJKN3RT?oc=5",
+      "date": "2026-12-31T13:23:38Z",
+      "publishedAt": "2026-12-31T13:23:38Z",
+      "origin": "Global",
+      "region": "Global",
+      "sector": "Minería",
+      "topic": "Cobre & Metales",
+      "type": "Noticia",
+      "summary": "Oil top gainer among commodities in 2026, precious metals take a beating Mining.com",
+      "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
+    },
+    {
+      "id": "global-2-29700",
       "title": "Trump Weighs Fresh Round of Iran Strikes, Report Says",
       "source": "Rigzone",
       "url": "https://www.rigzone.com/news/wire/trump_weighs_fresh_round_of_iran_strikes_report_says-31-dec-2026-185445-article/?rss=true",
@@ -478,7 +583,7 @@
       "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
     },
     {
-      "id": "global-3-27438",
+      "id": "global-3-84664",
       "title": "OPEC Holds Host of Energy Dialogues in December",
       "source": "Rigzone",
       "url": "https://www.rigzone.com/news/opec_holds_host_of_energy_dialogues_in_december-31-dec-2026-185444-article/?rss=true",
@@ -493,7 +598,7 @@
       "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
     },
     {
-      "id": "global-4-84714",
+      "id": "global-4-94619",
       "title": "Analysts Explain Oil Price Rebound",
       "source": "Rigzone",
       "url": "https://www.rigzone.com/news/analysts_explain_oil_price_rebound-31-dec-2026-185443-article/?rss=true",
@@ -508,7 +613,22 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "global-1-80212",
+      "id": "global-2-70973",
+      "title": "Commodity outlook: How are gold, silver, copper, others metals placed after hitting decadal lows this year",
+      "source": "The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOblhmeG0tc3FNbkJ4UExzRFpZSjlfa2t0RWRQOUpvRmlkVUV3ZWRwUFlMUW9zV2hZMDNPeU1zVmdBUmtmMkVNWFNXUTdjQkVxOVdhbjhHb0R4ckNjX0U1Rjc5cldLdGZuX2FuREFzd2VvUWdSNWRtajRsdWprUS1lVEx3ZmduSWFhVU1ubXpVQUtKRENLdVB4OEQzOFoxa3ZhMVdFeGYxLTJBcC1mYWNqS0l6aWVvWHgyTWNwU2FZSnZZY1c5eTlQM2ZMNHVhVjJubGd6bm1fbmlNeGxoTEtJazA2a3ltYmd3WlVaWG12UWN6ZEtMQVduQ05helNGc3NkRjZ5UFFsbm5WQXN5ZGfSAZMCQVVfeXFMTVJBYlRsa0pIRmZSa3NXNjRvaGxndHFPd0l1RmpyU3lFMkpVdnNLNU0xUmdqRVFHSXNYSDRVNEllTE9wNTRNZExoWGJmbHR5YmdZVGpDOVphRmhUQlNvcmxsc3FQWjM5UlJoN0V1ZUFXMXdxY1Z4bE15azVVNFlkTFAwWFFzMDBtekJNSnYtRG1xYTVUUEh2VVdIbXZCVWkzX2NwN2tVZU4tUjNIc1RUZGJoSFdYYkxwOEl1bXdDOTViOEtPRHVJenJHaHlnRFFYc0REdDc0eThGNW85UWpySkItSHdIS0N2NXB1akxZUi1tT1hOMmxVQ2hVTURPOFVXRVQtUUNLUEh5QWhaUy1WblJfU3M?oc=5",
+      "date": "2026-12-31T11:15:04Z",
+      "publishedAt": "2026-12-31T11:15:04Z",
+      "origin": "Global",
+      "region": "Global",
+      "sector": "Minería",
+      "topic": "Cobre & Metales",
+      "type": "Noticia",
+      "summary": "Commodity outlook: How are gold, silver, copper, others metals placed after hitting decadal lows this year The Economic Times",
+      "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
+    },
+    {
+      "id": "global-1-20324",
       "title": "Oil’s War Premium Returns With a Vengeance",
       "source": "OilPrice.com",
       "url": "https://oilprice.com/Energy/Oil-Prices/Oils-War-Premium-Returns-With-a-Vengeance.html",
@@ -523,7 +643,7 @@
       "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
     },
     {
-      "id": "argentina-4-65051",
+      "id": "argentina-4-44084",
       "title": "GNL en Argentina: cuántos barcos fábrica habrá, dónde se instalarán y qué avances registra cada proyecto",
       "source": "Neuquen Post",
       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ2lFcGQ3YnNuWjdFaU5zX3Z2WHFNeFM5RGZJdUVwNHNQNlpMaEItTzRQZnRJQ0FJWHRpdlBhYm5ZTm0xS0JWMGM5UnpjNl9oRzR3bl85V3NZeWJoZkJDUFdUc1VTTHFXU01fYklrWDAwZjB3bE5xcDZXaVFhUXhrYU9xVXkxSzZiZVFQSWtfWm9wWnZueFlWaWJFcWdrbmhrUVVvc1JZWmE1R3FDa3BpMW85ZUpuQi1YaHo1YUJzeW82ZVAzNWc?oc=5",
@@ -538,7 +658,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "global-5-83550",
+      "id": "global-5-79261",
       "title": "New Stratus Energy to Acquire Majority Stake in 2 Venezuelan Licenses",
       "source": "Rigzone",
       "url": "https://www.rigzone.com/news/new_stratus_energy_to_acquire_majority_stake_in_2_venezuelan_licenses-31-dec-2026-185436-article/?rss=true",
@@ -553,7 +673,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "global-2-33414",
+      "id": "global-2-99537",
       "title": "Europe’s New Russia Sanctions Reveal a Deeper Security Fear",
       "source": "OilPrice.com",
       "url": "https://oilprice.com/Geopolitics/Europe/Europes-New-Russia-Sanctions-Reveal-a-Deeper-Security-Fear.html",
@@ -568,7 +688,7 @@
       "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
     },
     {
-      "id": "global-3-76010",
+      "id": "global-3-21137",
       "title": "U.S. Rig Count Posts First Annual Gain Since 2022",
       "source": "OilPrice.com",
       "url": "https://oilprice.com/Energy/Crude-Oil/US-Rig-Count-Holds-at-614-in-Final-Baker-Hughes-Report-of-2026.html",
@@ -583,7 +703,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "global-4-26839",
+      "id": "global-4-13124",
       "title": "Oil Prices Jump 5.7% as Trump Weighs New Iran Strikes",
       "source": "OilPrice.com",
       "url": "https://oilprice.com/Latest-Energy-News/World-News/Oil-Prices-Jump-45-as-Trump-Weighs-New-Iran-Strikes.html",
@@ -598,7 +718,7 @@
       "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
     },
     {
-      "id": "argentina-5-18098",
+      "id": "argentina-5-80129",
       "title": "RIGI: proyectos aprobados, los que se vienen y cuáles son las inversiones pendientes",
       "source": "Clarin.com",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPenN5cjV0NDE3VG05TEM1aXIySlczZ0lJdVVla3dZNWJyNEpUUlQzcjN0Uy1tV2pMQUV0eG9fMTJuTGhMVDlkZGRCT1l6TkVHU2ljNHFLazFyX2tWYVRnY0lfSDhDaVF4ZHdzUXhHaXBYVnk0aFdnWkR2MmxvLWhEa2JIZ09xNWpiQkhtbHRSNjRZVkwtSTAtaXVvcEFka3E4MWtuQ1ZLVGRyYmRMb3had1VNUQ?oc=5",
@@ -613,22 +733,7 @@
       "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
     },
     {
-      "id": "global-6-58033",
-      "title": "Top Indian State Refiners Switch to Open Market for Dollars",
-      "source": "Rigzone",
-      "url": "https://www.rigzone.com/news/wire/top_indian_state_refiners_switch_to_open_market_for_dollars-31-dec-2026-185430-article/?rss=true",
-      "date": "2026-12-31T08:00:00Z",
-      "publishedAt": "2026-12-31T08:00:00Z",
-      "origin": "Global",
-      "region": "Global",
-      "sector": "Macro / Geopolítica",
-      "topic": "Mercados",
-      "type": "Noticia",
-      "summary": "The refiners have stopped using a special dollar funding facility after the central bank informally asked them to return to the foreign exchange market, according to people familiar with the matter.",
-      "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
-    },
-    {
-      "id": "argentina-2-19002",
+      "id": "argentina-2-79302",
       "title": "¿Uno, dos o tres barcos? Guía para entender los proyectos de GNL en Argentina y en qué estado está cada uno",
       "source": "Diario Río Negro",
       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQbnhBVzN2a3ZPeUpELWdYcWlwRHJMMlRCeDlBXy15ZzhmNFBFWENOZW1VYUlNWFowYzQ3ZE1rc2JFS1FQOTkzdjBReEFLRUdKaVdMRVljdWowRDZlcXc1RWxIOS1CTTBtVDFpYkdoLWFKMURyWVl1WGpaa3llaHJLVzY4RGNtVlN3cTRtODhuYm9pVGh6NGNLWDFMdHk0Y191dkRlUFFrUFV1ckJvWkI2YS00X3BILUdPQ3BjTlBHYUVKYk5CRzNaajFqTDVlRmEwWHY3Nk5jUnrSAeABQVVfeXFMTlNURUhDcGVtQTZNSnIwc21XaWRnRXh0NS1uTkM1bEJIcXNyMUxYMHhHR3hxVGRpdm4ycFRCc2p1bEFrYnpJU0pSX0xOZnpEZGpkV3V5UnJ3Si1vb0FkOHlkNHlsZUJRM1RPbDNpUEdzZXZTNjJMU3c5T1dnMF9wd2d5UklIT3ZhWlZVbk84Q1V3a1BUazZXX2ROY2l0UHhhMnBIUXRaZjZwdWdHSm5UMkxrUHpMcHBEQjdlQWZwUU9TMU9WY0FTTEVDMzFabWRZLThYVzM0RXBMZnJnTUE5Ung?oc=5",
@@ -643,7 +748,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "argentina-9-53552",
+      "id": "argentina-9-61150",
       "title": "Grandes usuarios de energía: qué pasó en 2026 y por qué el petróleo y la minería ponen a prueba al sistema eléctrico",
       "source": "Ambito",
       "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQQlhYZF9NNllCNTR6dlJmR1JWUG9zTktlWU9xVGVUWDRrVnFfc0xhVjM2eEZjRnZveTl6MFlGcmhXOS1NWnBmelNmUDQ4Qmw3YnZIVlU3WUVJTkZMb0FPUWNxRll1T01MTUhVVFZWOUMzblpoMjlnS01aZjFhMS1FQWRrZTBNQUdOd0tnZXQwZFpTNVFMMTNUNmt4dG9NZHcwOGgzQndWUG0wdmpEdC1Qb2xpOXFuTEYySzJiS3g4TWYzbkR6UWFKWXR4OHViOE9K?oc=5",
@@ -658,7 +763,37 @@
       "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
     },
     {
-      "id": "argentina-7-22605",
+      "id": "argentina-1-99147",
+      "title": "Minería argentina: inversiones, empleo y desafíos hacia 2035.",
+      "source": "Neuquén News",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWWpQaUlfZTYtV2diNkdndnlXeXV1MlRPblpzaHVBT0JkWTVFZm1tNXVaaHM3ckxwM3Y0eUdFYmYyZW5ULThHWHc4NUJVX0IxUXZkb0RJeXE0UmJ5ZW1kb0NpTDdFak5PM2psTVFtVFZ6a0dMd1NPa21MSmVTd21zUE9QZjY3NzBwbXJwNjZkcjdORU5kQkJRX1pKMWpwRVpVODNqZTFBRzZCQS01NHB2VmJZNnpVQk1SakJOMG1VMGY?oc=5",
+      "date": "2026-12-31T03:00:00Z",
+      "publishedAt": "2026-12-31T03:00:00Z",
+      "origin": "Argentina",
+      "region": "Argentina",
+      "sector": "Minería",
+      "topic": "Oro & Plata",
+      "type": "Noticia",
+      "summary": "Minería argentina: inversiones, empleo y desafíos hacia 2035. Neuquén News",
+      "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
+    },
+    {
+      "id": "global-7-62969",
+      "title": "Gold price to reach $4,500/oz, copper $14,500/t as structural demand for bullion and electricity increases in 2027",
+      "source": "Shanghai Metals Market",
+      "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxOQjQ1Wkw0cEdsM3ZUZnpHZ2IyRWd3cDZ2dUl4c2pubHFmNFNaZVVmWldDQnpvRExBc184ME9uYlFWTGZSaDRJeFVWcjRNbkFhMG5pWVFVM0todlZqVE84R0dvYmpSWmx6cUYyY2ZCNTktTlBoeWhpWXd3cUNWcllib243QmpoQ0x6bm1IUVE4MnV3SDN6cm9CRHN2TnpwdFZqc0VPc2VyekNVZEpfSFpDYTVsTS1IUVRVQ1RaTXZ6b3VRR0pUSVVJRndhRzV0c2RTYUxjV2FPOU12RTctLXotZjBNUWJhRDJvQ1hBVWFoUUV5RjYzWmpvVW5Jc0hjaVhUNEhqWkktS003UkJVX3JZ?oc=5",
+      "date": "2026-12-31T02:56:00Z",
+      "publishedAt": "2026-12-31T02:56:00Z",
+      "origin": "Global",
+      "region": "Global",
+      "sector": "Minería",
+      "topic": "Cobre & Metales",
+      "type": "Noticia",
+      "summary": "Gold price to reach $4,500/oz, copper $14,500/t as structural demand for bullion and electricity increases in 2027 Shanghai Metals Market",
+      "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
+    },
+    {
+      "id": "argentina-7-29944",
       "title": "Un 2026 bursátil para el olvido: el Merval se hundió 25% en dólares, los ADRs hasta 54% y el riesgo país saltó 40%",
       "source": "Ambito",
       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQdFQ4NlpmNTlzcTE1Y25VZzFTSnhIQThZNkZKWnBTNWVFR3VUVllDWGFZaXFOYjNHZTZUbUVUaXNoNjctSnhyQWNrTThMSzF3a0FLUmJteGJTaW5kbHJQLVdLZlVvVXE5RWpFTEUwenlkYWZBMUtmUTh1R3UxSlNiOFA1R2ZyMFluV3NMNER5anhNVUNYejdMQmgxSklIUlVnMFFDV0Y3NTZqZjdWVUFLWXBqWHVtaVN2cklXUi1yam5vUzRxTzJHbtIBzgFBVV95cUxPWU95eFRES185Q0xrR3F1M09jQVQ4S21ZQzJKZGk0UVZTdFdWZGtnVUVVTG82d2RPZnIzN3RJODE2dm40NnllcnNrRnRjRlExelZSbWt0UnJWZ0lhSmZLeGVTWml5ZkVqcmZOVXpzbGxEUWlHNVlFMXpCQ0hmSDZBdHotNmpZVjZNQ09wQ3dEUHp3UjV4V1JPci1NZjdsLWNFSFVDMzV6ckZaNUhsU3dOeTJEaDR1S2tNa1hiUVp1bGtaV0JQN3FieVdiaENrZw?oc=5",
@@ -673,7 +808,7 @@
       "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
     },
     {
-      "id": "argentina-12-5609",
+      "id": "argentina-12-9691",
       "title": "Vaca Muerta: TGS obtuvo un crédito internacional de USD 1.100 millones para financiar su proyecto de procesamiento de gas",
       "source": "Diario Neuquino",
       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQN0pmYnI2Y2FWTHY4dUUyTUV0WE9POTdkNVFuUW9XYUFISlFDallEemQtVlVkdkZaZWtlMmxzTnJfeU90dTRSd25BUUt1OGFaNTdwaTh2OG1DZE0xa0FNNGdXN3UwWmpTTTdCa3JScEhVVGcwYzZfZlFLQ2xKMmNUQlRVU21wbjExdDZlVUhiUDN5ZXJJenNoa0IwTkRDd21kdV9jV29Dei15U0dlTFRISWRjbk9BWlpVV2Q1b0xqM1pDblJHQ0ZBSE5YUDlqMWtTX2hfTENiQmVmUVdhUlNRamZwY2piUQ?oc=5",
@@ -688,7 +823,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "argentina-1-23201",
+      "id": "argentina-1-80614",
       "title": "TGS Vaca Muerta: crédito de USD 1.100 millones para planta en Tratayén",
       "source": "NoticiasNQN",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOZTNzcFphU013SHlBRWl6b0w4VUNhREwzUGVoUjh6RS0ySUFIUHA1YlhNRFduUWR2YVJyTEowLVhlNWFIWlVxWUx3SFJFWkNnT0JCNUY3V3d5UXNvNkd3WExVUmxYRlhLczNSUjlCNG96R1puUHZfUXlMUE9hTDN1UlhraS1KZFpidndmSXNTMzJzeTFmTkNvQ2owSmFxSkRrVU10TDBiUUd4a01heGRpWkhvMl91ckduOF9veWlQYV9abDFG0gHKAUFVX3lxTE1acG1uRjZXcDdrUlZBZ000aGRHNlZQRExYeEppZGc1YjZBRGoxbXM4MjlpcGhyWXgyaWVrZ1hnd1BaV0hXdHk5VW5nTXNWdldScjF4LW9JQ3NMeU5EazRxT0ptRDRsX1A3amVHSnNfV0ZJTnhqYnNrTUpDXzRrOVRVNDhkUzZacnIza2VSLVkxcER4TXBRN1BpUldPcklSVXJnQ3RCR1FWMjVVNnFPeXdodTZvNDR4bmhJQXhnYzlrUUdNMXZ3OWJLWnc?oc=5",
@@ -703,7 +838,52 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "argentina-1-68040",
+      "id": "argentina-2-40900",
+      "title": "Argentina sextuplicó su producción de litio en diez años y alcanzó un récord de exportaciones mineras",
+      "source": "Diario El Norte - San Nicolás",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQN09UTUJpVWM4NU1NOXVxUWp0T0FGdENfbXoxR29HbjdfM3cxMVdsRUtfbzBZcVdaTHpyTWdOaWQwSHdadFlnNk5aZTlmdzVRd3NpQlM3UGhzdnNUMGVHQW8zSHBVT1dBOWwtTjJDb0hzaTNPOWg0elJ5NzkzMC1LMm5haS1MXzY2aFZGOU8zZTNIWHJlTXJiNURYYWVBZDh1TWZNWVJlTHljMUtURS1Ra2tyLWx3cXI2M1JxUUppTl92Nl9HZzdCOTVRUQ?oc=5",
+      "date": "2026-12-30T22:20:09Z",
+      "publishedAt": "2026-12-30T22:20:09Z",
+      "origin": "Argentina",
+      "region": "Argentina",
+      "sector": "Minería",
+      "topic": "Oro & Plata",
+      "type": "Noticia",
+      "summary": "Argentina sextuplicó su producción de litio en diez años y alcanzó un récord de exportaciones mineras Diario El Norte - San Nicolás",
+      "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
+    },
+    {
+      "id": "argentina-3-36271",
+      "title": "El litio impulsa un récord minero y Argentina exportó USD 8.089 millones",
+      "source": "Informe Digital",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNNFNwdG1nNHlwUjd4emJzbFh4UlBLRHBnN0o5NFJkMnM1Z0dqcGdJMGV4NmItWkM5M3RKRTJhVUFYZ29ZNGpvX2EtQW8wb0RRaWJWR0hYRUtLQ1VhcFN3MFRxc2Y0QWpiRnZCMFlLYkpIWWQ3NmJsd0xUWlY3eC1kaE9fSXBKeUdhdU1IUE9ndUhraUJ6c3A4Z3RmSlRZZDh5MDVkRnZR?oc=5",
+      "date": "2026-12-30T21:48:08Z",
+      "publishedAt": "2026-12-30T21:48:08Z",
+      "origin": "Argentina",
+      "region": "Argentina",
+      "sector": "Minería",
+      "topic": "Oro & Plata",
+      "type": "Noticia",
+      "summary": "El litio impulsa un récord minero y Argentina exportó USD 8.089 millones Informe Digital",
+      "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
+    },
+    {
+      "id": "argentina-0-17208",
+      "title": "El litio sextuplicó su producción, pero Santa Cruz sigue liderando las exportaciones mineras argentinas",
+      "source": "Diario Nuevo Día",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOMEc0d0xTVGFYNXJscmFEZkhmOXozenhsZFJuQ0pXY3BuQ1Q1LU1jUkhGQVRnQUFCMUFmdmxwWl9mVmh1d3JDQlBiT05Lb05NeEhJVkdEeEVySGJ3TFZHOHpUQk1Bak82RGVCSkM0QXpaVG5kRWpQNW1TRlJyWTBDRnMwQXZtaW9UdU1tcDZnQVV5TTJVQ1I5RVRFdm5WcV83enFBSy1XTVVpejVKWmpYa3p2bEViUl9lUHpoNXRuX0dzNEpSdWNDVzhzQ3NVY3VrVlp1akZEel9wRk1MbkxLaGdRRzZzUWfSAecBQVVfeXFMTjBHNHdMU1RhWDVybHJhRGZIZjl6M3p4bGRSbkNKV2NwbkNUNS1NY1JIRkFUZ0FBQjFBZnZscFpfZlZodXdyQ0JQYk9OS29OTXhISVZHRHhFckhid0xWRzh6VEJNQWpPNkRlQkpDNEF6WlRuZEVqUDVtU0ZSclkwQ0ZzMEF2bWlvVHVNbXA2Z0FVeU0yVUNSOUVURXZuVnFfN3pxQUstV01VaXo1SlpqWGt6dmxFYlJfZVB6aDV0bl9HczRKUnVjQ1c4c0NzVWN1a1ZadWpGRHpfcEZNTG5MS2hnUUc2c1Fn?oc=5",
+      "date": "2026-12-30T21:31:37Z",
+      "publishedAt": "2026-12-30T21:31:37Z",
+      "origin": "Argentina",
+      "region": "Argentina",
+      "sector": "Minería",
+      "topic": "Oro & Plata",
+      "type": "Noticia",
+      "summary": "El litio sextuplicó su producción, pero Santa Cruz sigue liderando las exportaciones mineras argentinas Diario Nuevo Día",
+      "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
+    },
+    {
+      "id": "argentina-1-69045",
       "title": "El Gobierno lanzó una licitación de 2.500 MW de potencia con generación térmica, renovables híbridas y baterías",
       "source": "EconoJournal",
       "url": "https://econojournal.com.ar/destacada/el-gobierno-lanzo-una-licitacion-de-2-500-mw-de-potencia-con-generacion-termica-renovables-hibridas-y-baterias/",
@@ -718,7 +898,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "argentina-9-62301",
+      "id": "argentina-9-43885",
       "title": "Tarifas archivos - Página 33 de 33",
       "source": "Energía Online",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1MTTlIOGI1SzhNaFl2QWtiY25FQTZucjFwamtSUlFoZHlOOXJmc1FINXRLdDRvaUdWWHFRTFFBRl85LWRyT1hhZERVdFRfaGt5THVsUnlyVUdUb09jVHpXV3BIbUhkYVZieEpKS0hxSlBydw?oc=5",
@@ -733,7 +913,7 @@
       "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
     },
     {
-      "id": "argentina-4-6362",
+      "id": "argentina-4-8212",
       "title": "No sólo es petróleo y gas: Neuquén también se destaca en turismo",
       "source": "Ambito",
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUUFTNXdIZTI4Z3dTMmN0UjBDNzZNTjhpYTFCcG14MFRtdnlfb2x2cGlUN0s1MDg0bU1mOTJBb014V3BYaFZlUzY1WDdHck5Qcjllb3RwZzE1cmc5OVdQZmQ1ZWdVbDNrM29jSUJLa0ZRb1JuRVlTWFllUTJCZ1FEMVlrcmxtTXFtM1cwMjJYbTdleHVNUExoQ085ZE9wN0lNOHJtVm9jbFRtZ2R50gGyAUFVX3lxTFB5eElfU25QM2dFVmRsQ0RZUkJEM3lJcEphbllHdDVwQmZpSThFemcwT3VXZE52R1R2ZTRWS2xJU2l6aXU2NG0tMjdlU2pEdVcxSjlpc0JfTm5wUkROdGx4azFLWnFkTkFla1FtZUVZQ2lNczFDUU00dVlUd2JHNlJpWXFRTWxOSURsSVA1c1FvakRncU05V3QzSG95LWstT2tkb1JVeER1NkJsdDRydEFEMWc?oc=5",
@@ -748,7 +928,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "argentina-2-24309",
+      "id": "argentina-2-49219",
       "title": "NGLs: TGS obtuvo financiamiento internacional por US$ 1.100 millones para su proyecto de procesamiento de gas",
       "source": "EconoJournal",
       "url": "https://econojournal.com.ar/oilgas/ngls-tgs-financiamiento-gas/",
@@ -763,7 +943,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "global-7-67931",
+      "id": "global-7-25092",
       "title": "Oil Slides as US Crude Stockpiles Surge",
       "source": "Rigzone",
       "url": "https://www.rigzone.com/news/wire/oil_slides_as_us_crude_stockpiles_surge-30-dec-2026-185440-article/?rss=true",
@@ -778,7 +958,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "global-5-61937",
+      "id": "global-5-91268",
       "title": "China’s Diesel Exports Set for 40% Jump in January",
       "source": "OilPrice.com",
       "url": "https://oilprice.com/Energy/Energy-General/Chinas-Diesel-Exports-Set-for-40-Jump-in-January.html",
@@ -793,7 +973,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "global-8-82328",
+      "id": "global-8-36338",
       "title": "Yamal LNG Exports Appear to Slow Ahead of Import Ban",
       "source": "Rigzone",
       "url": "https://www.rigzone.com/news/wire/yamal_lng_exports_appear_to_slow_ahead_of_import_ban-30-dec-2026-185438-article/?rss=true",
@@ -808,7 +988,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "global-6-53959",
+      "id": "global-6-1661",
       "title": "China Challenges U.S. AI Dominance With New Global Organization",
       "source": "OilPrice.com",
       "url": "https://oilprice.com/Geopolitics/Asia/China-Challenges-US-AI-Dominance-With-New-Global-Organization.html",
@@ -823,52 +1003,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "global-7-39194",
-      "title": "Russia's Biggest Arctic LNG Plant Slows Before EU Ban",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Natural-Gas/Russias-Biggest-Arctic-LNG-Plant-Slows-Before-EU-Ban.html",
-      "date": "2026-12-30T18:00:00Z",
-      "publishedAt": "2026-12-30T18:00:00Z",
-      "origin": "Global",
-      "region": "Global",
-      "sector": "Energía",
-      "topic": "Mercados",
-      "type": "Noticia",
-      "summary": "Russia's largest Arctic LNG plant loaded a third fewer cargoes last week than a year earlier, days before the European Union shuts it out of its biggest market. Yamal LNG loaded four cargoes in the week to December 27, down from six in the same week last year, and none had been…",
-      "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
-    },
-    {
-      "id": "global-8-76260",
-      "title": "Brazil's Pre-Salt Mero Oilfield Tops 800,000 Barrels a Day",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Brazils-Pre-Salt-Mero-Oilfield-Tops-800000-Barrels-a-Day.html",
-      "date": "2026-12-30T17:30:00Z",
-      "publishedAt": "2026-12-30T17:30:00Z",
-      "origin": "Global",
-      "region": "Global",
-      "sector": "Energía",
-      "topic": "Mercados",
-      "type": "Noticia",
-      "summary": "Petrobras has raised output at Brazil's pre-salt Mero field above 800,000 barrels a day, two months after scheduled shutdowns there ended a four-month run of national production records. Mero, the country's third-largest field after Búzios and Tupi, reached 804,600 barrels a day…",
-      "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
-    },
-    {
-      "id": "global-9-97060",
-      "title": "Recruitment Giant Warns AI Is ‘Devouring’ British Jobs",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Energy-General/Recruitment-Giant-Warns-AI-Is-Devouring-British-Jobs.html",
-      "date": "2026-12-30T17:00:00Z",
-      "publishedAt": "2026-12-30T17:00:00Z",
-      "origin": "Global",
-      "region": "Global",
-      "sector": "Macro / Geopolítica",
-      "topic": "Mercados",
-      "type": "Noticia",
-      "summary": "UK jobs are being “devoured” by artificial intelligence as more sectors are being affected than previously expected, the boss of the country’s biggest recruitment firm has warned. Speaking to the BBC’s Today Programme on Tuesday, chief executive and chairman of Reed, James Reed,…",
-      "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
-    },
-    {
-      "id": "argentina-13-14859",
+      "id": "argentina-13-28536",
       "title": "Vaca Muerta: BigSur Energy construye un centro de datos alimentado a gas",
       "source": "MDZ Online",
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPLUhUWXY2SU8xTDJrdG5VSkZFa0daRHFXX0U4YmxtRDVObER4Q0NaS3FnOWxVTm4tOW9uYWRzMmxWb3dZRjdaSERQTTVodU8wUnJFMDEzVVZpc19GdHNNQkJnS1FNcEh3RDlDcGoyRndDa09EX1ZnbllSTlZSMGVlNXJRLUIzWVI0dExrbGk2V3dkS21IcmhObFJXYmY0U1hNbERDdndrakRBVEpTb2xjeDZid1NfRWZnaTFfMVFYMnBXc1Jt?oc=5",
@@ -883,7 +1018,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "argentina-3-11547",
+      "id": "argentina-3-66907",
       "title": "Los perfiles que compiten por la Legislatura en Neuquén: cuánto pesan los gremios y Vaca Muerta en las listas",
       "source": "EconoJournal",
       "url": "https://econojournal.com.ar/enclave/legislatura-neuquen-cuanto-pesan-los-gremios-y-vaca-muerta-en-las-listas/",
@@ -898,82 +1033,7 @@
       "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
     },
     {
-      "id": "argentina-11-97216",
-      "title": "\"Los humanos somos muy estúpidos\": la frase del jefe de IA de Meta que desató la polémica y terminó en disculpas",
-      "source": "Ambito",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxORVhXMWdfcWNLY2t1U01tdlNIM2tTMFUwZjJwcy1BdUJfZ0VNNWhaU2ZJalVrWW5mWXByc3RfYmdid3g0RU0takpQY3V5TEQtTmVaYUZCaG8zUVpYX0Y2RVJTS2VzNHltcHgzVEk2a2doalpsY2JWb1cwRzBTT1JsNHVUbFIwemN3N3prZW1GdTlaeFdBRVQxNjcwcGRsU0RrUURRanVsTmdsTzlsUDVyTG1ycHNEV0FzUW5aQUU0d3BnOE16R3k4RTd3R19kQ2FSZFVhMnI1RnQtMWvSAeABQVVfeXFMT1l6MnJRMVJlTjlJOFNxeTJ5d2liVUR6dEVsTWhuZkMwM3h5QXlfZ2huSnNVOV9XQ1VXa2ZjMGJCb0RpLWRZeDZJS2JGY24zb3ZLdzNReUZUUEltT1VJdHFrWUl4QnVrZ0poRDlvRE9JQXcwTG8ybFdwOEZ6Y2lRbEtxN2s2ZWxpOWNIZ01mZ3ZmTDg3eDZuUXRWMWJJUU9kdlpnNTRyVThEaWhhR1V5OE1kZG5SQjhveVhrMFY0RjNZd2ttbHZJRFAzVUJkbDVwTTZaMmFZaWVTSXJLSi1QMGQ?oc=5",
-      "date": "2026-12-30T16:55:00Z",
-      "publishedAt": "2026-12-30T16:55:00Z",
-      "origin": "Argentina",
-      "region": "Argentina",
-      "sector": "Energía",
-      "topic": "Argentina",
-      "type": "Noticia",
-      "summary": "\"Los humanos somos muy estúpidos\": la frase del jefe de IA de Meta que desató la polémica y terminó en disculpas Ambito",
-      "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
-    },
-    {
-      "id": "global-10-92174",
-      "title": "Germany Faces Daily Attacks on Its Grids",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Germany-Faces-Daily-Attacks-on-Its-Grids.html",
-      "date": "2026-12-30T16:30:00Z",
-      "publishedAt": "2026-12-30T16:30:00Z",
-      "origin": "Global",
-      "region": "Global",
-      "sector": "Energía",
-      "topic": "Mercados",
-      "type": "Noticia",
-      "summary": "German grid operators face attempts at cyber and physical attacks on their assets every day, which has become the new normal, the top executive of the biggest grid operator in Germany told the Financial Times, amid growing threats to the power and financial systems in many Europ…",
-      "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
-    },
-    {
-      "id": "argentina-0-22187",
-      "title": "VMOS: el oleoducto que prepara a Vaca Muerta para exportar petróleo cierra 2026 con un 90% de avance",
-      "source": "Lmneuquen.com",
-      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZnp5bW81VXYycXVJdjVqMHdlOHdVNlpQQW9Va3Byc0xwYnhqSDBBMW9fRDhib2hYT2NNdTNjc2FRajVLM3dhN3VLcUZrYTlBOTFDdHllTjJWWEN2QXdxLUxqMkJYS0RRa0Y1U2xkbjZBY2VvenVNd2cwem5GZzliTXdReDZrY1ZFbTZyWkhVcUpCYnF5Nm0wSmtQX3BEbFpLbmpBeWJXcURaX1N3ZWtCWXo5b1psekdYeG14SVdlRFZpQmFjVy1zSnNMdzjSAdIBQVVfeXFMTnhkMWlFOFE4ODdzMzAtc2MzOFNwb1JZRE9zenpTTTBUQ3JfMnJkSXp1OEh3S3BjVWFYbndzU056TjdCeUsxZE1hUE16UThaNFhFU0lKdkt2eFcxcHNnRGNicGlYdWJobnlvNmhkMVVaUjlzSHloVmlXM2wwcHZCWHVybG1GSzkwOWhLSUpQNkFZa0RfNFFPeTdUc1R1eXpzaWVIQzBNMk5zWkFjQXhyNFlpSkZSQ1ZBTG03eGxTNHhkaGpvOHRuVnlUU3kwdE5qdUF3?oc=5",
-      "date": "2026-12-30T16:06:11Z",
-      "publishedAt": "2026-12-30T16:06:11Z",
-      "origin": "Argentina",
-      "region": "Argentina",
-      "sector": "Energía",
-      "topic": "Vaca Muerta",
-      "type": "Noticia",
-      "summary": "VMOS: el oleoducto que prepara a Vaca Muerta para exportar petróleo cierra 2026 con un 90% de avance Lmneuquen.com",
-      "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
-    },
-    {
-      "id": "argentina-8-9225",
-      "title": "Bonos y Cedears: los activos de la bolsa local que más rindieron en 2026",
-      "source": "Ambito",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQX0hmX3NxdmFXUWtXb1J0SGtQTzhJcFFXaFpMcE00akhhbWdmSTg5Q293R1FCZUI2MVlQLWJTYzN6NTRNcWgtSU1IR0J3ZTA3MzhFc19ueTI4Tzc3WTJLWFdaSlpZVDQxNktJUWJCTGx5Ym1pbDJITWhBa0tZYVpGN1lhLVNmY3VaWXd4Vk1YWlZzUURUSFFRN2JHYS1ZZTBNUmpFMVRiYWhGQdIBrwFBVV95cUxNZXdmSTg1aFdqU3haemJESTR3SEpNUFdRYWUySWc1ZnNEeHd4MmwtZS00SnZwRVhKWVY4NHRfakxocU1oRmxoQ2M0Uy1WbzFzZWVpempjbU1JdGFMSVY2cHRuOTB1OTVxSjhReUdjZ0pqWW1IYWhiNnUtOGFUV05uZzF5QlNSVDMweGlfUnBxUldxYWp1NkQ3bHctdHdGMmkwXzFXVjZZOUJvTG5sMk1R?oc=5",
-      "date": "2026-12-30T16:03:00Z",
-      "publishedAt": "2026-12-30T16:03:00Z",
-      "origin": "Argentina",
-      "region": "Argentina",
-      "sector": "Energía",
-      "topic": "Argentina",
-      "type": "Noticia",
-      "summary": "Bonos y Cedears: los activos de la bolsa local que más rindieron en 2026 Ambito",
-      "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
-    },
-    {
-      "id": "global-11-38283",
-      "title": "US Petroleum Inventories See Major Growth As Year Ends",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Crude-Oil/US-Petroleum-Inventories-See-Major-Growth-As-Year-Ends.html",
-      "date": "2026-12-30T15:56:00Z",
-      "publishedAt": "2026-12-30T15:56:00Z",
-      "origin": "Global",
-      "region": "Global",
-      "sector": "Energía",
-      "topic": "Mercados",
-      "type": "Noticia",
-      "summary": "Crude oil inventories in the United States saw an increase of 5 million barrels during the week ending December 25, according to new data from the U.S. Energy Information Administration (EIA) released on Wednesday. The increase brings commercial stockpiles to 428.3 million barre…",
-      "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
-    },
-    {
-      "id": "argentina-5-76323",
+      "id": "argentina-5-66581",
       "title": "Minería: el litio impulsa un récord y el cobre promete multiplicar las exportaciones",
       "source": "Los Primeros TV",
       "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQeElsc08xVTJtcklVdV9FUDR2Y1JGQmJ2M216VW9tSkZZdFZaejNuRVFHNXhkel9RMllXcUs0QlpURFNzeXhZeExGaDhKZDBHMy11MlFhMTZqWm1tWFBzcVRSdVR6U0NYbDUtb0dBS0tpX1otSGdFcS05T0tyeHdSckMxOFQxMVhOTlRNQ3VUdlhBM3BIR3NSSVRuOUdzWGhZcFBITTZvemRBVFBPWXU4ZWF3b0pEVnAyRDVaRUtSbm1NaUw2bWlWSkhienFocy1oZEYxZGJ3YVhoX1p1cFhzag?oc=5",
@@ -988,37 +1048,7 @@
       "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
     },
     {
-      "id": "global-9-57504",
-      "title": "EIA Raises USA Demand Forecast for 2026, 2027",
-      "source": "Rigzone",
-      "url": "https://www.rigzone.com/news/eia_raises_usa_demand_forecast_for_2026_2027-30-dec-2026-185439-article/?rss=true",
-      "date": "2026-12-30T15:42:36Z",
-      "publishedAt": "2026-12-30T15:42:36Z",
-      "origin": "Global",
-      "region": "Global",
-      "sector": "Energía",
-      "topic": "Mercados",
-      "type": "Noticia",
-      "summary": "The U.S. Energy Information Administration raised its U.S. total energy consumption projection for 2026 and 2027 in its latest short term energy outlook.",
-      "marketImpact": "Seguimiento informativo de mercado y oferta/demanda energética."
-    },
-    {
-      "id": "global-10-64160",
-      "title": "Europe Jet Fuel Crack Spread Back to Pre-War Levels",
-      "source": "Rigzone",
-      "url": "https://www.rigzone.com/news/wire/europe_jet_fuel_crack_spread_back_to_prewar_levels-30-dec-2026-185437-article/?rss=true",
-      "date": "2026-12-30T15:31:39Z",
-      "publishedAt": "2026-12-30T15:31:39Z",
-      "origin": "Global",
-      "region": "Global",
-      "sector": "Macro / Geopolítica",
-      "topic": "Mercados",
-      "type": "Noticia",
-      "summary": "Europe's jet fuel market is flashing signs of ample availability.",
-      "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
-    },
-    {
-      "id": "argentina-1-14307",
+      "id": "argentina-1-77178",
       "title": "Las decisiones, inversiones y proyectos que definieron el rumbo minero de Argentina en 2026",
       "source": "Minería & Desarrollo",
       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOQTVhNnNWSFJfWEhhdC1UakpQNVptRVFybnhxbXNOSGk1dWh4V2NNei1VNjNMWFpaQU5PeXNxRllZUHMyc0lNMk9DOGdTSkU4UU9YSDZ6OHQwcDJHS280VWZWdmZnXy1TMV9wM1l0ZlZEc1pvT09PN21lRm43Xzl0Tld6b2ZKU0NrQ3g3Z1k4eWxpVmpmU2VrWm5oeTg0enJVcEoxUTFVMTc4OHhtQVdVTEZ0WGFaVUdhaGJvcXBERkJrUGtzLTA2Y3ltanpjZ0Rod1RVR0pFVEVFUTZGdFUtMHVSUkExZ9IB6wFBVV95cUxObWFLYndVTk9xcVpQTjdCUkdwNGxqR2VpNkhKWk5ZMTd5YWE1X2JBV2tGMlBYVlBETGk0aTFTYWRiRWNhZkxvaXBYcE9LcmVJRUw3emY1dHQ3ZFBuZUFrck10WGtqNy1VV0tpWkd5Z2RDeTVRVDFDdkpUQUtKbmtrZ1RTcVR4VjdfbnN0X2ZpUXRZUmRHSnBYWnpULVBka0YyMkUwTjR6SVRCaF9VUkJzdVJvcDZReXlQWEhqYmhYdVpyNDE3VjFLeFh6NU4tbXVuTXF2UlV0Uk4yRGNwWmRRbGJ5T2xWT1RDeHdz?oc=5",
@@ -1033,22 +1063,7 @@
       "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
     },
     {
-      "id": "global-13-81623",
-      "title": "Russia Pounds Ukraine’s Power Grid Hours Before New Year Cease-Fire",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Energy-General/Russia-Pounds-Ukraines-Power-Grid-Hours-Before-New-Year-Cease-Fire.html",
-      "date": "2026-12-30T15:00:00Z",
-      "publishedAt": "2026-12-30T15:00:00Z",
-      "origin": "Global",
-      "region": "Global",
-      "sector": "Macro / Geopolítica",
-      "topic": "Mercados",
-      "type": "Noticia",
-      "summary": "Russia launched attacks on Ukraine overnight, including ballistic missiles targeting Kyiv, just hours before the second phase of an agreed cease-fire was due to begin and another prisoner-of-war (POW) exchange between the two countries was scheduled to take place. Five people, i…",
-      "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
-    },
-    {
-      "id": "argentina-0-94757",
+      "id": "argentina-0-42955",
       "title": "Neuquén impulsa un nuevo desarrollo en Vaca Muerta con inversiones por más de 23.000 millones de dólares",
       "source": "Energía Online",
       "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPdHFCQlZwc3F3VWo4dmNHczU3Vi0wSHU2c1NldXk1OGl0RE5MLXJfelUxZll3MWRfZUJKY2wxVlRteEd3TGtmMERoTmozdjhNa2l1QXNiZ2ZNaU5yUDBZSGhnZ0tGVWpINDVLbkN2ckd3U3FMWWZSaXBwSEhDQjdhUzNsUHhnN2Nvd01BcE5RVHdrV184bE56S2FVemIzVXlVd3JKVTJFb3BoeFgyR2duV1JQR2MtaWZEOWxiV1dPM1YwUzJCMW9WTTFwUXVENzQ?oc=5",
@@ -1063,7 +1078,7 @@
       "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
     },
     {
-      "id": "argentina-10-46013",
+      "id": "argentina-10-2343",
       "title": "Aprobaron nuevo RIGI de USD 382 millones para transportar el petróleo de Vaca Muerta",
       "source": "Mendoza Today",
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPN1N0THI5OUR0aE5lWTU5OXA3THNwSHRkMjZGTnMzU3NUSHh3TlpzTEZxbkh6MjhlWHA0VUk3dVNOY2hhaDdmdTZNaGdGN01oNUlJZE9EYmthV04xV3g4b0JKWVhiV2t1bUJ0LVZXaDZnVnZTZ19vN2tYSTN0NjBsLUhxY2VPM2gteTBKYVNRMjJqZTZORTc1aXdUUXFrdkpyZ2k2MUlpaUI5dnpHY1dFcmU4Q21pNjFlY3QwRTgxYw?oc=5",
@@ -1078,7 +1093,37 @@
       "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
     },
     {
-      "id": "argentina-12-19249",
+      "id": "argentina-5-12052",
+      "title": "Exportaciones mineras de Argentina podrían llegar a US$34.500 millones en 2036",
+      "source": "LA17",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSW9VQUZrZm82WVNtVm5qd0U4VmtMUUF3VDZtN1pRMzBaUnpuYlQ3MGVmM2lQNVNIdHVSSmZCZ2ZpTmN6eXRTM3NkeEJ5SzJoZ0xfbHdvckdjSktrOWhaTjBKeGpYeTlsNDFLRGNzQlFHb29QVWNwdXJPNmVwNFVmaWlNUklOZ2N2WHBBc0xvdVkxZzBXa0JMMEVmSElLZEwxaDZDZ1NrakhKdFJReUtxendn?oc=5",
+      "date": "2026-12-30T10:40:00Z",
+      "publishedAt": "2026-12-30T10:40:00Z",
+      "origin": "Argentina",
+      "region": "Argentina",
+      "sector": "Minería",
+      "topic": "Oro & Plata",
+      "type": "Noticia",
+      "summary": "Exportaciones mineras de Argentina podrían llegar a US$34.500 millones en 2036 LA17",
+      "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
+    },
+    {
+      "id": "global-5-82323",
+      "title": "Gold vs Silver vs Copper price prediction 2027: Which metal's rate may outperform others on MCX? Experts forecast",
+      "source": "Livemint",
+      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQdkplUzVXQV9xSHNzSHNWa3JoQzNLOXRmMm0zS1lMT3lMckdYOFFqM0I5bUk5emNOaVRDYVNscmRucUFqR1hBNHktSXQxWUNxNVZhQWtucl84VmJJNGJ0bEVJQ0RsUmJ0M0Q0WkhTVmN2VDFtYXNhTWZBUGhjcDRZaGRocGQwcEEzLTFjUWhmZ1VyYWZIcE5NVllEZXU2T1hDbDJBQ1h2TlEzeTNBRjh3NWE3OE1iZnFxeVFZRjg4NXlXRDc1T3NlclIyaTNjdG1ZWFF0Zmd2NHRBUmhZVlBKWElkNFJpdUhqMnF4ZF9ORVREWUZJaDhCWmRHQ2lDTkROS0plLdIBigJBVV95cUxNSWU2a2VkN3hIWm96RnlvZjhBRXhHLXp5QkxTY3ZNYTJ6R2Q0VDAwNVpza0c3OGh0RTZsb3kwWGZUT014eS1DeFFwcEJlNi1HUmEyYVRJN3l1SGdpVmgyVlVhTmJEX2FJUjNPd1EzUi10U1pDTWw1ZGF6OW16Z1hXcEZ1UmU3MEJaYnYwWGFjeHZRSm1mTEhDdWxXeXJZb0xqVjB1QW1DWWJsc1BZcEhNNGo1VnFEcnh1cmZURFhhMHg0NEptWGpvQlNJSU5MU3lOeEZQNG5EWDhveWRsMHFhVzRKQnBYVTd3eVVjQU1zSHBXN0tya3dYcmJTWHhSMlVrbjI1N016c3NwQQ?oc=5",
+      "date": "2026-12-30T06:33:13Z",
+      "publishedAt": "2026-12-30T06:33:13Z",
+      "origin": "Global",
+      "region": "Global",
+      "sector": "Minería",
+      "topic": "Cobre & Metales",
+      "type": "Noticia",
+      "summary": "Gold vs Silver vs Copper price prediction 2027: Which metal's rate may outperform others on MCX? Experts forecast Livemint",
+      "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
+    },
+    {
+      "id": "argentina-12-28819",
       "title": "Argentina impulsa las exportaciones de petróleo de Vaca Muerta con un oleoducto de 382 millones de dólares",
       "source": "América Económica",
       "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNRDBxVkVWLUN1b1hpMFVtQ1RzY3NaTHprUXFmbWdYbTRSQlI1U08zbmtyQk8yRjhVdnpHY0d3ZUlweFhBU3cyMW9yZTNMeDBKRFJTSEVRUFloUG8yLXRTdmJGWEFuOUlOU1MyM1VBY1VuZ2FHbnVDd0UyWW5vYzNmVWRwUGxPV05uNFdYM0Q2TVJJREJ3VEJ1bXd5NHVxRllWVWpXRzREWG8ySmhrTFNOUWFFek91Uy11ZVQ5RFFudXY4a2sySjJ6ZV9COHlueDZ1c0l6NWthbG9FcTgycVpaU2Nnb3VocUs1UTdnQkM5WdIB9AFBVV95cUxQR2I2aTQ1cEw2NC1JQXg4eXY5cUdTV0hXZUJaLW9DWGxhaVUzZUZBcDRENzFWR09UTUIwZ3pZbXZkUDZrZkdQRUJOWUM2QUdwQU9RYXI5ajVJQ2hILWZyNDFIVkNRQ21WOW85QmpieXRlQ3JDUWYtOUVTX3hxeGJHOFI1UERwNERIcTNfekRsMHlRRFlPUkpwbkdTYjJUMXhFcVpMZjlYeWM1eDVybmFJeHpNLVBVOGNfUUgwM1doT1ZtVWVBcF9YdGVxWFNGTUZLM1ZaZDFqa1J5X2daZXJkQVRxSWFCWTZXM0VKcUhPQTAyOU1U?oc=5",
@@ -1093,7 +1138,7 @@
       "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
     },
     {
-      "id": "argentina-7-7144",
+      "id": "argentina-7-26093",
       "title": "El Gobierno fijó el Precio Anual Uniforme del gas para 2027 con un impacto marginal en las facturas",
       "source": "EconoJournal",
       "url": "https://econojournal.com.ar/energia/el-gobierno-fijo-el-precio-anual-uniforme-del-gas-para-2027-con-un-impacto-marginal-en-las-facturas/",
@@ -1108,37 +1153,37 @@
       "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
     },
     {
-      "id": "argentina-2-45068",
-      "title": "Techint desembarca en la minería argentina y busca contratos millonarios en proyectos de cobre y litio",
-      "source": "Salta Mining",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWkE5RGNqYkdfeWl6SEVqZWdvRTRmaVIxSHZ5Rk1TbjRSX2VHcXJDR2ZwNjlkNDRfb2lZWDBrVWVqVGtjaEliZG1LTURiem5rbG1lRzRsbm5Xb0pWUEV0dGVyX3NsRDBYaExYUE9nUUpjSXNCWWY5WlQzbjEzMDQzR09YUTV1RFVzNlhPakdtdnB3S1poLXdHT3pjSy1zNjRwbVE0RUNOcG80WThOTWVPU3hXbXpfZ3FEYnZR?oc=5",
-      "date": "2026-12-29T14:08:00Z",
-      "publishedAt": "2026-12-29T14:08:00Z",
-      "origin": "Argentina",
-      "region": "Argentina",
+      "id": "global-9-24534",
+      "title": "2027 copper market outlook",
+      "source": "Kitco",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5TYmhTaHltSFZtLUZHTlM4dEVKU1FUMFpjQU5ETHV3ZjRzV2NuZVpiaWxJY3EzaEZNSUJ5UlpzMWYwVDZiTVdkQ25URThMRVZFMWg5SUZQaHFFc3ozclF0N2VQdG9yRDlNczVJbVNUR2R2bjBoWmJHVWYyVFM?oc=5",
+      "date": "2026-12-29T15:14:57Z",
+      "publishedAt": "2026-12-29T15:14:57Z",
+      "origin": "Global",
+      "region": "Global",
       "sector": "Minería",
-      "topic": "Litio & Minería",
+      "topic": "Cobre & Metales",
       "type": "Noticia",
-      "summary": "Techint desembarca en la minería argentina y busca contratos millonarios en proyectos de cobre y litio Salta Mining",
+      "summary": "2027 copper market outlook Kitco",
       "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
     },
     {
-      "id": "argentina-7-63410",
-      "title": "Techint abrió base en San Juan para pujar por obras de cobre y litio",
-      "source": "El Zonda",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOMEhKWkswNUxqX3lLYkIzWlltUDY3RE9CY1RvSE9SVHpzRllJN0hYRzZsNW5oLVNlRmdsTUZiRTlqNWZ2RF9rLXFuYnZZV2x5eG9MX3liaFZnTTZiN3dSNS1jNXZEZkhPbkxUUUhYbzVOVnAtcWdlVklZa0FEczBtc2FQdWVaMTcyZlNVNnFtSUNFdzlUeGZoRFQ4aFM0VmFYY2tNa3VqYm03VFZuN29JeklB?oc=5",
-      "date": "2026-12-29T11:17:29Z",
-      "publishedAt": "2026-12-29T11:17:29Z",
-      "origin": "Argentina",
-      "region": "Argentina",
+      "id": "global-4-34918",
+      "title": "Gold and Silver Break Out, Joining Copper and Bitcoin",
+      "source": "Investorideas.com",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZkdUd0o0YzBYalJKelZTTTRIUVlPX0pKRGRjZ3hkMDJiUE5YTlpxZWNsM19FRDlYNUVTSExrdlBvZFBqVzgzTUxwcEg2Z1cxM1B6VU5CZ3htZWg3UERDZlJhWk9zRXR0TWNXdENOVUtTRGJFWjhZeTZVczJDYTFYVUdGOG9WalQ1ZnpoMm4yMGRTTjhSYmVEWGRmdjExR29uNlo2aElJNlc2a1Nicnc?oc=5",
+      "date": "2026-12-29T13:57:00Z",
+      "publishedAt": "2026-12-29T13:57:00Z",
+      "origin": "Global",
+      "region": "Global",
       "sector": "Minería",
-      "topic": "Litio & Minería",
+      "topic": "Cobre & Metales",
       "type": "Noticia",
-      "summary": "Techint abrió base en San Juan para pujar por obras de cobre y litio El Zonda",
+      "summary": "Gold and Silver Break Out, Joining Copper and Bitcoin Investorideas.com",
       "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
     },
     {
-      "id": "argentina-3-62409",
+      "id": "argentina-3-34408",
       "title": "Vaca Muerta: Oldelval obtiene el RIGI para un oleoducto de US$382 millones que ampliará la capacidad exportadora",
       "source": "Bloomberg Línea",
       "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOUloxOXJTU0JJY21RMnFTdllXRXhXZDRRR0JFUFZCdkpFN0t3cGRjYWd3MGNNNDQtSkt4TkZRWFkyMm9mcDRlVlp5MG9QdHI4eDNEbkFfMVJvaUMyRUZpSDBEcHMwMEtTMTFqQTRQSVBwTklwVG40bUxMdldXdXp1SloyTi1VU3FFTUgyMjRTc0Z6UzFwaE1YcTZ0bGctQ2ZJYW0xaHIzaTQ1QnZ5ZFV4VkxVY1lNQ0hhRHowYm0tOXdPZXoxX2FiNDNERWJPVWVJMjVWSWt1YkFwc3FUWnphbDM0Njg2Uks4SDhLZTRRb2FMQUxMTmZ6dmNB0gGOAkFVX3lxTE5hblFVamphVU9hZWxVMDlENVEtb2FBRnVLZTF4WWtGWk5xY25PUmgtRGxuUzcyWVZfei1SNUg1bUczUHFPajdfUWJUQW0tMl9tbENsUXRuV0dzRm1ERmduczVLbE94b0M1cm1rTEJnWmc4XzNTYVpreW1YRXYtd0lvLVFpLVQwb3FSZUw2d2plakVCS2lYMHNSak1haE9acDNvdTh6cXRsemtMN0dRdVE4eFNiNzZHX3FMb2dBYy1peFYzQ1R2ZG45TEtoaHVkOTR0MkNoY1hXSDZBQU9aRVZHZWdKNnRXdmtpYUZ2aFc2azgyVG1HWHVOUHFJYjBqbmRWOWRiMzhjTUkwNUxnZw?oc=5",
@@ -1153,22 +1198,7 @@
       "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
     },
     {
-      "id": "argentina-4-4856",
-      "title": "Techint se instaló en San Juan y apunta a las obras de Vicuña y los proyectos de cobre",
-      "source": "Diario Huarpe",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQTUNOcWgwYjc4eURyWnVJNC1KM1VXZy12MVlSaE5xT2NWMlNSdUUxZnFVTlIxYnc0Z1pzM1dfaEJ0RzlqRFRIcUpnMHdJcWxFLUtGeWZxbEVFQmdmR1hYelVZSHR0LXRQLW1qcnlfbkNNT2FBSzdZNl9qUG10UUt2MVNwSEJxSWlMeVVUVzBoS2VZb2VnWG1TSmVlQWlBakk4TmVESldQU09mYUd6am45WDI2bHZrV1V0dkZqMw?oc=5",
-      "date": "2026-12-29T09:00:18Z",
-      "publishedAt": "2026-12-29T09:00:18Z",
-      "origin": "Argentina",
-      "region": "Argentina",
-      "sector": "Minería",
-      "topic": "Litio & Minería",
-      "type": "Noticia",
-      "summary": "Techint se instaló en San Juan y apunta a las obras de Vicuña y los proyectos de cobre Diario Huarpe",
-      "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
-    },
-    {
-      "id": "argentina-9-29149",
+      "id": "argentina-9-91172",
       "title": "El Gobierno aprobó un nuevo RIGI: un oleoducto permitirá exportar hasta USD 8.000 millones al año desde Vaca Muerta",
       "source": "Infobae",
       "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxORjZ2RmZVejZkYmdlUnlhVmF4aE5fUENIRnFNOURFc0FnelM1Y3pWMktiM1ZlUXBtbzVmdWtobTdyalNvcVJzVGR3TXpmUHFFZldBLXFKNlFlOTN4SG4xNXJEM2UyQ3A5QWJCQTNrX1F2a3ZTLU1EeWVkdFhFSHRSY2lmMThJWERTNGoyZFVGTFVqcHhYd0RLa1NEdDA0OWh5SWlod3lQeUhtdXJkWDJXUTJFUGZuZGNYZlI3dzUzcmY0V3ZlbHdVa1FDbnNxQWpZYTl4MDE1dHJCRkFHcHhEQXpDZ0hGWFN3QlZNWFlpSdIBigJBVV95cUxPUlZlRFg2SWVDM19yV1A2NXZqS2NhNXh6X0RsUDRVeGV3NWFhdGF4YUhMa1AzZy1xdTRsaUkxLXdCRHNKaEx4aF9tNXJySWJ6RHdTVVZvcGdjY3FjUzhqOHZpamNCVUl1djRaQmhiSm82NUFlV05qQVItRVFtZjY4VFV3dWJyVnYyS1oxYWJub192a1hTZnpQX3RyRU9MMzN6N2FPdEhaUU81Q004T0J2OXpRakdjdFY1dmc2c1hkQ1dUVjA3RFFqM0pDQ3I3U0cyY0FUVFExUDVYYXFXSk9saDhsVXUtMW1sSHFwTE5icFUzZU4wUUlfbFVHZmdZWjE5YUhIZnI5VzJtQQ?oc=5",
@@ -1181,21 +1211,6 @@
       "type": "Noticia",
       "summary": "El Gobierno aprobó un nuevo RIGI: un oleoducto permitirá exportar hasta USD 8.000 millones al año desde Vaca Muerta Infobae",
       "marketImpact": "Impacto macroeconómico, regulatorio o geopolítico sobre precios y proyectos."
-    },
-    {
-      "id": "argentina-0-97257",
-      "title": "Minería: Paolo Rocca busca captar contratos millonarios para proyectos de cobre y litio en Argentina",
-      "source": "Letra P",
-      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNc0EtVW1sTmNFVlNnVl9BYnRVZTlidzIwWFRKcFphQzFsNGc5VFBHYW1HNUtscUFZaFRaNWV5Uk41TWxmUTFBSERQYXZXR0dET25Qem14bTZPbERfRUxGZXdtbEI2NzVUUEhEbHlYZy1Bc2dKYlFXX1AxS19qNkxnMGZwWmVNSzB4M09jZmhPMDJKTmpyTzdiVXNaLUdKeG9QUVdHbTRrakVaa2NMeGU4YnFabUlVRjl1U0hqNmRZV1Q2M3JlNmh2WWFkaWZVTTVxRmVIdF9YVkVHa1lKM1dR?oc=5",
-      "date": "2026-12-27T12:07:00Z",
-      "publishedAt": "2026-12-27T12:07:00Z",
-      "origin": "Argentina",
-      "region": "Argentina",
-      "sector": "Minería",
-      "topic": "Litio & Minería",
-      "type": "Noticia",
-      "summary": "Minería: Paolo Rocca busca captar contratos millonarios para proyectos de cobre y litio en Argentina Letra P",
-      "marketImpact": "Seguimiento de oferta, demanda y proyectos de minería y litio."
     }
   ],
   "calendar": [
