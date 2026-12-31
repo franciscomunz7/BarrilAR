@@ -1,0 +1,117 @@
+{
+  "source": "USGS Mineral Commodity Summaries 2026",
+  "sourceUrl": "https://pubs.usgs.gov/periodicals/mcs2026/",
+  "referenceYear": "2025",
+  "published": "Febrero 2026",
+  "rankings": [
+    {
+      "id": "lithium",
+      "title": "Ranking Mundial de Litio: Reservas y Producción",
+      "mineralName": "Litio",
+      "unit": "t Li",
+      "unitFull": "toneladas métricas de litio contenido",
+      "worldProduction": 290000,
+      "worldProductionNote": "Excluye producción de EE. UU. (dato confidencial «W» en USGS).",
+      "worldReserves": 37000000,
+      "reservesColor": "#38BDF8",
+      "productionColor": "#D4A14E",
+      "note": "Unidad expresada en toneladas métricas de litio contenido (t Li), NO en Carbonato de Litio Equivalente (LCE). Conversión aproximada: 1 t Li ≈ 5,323 t LCE. En recursos identificados totales (incluye depósitos aún no clasificados como reservas económicamente extraíbles), USGS estima ~150 Mt Li globales: EE. UU. (~30 Mt), Argentina (~28 Mt) y Bolivia (~23 Mt).",
+      "countriesReportedNote": "USGS reporta 10 países de forma individual (9 en producción porque EE. UU. mantiene el dato reservado «W»).",
+      "otherCountries": {
+        "label": "Otros países",
+        "production": null,
+        "reserves": 2400000,
+        "note": "Agrupado por USGS; no se desglosa individualmente."
+      },
+      "sourceLabel": "USGS Mineral Commodity Summaries 2026 · Capítulo Lithium (datos estimados 2025)",
+      "sourceUrl": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf",
+      "countries": [
+        { "country": "Chile", "iso2": "cl", "region": "Sudamérica", "production": 56000, "reserves": 9200000, "note": "Salares andinos (Salar de Atacama)." },
+        { "country": "Australia", "iso2": "au", "region": "Oceanía", "production": 92000, "reserves": 8400000, "note": "Espodumeno en roca dura. Nota USGS: reservas JORC equivalentes = 5.100.000 t Li." },
+        { "country": "China", "iso2": "cn", "region": "Asia", "production": 62000, "reserves": 4600000, "note": "Combina salmuera, espodumeno y lepidolita." },
+        { "country": "Argentina", "iso2": "ar", "region": "Sudamérica", "production": 23000, "reserves": 4400000, "note": "Triángulo del Litio (NOA: Jujuy, Salta, Catamarca). ~28 Mt Li en recursos totales identificados." },
+        { "country": "Estados Unidos", "iso2": "us", "region": "Norteamérica", "production": null, "productionFlag": "W", "reserves": 4400000, "note": "Producción confidencial («W») omitida por USGS para resguardar datos de empresas." },
+        { "country": "Canadá", "iso2": "ca", "region": "Norteamérica", "production": 5600, "reserves": 1600000, "note": "Proyectos de roca dura (Quebec y Ontario)." },
+        { "country": "Brasil", "iso2": "br", "region": "Sudamérica", "production": 12000, "reserves": 540000, "note": "Espodumeno en el Valle del Jequitinhonha (Minas Gerais)." },
+        { "country": "Zimbabue", "iso2": "zw", "region": "África", "production": 28000, "reserves": 500000, "note": "Fuerte crecimiento en roca dura (espodumeno)." },
+        { "country": "Malí", "iso2": "ml", "region": "África", "production": 9400, "reserves": 370000, "note": "Salto productivo en 2025 respecto a 2024 (770 t)." },
+        { "country": "Portugal", "iso2": "pt", "region": "Europa", "production": 380, "reserves": 60000, "note": "Principal productor reportado de la Unión Europea." }
+      ]
+    },
+    {
+      "id": "gold",
+      "title": "Ranking Mundial de Oro: Reservas y Producción",
+      "mineralName": "Oro",
+      "unit": "t Au",
+      "unitFull": "toneladas métricas de oro contenido",
+      "worldProduction": 3300,
+      "worldProductionNote": "Producción minera global estimada para 2025 (1 t = 32.150,7 onzas troy).",
+      "worldReserves": 66000,
+      "reservesColor": "#38BDF8",
+      "productionColor": "#F59E0B",
+      "note": "Unidad expresada en toneladas métricas de oro contenido (t Au). Equivalencia: 1 tonelada métrica = 32.150,7 onzas troy.",
+      "countriesReportedNote": "USGS reporta 13 países principales de forma individual; el resto se agrupa en «Otros países».",
+      "otherCountries": {
+        "label": "Otros países",
+        "production": 1050,
+        "reserves": 11400,
+        "note": "Incluye países productores medianos y pequeños (entre ellos Argentina, no desglosada individualmente por USGS en este cuadro)."
+      },
+      "sourceLabel": "USGS Mineral Commodity Summaries 2026 · Capítulo Gold (datos estimados 2025)",
+      "sourceUrl": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gold.pdf",
+      "countries": [
+        { "country": "China", "iso2": "cn", "region": "Asia", "production": 380, "reserves": 3200 },
+        { "country": "Rusia", "iso2": "ru", "region": "Europa / Asia", "production": 310, "reserves": 12000 },
+        { "country": "Australia", "iso2": "au", "region": "Oceanía", "production": 280, "reserves": 13000, "note": "Nota USGS: reservas JORC equivalentes = 4.500 t Au." },
+        { "country": "Canadá", "iso2": "ca", "region": "Norteamérica", "production": 200, "reserves": 3200 },
+        { "country": "Estados Unidos", "iso2": "us", "region": "Norteamérica", "production": 160, "reserves": 3000 },
+        { "country": "Ghana", "iso2": "gh", "region": "África", "production": 150, "reserves": 1000 },
+        { "country": "México", "iso2": "mx", "region": "Norteamérica", "production": 140, "reserves": 1400 },
+        { "country": "Kazajistán", "iso2": "kz", "region": "Asia Central", "production": 130, "reserves": 2300 },
+        { "country": "Uzbekistán", "iso2": "uz", "region": "Asia Central", "production": 130, "reserves": 2200 },
+        { "country": "Perú", "iso2": "pe", "region": "Sudamérica", "production": 110, "reserves": 2200 },
+        { "country": "Indonesia", "iso2": "id", "region": "Asia", "production": 90, "reserves": 3600 },
+        { "country": "Sudáfrica", "iso2": "za", "region": "África", "production": 90, "reserves": 5000 },
+        { "country": "Brasil", "iso2": "br", "region": "Sudamérica", "production": 80, "reserves": 2500 }
+      ]
+    },
+    {
+      "id": "copper",
+      "title": "Ranking Mundial de Cobre: Reservas y Producción",
+      "mineralName": "Cobre",
+      "unit": "kt Cu",
+      "unitFull": "miles de toneladas métricas de cobre contenido",
+      "worldProduction": 23000,
+      "worldProductionNote": "Producción minera global estimada para 2025 (23 millones de toneladas Cu contenido).",
+      "worldReserves": 980000,
+      "reservesColor": "#38BDF8",
+      "productionColor": "#F97316",
+      "note": "Unidad expresada en miles de toneladas métricas de cobre contenido (kt Cu). 1.000 kt Cu = 1 millón de toneladas métricas de cobre fino.",
+      "countriesReportedNote": "USGS reporta 14 países principales de forma individual; el resto se agrupa en «Otros países».",
+      "otherCountries": {
+        "label": "Otros países",
+        "production": 3000,
+        "reserves": 210000,
+        "note": "Agrupado por USGS; suma redondeada al total mundial estimado."
+      },
+      "sourceLabel": "USGS Mineral Commodity Summaries 2026 · Capítulo Copper (datos estimados 2025)",
+      "sourceUrl": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf",
+      "countries": [
+        { "country": "Chile", "iso2": "cl", "region": "Sudamérica", "production": 5300, "reserves": 180000 },
+        { "country": "RD Congo", "iso2": "cd", "region": "África", "production": 3200, "reserves": 80000 },
+        { "country": "Perú", "iso2": "pe", "region": "Sudamérica", "production": 2700, "reserves": 85000 },
+        { "country": "China", "iso2": "cn", "region": "Asia", "production": 1800, "reserves": 41000 },
+        { "country": "Rusia", "iso2": "ru", "region": "Europa / Asia", "production": 1300, "reserves": 80000 },
+        { "country": "Estados Unidos", "iso2": "us", "region": "Norteamérica", "production": 1000, "reserves": 47000 },
+        { "country": "Zambia", "iso2": "zm", "region": "África", "production": 940, "reserves": 21000 },
+        { "country": "Australia", "iso2": "au", "region": "Oceanía", "production": 730, "reserves": 100000 },
+        { "country": "Indonesia", "iso2": "id", "region": "Asia", "production": 710, "reserves": 21000 },
+        { "country": "Kazajistán", "iso2": "kz", "region": "Asia Central", "production": 710, "reserves": 20000 },
+        { "country": "México", "iso2": "mx", "region": "Norteamérica", "production": 690, "reserves": 53000 },
+        { "country": "Canadá", "iso2": "ca", "region": "Norteamérica", "production": 500, "reserves": 7000 },
+        { "country": "Polonia", "iso2": "pl", "region": "Europa", "production": 410, "reserves": 33000 },
+        { "country": "India", "iso2": "in", "region": "Asia", "production": 23, "reserves": 2200 }
+      ]
+    }
+  ]
+}

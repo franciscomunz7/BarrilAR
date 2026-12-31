@@ -17,6 +17,8 @@ import CommodityIcon from '../components/CommodityIcon';
 import CompanyLogo from '../components/CompanyLogo';
 import MarketsProPanels from '../components/MarketsProPanels';
 import WorldOilRanking from '../components/WorldOilRanking';
+import WorldMineralRanking from '../components/WorldMineralRanking';
+import miningRankingsData from '../data/miningRankings.json';
 import {
   calcStats,
   convertFromUsd,
@@ -729,6 +731,11 @@ export default function MarketsView({
       />
 
       <WorldOilRanking producers={producers} isDark={isDark} />
+
+      {/* World Mining Rankings: Lithium, Gold, Copper (USGS MCS 2026) */}
+      {(miningRankingsData?.rankings || []).map((ranking) => (
+        <WorldMineralRanking key={ranking.id} data={ranking} isDark={isDark} />
+      ))}
 
       {/* Compact Empresas & Acciones summary */}
       {companyList.length > 0 && (
