@@ -161,11 +161,31 @@
   will-change: transform, opacity;
 }
 
+@keyframes ambientGoldDrift {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+  }
+}
+
+.hero-ambient-gold {
+  animation: ambientGoldDrift 18s ease-in-out infinite;
+}
+
+.hero-ambient-gold-slow {
+  animation: ambientGoldDrift 22s ease-in-out infinite reverse;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-breath,
   .hero-gold-shimmer,
   .hero-divider-pulse,
-  .hero-oil-drop {
+  .hero-oil-drop,
+  .hero-ambient-gold,
+  .hero-ambient-gold-slow {
     animation: none;
   }
   .hero-oil-drop {
