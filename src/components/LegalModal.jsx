@@ -47,11 +47,14 @@ export default function LegalModal({ open, onClose, onOpenContact }) {
             redondeos o diferencias respecto de valores ejecutables en tiempo real. Verificá
             siempre la información en fuentes oficiales antes de tomar decisiones.
           </p>
-          <div className="rounded-xl border border-amberOil/40 bg-amberOil/10 p-3 text-lightText dark:text-darkText">
-            <strong>Seguridad y prevención de estafas:</strong> BarrilAR nunca solicita datos
-            personales sensibles, dinero, transferencias, tarjetas ni contraseñas. Ningún miembro
-            del equipo te contactará para pedirte pagos ni información bancaria.
-          </div>
+          <p>
+            <strong className="text-lightText dark:text-darkText">
+              Seguridad y prevención de estafas:
+            </strong>{' '}
+            BarrilAR nunca solicita datos personales sensibles, dinero, transferencias, tarjetas ni
+            contraseñas. Ningún miembro del equipo te contactará para pedirte pagos ni información
+            bancaria.
+          </p>
           <p>
             <strong className="text-lightText dark:text-darkText">Correcciones y atribución:</strong>{' '}
             si detectás un error en un dato o deseás solicitar una aclaración de atribución, podés

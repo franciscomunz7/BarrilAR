@@ -211,13 +211,10 @@ export default function HomeView({
             style={{ fontFamily: "'Plus Jakarta Sans', Inter, sans-serif" }}
             className="max-w-3xl text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.15] text-lightText dark:text-darkText"
           >
-            Mercados energéticos.{' '}
-            <span
-              style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-              className="italic font-normal tracking-normal bg-gradient-to-r from-[#B8862E] via-amberOil to-[#D4A14E] dark:from-amberOil dark:via-[#E8BE74] dark:to-[#F3D399] bg-clip-text text-transparent pr-1"
-            >
-              Visión global.
-            </span>
+            Mercados{' '}
+            <span className="text-[#B8862E] dark:text-amberOil">energéticos.</span>{' '}
+            Visión{' '}
+            <span className="text-[#B8862E] dark:text-amberOil">global.</span>
           </h1>
 
           <p className="max-w-2xl text-xs sm:text-sm text-lightMuted dark:text-darkMuted leading-relaxed">
