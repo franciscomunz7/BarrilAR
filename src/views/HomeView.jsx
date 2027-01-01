@@ -284,7 +284,13 @@ export default function HomeView({
         </AutoScrollTicker>
       </section>
 
-      {/* 2. SECOND TICKER: Commodities & Referencias (Auto-scroll + pause + drag) */}
+      {/* 2. News Spotlight Slider (single headline, 5.5s auto-slide, pause on hover, swipe) */}
+      <NewsSpotlightBar
+        news={globalData?.news}
+        onOpenNewsTab={() => onNavigate('noticias')}
+      />
+
+      {/* 3. SECOND TICKER: Commodities & Referencias (Auto-scroll + pause + drag) */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3">
         <div className="flex items-center justify-between mb-2 px-1">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
@@ -331,63 +337,7 @@ export default function HomeView({
         </AutoScrollTicker>
       </section>
 
-      {/* News Spotlight Slider (single headline, 5.5s auto-slide, pause on hover, arrows + swipe) */}
-      <NewsSpotlightBar
-        news={globalData?.news}
-        onOpenNewsTab={() => onNavigate('noticias')}
-      />
-
-      {/* 4 KPIs */}
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-        {[
-          {
-            label: 'Brent Spot',
-            value: formatMoney(brent?.priceUsd, currency, rates),
-            sub: `${currency} / bbl · Ref. global`,
-            change: brent?.change1d,
-            onClick: () => (onSelectCommodity ? onSelectCommodity('brent') : onNavigate('markets')),
-          },
-          {
-            label: 'WTI Spot',
-            value: formatMoney(wti?.priceUsd, currency, rates),
-            sub: `${currency} / bbl · Ref. EE.UU.`,
-            change: wti?.change1d,
-            onClick: () => (onSelectCommodity ? onSelectCommodity('wti') : onNavigate('markets')),
-          },
-          {
-            label: 'Henry Hub',
-            value: formatMoney(henryHub?.priceUsd, currency, rates),
-            sub: 'Gas natural · MMBtu',
-            change: henryHub?.change1d,
-            onClick: () => (onSelectCommodity ? onSelectCommodity('henry-hub') : onNavigate('markets')),
-          },
-          {
-            label: 'Vaca Muerta',
-            value: `${formatNumber(argentina.summary.vacaMuertaSharePct, 1)}%`,
-            sub: `${formatNumber(argentina.summary.oilKbblD, 1)} kbbl/d totales`,
-            change: argentina.summary.oilChangeYoY,
-            onClick: () => onNavigate('vaca-muerta'),
-          },
-        ].map((kpi) => (
-          <button
-            key={kpi.label}
-            type="button"
-            onClick={kpi.onClick}
-            className="text-left rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3 sm:p-5 hover:border-amberOil/60 transition-colors"
-          >
-            <div className="flex items-center justify-between gap-1 mb-1.5 sm:mb-2">
-              <span className="text-[11px] sm:text-xs font-medium text-lightMuted dark:text-darkMuted uppercase tracking-wider truncate">
-                {kpi.label}
-              </span>
-              <ChangePill value={kpi.change} compact />
-            </div>
-            <div className="text-lg sm:text-2xl font-bold tabular-nums tracking-tight">{kpi.value}</div>
-            <div className="hidden sm:block text-xs text-lightMuted dark:text-darkMuted mt-1">{kpi.sub}</div>
-          </button>
-        ))}
-      </section>
-
-      {/* Quick access to World Oil Ranking */}
+      {/* 4. Quick access to World Oil Ranking */}
       <button
         type="button"
         onClick={() => {
@@ -410,6 +360,50 @@ export default function HomeView({
           Ver Ranking Mundial de Petróleo →
         </span>
       </button>
+
+      {/* 5. 4 KPIs (solo informativos, sin redirección) */}
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        {[
+          {
+            label: 'Brent Spot',
+            value: formatMoney(brent?.priceUsd, currency, rates),
+            sub: `${currency} / bbl · Ref. global`,
+            change: brent?.change1d,
+          },
+          {
+            label: 'WTI Spot',
+            value: formatMoney(wti?.priceUsd, currency, rates),
+            sub: `${currency} / bbl · Ref. EE.UU.`,
+            change: wti?.change1d,
+          },
+          {
+            label: 'Henry Hub',
+            value: formatMoney(henryHub?.priceUsd, currency, rates),
+            sub: 'Gas natural · MMBtu',
+            change: henryHub?.change1d,
+          },
+          {
+            label: 'Vaca Muerta',
+            value: `${formatNumber(argentina.summary.vacaMuertaSharePct, 1)}%`,
+            sub: `${formatNumber(argentina.summary.oilKbblD, 1)} kbbl/d totales`,
+            change: argentina.summary.oilChangeYoY,
+          },
+        ].map((kpi) => (
+          <div
+            key={kpi.label}
+            className="text-left rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3 sm:p-5"
+          >
+            <div className="flex items-center justify-between gap-1 mb-1.5 sm:mb-2">
+              <span className="text-[11px] sm:text-xs font-medium text-lightMuted dark:text-darkMuted uppercase tracking-wider truncate">
+                {kpi.label}
+              </span>
+              <ChangePill value={kpi.change} compact />
+            </div>
+            <div className="text-lg sm:text-2xl font-bold tabular-nums tracking-tight">{kpi.value}</div>
+            <div className="hidden sm:block text-xs text-lightMuted dark:text-darkMuted mt-1">{kpi.sub}</div>
+          </div>
+        ))}
+      </section>
 
       {/* Main chart + Snapshot Vaca Muerta */}
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
