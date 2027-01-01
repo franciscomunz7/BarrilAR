@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, ExternalLink, Newspaper } from 'lucide-react';
+import { ExternalLink, Newspaper } from 'lucide-react';
 import { formatNewsDateAr, sortNewsDesc } from '../utils/format';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -179,37 +179,6 @@ export default function NewsSpotlightBar({ news = [], onOpenNewsTab }) {
               )}
             </span>
           </div>
-        </div>
-
-        {/* Manual prev / next controls */}
-        <div className="flex items-center gap-1 shrink-0">
-          <span className="hidden sm:inline text-[10px] font-medium text-lightMuted dark:text-darkMuted tabular-nums mr-1">
-            {index + 1}/{total}
-          </span>
-          <button
-            type="button"
-            data-nav-arrow="true"
-            onClick={(e) => {
-              e.stopPropagation();
-              goTo(-1);
-            }}
-            className="inline-flex h-8 w-8 sm:h-7 sm:w-7 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg/70 dark:bg-darkBg/70 text-lightMuted dark:text-darkMuted hover:text-amberOil hover:border-amberOil/60 transition-colors"
-            aria-label="Noticia anterior"
-          >
-            <ChevronLeft className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
-          </button>
-          <button
-            type="button"
-            data-nav-arrow="true"
-            onClick={(e) => {
-              e.stopPropagation();
-              goTo(1);
-            }}
-            className="inline-flex h-8 w-8 sm:h-7 sm:w-7 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg/70 dark:bg-darkBg/70 text-lightMuted dark:text-darkMuted hover:text-amberOil hover:border-amberOil/60 transition-colors"
-            aria-label="Siguiente noticia"
-          >
-            <ChevronRight className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
-          </button>
         </div>
       </div>
     </section>

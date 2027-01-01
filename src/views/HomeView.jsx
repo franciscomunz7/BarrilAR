@@ -18,6 +18,7 @@ import CommodityIcon from '../components/CommodityIcon';
 import AutoScrollTicker from '../components/AutoScrollTicker';
 import NewsSpotlightBar from '../components/NewsSpotlightBar';
 import LiquidGoldCanvas from '../components/LiquidGoldCanvas';
+import HomeSummaryCarousel from '../components/HomeSummaryCarousel';
 import { useLanguage } from '../i18n/LanguageContext';
 import {
   convertFromUsd,
@@ -854,85 +855,8 @@ export default function HomeView({
         )}
       </section>
 
-      {/* Latest news */}
-      {latestNews.length > 0 && (
-        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
-          <div className="flex items-center justify-between gap-3 mb-4">
-            <div className="flex items-center gap-2">
-              <Newspaper className="h-4 w-4 text-amberOil" />
-              <h2 className="text-base font-semibold">Actualidad energética</h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('global')}
-              className="text-xs font-semibold text-amberOil hover:text-amberOil-hover whitespace-nowrap"
-            >
-              Ver todas las noticias →
-            </button>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            {latestNews.map((item, idx) => {
-              const safeUrl = isSafeUrl(item?.url) ? item.url : null;
-              const rawSec = String(item?.sector || '').toLowerCase();
-              const secLabel = rawSec.includes('miner')
-                ? 'Minería'
-                : rawSec.includes('macro') || rawSec.includes('geo')
-                  ? 'Macro / Geopolítica'
-                  : 'Energía';
-              const secCls =
-                secLabel === 'Minería'
-                  ? 'bg-violet-500/15 text-violet-700 dark:text-violet-300'
-                  : secLabel === 'Macro / Geopolítica'
-                    ? 'bg-amberOil/15 text-amberOil'
-                    : 'bg-sky-500/15 text-sky-700 dark:text-sky-300';
-              return (
-                <article
-                  key={item?.id ?? idx}
-                  className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/40 dark:bg-darkBg/40 p-4 flex flex-col justify-between gap-3"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-2 text-[10px]">
-                      <div className="flex items-center gap-1.5">
-                        <span className={`font-semibold px-2 py-0.5 rounded-full ${secCls}`}>
-                          {secLabel}
-                        </span>
-                        <span className="font-semibold px-2 py-0.5 rounded-full bg-slate-500/15 text-lightMuted dark:text-darkMuted">
-                          {item?.origin || 'Global'}
-                        </span>
-                      </div>
-                      <span className="text-lightMuted dark:text-darkMuted tabular-nums shrink-0">
-                        {formatNewsDateAr(item?.publishedAt || item?.date)}
-                      </span>
-                    </div>
-                    <h3 className="text-xs sm:text-sm font-semibold leading-snug mb-1.5">
-                      {item?.title_es || item?.title || 'Sin título'}
-                    </h3>
-                    <p className="text-[11px] text-lightMuted dark:text-darkMuted line-clamp-2">
-                      {item?.summary_es || item?.summary || ''}
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-lightBorder/60 dark:border-darkBorder/60">
-                    <span className="text-[11px] text-lightMuted dark:text-darkMuted">
-                      {item?.source || 'Fuente'}
-                    </span>
-                    {safeUrl && (
-                      <a
-                        href={safeUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-amberOil hover:text-amberOil-hover"
-                      >
-                        Leer
-                        <ExternalLink className="h-3 w-3" />
-                      </a>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      )}
+      {/* Dynamic auto-rotating summary carousel (Noticias, Vacantes AR, Vacantes Global, Formación) */}
+      <HomeSummaryCarousel news={globalData?.news} onNavigate={onNavigate} />
 
       {/* Direct Termómetro del día Modal */}
       {selectedMover && (
