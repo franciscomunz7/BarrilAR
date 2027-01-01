@@ -237,7 +237,7 @@ export default function HomeView({
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3">
         <div className="flex items-center justify-between mb-2 px-1">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
-            {t.home.stocksStrip} ({allCompanies.length})
+            {t.home.stocksStrip}
           </span>
           <button
             type="button"

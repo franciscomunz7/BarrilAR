@@ -180,20 +180,26 @@
 }
 
 @keyframes logoDropNudge {
-  0%,
-  70%,
-  100% {
-    transform: translate(0, 0) scale(1);
-    opacity: 0.92;
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
   }
-  85% {
-    transform: translate(1.5px, 2px) scale(1.05);
+  20% {
+    transform: translate(0.5px, 1px) scale(1);
     opacity: 1;
+  }
+  78% {
+    transform: translate(2px, 10px) scale(0.95);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(2.5px, 13px) scale(0.75);
+    opacity: 0;
   }
 }
 
 .logo-drop-nudge {
-  animation: logoDropNudge 4.5s ease-in-out infinite;
+  animation: logoDropNudge 4s ease-in infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
