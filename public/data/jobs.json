@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T00:26:26.551030Z",
+  "lastUpdated": "2027-01-01T06:46:51.817428Z",
   "hasAdzuna": true,
   "sources": [
     "Adzuna",
@@ -9,8 +9,164 @@
     "Arbeitnow",
     "Jobicy"
   ],
-  "total": 347,
+  "total": 360,
   "jobs": [
+    {
+      "id": "f35e17de7eff",
+      "title": "Principal Data & AI Consultant - Energy/Oil & Gas (m/f/d)",
+      "company": "EPAM Systems GmbH",
+      "location": "Altstadt-Lehel, München",
+      "country": "Alemania",
+      "region": "Europa",
+      "sector": "Petróleo y Gas",
+      "modality": "Híbrido",
+      "publishedAt": "2027-01-01T07:42:18Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.de/details/6027325946?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "d61fb325c4c5",
+      "title": "Conducteur de travaux - Oil & Gas H/F",
+      "company": "Silkhom",
+      "location": "Vienne, Nouvelle-Aquitaine",
+      "country": "Francia",
+      "region": "Europa",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2027-01-01T05:04:02Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.fr/land/ad/6027106813?se=oEzvG68F8hGDe6BghFX2Gw&utm_medium=api&utm_source=ba4a5334&v=8CC78FDC601E5FE0BA310DAE0132607372B32F50"
+    },
+    {
+      "id": "b16ed8e14aff",
+      "title": "Senior Product Designer",
+      "company": "Didomi",
+      "location": "Paris,France",
+      "country": "Paris,France",
+      "region": "Europa",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2027-01-01T03:07:57Z",
+      "source": "Arbeitnow",
+      "url": "https://www.arbeitnow.fr/jobs/companies/didomi/senior-product-designer-parisfrance-321472"
+    },
+    {
+      "id": "8880ee3e97ff",
+      "title": "Préparateur polyvalent H/F/X",
+      "company": "Direct Emploi",
+      "location": "Courchevel, Savoie",
+      "country": "Francia",
+      "region": "Europa",
+      "sector": "Litio",
+      "modality": "No especificada",
+      "publishedAt": "2027-01-01T02:55:41Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.fr/details/6027061762?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "cac4dfabbfcc",
+      "title": "Electrical Design Engineer (Li-ion Battery Management Systems) (Hiring Immediately)",
+      "company": "Mid-Continent Instruments and Avionics",
+      "location": "Comotara, Sedgwick County",
+      "country": "Estados Unidos",
+      "region": "EE. UU.",
+      "sector": "Litio",
+      "modality": "Presencial",
+      "publishedAt": "2027-01-01T01:42:47Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com/land/ad/6027327965?se=xHjUGK8F8hGDe6BghFX2Gw&utm_medium=api&utm_source=ba4a5334&v=E800DA46C528FCA4014C96104626B9F36E84972A"
+    },
+    {
+      "id": "dd168132b813",
+      "title": "UG Mobile Maintenance Technician",
+      "company": "Jerritt Canyon",
+      "location": "Elko, Elko County",
+      "country": "Estados Unidos",
+      "region": "EE. UU.",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2027-01-01T00:27:31Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com/land/ad/6027195501?se=PLYZGa8F8hGRdehcR2n-aA&utm_medium=api&utm_source=ba4a5334&v=D6200EC86833A76A7E16B09C4A9F1100B423F03E"
+    },
+    {
+      "id": "11bd2968be17",
+      "title": "Production Technician (Oil & Gas Operator)",
+      "company": "Riverside Energy Michigan, LLC",
+      "location": "Washington, Daviess County",
+      "country": "Estados Unidos",
+      "region": "EE. UU.",
+      "sector": "Petróleo y Gas",
+      "modality": "Presencial",
+      "publishedAt": "2027-01-01T00:27:22Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com/land/ad/6027194928?se=dE-ZGK8F8hGNndiEAKoV0Q&utm_medium=api&utm_source=ba4a5334&v=491DA575AFB423045622B27A64A2BA9C5CCE502A"
+    },
+    {
+      "id": "bc43d5ba6aae",
+      "title": "Sales Representative-Lithium Battery for Golf Carts, Forklifts, and Others (Bilingual in English and",
+      "company": "RoyPow USA Technology Co LTD",
+      "location": "Indianapolis, Marion County",
+      "country": "Estados Unidos",
+      "region": "EE. UU.",
+      "sector": "Litio",
+      "modality": "No especificada",
+      "publishedAt": "2027-01-01T00:26:04Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com/land/ad/6027189483?se=xHjUGK8F8hGDe6BghFX2Gw&utm_medium=api&utm_source=ba4a5334&v=E3AD90B0D1F0D1D1A493F4D4894BD8D9B6575BFE"
+    },
+    {
+      "id": "8fb29b23605d",
+      "title": "Técnico em Mineração",
+      "company": "Samaca Beneficiamentos e Processamentos",
+      "location": "Itapeva, Minas Gerais",
+      "country": "Brasil",
+      "region": "Brasil",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-31T22:24:59Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com.br/details/6027027684?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "80702df625de",
+      "title": "Analista de Implantação Mineração",
+      "company": "FAST2 MINE TECNOLOGIA E DESENVOLVIMENTO DE SISTEMAS LTDA",
+      "location": "Belo Horizonte, Minas Gerais",
+      "country": "Brasil",
+      "region": "Brasil",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-31T22:23:58Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com.br/details/6027019253?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "ca73b963ab22",
+      "title": "Porteiro",
+      "company": "TUCANO SERVICOS DE APOIO A OLEO E GAS LTDA",
+      "location": "Pojuca, Bahia",
+      "country": "Brasil",
+      "region": "Brasil",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-31T22:22:37Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com.br/details/6027009484?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "4f206ef179e5",
+      "title": "Técnico em Segurança do Trabalho - Se",
+      "company": "CONTERP SERVICOS TECNICOS LTDA",
+      "location": "Aracaju, Sergipe",
+      "country": "Brasil",
+      "region": "Brasil",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-31T22:22:30Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com.br/details/6027008740?utm_medium=api&utm_source=ba4a5334"
+    },
     {
       "id": "beb89560ed8c",
       "title": "Senior Field Marketing Manager",
@@ -75,6 +231,32 @@
       "publishedAt": "2026-12-31T21:32:35Z",
       "source": "Arbeitnow",
       "url": "https://www.arbeitnow.fr/jobs/companies/checkmk-gmbh/senior-demand-generation-manager-hybrid-199885"
+    },
+    {
+      "id": "bc66e6900a74",
+      "title": "Senior Geologist",
+      "company": "Teck Resources",
+      "location": "Logan Lake, Thompson-Nicola",
+      "country": "Canadá",
+      "region": "Global / Otros",
+      "sector": "Cobre",
+      "modality": "Presencial",
+      "publishedAt": "2026-12-31T20:31:44Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.ca/details/6027033610?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "09b99fbb62f8",
+      "title": "OPÉRATEUR BROYEUR LITHIUM (F/H)",
+      "company": "Randstad Saint Avold",
+      "location": "Dieuze, Château-Salins",
+      "country": "Francia",
+      "region": "Europa",
+      "sector": "Litio",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-31T19:14:24Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.fr/details/6026734769?utm_medium=api&utm_source=ba4a5334"
     },
     {
       "id": "22206bf22f99",
@@ -178,7 +360,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-31T17:30:00Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.co.uk/jobs/land/ad/6026685099?se=Pj4_9HkF8hGyzeg3uxLwSA&utm_medium=api&utm_source=ba4a5334&v=9EA0FCA8811D251B5DED1509EC2713A8FE631E72"
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/6026685099?se=2PhiGa8F8hGKgpi_0RKUyg&utm_medium=api&utm_source=ba4a5334&v=9EA0FCA8811D251B5DED1509EC2713A8FE631E72"
     },
     {
       "id": "9ca581dbeb1d",
@@ -207,32 +389,6 @@
       "url": "https://www.adzuna.com.br/details/6026653909?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "03f458114148",
-      "title": "Local Truck Driver - 2yrs EXP Required - Tanker - N Endorsements Required - Energy Resolutions",
-      "company": "Energy Resolutions",
-      "location": "Bethlehem, Ohio County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-31T13:22:14Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6026743197?se=BKdw83kF8hGjwMy-SKw07g&utm_medium=api&utm_source=ba4a5334&v=5B759239274E80423AA77A799F97D958A7E30097"
-    },
-    {
-      "id": "837a1b00efff",
-      "title": "Truck Driver Company - 2yrs EXP Required - Local - Tanker - N Endorsements Required - Energy Resolutions",
-      "company": "Energy Resolutions",
-      "location": "New Philadelphia, Tuscarawas County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-31T13:22:13Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6026743180?se=BKdw83kF8hGjwMy-SKw07g&utm_medium=api&utm_source=ba4a5334&v=A2C11C90A846813995505FA1846956E91D09A366"
-    },
-    {
       "id": "526ac4809f3f",
       "title": "Senior MSSP Partner Development Manager, EMEA",
       "company": "Sophos",
@@ -244,32 +400,6 @@
       "publishedAt": "2026-12-31T12:40:16Z",
       "source": "Arbeitnow",
       "url": "https://www.arbeitnow.co.uk/jobs/companies/sophos/senior-mssp-partner-development-manager-emea-united-kingdom-366961"
-    },
-    {
-      "id": "851fe434d7a3",
-      "title": "Petroleum Heavy Maintenance Lead - Sign-On Bonus - $5,000",
-      "company": "OWL Services",
-      "location": "Camp Hill, Tallapoosa County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "Presencial",
-      "publishedAt": "2026-12-31T12:25:30Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6026676475?se=Pm2T83kF8hGyzeg3uxLwSA&utm_medium=api&utm_source=ba4a5334&v=480A1679A9FBF8F767785B06CB3215A406035E1C"
-    },
-    {
-      "id": "d84f5e742dae",
-      "title": "Sales Lead - Lithium Offtake",
-      "company": "EnergyX",
-      "location": "Austin, Travis County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Litio",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-31T12:25:28Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6026676338?se=itqs83kF8hGRdehcR2n-aA&utm_medium=api&utm_source=ba4a5334&v=D1B06EC9394EE441AEAC61FF7B4150F2F9D1DD71"
     },
     {
       "id": "df9d1ad2ec1b",
@@ -412,7 +542,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-31T06:35:23Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.de/land/ad/6026123571?se=tuON9nkF8hGk47q9eOOOCw&utm_medium=api&utm_source=ba4a5334&v=7633364386A0A21E0928A8FC060B2BC6CB85E981"
+      "url": "https://www.adzuna.de/land/ad/6026123571?se=dlOQG68F8hGMLtrez1xazQ&utm_medium=api&utm_source=ba4a5334&v=7633364386A0A21E0928A8FC060B2BC6CB85E981"
     },
     {
       "id": "e729f2b08ea7",
@@ -426,19 +556,6 @@
       "publishedAt": "2026-12-31T06:31:49Z",
       "source": "Arbeitnow",
       "url": "https://www.arbeitnow.nl/jobs/companies/optics11/senior-ai-ml-engineer-amsterdam-114628"
-    },
-    {
-      "id": "a4ddbce8f7c1",
-      "title": "Account Executive - Retail",
-      "company": "Lightspeedhq",
-      "location": "London",
-      "country": "London",
-      "region": "Europa",
-      "sector": "Energía / Otros",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-31T03:40:19Z",
-      "source": "Arbeitnow",
-      "url": "https://www.arbeitnow.co.uk/jobs/companies/lightspeedhq/account-executive-retail-london-476856"
     },
     {
       "id": "08b5e45b3798",
@@ -467,6 +584,71 @@
       "url": "https://www.adzuna.com.au/details/6025714537?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "73644242e3f0",
+      "title": "Valve Technician (Oil & Gas)",
+      "company": "Adient One LLC.",
+      "location": "Bakersfield, Kern County",
+      "country": "Estados Unidos",
+      "region": "EE. UU.",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-31T00:24:24Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com/land/ad/6026111447?se=dE-ZGK8F8hGNndiEAKoV0Q&utm_medium=api&utm_source=ba4a5334&v=42557CF74DB36E6D432B5F83652EADD9ED667657"
+    },
+    {
+      "id": "56f22b80d597",
+      "title": "Líder de Logística y Materiales Críticos | Minería de Litio",
+      "company": "Worley",
+      "location": "Salta, Salta",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Litio",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-31T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/1705568291365416698"
+    },
+    {
+      "id": "a33146ba6703",
+      "title": "Manager, Material Control - Site 14x14",
+      "company": "Worley",
+      "location": "Salta, Salta",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Litio",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-31T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-1117318599767235061"
+    },
+    {
+      "id": "6b610e742ec7",
+      "title": "Líder de Formación Técnica para Minería",
+      "company": "Sandvik",
+      "location": "Argentina",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-31T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-1620396690660257855"
+    },
+    {
+      "id": "5da97d2c1647",
+      "title": "Technical Trainer",
+      "company": "Sandvik",
+      "location": "Argentina",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "Presencial",
+      "publishedAt": "2026-12-31T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-6137680617771604349"
+    },
+    {
       "id": "f60192258c51",
       "title": "INGENIERO PLANIFICACION ESTIMACION Y CONTROL",
       "company": "YPF",
@@ -491,32 +673,6 @@
       "publishedAt": "2026-12-31T00:00:00Z",
       "source": "YPF Oficial",
       "url": "https://oportunidades.ypf.com/job/Federal-INGENIERO-SALA-CAPI-1106/1447163200/"
-    },
-    {
-      "id": "280fe4d3cf6d",
-      "title": "Auxiliar de Suprimentos",
-      "company": "TUCANO SERVICOS DE APOIO A OLEO E GAS LTDA",
-      "location": "Pilares, Rio de Janeiro",
-      "country": "Brasil",
-      "region": "Brasil",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-30T22:26:49Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com.br/details/6025997116?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
-      "id": "a50dc99e7711",
-      "title": "Técnico em Mineração",
-      "company": "MDGEO",
-      "location": "Mariana, Minas Gerais",
-      "country": "Brasil",
-      "region": "Brasil",
-      "sector": "Oro / Minería",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-30T22:23:51Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com.br/details/6025984415?utm_medium=api&utm_source=ba4a5334"
     },
     {
       "id": "60593587f312",
@@ -558,19 +714,6 @@
       "url": "https://www.arbeitnow.nl/jobs/companies/shiftbase-bv/account-executive-nl-region-zoetermeer-405725"
     },
     {
-      "id": "2a511c8a186c",
-      "title": "Mechanical Engineer | Oil & Gas Pipelines | Hybrid",
-      "company": "Insight Global",
-      "location": "Houston, Houston County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "Remoto",
-      "publishedAt": "2026-12-30T12:25:54Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6025822289?se=BKdw83kF8hGjwMy-SKw07g&utm_medium=api&utm_source=ba4a5334&v=5995FE9B395E5CAEED9920A18C36BACEB39B45D4"
-    },
-    {
       "id": "85c1a9b8e66d",
       "title": "Lead Business Analyst - OIL & GAS",
       "company": "Logging-In",
@@ -581,7 +724,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-30T11:35:33Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6025780722?se=BKdw83kF8hGjwMy-SKw07g&utm_medium=api&utm_source=ba4a5334&v=CC6CF555386FEC9D1DC5FC72FC805C6C275234CD"
+      "url": "https://www.adzuna.com/land/ad/6025780722?se=dE-ZGK8F8hGNndiEAKoV0Q&utm_medium=api&utm_source=ba4a5334&v=CC6CF555386FEC9D1DC5FC72FC805C6C275234CD"
     },
     {
       "id": "a7e4c23f295c",
@@ -714,17 +857,121 @@
       "url": "https://www.adzuna.ca/details/6025097708?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "577b84903b9f",
-      "title": "Especialista en HSE para Empresa Minera",
-      "company": "Adecco Argentina S.A.",
-      "location": "San Fernando, Buenos Aires",
+      "id": "8e4029166f19",
+      "title": "Médico - Visitas a Domicilio en GBA (norte, oeste, sur)",
+      "company": "IHSA International Health Services Argentina",
+      "location": "Argentina",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-4299522116287210610"
+    },
+    {
+      "id": "2c0da33ccabf",
+      "title": "Supervisor/a de Obras Civiles para Proyecto de Litio",
+      "company": "Posco Argentina",
+      "location": "San Fdo del Valle de Catamarca, Catamarca",
       "country": "Argentina",
       "region": "Argentina",
       "sector": "Litio",
       "modality": "No especificada",
       "publishedAt": "2026-12-30T00:00:00Z",
       "source": "Jooble AR",
-      "url": "https://ar.jooble.org/desc/-7937858877817783741"
+      "url": "https://ar.jooble.org/jdp/1032194673357421925"
+    },
+    {
+      "id": "d720ed22b0ee",
+      "title": "Especialista en HSE para Empresa Minera",
+      "company": "Adecco Argentina S.A.",
+      "location": "Provincia de Catamarca",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Litio",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/desc/3139086461322344020"
+    },
+    {
+      "id": "ab355d7f4a90",
+      "title": "Supervisor de Construcción de Pozas",
+      "company": "Posco Argentina",
+      "location": "San Fdo del Valle de Catamarca, Catamarca",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Litio",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/6896336331481222175"
+    },
+    {
+      "id": "9ce25bf89942",
+      "title": "Argentina - Neuquen: Field Professional II MWD - Sperry Drilling",
+      "company": "HALLIBURTON",
+      "location": "Argentina",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "Presencial",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/1097632092468495537"
+    },
+    {
+      "id": "4251ec5f3108",
+      "title": "Senior Permiting Specialist",
+      "company": "Glencore",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-2659617357662254297"
+    },
+    {
+      "id": "0db86f385393",
+      "title": "Líder de Expansión Comercial | Energía y Vaca Muerta",
+      "company": "Talentcross",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-5177948799939656521"
+    },
+    {
+      "id": "36ac1598c3fb",
+      "title": "Responsable de desarrollo de negocio",
+      "company": "Talentcross",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/5510283961763851523"
+    },
+    {
+      "id": "efaf9bfe3bb5",
+      "title": "Remote Tech Lead - Fintech Python Fastapi",
+      "company": "Cukrynyskie",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "Remoto",
+      "publishedAt": "2026-12-30T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-4429857663575003091"
     },
     {
       "id": "ab1acf2a2ece",
@@ -893,7 +1140,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-29T11:26:18Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6024583847?se=BKdw83kF8hGjwMy-SKw07g&utm_medium=api&utm_source=ba4a5334&v=FC3493F725FC44E6D8BC4570E050EC22829EF024"
+      "url": "https://www.adzuna.com/land/ad/6024583847?se=dE-ZGK8F8hGNndiEAKoV0Q&utm_medium=api&utm_source=ba4a5334&v=FC3493F725FC44E6D8BC4570E050EC22829EF024"
     },
     {
       "id": "985760652c21",
@@ -922,19 +1169,6 @@
       "url": "https://www.adzuna.ca/details/6024434654?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "bd701eeab9cf",
-      "title": "Project Manager - Oil & Gas / Mécanique industrielle H/F",
-      "company": "Innova Solutions",
-      "location": "Istres, Bouches-du-Rhône",
-      "country": "Francia",
-      "region": "Europa",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-29T05:09:12Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.fr/details/6024128240?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
       "id": "9280269b4131",
       "title": "Production Operator – Eva Copper",
       "company": "Cimic",
@@ -961,6 +1195,19 @@
       "url": "https://www.adzuna.ca/details/6024206012?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "ea953b26d57c",
+      "title": "Scheduler Consultant (Mid - Level)",
+      "company": "ERM Argentina S.A.",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-29T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-1367941777300082206"
+    },
+    {
       "id": "6d5efc0e4aac",
       "title": "Sales Representative Oil and Gas",
       "company": "AVS People Solutions",
@@ -972,6 +1219,32 @@
       "publishedAt": "2026-12-29T00:00:00Z",
       "source": "Jooble AR",
       "url": "https://ar.jooble.org/desc/6223432558410029260"
+    },
+    {
+      "id": "10f9f32efac8",
+      "title": "Técnico Eléctrico",
+      "company": "Ecocontrol",
+      "location": "Argentina",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-29T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/6586135733875492380"
+    },
+    {
+      "id": "0641d465489a",
+      "title": "Analista de Postventa y Servicios Especiales",
+      "company": "Ecocontrol",
+      "location": "Argentina",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-29T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/3743878648313771886"
     },
     {
       "id": "79e260021012",
@@ -987,17 +1260,17 @@
       "url": "https://ar.jooble.org/desc/7573895640706688104"
     },
     {
-      "id": "22ec528d00fb",
-      "title": "Ingeniero de Equipo de Planta",
-      "company": "Capital Humano Global Andrea Marton - Agustina Castro",
-      "location": "Departamento de Susques, Jujuy",
+      "id": "c8c9adfe963b",
+      "title": "Business Developer — Vertical Minería",
+      "company": "Crombie",
+      "location": "Argentina",
       "country": "Argentina",
       "region": "Argentina",
       "sector": "Litio",
-      "modality": "Presencial",
+      "modality": "No especificada",
       "publishedAt": "2026-12-29T00:00:00Z",
       "source": "Jooble AR",
-      "url": "https://ar.jooble.org/jdp/-8695779107799167432"
+      "url": "https://ar.jooble.org/jdp/2338297447226045046"
     },
     {
       "id": "da5e9044d4ac",
@@ -1013,6 +1286,19 @@
       "url": "https://ar.jooble.org/desc/-8241895383257458724"
     },
     {
+      "id": "22ec528d00fb",
+      "title": "Ingeniero de Equipo de Planta",
+      "company": "Capital Humano Global Andrea Marton - Agustina Castro",
+      "location": "Departamento de Susques, Jujuy",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Litio",
+      "modality": "Presencial",
+      "publishedAt": "2026-12-29T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-8695779107799167432"
+    },
+    {
       "id": "b64c0ef673a4",
       "title": "Empalmador de telecomunicaciones cobre en Italia",
       "company": "BTI LA SA.",
@@ -1026,19 +1312,6 @@
       "url": "https://ar.jooble.org/desc/-4361723917467007688"
     },
     {
-      "id": "2a374aad895a",
-      "title": "COORDINADOR INTEGRIDAD GIA",
-      "company": "YPF",
-      "location": "CAPITAL FEDERAL",
-      "country": "Argentina",
-      "region": "Argentina",
-      "sector": "Energía / Otros",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-29T00:00:00Z",
-      "source": "YPF Oficial",
-      "url": "https://oportunidades.ypf.com/job/Federal-COORDINADOR-INTEGRIDAD-GIA-CAPI-1106/1461557100/"
-    },
-    {
       "id": "c608d1f5395c",
       "title": "INGENIERO OYC CONTROL REGULATORIO AVANZADO",
       "company": "YPF",
@@ -1050,6 +1323,19 @@
       "publishedAt": "2026-12-29T00:00:00Z",
       "source": "YPF Oficial",
       "url": "https://oportunidades.ypf.com/job/Buenos-Aires-INGENIERO-OYC-CONTROL-REGULATORIO-AVANZADO-BUEN-1925/1461564200/"
+    },
+    {
+      "id": "2a374aad895a",
+      "title": "COORDINADOR INTEGRIDAD GIA",
+      "company": "YPF",
+      "location": "CAPITAL FEDERAL",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-29T00:00:00Z",
+      "source": "YPF Oficial",
+      "url": "https://oportunidades.ypf.com/job/Federal-COORDINADOR-INTEGRIDAD-GIA-CAPI-1106/1461557100/"
     },
     {
       "id": "a7cb357554ea",
@@ -1130,17 +1416,17 @@
       "url": "https://www.adzuna.co.uk/jobs/details/6023675048?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "7858cbcf96cf",
-      "title": "Production Technician (Oil & Gas Operator)",
-      "company": "Riverside Energy Michigan, LLC",
-      "location": "Washington, Daviess County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "Presencial",
-      "publishedAt": "2026-12-28T12:19:19Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6023705409?se=BKdw83kF8hGjwMy-SKw07g&utm_medium=api&utm_source=ba4a5334&v=302F4A139E071AD6ABD5B0D2CB34B6466FF2EF63"
+      "id": "f4e45a625590",
+      "title": "Oficial de Negocios - Vertical Minería, Oil and Gas",
+      "company": "Comafi",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-28T11:47:53.566611Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-2765460858857578689"
     },
     {
       "id": "c21c0a6aa656",
@@ -1234,6 +1520,71 @@
       "url": "https://www.adzuna.com.au/details/6022833331?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "fa63d3a5e60b",
+      "title": "Remote 3D Piping Designer | Oil & Gas Projects",
+      "company": "Halker Consulting",
+      "location": "Argentina",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "Remoto",
+      "publishedAt": "2026-12-28T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-2486492840162063760"
+    },
+    {
+      "id": "28ef9f27669f",
+      "title": "Líder de Expedición y Logística EPCM Minería Global",
+      "company": "Lycopodium",
+      "location": "Argentina",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-28T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-2565274435965638290"
+    },
+    {
+      "id": "14fcc63ba12a",
+      "title": "Lider de Expedición y Logistica",
+      "company": "Lycopodium",
+      "location": "Argentina",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-28T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/3258279147927869968"
+    },
+    {
+      "id": "7d6724cc2dcf",
+      "title": "Líder de Exploración Minera | Oro y Cobre-Oro",
+      "company": "Mansfield Minera SA",
+      "location": "Salta, Salta",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Cobre",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-28T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-6312923546523515087"
+    },
+    {
+      "id": "fb7b54400d2a",
+      "title": "Jefe/a de Mantenimiento Electromecánico",
+      "company": "Hochschild Mining PLC",
+      "location": "Perito Moreno, Santa Cruz",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-28T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/8649115361186928248"
+    },
+    {
       "id": "23756d6f05fa",
       "title": "Vendedor Técnico - Energías Renovables (La Tablada)",
       "company": "Empresa no especificada",
@@ -1260,17 +1611,17 @@
       "url": "https://oportunidades.ypf.com/job/Neuquen-COORDINADOR-EJECUCION-PROYECTOS-NEUQ-8300/1461410900/"
     },
     {
-      "id": "d6aed7f8e5d6",
+      "id": "1861b2b3603d",
       "title": "HD Mechanic",
       "company": "Thoar Mining Management Ltd",
-      "location": "Thunder Bay, Ontario",
+      "location": "Canada",
       "country": "Canadá",
       "region": "Global / Otros",
       "sector": "Oro / Minería",
       "modality": "No especificada",
-      "publishedAt": "2026-12-27T12:15:51Z",
+      "publishedAt": "2026-12-27T12:18:09Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.ca/details/6022869113?utm_medium=api&utm_source=ba4a5334"
+      "url": "https://www.adzuna.ca/details/6022870706?utm_medium=api&utm_source=ba4a5334"
     },
     {
       "id": "9db42942ec3f",
@@ -1286,6 +1637,58 @@
       "url": "https://www.adzuna.ca/details/6022868623?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "3f1185a3246c",
+      "title": "Vendedor Técnico Oil & Gas — Soluciones en Equipos",
+      "company": "proactivahr",
+      "location": "Argentina",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "Presencial",
+      "publishedAt": "2026-12-27T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/489478777525679423"
+    },
+    {
+      "id": "209bee077b99",
+      "title": "Líder de Contratos EPCM - Minería Global",
+      "company": "Lycopodium",
+      "location": "Argentina",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-27T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-5088919235495742401"
+    },
+    {
+      "id": "a0f50f39e806",
+      "title": "Líder de Control de Costos - Proyectos EPCM Minería",
+      "company": "Lycopodium",
+      "location": "Argentina",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-27T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/1161530166624488440"
+    },
+    {
+      "id": "f8cec0d40d8e",
+      "title": "Gerente de Contratos",
+      "company": "Lycopodium",
+      "location": "Argentina",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-27T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-2393428336408072226"
+    },
+    {
       "id": "e413d3facca4",
       "title": "Gerente de Unidad de Negocio - Minería",
       "company": "Michael Page Brazil & Argentina",
@@ -1297,6 +1700,45 @@
       "publishedAt": "2026-12-27T00:00:00Z",
       "source": "Jooble AR",
       "url": "https://ar.jooble.org/jdp/7153972045642611126"
+    },
+    {
+      "id": "d206ff9cbc46",
+      "title": "Dispatcher Production",
+      "company": "Geolance Technologies Inc.",
+      "location": "Provincia de Santa Cruz",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Oro / Minería",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-27T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-7036461414575253141"
+    },
+    {
+      "id": "1a83aff64968",
+      "title": "Líder Comercial Estratégico | Oil & Gas y Vaca Muerta",
+      "company": "Randstad NV",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-27T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/5204084784870307031"
+    },
+    {
+      "id": "d536478213c6",
+      "title": "Ingeniero/a de Fluidos de Perforación - Neuquén",
+      "company": "Pan American Energy S.L.",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-27T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-4247442011292278007"
     },
     {
       "id": "188877807d07",
@@ -1426,7 +1868,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-25T12:27:23Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.ca/land/ad/6021023587?se=XqXV9HkF8hGxc76UIzdbFA&utm_medium=api&utm_source=ba4a5334&v=A18CD0944F1F489BC6210998B9A98EA3A372EFC8"
+      "url": "https://www.adzuna.ca/land/ad/6021023587?se=EIT5Ga8F8hGRdehcR2n-aA&utm_medium=api&utm_source=ba4a5334&v=A18CD0944F1F489BC6210998B9A98EA3A372EFC8"
     },
     {
       "id": "1b312894a8a9",
@@ -1442,7 +1884,7 @@
       "url": "https://www.adzuna.ca/details/6020992657?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "e1df07fbc691",
+      "id": "0b39dd8f7d3e",
       "title": "Energy Engineer II",
       "company": "Fifth Third Bank, N.A.",
       "location": "Farmington, Oakland County",
@@ -1452,20 +1894,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-25T08:26:33Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/6020830597?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
-      "id": "6374a6dd3096",
-      "title": "Senior Technical Instructor/Facilitator",
-      "company": "Freeport-McMoRan",
-      "location": "Bayard, Grant County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Energía / Otros",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-25T08:23:59Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/6020810408?utm_medium=api&utm_source=ba4a5334"
+      "url": "https://www.adzuna.com/land/ad/6020830597?se=aDQ4Ga8F8hGMLtrez1xazQ&utm_medium=api&utm_source=ba4a5334&v=C703375B186A6039F29B03224CAA1D982A525056"
     },
     {
       "id": "98cc0fdd90e5",
@@ -1479,19 +1908,6 @@
       "publishedAt": "2026-12-25T03:52:53Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.com.au/details/6020017864?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
-      "id": "8a1a53ba10bd",
-      "title": "Senior Account Executive – Downstream",
-      "company": "RigUp",
-      "location": "USA",
-      "country": "USA",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "Remoto",
-      "publishedAt": "2026-12-25T02:11:18Z",
-      "source": "Jobicy",
-      "url": "https://jobicy.com/jobs/171351-senior-account-executive-downstream"
     },
     {
       "id": "f63c73fec8d1",
@@ -1546,32 +1962,6 @@
       "url": "https://www.adzuna.co.uk/jobs/details/6019708130?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "9574a93c9f8f",
-      "title": "Support Equipment Operator I - Hydromet",
-      "company": "Freeport-McMoRan",
-      "location": "Bayard, Grant County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Energía / Otros",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-24T08:25:32Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/6019906722?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
-      "id": "9fb9ad326e93",
-      "title": "Support Equipment Operator II - Hydromet",
-      "company": "Freeport-McMoRan",
-      "location": "Bayard, Grant County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Energía / Otros",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-24T08:25:32Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/6019906719?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
       "id": "2d4c7d158cc1",
       "title": "Oil & Gas - Receptionist/Admin Assistant (Contract)",
       "company": "Roska DBO",
@@ -1583,19 +1973,6 @@
       "publishedAt": "2026-12-24T05:49:29Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.ca/details/6019754380?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
-      "id": "30e668a86731",
-      "title": "Ingénieur IVV (Intégration Vérification Validation) H/F",
-      "company": "Ingeliance Technologies",
-      "location": "Poitiers, Vienne",
-      "country": "Francia",
-      "region": "Europa",
-      "sector": "Litio",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-24T05:33:25Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.fr/details/6019309134?utm_medium=api&utm_source=ba4a5334"
     },
     {
       "id": "49024752fde6",
@@ -1635,32 +2012,6 @@
       "publishedAt": "2026-12-23T20:53:44.637000Z",
       "source": "Jooble AR",
       "url": "https://ar.jooble.org/jdp/-1827427715660246608"
-    },
-    {
-      "id": "ed712d5ef7aa",
-      "title": "Lithium-Ion Battery Repair Technician (E-Bike Fleet) | New Jersey",
-      "company": "Whizz",
-      "location": "Jersey City, Hudson County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Litio",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-23T18:01:46Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/6018857819?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
-      "id": "e99ad45b1469",
-      "title": "Ingeniero/a de Campo WIRELINE",
-      "company": "Superior Energy",
-      "location": "Neuquén, Neuquén",
-      "country": "Argentina",
-      "region": "Argentina",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-23T17:07:04.810013Z",
-      "source": "Jooble AR",
-      "url": "https://ar.jooble.org/jdp/-410415112981193246"
     },
     {
       "id": "e3db3a6b862c",
@@ -1806,19 +2157,6 @@
       "url": "https://www.adzuna.ca/details/6017675406?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "13a837a649c7",
-      "title": "Personal de Limpieza Eventual",
-      "company": "Adecco Argentina S.A.",
-      "location": "Pico Truncado, Santa Cruz",
-      "country": "Argentina",
-      "region": "Argentina",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-22T15:24:11.377609Z",
-      "source": "Jooble AR",
-      "url": "https://ar.jooble.org/jdp/6510647974655363114"
-    },
-    {
       "id": "6a1952a1d7e7",
       "title": "Optimisation Engineer",
       "company": "Cammach Bryant Ltd",
@@ -1884,19 +2222,6 @@
       "url": "https://www.adzuna.es/details/6016473289?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "16c0ebcd66d8",
-      "title": "Senior Application Analyst",
-      "company": "Water Technologies",
-      "location": "Departamento de Capital, Tucumán",
-      "country": "Argentina",
-      "region": "Argentina",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-22T00:00:00Z",
-      "source": "Jooble AR",
-      "url": "https://ar.jooble.org/jdp/-7678266217363465702"
-    },
-    {
       "id": "f9642a7b87bc",
       "title": "Supervisor/a de Operaciones - Salud en Oil & Gas",
       "company": "IHSA International Health Services Argentina",
@@ -1933,7 +2258,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-21T17:36:49Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.co.uk/jobs/land/ad/6016092820?se=Shxf9HkF8hGxc76UIzdbFA&utm_medium=api&utm_source=ba4a5334&v=2684D6398A474B6E33036D77354103DCD196F5B7"
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/6016092820?se=GJh-Ga8F8hGTd9Wf_bpZGA&utm_medium=api&utm_source=ba4a5334&v=2684D6398A474B6E33036D77354103DCD196F5B7"
     },
     {
       "id": "34763c4a8c2d",
@@ -1998,7 +2323,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-21T03:17:31Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.de/land/ad/6014652948?se=tuON9nkF8hGk47q9eOOOCw&utm_medium=api&utm_source=ba4a5334&v=83D916B13472B66B2F46091358AB21012E50FE5B"
+      "url": "https://www.adzuna.de/land/ad/6014652948?se=dlOQG68F8hGMLtrez1xazQ&utm_medium=api&utm_source=ba4a5334&v=83D916B13472B66B2F46091358AB21012E50FE5B"
     },
     {
       "id": "00f2d5d8d87d",
@@ -2066,19 +2391,6 @@
       "url": "https://www.adzuna.es/details/6014484433?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "769c0a3796f1",
-      "title": "Especialista HR",
-      "company": "Serial de la Torre",
-      "location": "Buenos Aires",
-      "country": "Argentina",
-      "region": "Argentina",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-21T01:07:08.597000Z",
-      "source": "Jooble AR",
-      "url": "https://ar.jooble.org/jdp/-6787028780308819564"
-    },
-    {
       "id": "9e7b51cee066",
       "title": "Tecnicatura Superior en Gas y Petróleo",
       "company": "NQN Educa",
@@ -2103,6 +2415,45 @@
       "publishedAt": "2026-12-21T00:00:00Z",
       "source": "Jooble AR",
       "url": "https://ar.jooble.org/jdp/8715957953005746798"
+    },
+    {
+      "id": "94e625464141",
+      "title": "Especialista HR",
+      "company": "Serial de la Torre",
+      "location": "Federal, Entre Ríos",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-21T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-223480423401670249"
+    },
+    {
+      "id": "10a8fd35bb1b",
+      "title": "Arquitecto/a de Infraestructura y Ciberseguridad SR.",
+      "company": "Empresa no especificada",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-21T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-6950522545402047581"
+    },
+    {
+      "id": "36d5aecdc311",
+      "title": "Supervisor de tanques",
+      "company": "Ingenieria y construcciones Alsina S.A.",
+      "location": "Ensenada, Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-21T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/7046240134998579972"
     },
     {
       "id": "5b9858a943a0",
@@ -2180,7 +2531,20 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-20T11:30:38Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.de/land/ad/6012203284?se=tuON9nkF8hGk47q9eOOOCw&utm_medium=api&utm_source=ba4a5334&v=4B27A03482EC0C52C901CB22E125B54FAC6D671E"
+      "url": "https://www.adzuna.de/land/ad/6012203284?se=dlOQG68F8hGMLtrez1xazQ&utm_medium=api&utm_source=ba4a5334&v=4B27A03482EC0C52C901CB22E125B54FAC6D671E"
+    },
+    {
+      "id": "211729378586",
+      "title": "Lead / Principal AI Consultant - Energy & Oil & Gas",
+      "company": "EPAM Systems",
+      "location": "Trammells, Harris County",
+      "country": "Estados Unidos",
+      "region": "EE. UU.",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-20T11:27:25Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com/land/ad/6012585139?se=dE-ZGK8F8hGNndiEAKoV0Q&utm_medium=api&utm_source=ba4a5334&v=F474EA6944EB6AA42F02AAF5F437760B8D18125C"
     },
     {
       "id": "4b6c678a834b",
@@ -2284,7 +2648,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-19T11:26:57Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.de/land/ad/6011006201?se=uO5x9nkF8hGNgcpXESgjaQ&utm_medium=api&utm_source=ba4a5334&v=1177E4347F62E74EFCE128695303E146959CAF62"
+      "url": "https://www.adzuna.de/land/ad/6011006201?se=Tux0G68F8hGB0r8_HiyW3A&utm_medium=api&utm_source=ba4a5334&v=1177E4347F62E74EFCE128695303E146959CAF62"
     },
     {
       "id": "2edf1c6d983c",
@@ -2298,6 +2662,19 @@
       "publishedAt": "2026-12-19T06:39:52Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.com/details/6011088119?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "5454088868cf",
+      "title": "Project Manager EPC Oil & Gas H/F",
+      "company": "B-HIVE",
+      "location": "France",
+      "country": "Francia",
+      "region": "Europa",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-19T04:46:19Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.fr/details/6010506698?utm_medium=api&utm_source=ba4a5334"
     },
     {
       "id": "1e191c962637",
@@ -2326,19 +2703,6 @@
       "url": "https://www.adzuna.com.au/details/6009950149?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "1975d63d5275",
-      "title": "Petroleum Inspector",
-      "company": "SGS",
-      "location": "Fort Lauderdale, Broward County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-19T01:45:29Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/6010727214?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
       "id": "d2962cc8fd6a",
       "title": "Turquoise Ridge - Process Maintenance Technician",
       "company": "Barrick Gold Corporation",
@@ -2362,7 +2726,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-18T18:36:22Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.co.uk/jobs/land/ad/6010053866?se=RHWx9HkF8hGk47q9eOOOCw&utm_medium=api&utm_source=ba4a5334&v=643A087F087A7CCC2F9B38325BFA371E43FEA110"
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/6010053866?se=jtDUGa8F8hGNndiEAKoV0Q&utm_medium=api&utm_source=ba4a5334&v=643A087F087A7CCC2F9B38325BFA371E43FEA110"
     },
     {
       "id": "2d326925add3",
@@ -2570,7 +2934,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-17T23:45:41Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.ca/land/ad/6009155092?se=er4J9XkF8hGjwMy-SKw07g&utm_medium=api&utm_source=ba4a5334&v=B9D1C3E70703F6C9C177CF8E83853693BB778991"
+      "url": "https://www.adzuna.ca/land/ad/6009155092?se=HLUvGq8F8hGB0r8_HiyW3A&utm_medium=api&utm_source=ba4a5334&v=B9D1C3E70703F6C9C177CF8E83853693BB778991"
     },
     {
       "id": "54a0f9ed86ab",
@@ -2596,7 +2960,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-17T17:53:31Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.ca/land/ad/6008871423?se=XqXV9HkF8hGxc76UIzdbFA&utm_medium=api&utm_source=ba4a5334&v=7EA8E8FAD6C9640D61EB451F655BF398D4B1C977"
+      "url": "https://www.adzuna.ca/land/ad/6008871423?se=EIT5Ga8F8hGRdehcR2n-aA&utm_medium=api&utm_source=ba4a5334&v=7EA8E8FAD6C9640D61EB451F655BF398D4B1C977"
     },
     {
       "id": "55daaaacd6ad",
@@ -2638,6 +3002,19 @@
       "url": "https://www.adzuna.es/details/6008087027?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "dd004b98fdf8",
+      "title": "Business Development Manager - Oil & Gas",
+      "company": "Eddyfi Technologies",
+      "location": "Milton Keynes, Buckinghamshire",
+      "country": "Reino Unido",
+      "region": "Europa",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-17T10:19:38Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.co.uk/jobs/details/6008069345?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
       "id": "7d1df3dede74",
       "title": "Senior Project Engineer, Wind Energy Advisory",
       "company": "UL, LLC",
@@ -2648,20 +3025,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-17T08:13:20Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.fr/land/ad/6007893506?se=VqlU93kF8hGRdehcR2n-aA&utm_medium=api&utm_source=ba4a5334&v=750388A0461054DE7BD8D36F996FE1DD32E6771B"
-    },
-    {
-      "id": "648337acc76c",
-      "title": "Cortez - Underground Miner",
-      "company": "Barrick Gold Corporation",
-      "location": "Elko, Elko County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Oro / Minería",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-17T02:34:15Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/6007919220?utm_medium=api&utm_source=ba4a5334"
+      "url": "https://www.adzuna.fr/land/ad/6007893506?se=vOpXHK8F8hGKgpi_0RKUyg&utm_medium=api&utm_source=ba4a5334&v=750388A0461054DE7BD8D36F996FE1DD32E6771B"
     },
     {
       "id": "3c744c4dc76a",
@@ -2701,32 +3065,6 @@
       "publishedAt": "2026-12-17T00:00:00Z",
       "source": "Jooble AR",
       "url": "https://ar.jooble.org/jdp/1820711101501961663"
-    },
-    {
-      "id": "c0fa86a9fca7",
-      "title": "Supervisor de tanques",
-      "company": "Ingenieria y construcciones Alsina S.A.",
-      "location": "Ensenada, Buenos Aires",
-      "country": "Argentina",
-      "region": "Argentina",
-      "sector": "Energía / Otros",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-17T00:00:00Z",
-      "source": "Jooble AR",
-      "url": "https://ar.jooble.org/desc/5452905046627669795"
-    },
-    {
-      "id": "c05a44a9b075",
-      "title": "REFERENTE TECNICO GRANEL",
-      "company": "YPF",
-      "location": "BUENOS AIRES",
-      "country": "Argentina",
-      "region": "Argentina",
-      "sector": "Energía / Otros",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-17T00:00:00Z",
-      "source": "YPF Oficial",
-      "url": "https://oportunidades.ypf.com/job/Buenos-Aires-REFERENTE-TECNICO-GRANEL-BUEN-1754/1444472700/"
     },
     {
       "id": "5bdd05424db7",
@@ -2791,7 +3129,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-16T16:15:24Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.co.uk/jobs/land/ad/6006881055?se=Pj4_9HkF8hGyzeg3uxLwSA&utm_medium=api&utm_source=ba4a5334&v=0B2F4FC0185BA2A18EE0D8DA788F9AC104C4A5B5"
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/6006881055?se=2PhiGa8F8hGKgpi_0RKUyg&utm_medium=api&utm_source=ba4a5334&v=0B2F4FC0185BA2A18EE0D8DA788F9AC104C4A5B5"
     },
     {
       "id": "91aede881cf6",
@@ -2820,19 +3158,6 @@
       "url": "https://www.adzuna.fr/details/6006454499?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "90f1093e2320",
-      "title": "Petroleum Engineer",
-      "company": "Aramco",
-      "location": "Trammells, Harris County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-16T14:02:44Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6007091095?se=Pm2T83kF8hGyzeg3uxLwSA&utm_medium=api&utm_source=ba4a5334&v=7806E47C0E58D2B2F249AFE20BE7945448C14B9A"
-    },
-    {
       "id": "17461c889488",
       "title": "Project Manager EPC Oil & Gas",
       "company": "BTM Consultants",
@@ -2846,32 +3171,6 @@
       "url": "https://www.adzuna.fr/details/6006342414?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "13fc7ad8c223",
-      "title": "ENCARREGADO DE PRODUÇÃO - MINERAÇÃO",
-      "company": "Conecta Rh, Negócios E Eventos",
-      "location": "Brasil",
-      "country": "Brasil",
-      "region": "Brasil",
-      "sector": "Oro / Minería",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-16T13:49:16Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com.br/details/6006929032?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
-      "id": "0306bb62e426",
-      "title": "Senior BESS Engineer",
-      "company": "DNV",
-      "location": "Barcelona",
-      "country": "España",
-      "region": "Europa",
-      "sector": "Energía / Otros",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-16T11:32:06Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.es/details/6006181584?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
       "id": "2d81e851dbd2",
       "title": "Contract Oil & Gas Attorney",
       "company": "LHH",
@@ -2882,7 +3181,20 @@
       "modality": "Remoto",
       "publishedAt": "2026-12-16T11:07:51Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6006840489?se=BKdw83kF8hGjwMy-SKw07g&utm_medium=api&utm_source=ba4a5334&v=F02F2BB5A685F87D537CEE976D3DE5AA5F9992CA"
+      "url": "https://www.adzuna.com/land/ad/6006840489?se=dE-ZGK8F8hGNndiEAKoV0Q&utm_medium=api&utm_source=ba4a5334&v=F02F2BB5A685F87D537CEE976D3DE5AA5F9992CA"
+    },
+    {
+      "id": "59e85a0f0244",
+      "title": "Energy Engineer II",
+      "company": "WSP USA",
+      "location": "Portland, Multnomah County",
+      "country": "Estados Unidos",
+      "region": "EE. UU.",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-16T08:28:01Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com/land/ad/6006469634?se=aDQ4Ga8F8hGMLtrez1xazQ&utm_medium=api&utm_source=ba4a5334&v=F5D163E256C606E62C22627DAA82767C5C7ACAD7"
     },
     {
       "id": "06e6c02ac8f5",
@@ -2935,19 +3247,6 @@
       "publishedAt": "2026-12-16T03:51:30Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.com.au/details/6005261147?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
-      "id": "2f8250efd197",
-      "title": "INGENIERO/A DE COMPLETION & WORKOVER - OIL & GAS",
-      "company": "Human Consulting",
-      "location": "Comodoro Rivadavia, Chubut",
-      "country": "Argentina",
-      "region": "Argentina",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-16T01:07:00.990000Z",
-      "source": "Jooble AR",
-      "url": "https://ar.jooble.org/jdp/-2300106455762642377"
     },
     {
       "id": "52b114fb46b6",
@@ -3028,19 +3327,6 @@
       "url": "https://www.adzuna.de/details/6005262839?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "675c5adea8d4",
-      "title": "Principal - Program & Project Management (Petroleum Engineering)",
-      "company": "Randstad Digital",
-      "location": "Kohrville, Harris County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-15T15:59:47Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6005411354?se=Pm2T83kF8hGyzeg3uxLwSA&utm_medium=api&utm_source=ba4a5334&v=C437367E4C3F25D8C2BE58DEE2A0826112739C90"
-    },
-    {
       "id": "7c49d3611ca4",
       "title": "Manufacturing Engineer, Oil & Gas",
       "company": "Quest Global",
@@ -3051,7 +3337,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-15T14:05:40Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/6005343103?se=BKdw83kF8hGjwMy-SKw07g&utm_medium=api&utm_source=ba4a5334&v=0110ED8A275C3E152BC13E8C0819E8901C947A0D"
+      "url": "https://www.adzuna.com/land/ad/6005343103?se=dE-ZGK8F8hGNndiEAKoV0Q&utm_medium=api&utm_source=ba4a5334&v=0110ED8A275C3E152BC13E8C0819E8901C947A0D"
     },
     {
       "id": "8ac4bd0f28d5",
@@ -3065,6 +3351,19 @@
       "publishedAt": "2026-12-15T11:07:07.516046Z",
       "source": "Jooble AR",
       "url": "https://ar.jooble.org/jdp/1799477008321104556"
+    },
+    {
+      "id": "0857509e3026",
+      "title": "Transport Driver",
+      "company": "Marathon Petroleum",
+      "location": "Dos Cabezas, Cochise County",
+      "country": "Estados Unidos",
+      "region": "EE. UU.",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-15T01:20:51Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.com/land/ad/6004643725?se=KMi3GK8F8hGRdehcR2n-aA&utm_medium=api&utm_source=ba4a5334&v=008E455F1A01E2E382AEBFE10B395449CFA2C1D9"
     },
     {
       "id": "b6db40f66b93",
@@ -3145,19 +3444,6 @@
       "url": "https://www.adzuna.fr/details/6003785227?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "a5262e48cbf5",
-      "title": "Expert Systèmes de Sécurité Industrielle (SSA/SIS) – Automatisme – Oil & Gas F/H",
-      "company": "B-HIVE",
-      "location": "Martigues-Ouest, Istres",
-      "country": "Francia",
-      "region": "Europa",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-14T14:18:55Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.fr/details/6003769350?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
       "id": "27624771ffe5",
       "title": "biodiversity leader - cl4.",
       "company": "Randstad",
@@ -3236,6 +3522,19 @@
       "url": "https://www.adzuna.fr/details/6002200236?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "61b7b018812b",
+      "title": "Electricien d'équipements industriels F/H",
+      "company": "Direct Emploi",
+      "location": "Courchevel, Savoie",
+      "country": "Francia",
+      "region": "Europa",
+      "sector": "Litio",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-13T06:08:37Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.fr/details/6002100238?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
       "id": "37e39ac6196a",
       "title": "Senior Renewable Energy Engineer",
       "company": "Fyfe",
@@ -3259,7 +3558,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-12T17:06:21Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.es/land/ad/6001412570?se=xsBy93kF8hGjwMy-SKw07g&utm_medium=api&utm_source=ba4a5334&v=8DAE184CAE248D7C95932B3A6D4F2B0F241BF03D"
+      "url": "https://www.adzuna.es/land/ad/6001412570?se=DHZ3HK8F8hGDe6BghFX2Gw&utm_medium=api&utm_source=ba4a5334&v=8DAE184CAE248D7C95932B3A6D4F2B0F241BF03D"
     },
     {
       "id": "3c9d46efe798",
@@ -3314,7 +3613,7 @@
       "url": "https://www.adzuna.com/details/6001366490?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "e9a9e9966097",
+      "id": "6dff051db8fe",
       "title": "Lithium Processing Chief Engineer",
       "company": "Insight Global",
       "location": "Mount Vernon, Lee County",
@@ -3324,10 +3623,10 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-12T08:20:32Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/6001243934?utm_medium=api&utm_source=ba4a5334"
+      "url": "https://www.adzuna.com/land/ad/6001243934?se=xHjUGK8F8hGDe6BghFX2Gw&utm_medium=api&utm_source=ba4a5334&v=77B80D52C7EC1B1DEAC588C0AA3D9FD749F8E130"
     },
     {
-      "id": "117c3bc921b2",
+      "id": "60f0babb2a98",
       "title": "Senior Electrical Integration Engineer - 48V Lithium-Ion Battery",
       "company": "Insight Global",
       "location": "Signal Hill, Los Angeles County",
@@ -3337,7 +3636,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-12T08:00:10Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/6001206369?utm_medium=api&utm_source=ba4a5334"
+      "url": "https://www.adzuna.com/land/ad/6001206369?se=xHjUGK8F8hGDe6BghFX2Gw&utm_medium=api&utm_source=ba4a5334&v=44B5608CB01F8DEDCF81949DAD758FCDD833A296"
     },
     {
       "id": "b5a4b8d6f099",
@@ -3379,6 +3678,19 @@
       "url": "https://www.adzuna.com.au/details/5999819853?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "bead66446da8",
+      "title": "Ingeniero Planificacion Terminacion Capi",
+      "company": "YPF",
+      "location": "Federal, Entre Ríos",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Energía / Otros",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-12T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/8650868582091640808"
+    },
+    {
       "id": "8878a5e3f239",
       "title": "Gerente de Planta de Procesamiento de Oro",
       "company": "N.V Goudkust",
@@ -3405,6 +3717,19 @@
       "url": "https://www.adzuna.ca/details/6000455441?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "93382d068fc2",
+      "title": "Process Manager Lithium Extraction Plant - LEP (m/w/d)",
+      "company": "Vulcan Energie Ressourcen GmbH",
+      "location": "Landau in der Pfalz, Landau in der Pfalz (Kreis)",
+      "country": "Alemania",
+      "region": "Europa",
+      "sector": "Litio",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-11T19:27:00Z",
+      "source": "Adzuna",
+      "url": "https://www.adzuna.de/details/6000035521?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
       "id": "42e985b0cda2",
       "title": "Renko Group Pty Ltd - Electrical and Telecommunications Trades Assistant",
       "company": "Renko Group Pty Ltd",
@@ -3418,19 +3743,6 @@
       "url": "https://www.adzuna.com.au/details/5999028824?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "da9157e7e1be",
-      "title": "Analista Semi Senior de Reclutamiento y Selección",
-      "company": "Velvet",
-      "location": "Neuquén, Neuquén",
-      "country": "Argentina",
-      "region": "Argentina",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-11T16:26:33.608442Z",
-      "source": "Jooble AR",
-      "url": "https://ar.jooble.org/jdp/4143882371497649170"
-    },
-    {
       "id": "991ff348de14",
       "title": "Junior Procurement Engineer - Renewable Energy",
       "company": "Elawan Energy",
@@ -3442,32 +3754,6 @@
       "publishedAt": "2026-12-11T11:32:16Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.es/details/5999361555?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
-      "id": "82992ee95803",
-      "title": "Chief Geologist",
-      "company": "Freeport-McMoRan",
-      "location": "Bayard, Grant County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Energía / Otros",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-11T08:19:30Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/5999726671?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
-      "id": "27b3e387102a",
-      "title": "Mill Operator Trainee",
-      "company": "Freeport-McMoRan",
-      "location": "Bayard, Grant County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Energía / Otros",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-11T08:19:29Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/5999726590?utm_medium=api&utm_source=ba4a5334"
     },
     {
       "id": "b540fdb7b05a",
@@ -3494,19 +3780,6 @@
       "publishedAt": "2026-12-11T05:42:51Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.ca/details/5999393583?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
-      "id": "53f21dfb5d62",
-      "title": "Bookkeeper-Galantas Gold",
-      "company": "Teal & Co.",
-      "location": "Toronto, Ontario",
-      "country": "Canadá",
-      "region": "Global / Otros",
-      "sector": "Cobre",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-11T05:32:10Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.ca/details/5999361142?utm_medium=api&utm_source=ba4a5334"
     },
     {
       "id": "63840f2f0fe3",
@@ -3561,6 +3834,19 @@
       "url": "https://www.adzuna.com.au/details/5997966778?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "d30a5fcd98f6",
+      "title": "Gerente Ingenieria Y Mantenimiento Buen",
+      "company": "YPF",
+      "location": "Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-11T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-8255270027924594096"
+    },
+    {
       "id": "9c6acd8a031e",
       "title": "Representante Comercial Materiales Eléctricos e Iluminación LED Neuquén Alto Valle",
       "company": "Estudio Sanchez Salas y Asoc. S.R.L.",
@@ -3613,17 +3899,17 @@
       "url": "https://www.adzuna.fr/details/5997806584?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "f4061a53517e",
-      "title": "Data Engineer",
-      "company": "Enlight",
-      "location": "España",
-      "country": "España",
-      "region": "Europa",
+      "id": "7f3089398191",
+      "title": "Class A CDL Transport Driver (Hazmat Tanker)",
+      "company": "Marathon Petroleum",
+      "location": "Safford, Graham County",
+      "country": "Estados Unidos",
+      "region": "EE. UU.",
       "sector": "Energía / Otros",
       "modality": "No especificada",
-      "publishedAt": "2026-12-10T05:21:46Z",
+      "publishedAt": "2026-12-10T06:59:36Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.es/details/5996911034?utm_medium=api&utm_source=ba4a5334"
+      "url": "https://www.adzuna.com/land/ad/5997695864?se=KMi3GK8F8hGRdehcR2n-aA&utm_medium=api&utm_source=ba4a5334&v=ACCFCA6DDB5D3C67F5AF448B5E0A552D0ADF1E53"
     },
     {
       "id": "facc1966f11a",
@@ -3637,19 +3923,6 @@
       "publishedAt": "2026-12-10T03:40:00Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.com.au/details/5996247568?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
-      "id": "d4ef69560c85",
-      "title": "Goldstrike - Process Electrical and Instrumentation Technician",
-      "company": "Barrick Gold Corporation",
-      "location": "Carlin, Elko County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Oro / Minería",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-10T03:16:01Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/5997199065?utm_medium=api&utm_source=ba4a5334"
     },
     {
       "id": "51cca0ab1bc2",
@@ -3678,6 +3951,19 @@
       "url": "https://ar.jooble.org/desc/2640436033509843368"
     },
     {
+      "id": "3f25f7fba91b",
+      "title": "Sereno/a",
+      "company": "Adecco Argentina S.A.",
+      "location": "Pico Truncado, Santa Cruz",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-10T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-3331497139696198207"
+    },
+    {
       "id": "04ed1c05a8f2",
       "title": "Referente Tecnico Granel Buen",
       "company": "YPF",
@@ -3702,19 +3988,6 @@
       "publishedAt": "2026-12-10T00:00:00Z",
       "source": "YPF Oficial",
       "url": "https://oportunidades.ypf.com/job/Buenos-Aires-GESTOR-DE-RED-BUEN-1106/1457637200/"
-    },
-    {
-      "id": "0e748f73bde2",
-      "title": "Mill Operator Trainee",
-      "company": "Freeport McMoRan",
-      "location": "Bayard, Grant County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Cobre",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-09T23:21:43Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/5996910915?utm_medium=api&utm_source=ba4a5334"
     },
     {
       "id": "82622486ec1f",
@@ -3743,17 +4016,17 @@
       "url": "https://www.adzuna.com/details/5996876963?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "b15349a57d42",
-      "title": "Goldstrike - Roaster Electrical and Instrumentation Technician",
-      "company": "Barrick Gold Corporation",
-      "location": "Carlin, Elko County",
+      "id": "a71777118746",
+      "title": "Wellhead Field Service Technician - Oil & Gas Surface Pressure Control",
+      "company": "Great Lakes Wellhead, Inc.",
+      "location": "Wellsboro, Tioga County",
       "country": "Estados Unidos",
       "region": "EE. UU.",
-      "sector": "Oro / Minería",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-09T09:58:16Z",
+      "sector": "Petróleo y Gas",
+      "modality": "Presencial",
+      "publishedAt": "2026-12-09T22:46:10Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/5996181671?utm_medium=api&utm_source=ba4a5334"
+      "url": "https://www.adzuna.com/land/ad/5996820001?se=dE-ZGK8F8hGNndiEAKoV0Q&utm_medium=api&utm_source=ba4a5334&v=74ACB4F31FAB0EC556EA3468EE0A5DE0634649F2"
     },
     {
       "id": "f6e49f40f7f8",
@@ -3767,19 +4040,6 @@
       "publishedAt": "2026-12-09T07:23:21Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.com/details/5995895119?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
-      "id": "5e89d62b14cf",
-      "title": "Business Development Manager - Oil & Gas",
-      "company": "Eddyfi Technologies",
-      "location": "Québec City, Québec",
-      "country": "Canadá",
-      "region": "Global / Otros",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-09T05:29:13Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.ca/details/5995845246?utm_medium=api&utm_source=ba4a5334"
     },
     {
       "id": "75aa8516afa2",
@@ -3821,43 +4081,17 @@
       "url": "https://www.adzuna.com.au/details/5994674934?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "021fa0694f89",
-      "title": "Programa de Pasantías YPF 2027",
+      "id": "48df071e8d7b",
+      "title": "Supervisor de Servicio de Compresión de Gas",
       "company": "Empresa no especificada",
-      "location": "Buenos Aires",
-      "country": "Argentina",
-      "region": "Argentina",
-      "sector": "Energía / Otros",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-09T00:00:00Z",
-      "source": "Jooble AR",
-      "url": "https://ar.jooble.org/jdp/-2809713901535919217"
-    },
-    {
-      "id": "f8ca55cf4fb2",
-      "title": "Jefe Logistica Operativa Buen",
-      "company": "YPF",
-      "location": "Buenos Aires",
+      "location": "Rincon de Los Sauces, Neuquén",
       "country": "Argentina",
       "region": "Argentina",
       "sector": "Petróleo y Gas",
       "modality": "No especificada",
-      "publishedAt": "2026-12-09T00:00:00Z",
+      "publishedAt": "2026-12-08T15:42:15.230000Z",
       "source": "Jooble AR",
-      "url": "https://ar.jooble.org/jdp/-768507406902376595"
-    },
-    {
-      "id": "459e869ffffe",
-      "title": "Sr. Energy Engineer",
-      "company": "HAYS",
-      "location": "New York City, New York",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Energía / Otros",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-08T23:30:47Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/5995432557?se=EPIT9HkF8hGNgcpXESgjaQ&utm_medium=api&utm_source=ba4a5334&v=A150C9E8CBE25BE0EA8DBC5F1A4E6BAD60581535"
+      "url": "https://ar.jooble.org/jdp/702497993942387189"
     },
     {
       "id": "cc5ca831a756",
@@ -3938,19 +4172,6 @@
       "url": "https://www.adzuna.com.au/details/5992561192?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "fcf09fee4d3e",
-      "title": "Trainee de Tecnicatura",
-      "company": "Schlumberger",
-      "location": "Neuquén, Neuquén",
-      "country": "Argentina",
-      "region": "Argentina",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-07T00:00:00Z",
-      "source": "Jooble AR",
-      "url": "https://ar.jooble.org/jdp/-849732428795771710"
-    },
-    {
       "id": "c44dd9f7a7c7",
       "title": "Sales Coordinator - Technical sales (Directional Drilling Services)",
       "company": "Baker Hughes Argentina, S.R.L.",
@@ -3962,19 +4183,6 @@
       "publishedAt": "2026-12-07T00:00:00Z",
       "source": "Jooble AR",
       "url": "https://ar.jooble.org/jdp/-3050672647860360588"
-    },
-    {
-      "id": "ed1141d74589",
-      "title": "Energy Engineer",
-      "company": "Concord Engineering Group",
-      "location": "Voorhees, Camden County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Energía / Otros",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-06T06:28:43Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/5992263756?utm_medium=api&utm_source=ba4a5334"
     },
     {
       "id": "a75d6f5c8d25",
@@ -4042,19 +4250,6 @@
       "url": "https://www.adzuna.ca/details/5990951878?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "b5fd2d59fade",
-      "title": "OPÉRATEUR BROYEUR LITHIUM (F/H)",
-      "company": "Randstad",
-      "location": "Dieuze, Château-Salins",
-      "country": "Francia",
-      "region": "Europa",
-      "sector": "Litio",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-05T04:21:27Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.fr/details/5990354520?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
       "id": "7b9181c20720",
       "title": "Fuel Tanker Driver - MC/HC",
       "company": "Liberty Wholesale",
@@ -4068,6 +4263,19 @@
       "url": "https://www.adzuna.com.au/details/5989662296?utm_medium=api&utm_source=ba4a5334"
     },
     {
+      "id": "582d632426b1",
+      "title": "Técnico de campo Sr",
+      "company": "Empresa no especificada",
+      "location": "Villa Lynch, Buenos Aires",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "No especificada",
+      "publishedAt": "2026-12-05T00:00:00Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/216458394602855685"
+    },
+    {
       "id": "81836f7144c8",
       "title": "Anlagenbediener Produktion / Operator Production (m/w/d)",
       "company": "Elevated Materials Germany GmbH",
@@ -4078,20 +4286,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-04T23:18:20Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.de/land/ad/5990011056?se=tuON9nkF8hGk47q9eOOOCw&utm_medium=api&utm_source=ba4a5334&v=BA107269C91164C7A57023FA55CC01B44397C06C"
-    },
-    {
-      "id": "ce30bd49c327",
-      "title": "Petroleum Service Technician",
-      "company": "LEONARD PETROLEUM EQUIPMENT OF BOISE",
-      "location": "Idaho City, Boise County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-04T22:31:48Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/5990359951?se=Pm2T83kF8hGyzeg3uxLwSA&utm_medium=api&utm_source=ba4a5334&v=5AC9908429060463803249AE462739A8A11EFE77"
+      "url": "https://www.adzuna.de/land/ad/5990011056?se=dlOQG68F8hGMLtrez1xazQ&utm_medium=api&utm_source=ba4a5334&v=BA107269C91164C7A57023FA55CC01B44397C06C"
     },
     {
       "id": "3f4f08534af0",
@@ -4159,19 +4354,6 @@
       "url": "https://www.adzuna.es/details/5989407940?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "1921c2d8d8de",
-      "title": "Petroleum Engineer",
-      "company": "Mewbourne Oil Company",
-      "location": "Perryton, Ochiltree County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "No especificada",
-      "publishedAt": "2026-12-04T03:33:25Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/5989347647?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
       "id": "df78528a9e40",
       "title": "Trainer Assessor",
       "company": "Brunel",
@@ -4198,19 +4380,6 @@
       "url": "https://ar.jooble.org/jdp/8677287401725545377"
     },
     {
-      "id": "46cda43157a3",
-      "title": "Petroleum Service Technician",
-      "company": "US Tanx LLC",
-      "location": "Maryville, Blount County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "Presencial",
-      "publishedAt": "2026-12-03T22:32:16Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/5988942399?se=Pm2T83kF8hGyzeg3uxLwSA&utm_medium=api&utm_source=ba4a5334&v=1728EC74B31F522C770ECA9BC512F47424E400B9"
-    },
-    {
       "id": "96a6e28872af",
       "title": "Carpenter",
       "company": "Sunstate Petroleum Pty Ltd",
@@ -4224,17 +4393,17 @@
       "url": "https://www.adzuna.com.au/details/5987649368?utm_medium=api&utm_source=ba4a5334"
     },
     {
-      "id": "0959a846149a",
-      "title": "Petroleum Mechanic 2 / 3",
+      "id": "514b77ba76f9",
+      "title": "Petroleum Mechanic",
       "company": "Option",
       "location": "Canada",
       "country": "Canadá",
       "region": "Global / Otros",
       "sector": "Petróleo y Gas",
       "modality": "No especificada",
-      "publishedAt": "2026-12-03T17:35:38Z",
+      "publishedAt": "2026-12-03T17:37:12Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.ca/details/5988668494?utm_medium=api&utm_source=ba4a5334"
+      "url": "https://www.adzuna.ca/details/5988669566?utm_medium=api&utm_source=ba4a5334"
     },
     {
       "id": "5408982b7958",
@@ -4247,7 +4416,7 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-03T17:29:45Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.ca/land/ad/5988663823?se=XqXV9HkF8hGxc76UIzdbFA&utm_medium=api&utm_source=ba4a5334&v=41FF948493BAAB73234E8DD65F2E0A0086CFCA91"
+      "url": "https://www.adzuna.ca/land/ad/5988663823?se=EIT5Ga8F8hGRdehcR2n-aA&utm_medium=api&utm_source=ba4a5334&v=41FF948493BAAB73234E8DD65F2E0A0086CFCA91"
     },
     {
       "id": "d57b9588b572",
@@ -4261,6 +4430,19 @@
       "publishedAt": "2026-12-03T16:38:18Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.ca/details/5988621826?utm_medium=api&utm_source=ba4a5334"
+    },
+    {
+      "id": "bd83f09c543c",
+      "title": "Argentina - Neuquen: Field Professional I MWD - Sperry Drilling",
+      "company": "Halliburton",
+      "location": "Neuquén, Neuquén",
+      "country": "Argentina",
+      "region": "Argentina",
+      "sector": "Petróleo y Gas",
+      "modality": "Presencial",
+      "publishedAt": "2026-12-03T15:40:18.780000Z",
+      "source": "Jooble AR",
+      "url": "https://ar.jooble.org/jdp/-9117057576623562829"
     },
     {
       "id": "1cfde6344b33",
@@ -4442,7 +4624,7 @@
       "modality": "Presencial",
       "publishedAt": "2026-12-02T13:41:18Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.co.uk/jobs/land/ad/5986329556?se=osiC9HkF8hGNgcpXESgjaQ&utm_medium=api&utm_source=ba4a5334&v=CC98FDB656BC424F32A7E6B28B43C721AD0BCE3C"
+      "url": "https://www.adzuna.co.uk/jobs/land/ad/5986329556?se=pFehGa8F8hGTd9Wf_bpZGA&utm_medium=api&utm_source=ba4a5334&v=CC98FDB656BC424F32A7E6B28B43C721AD0BCE3C"
     },
     {
       "id": "d3d5111c1616",
@@ -4456,19 +4638,6 @@
       "publishedAt": "2026-12-02T11:04:25Z",
       "source": "Adzuna",
       "url": "https://www.adzuna.de/details/5985981020?utm_medium=api&utm_source=ba4a5334"
-    },
-    {
-      "id": "9765c766f27c",
-      "title": "Wellhead Field Service Technician - Oil & Gas",
-      "company": "Great Lakes Wellhead, Inc.",
-      "location": "Evansville, Vanderburgh County",
-      "country": "Estados Unidos",
-      "region": "EE. UU.",
-      "sector": "Petróleo y Gas",
-      "modality": "Presencial",
-      "publishedAt": "2026-12-02T10:39:54Z",
-      "source": "Adzuna",
-      "url": "https://www.adzuna.com/land/ad/5986423250?se=BKdw83kF8hGjwMy-SKw07g&utm_medium=api&utm_source=ba4a5334&v=DE56B5C0D58EC897E2D505C2DF5AAE175BDE2099"
     },
     {
       "id": "e32fba28684c",
@@ -4494,20 +4663,20 @@
       "modality": "No especificada",
       "publishedAt": "2026-12-02T08:43:07Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.de/land/ad/5985865514?se=XP699nkF8hGk47q9eOOOCw&utm_medium=api&utm_source=ba4a5334&v=DA82E9C5132A49ECC0A93DA3BA6F2D3492EF9FBD"
+      "url": "https://www.adzuna.de/land/ad/5985865514?se=eATJG68F8hGNgcpXESgjaQ&utm_medium=api&utm_source=ba4a5334&v=DA82E9C5132A49ECC0A93DA3BA6F2D3492EF9FBD"
     },
     {
-      "id": "938c0b520ef1",
+      "id": "78719f9d2b94",
       "title": "Energy Engineer PE II",
       "company": "ENFRA",
-      "location": "Charlotte, Mecklenburg County",
+      "location": "Nashville, Davidson County",
       "country": "Estados Unidos",
       "region": "EE. UU.",
       "sector": "Energía / Otros",
       "modality": "No especificada",
-      "publishedAt": "2026-12-02T08:18:30Z",
+      "publishedAt": "2026-12-02T08:17:44Z",
       "source": "Adzuna",
-      "url": "https://www.adzuna.com/details/5986291683?utm_medium=api&utm_source=ba4a5334"
+      "url": "https://www.adzuna.com/land/ad/5986284908?se=aDQ4Ga8F8hGMLtrez1xazQ&utm_medium=api&utm_source=ba4a5334&v=51C7707F3AF5AB2698411CA1B089F1E9927EC528"
     },
     {
       "id": "cde0e080f419",
