@@ -130,7 +130,7 @@ export default function NewsSpotlightBar({ news = [], onOpenNewsTab }) {
 
   return (
     <section
-      className="w-full rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-3 sm:px-4 py-2.5 select-none cursor-grab active:cursor-grabbing"
+      className="w-full rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-5 py-3.5 select-none cursor-grab active:cursor-grabbing"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => {
         pointerStartXRef.current = null;
