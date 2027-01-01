@@ -132,11 +132,44 @@
   animation: dividerPulse 4.5s ease-in-out infinite;
 }
 
+@keyframes oilDropFall {
+  0% {
+    transform: translateY(-12%) scaleY(0.42);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  35% {
+    transform: translateY(10%) scaleY(1.14);
+    opacity: 0.95;
+  }
+  75% {
+    transform: translateY(190%) scaleY(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(285%) scaleY(0.68);
+    opacity: 0;
+  }
+}
+
+.hero-oil-drop {
+  animation: oilDropFall var(--drop-duration, 10s) cubic-bezier(0.32, 0.04, 0.65, 0.88) infinite;
+  animation-delay: var(--drop-delay, 0s);
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-breath,
   .hero-gold-shimmer,
-  .hero-divider-pulse {
+  .hero-divider-pulse,
+  .hero-oil-drop {
     animation: none;
+  }
+  .hero-oil-drop {
+    opacity: 0.55;
   }
 }
 
