@@ -1,6 +1,6 @@
 {
   "isSample": false,
-  "lastUpdated": "2026-12-31",
+  "lastUpdated": "2027-01-01",
   "companies": [
     {
       "ticker": "YPF",
@@ -83,7 +83,7 @@
       "refiningCapacityKbd": 328,
       "rocePct": 11.2,
       "fcfYieldPct": 5.1,
-      "peRatio": 7.1,
+      "peRatio": 7.0,
       "changeYtd": -4.42
     },
     {
@@ -266,7 +266,7 @@
       "changeYtd": 62.4,
       "change1y": -24.87,
       "marketCapB": 3.61,
-      "peRatio": 8.8,
+      "peRatio": 9.0,
       "evEbitdax": 7.2,
       "revenueB": 1823.33,
       "ebitdaB": 993.93,
@@ -419,7 +419,7 @@
       "refiningCapacityKbd": 1980,
       "rocePct": 18.8,
       "fcfYieldPct": 27.7,
-      "peRatio": 4.0,
+      "peRatio": 3.9,
       "changeYtd": 18.04
     },
     {
@@ -671,7 +671,7 @@
       "refiningCapacityKbd": 1800,
       "rocePct": 12.1,
       "fcfYieldPct": 7.0,
-      "peRatio": 15.5,
+      "peRatio": 15.8,
       "changeYtd": 24.87
     },
     {
@@ -770,7 +770,7 @@
       "changeYtd": -5.4,
       "change1y": 20.01,
       "marketCapB": 185.05,
-      "peRatio": 8.4,
+      "peRatio": 8.5,
       "evEbitdax": 4.0,
       "revenueB": 214.4,
       "ebitdaB": 48.61,
@@ -938,7 +938,7 @@
       "changeYtd": -8.2,
       "change1y": 37.6,
       "marketCapB": 164.84,
-      "peRatio": 14.4,
+      "peRatio": 14.7,
       "evEbitdax": 5.5,
       "revenueB": 68.97,
       "ebitdaB": 29.83,
@@ -1022,7 +1022,7 @@
       "changeYtd": 3.8,
       "change1y": 35.99,
       "marketCapB": 77.36,
-      "peRatio": 9.4,
+      "peRatio": 9.6,
       "evEbitdax": 4.9,
       "revenueB": 29.17,
       "ebitdaB": 16.06,
@@ -1778,7 +1778,7 @@
       "changeYtd": -18.6,
       "change1y": -1.42,
       "marketCapB": 68.86,
-      "peRatio": 22.6,
+      "peRatio": 21.9,
       "evEbitdax": 8.4,
       "revenueB": 36.89,
       "ebitdaB": 7.39,
@@ -2092,7 +2092,7 @@
           "price": 81.12
         }
       ],
-      "peRatio": 19.5
+      "peRatio": 20.0
     },
     {
       "ticker": "SQM",
@@ -2624,7 +2624,7 @@
           "price": 75.66
         }
       ],
-      "peRatio": 19.5
+      "peRatio": 19.6
     },
     {
       "ticker": "RIO",
