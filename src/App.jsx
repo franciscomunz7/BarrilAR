@@ -4,6 +4,7 @@ import {
   Briefcase,
   Calculator,
   ChevronDown,
+  Coins,
   Flame,
   Home,
   Menu,
@@ -128,25 +129,28 @@ export default function App() {
   const [legalOpen, setLegalOpen] = useState(false);
   const [legalTab, setLegalTab] = useState('aviso');
   const [sourcesOpen, setSourcesOpen] = useState(false);
-  const [isDark, setIsDark] = useState(() => {
+  const [theme, setTheme] = useState(() => {
     try {
       const saved = window.localStorage.getItem('barrilar-theme');
-      return saved ? saved === 'dark' : true;
+      if (saved === 'dark' || saved === 'light' || saved === 'gold') return saved;
+      return 'dark';
     } catch {
-      return true;
+      return 'dark';
     }
   });
+  const isDark = theme === 'dark';
 
   useEffect(() => {
     const root = document.documentElement;
-    if (isDark) root.classList.add('dark');
+    if (theme === 'dark') root.classList.add('dark');
     else root.classList.remove('dark');
+    root.setAttribute('data-theme', theme);
     try {
-      window.localStorage.setItem('barrilar-theme', isDark ? 'dark' : 'light');
+      window.localStorage.setItem('barrilar-theme', theme);
     } catch {
       // ignore
     }
-  }, [isDark]);
+  }, [theme]);
 
   useEffect(() => {
     if (INITIAL_ROUTE.tab !== 'home') return undefined;
@@ -349,11 +353,32 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setIsDark((prev) => !prev)}
+              onClick={() =>
+                setTheme((prev) => (prev === 'dark' ? 'light' : prev === 'light' ? 'gold' : 'dark'))
+              }
+              title={
+                theme === 'dark'
+                  ? 'Modo Oscuro (cambiar a Claro)'
+                  : theme === 'light'
+                  ? 'Modo Claro (cambiar a Oro)'
+                  : 'Modo Oro (cambiar a Oscuro)'
+              }
               className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightMuted dark:text-darkMuted hover:text-amberOil hover:border-amberOil/50 transition-colors shrink-0"
-              aria-label={isDark ? t.header.lightMode : t.header.darkMode}
+              aria-label={
+                theme === 'dark'
+                  ? 'Modo Oscuro'
+                  : theme === 'light'
+                  ? 'Modo Claro'
+                  : 'Modo Oro'
+              }
             >
-              {isDark ? <Sun className="h-3.5 w-3.5 sm:h-4 sm:w-4" /> : <Moon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}
+              {theme === 'dark' ? (
+                <Moon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              ) : theme === 'light' ? (
+                <Sun className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              ) : (
+                <Coins className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amberOil" />
+              )}
             </button>
 
             <button
