@@ -535,6 +535,53 @@ def update_news(global_data: dict) -> bool:
     for item in selected:
         item.pop("_ts", None)
 
+    # Traducir al español (title_es / summary_es) solo noticias en inglés sin traducción previa
+    prev_cache = {}
+    for prev in global_data.get("news", []) or []:
+        if isinstance(prev, dict) and prev.get("title_es"):
+            if prev.get("url"):
+                prev_cache[prev["url"]] = prev
+            if prev.get("title"):
+                prev_cache[prev["title"]] = prev
+
+    def looks_spanish(text: str) -> bool:
+        low = f" {text.lower()} "
+        if any(ch in low for ch in "áéíóúüñ¿¡"):
+            return True
+        return any(w in low for w in (" de ", " la ", " el ", " en ", " para ", " con ", " por ", " del ", " los ", " las "))
+
+    try:
+        from deep_translator import GoogleTranslator
+        translator = GoogleTranslator(source="auto", target="es")
+    except Exception:
+        translator = None
+
+    for item in selected:
+        cached = prev_cache.get(item.get("url")) or prev_cache.get(item.get("title"))
+        if cached and cached.get("title_es"):
+            item["title_es"] = cached["title_es"]
+            if cached.get("summary_es"):
+                item["summary_es"] = cached["summary_es"]
+            continue
+
+        title_txt = str(item.get("title") or "").strip()
+        summary_txt = str(item.get("summary") or "").strip()
+        if not title_txt or item.get("origin") == "Argentina" or looks_spanish(title_txt):
+            continue
+
+        if translator is not None:
+            try:
+                tr_title = translator.translate(title_txt)
+                if tr_title:
+                    item["title_es"] = tr_title
+                if summary_txt and not looks_spanish(summary_txt):
+                    tr_sum = translator.translate(summary_txt[:450])
+                    if tr_sum:
+                        item["summary_es"] = tr_sum
+                time.sleep(0.3)
+            except Exception as exc:
+                logger.warning("Error traduciendo noticia '%s': %s", title_txt[:40], exc)
+
     global_data["news"] = selected
     logger.info("Noticias finales guardadas (ventana 30d, equilibradas, orden desc): %d", len(global_data["news"]))
     return True

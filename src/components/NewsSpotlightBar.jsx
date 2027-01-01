@@ -155,7 +155,7 @@ export default function NewsSpotlightBar({ news = [], onOpenNewsTab }) {
                 draggable={false}
               >
                 <span className="text-xs sm:text-[13px] font-semibold text-lightText dark:text-darkText group-hover:text-amberOil transition-colors line-clamp-2 sm:line-clamp-1">
-                  {current?.title || 'Sin título'}
+                  {current?.title_es || current?.title || 'Sin título'}
                 </span>
                 <ExternalLink className="hidden sm:inline-block h-3 w-3 text-lightMuted dark:text-darkMuted group-hover:text-amberOil shrink-0" />
               </a>
@@ -165,7 +165,7 @@ export default function NewsSpotlightBar({ news = [], onOpenNewsTab }) {
                 onClick={handleContentClick}
                 className="flex-1 min-w-0 text-left text-xs sm:text-[13px] font-semibold text-lightText dark:text-darkText hover:text-amberOil transition-colors line-clamp-2 sm:line-clamp-1"
               >
-                {current?.title || 'Sin título'}
+                {current?.title_es || current?.title || 'Sin título'}
               </button>
             )}
 

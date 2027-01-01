@@ -905,10 +905,10 @@ export default function HomeView({
                       </span>
                     </div>
                     <h3 className="text-xs sm:text-sm font-semibold leading-snug mb-1.5">
-                      {item?.title || 'Sin título'}
+                      {item?.title_es || item?.title || 'Sin título'}
                     </h3>
                     <p className="text-[11px] text-lightMuted dark:text-darkMuted line-clamp-2">
-                      {item?.summary || ''}
+                      {item?.summary_es || item?.summary || ''}
                     </p>
                   </div>
                   <div className="flex items-center justify-between gap-2 pt-2 border-t border-lightBorder/60 dark:border-darkBorder/60">
