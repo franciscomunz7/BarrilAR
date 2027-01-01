@@ -447,6 +447,10 @@ export default function WorldOilRanking({
           </button>
         </div>
       )}
+
+      <p className="text-[11px] text-lightMuted dark:text-darkMuted pt-2 border-t border-lightBorder/60 dark:border-darkBorder/60">
+        Fuente: Energy Institute Statistical Review of World Energy · U.S. EIA · OPEP.
+      </p>
     </section>
   );
 }

@@ -159,10 +159,10 @@ export default function VacaMuertaMap({ isDark = true }) {
         <div>
           <div className="flex items-center gap-2">
             <MapPin className="h-4 w-4 text-amberOil shrink-0" />
-            <h2 className="text-base font-semibold whitespace-nowrap">Mapa Vaca Muerta</h2>
+            <h2 className="text-base font-semibold whitespace-nowrap">Mapa Geológico</h2>
           </div>
           <p className="text-xs text-lightMuted dark:text-darkMuted">
-            Tocá o pasá el mouse sobre cada provincia para ver su nivel de actividad, bloques delimitantes e infraestructura
+            Cuenca Neuquina y Vaca Muerta: tocá o pasá el mouse sobre cada provincia para ver actividad, bloques e infraestructura
           </p>
         </div>
 

@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowDown, ArrowRight, ArrowUp, ArrowUpDown, ChevronDown, ChevronUp, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpDown, BarChart3, Building2, ChevronDown, ChevronUp, GitCompare, TrendingUp, X } from 'lucide-react';
 import { ChangePill, ViewToggle } from '../components/UI';
 import CommodityIcon from '../components/CommodityIcon';
 import CompanyLogo from '../components/CompanyLogo';
@@ -563,9 +563,12 @@ export default function MarketsView({
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
           <div>
-            <h2 className="text-base font-semibold">
-              Evolución histórica: {activeBenchmark?.name}
-            </h2>
+            <div className="flex items-center gap-2 mb-1">
+              <TrendingUp className="h-4 w-4 text-amberOil shrink-0" />
+              <h2 className="text-base font-semibold">
+                Evolución histórica: {activeBenchmark?.name}
+              </h2>
+            </div>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
               {activeBenchmark?.description} · Fuente: {activeBenchmark?.source}
             </p>
@@ -658,7 +661,10 @@ export default function MarketsView({
         <section className="lg:col-span-2 rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
             <div>
-              <h2 className="text-base font-semibold">Comparador multi-línea (Variación %)</h2>
+              <div className="flex items-center gap-2 mb-1">
+                <GitCompare className="h-4 w-4 text-amberOil shrink-0" />
+                <h2 className="text-base font-semibold">Comparador multi-línea (Variación %)</h2>
+              </div>
               <p className="text-xs text-lightMuted dark:text-darkMuted">
                 Rendimiento porcentual comparado sin mezclar escalas ({compareIds.length} seleccionados)
               </p>
@@ -762,7 +768,10 @@ export default function MarketsView({
         </section>
 
         <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 flex flex-col">
-          <h2 className="text-base font-semibold">Spread Brent–WTI</h2>
+          <div className="flex items-center gap-2 mb-1">
+            <BarChart3 className="h-4 w-4 text-amberOil shrink-0" />
+            <h2 className="text-base font-semibold">Spread Brent–WTI</h2>
+          </div>
           <p className="text-xs text-lightMuted dark:text-darkMuted mb-3">
             Diferencial por barril entre crudo internacional y estadounidense
           </p>
@@ -852,14 +861,17 @@ export default function MarketsView({
       {companyList.length > 0 && (
         <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="text-sm sm:text-base font-semibold">
-              {t.markets.companiesSummaryTitle} ({companyList.length})
-            </h2>
+            <div className="flex items-center gap-2">
+              <Building2 className="h-4 w-4 text-amberOil shrink-0" />
+              <h2 className="text-sm sm:text-base font-semibold">
+                {t.markets.companiesSummaryTitle}
+              </h2>
+            </div>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
               {t.markets.companiesSummarySub}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-center gap-2">
             {topMoversCompanies.map((c) => (
               <button
                 key={c.ticker}
@@ -868,10 +880,12 @@ export default function MarketsView({
                   if (onSelectCompany) onSelectCompany(c.ticker);
                   if (onNavigate) onNavigate('stocks');
                 }}
-                className="inline-flex items-center gap-2 rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/60 dark:bg-darkBg/60 px-2.5 py-1.5 text-xs hover:border-amberOil/60 transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-2 rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 sm:px-2.5 sm:py-1.5 text-xs hover:border-amberOil/60 transition-colors"
               >
-                <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
-                <span className="font-bold">{c.ticker}</span>
+                <span className="inline-flex items-center gap-2 min-w-0">
+                  <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
+                  <span className="font-bold">{c.ticker}</span>
+                </span>
                 <span className={`tabular-nums font-semibold ${safeNum(c.change1d) >= 0 ? 'text-up' : 'text-down'}`}>
                   {safeNum(c.change1d) >= 0 ? '+' : ''}{formatNumber(c.change1d, 1)}%
                 </span>
@@ -880,7 +894,7 @@ export default function MarketsView({
             <button
               type="button"
               onClick={() => onNavigate && onNavigate('stocks')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-amberOil hover:bg-amberOil-hover text-darkBg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-xl bg-amberOil hover:bg-amberOil-hover text-darkBg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap"
             >
               {t.markets.seeAllStocks}
               <ArrowRight className="h-3.5 w-3.5" />

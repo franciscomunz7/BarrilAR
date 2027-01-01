@@ -608,7 +608,7 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
             <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
               Principales áreas no convencionales por operadora y tipo de recurso
             </p>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto lg:flex-1">
               <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted">
@@ -624,9 +624,9 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
                       key={b.name}
                       className="border-b border-lightBorder/60 dark:border-darkBorder/60"
                     >
-                      <td className="py-2 lg:py-2.5 px-2 font-semibold">{b.name}</td>
-                      <td className="py-2 lg:py-2.5 px-2 text-lightMuted dark:text-darkMuted">{b.operator}</td>
-                      <td className="py-2 lg:py-2.5 px-2">
+                      <td className="py-2 lg:py-4 px-2 font-semibold">{b.name}</td>
+                      <td className="py-2 lg:py-4 px-2 text-lightMuted dark:text-darkMuted">{b.operator}</td>
+                      <td className="py-2 lg:py-4 px-2">
                         <span
                           className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${
                             b.type.includes('Gas')
@@ -637,7 +637,7 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
                           {b.type}
                         </span>
                       </td>
-                      <td className="py-2 lg:py-2.5 px-2 text-right font-medium tabular-nums">{b.output}</td>
+                      <td className="py-2 lg:py-4 px-2 text-right font-medium tabular-nums">{b.output}</td>
                     </tr>
                   ))}
                 </tbody>
