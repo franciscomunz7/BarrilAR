@@ -17,7 +17,7 @@ import CompanyLogo from '../components/CompanyLogo';
 import FormacionSection from '../components/FormacionSection';
 import { useLanguage } from '../i18n/LanguageContext';
 
-const JOBS_BATCH = 2;
+const JOBS_BATCH = 6;
 const PORTALS_BATCH = 4;
 
 const REGIONS = ['Todas', 'Argentina', 'Brasil', 'EE. UU.', 'Europa', 'Global / Otros'];
@@ -274,9 +274,6 @@ export default function JobsView() {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">{t.jobs.title}</h1>
-          <p className="text-xs font-semibold uppercase tracking-wider text-amberOil mt-0.5">
-            Vacantes
-          </p>
           <p className="text-sm text-lightMuted dark:text-darkMuted mt-1">{t.jobs.subtitle}</p>
         </div>
         {payload.lastUpdated && (
@@ -470,7 +467,7 @@ export default function JobsView() {
               {remaining > 0 && (
                 <button
                   type="button"
-                  onClick={() => setVisibleCount((prev) => prev + JOBS_BATCH)}
+                  onClick={() => setVisibleCount(filtered.length)}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2 text-xs font-semibold hover:border-amberOil hover:text-amberOil transition-colors"
                 >
                   {t.common.showMore} ({remaining} {t.common.remaining}) <ChevronDown className="h-3.5 w-3.5" />
@@ -541,7 +538,7 @@ export default function JobsView() {
                   {remainingPortals > 0 && (
                     <button
                       type="button"
-                      onClick={() => setVisiblePortalsCount((prev) => prev + PORTALS_BATCH)}
+                      onClick={() => setVisiblePortalsCount(allPortals.length)}
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-4 py-2 text-xs font-semibold hover:border-amberOil hover:text-amberOil transition-colors no-underline"
                     >
                       {t.common.showMore} ({remainingPortals} {t.common.remaining}) <ChevronDown className="h-3.5 w-3.5" />

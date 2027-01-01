@@ -214,7 +214,7 @@ export const translations = {
       title: 'Oportunidades',
       subtitle: 'Vacantes reales de energía, oil & gas, Vaca Muerta, litio, cobre, oro y minería a nivel global',
       lastUpdated: 'Última actualización',
-      searchPlaceholder: 'Puesto, empresa o palabra clave...',
+      searchPlaceholder: 'Buscar puesto o empresa...',
       regionLabel: 'Región',
       sectorLabel: 'Sector',
       modalityLabel: 'Modalidad',

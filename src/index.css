@@ -85,6 +85,61 @@
   will-change: transform, opacity;
 }
 
+@keyframes heroBreath {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.018);
+  }
+}
+
+.hero-breath {
+  animation: heroBreath 7s ease-in-out infinite;
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.hero-gold-shimmer {
+  background-size: 200% 200%;
+  animation: goldShimmer 6.5s ease-in-out infinite;
+}
+
+@keyframes dividerPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scaleY(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.06);
+  }
+}
+
+.hero-divider-pulse {
+  animation: dividerPulse 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-breath,
+  .hero-gold-shimmer,
+  .hero-divider-pulse {
+    animation: none;
+  }
+}
+
 /* Light-mode-only contrast refinements (dark mode untouched) */
 html:not(.dark) .text-amberOil {
   color: #9A6B16;
