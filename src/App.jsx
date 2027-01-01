@@ -194,7 +194,15 @@ export default function App() {
     usdBrlRate: marketsData.usdBrlRate,
   };
 
+  const [jobsPrefilter, setJobsPrefilter] = useState(null);
+
   const handleNavigate = (tab, sectionId = null) => {
+    if (tab === 'jobs' && sectionId && typeof sectionId === 'object') {
+      setJobsPrefilter(sectionId);
+      sectionId = null;
+    } else if (tab === 'jobs') {
+      setJobsPrefilter(null);
+    }
     let nextTab = tab;
     let nextNoticias = noticiasSection;
     let nextAssetTab = stocksAssetTab;
@@ -449,7 +457,12 @@ export default function App() {
             initialSection={noticiasSection}
           />
         )}
-        {activeTab === 'jobs' && <JobsView />}
+        {activeTab === 'jobs' && (
+          <JobsView
+            initialFilter={jobsPrefilter}
+            onConsumeInitialFilter={() => setJobsPrefilter(null)}
+          />
+        )}
       </main>
 
       {/* Uniform, compact, formal 2-line footer */}

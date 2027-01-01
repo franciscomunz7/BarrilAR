@@ -204,7 +204,7 @@ function getSectorBadgeClass(sector) {
   return 'bg-slate-500/15 text-lightMuted dark:text-darkMuted';
 }
 
-export default function JobsView() {
+export default function JobsView({ initialFilter = null, onConsumeInitialFilter }) {
   const { t } = useLanguage();
   const [payload, setPayload] = useState({ lastUpdated: null, sources: [], hasAdzuna: false, jobs: [] });
   const [loading, setLoading] = useState(true);
@@ -215,6 +215,15 @@ export default function JobsView() {
   const [sortOrder, setSortOrder] = useState('desc');
   const [visibleCount, setVisibleCount] = useState(JOBS_BATCH);
   const [visiblePortalsCount, setVisiblePortalsCount] = useState(PORTALS_BATCH);
+
+  useEffect(() => {
+    if (!initialFilter) return;
+    if (initialFilter.region) setRegionFilter(initialFilter.region);
+    if (typeof initialFilter.query === 'string') setQuery(initialFilter.query);
+    setSectorFilter('Todos');
+    setModalityFilter('Todas');
+    onConsumeInitialFilter?.();
+  }, [initialFilter, onConsumeInitialFilter]);
 
   useEffect(() => {
     let cancelled = false;

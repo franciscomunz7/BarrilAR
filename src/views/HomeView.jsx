@@ -384,7 +384,7 @@ export default function HomeView({
           },
           {
             label: 'Vaca Muerta',
-            value: `${formatNumber(argentina.summary.vacaMuertaSharePct, 1)}%`,
+            value: `${formatNumber(oilShalePct, 1)}%`,
             sub: `${formatNumber(argentina.summary.oilKbblD, 1)} kbbl/d totales`,
             change: argentina.summary.oilChangeYoY,
           },

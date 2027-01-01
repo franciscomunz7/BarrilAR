@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Briefcase, Building2, Flame, GraduationCap, MapPin, Route } from 'lucide-react';
+import { Briefcase, Building2, ExternalLink, Flame, GraduationCap, MapPin, Route } from 'lucide-react';
 import { FORMACION_DATA } from '../data/formacion';
 import CompanyLogo from './CompanyLogo';
 
@@ -64,7 +64,8 @@ export default function HomeSummaryCarousel({ argentina, onNavigate }) {
           meta: j?.company || 'Empresa',
           sub: j?.location || 'Argentina',
           badge: j?.sector || 'Energía',
-          onClick: () => onNavigate('jobs'),
+          externalUrl: j?.url || null,
+          onClick: () => onNavigate('jobs', { region: 'Argentina', query: j?.title || '' }),
         })),
       });
     }
@@ -83,7 +84,8 @@ export default function HomeSummaryCarousel({ argentina, onNavigate }) {
           meta: j?.company || 'Empresa',
           sub: j?.location || j?.country || 'Global',
           badge: j?.region || 'Global',
-          onClick: () => onNavigate('jobs'),
+          externalUrl: j?.url || null,
+          onClick: () => onNavigate('jobs', { region: j?.region || 'Todas', query: j?.title || '' }),
         })),
       });
     }
@@ -284,6 +286,24 @@ export default function HomeSummaryCarousel({ argentina, onNavigate }) {
                   ) : null}
                   <span className="truncate">{card.meta}</span>
                 </span>
+                {card.externalUrl && (
+                  <a
+                    href={card.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      if (didDragRef.current) {
+                        e.preventDefault();
+                        return;
+                      }
+                      e.stopPropagation();
+                    }}
+                    aria-label={`Abrir ${card.title} en pestaña nueva`}
+                    className="shrink-0 text-lightMuted dark:text-darkMuted hover:text-amberOil transition-colors p-0.5"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
               </div>
             </button>
           ))}
