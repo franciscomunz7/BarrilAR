@@ -28,7 +28,7 @@ export const translations = {
     footer: {
       sources: 'Fuentes:',
       glossary: 'Glosario Técnico',
-      legal: 'Uso de Datos y Aviso Legal',
+      legal: 'Información Legal',
       contact: 'Contacto',
       disclaimer:
         'Información de carácter orientativo basada en fuentes públicas. No constituye asesoramiento financiero ni recomendación de inversión.',

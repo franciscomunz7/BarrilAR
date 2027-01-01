@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ShieldAlert, X } from 'lucide-react';
 
 const TABS = [
-  { id: 'aviso', label: 'Aviso legal' },
+  { id: 'aviso', label: 'Alcance y uso' },
   { id: 'terminos', label: 'Términos y Condiciones' },
   { id: 'privacidad', label: 'Política de Privacidad' },
 ];
@@ -117,10 +117,6 @@ export default function LegalModal({ open, onClose, initialTab = 'aviso' }) {
           {activeTab === 'terminos' && (
             <>
               <p>
-                <strong className="text-lightText dark:text-darkText">Última actualización:</strong>{' '}
-                Enero de 2027.
-              </p>
-              <p>
                 <strong className="text-lightText dark:text-darkText">1. Aceptación:</strong> Al
                 acceder y utilizar BarrilAR (<code>barrilar.com.ar</code>), el usuario acepta estos
                 Términos y Condiciones. Si no está de acuerdo con alguno de sus puntos, debe
@@ -177,10 +173,6 @@ export default function LegalModal({ open, onClose, initialTab = 'aviso' }) {
 
           {activeTab === 'privacidad' && (
             <>
-              <p>
-                <strong className="text-lightText dark:text-darkText">Última actualización:</strong>{' '}
-                Enero de 2027.
-              </p>
               <p>
                 <strong className="text-lightText dark:text-darkText">
                   1. Datos que se recopilan:
