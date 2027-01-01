@@ -179,13 +179,31 @@
   animation: ambientGoldDrift 22s ease-in-out infinite reverse;
 }
 
+@keyframes logoDropNudge {
+  0%,
+  70%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.92;
+  }
+  85% {
+    transform: translate(1.5px, 2px) scale(1.05);
+    opacity: 1;
+  }
+}
+
+.logo-drop-nudge {
+  animation: logoDropNudge 4.5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-breath,
   .hero-gold-shimmer,
   .hero-divider-pulse,
   .hero-oil-drop,
   .hero-ambient-gold,
-  .hero-ambient-gold-slow {
+  .hero-ambient-gold-slow,
+  .logo-drop-nudge {
     animation: none;
   }
   .hero-oil-drop {
