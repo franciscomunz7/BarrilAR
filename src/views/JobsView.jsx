@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import CompanyLogo from '../components/CompanyLogo';
+import FormacionSection from '../components/FormacionSection';
 import { useLanguage } from '../i18n/LanguageContext';
 
 const JOBS_BATCH = 12;
@@ -562,6 +563,9 @@ export default function JobsView() {
           </div>
         </div>
       </section>
+
+      {/* Formacion & Capacitacion */}
+      <FormacionSection />
 
       {/* Tenders & Suppliers */}
       <section id="licitaciones-proveedores" className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-5 scroll-mt-24">
