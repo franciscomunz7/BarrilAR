@@ -452,11 +452,11 @@ export default function App() {
 
       {/* Uniform, compact, formal 2-line footer */}
       <footer className="border-t border-lightBorder dark:border-darkBorder bg-lightCard/60 dark:bg-darkCard/60 mt-10">
-        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 py-4 text-[11px] font-normal text-lightMuted dark:text-darkMuted space-y-2">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 py-6 sm:py-4 text-[11px] font-normal text-lightMuted dark:text-darkMuted space-y-4 sm:space-y-2">
           {/* Fila 1 */}
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2 pb-2 border-b border-lightBorder/60 dark:border-darkBorder/60">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="uppercase tracking-wider opacity-70">{t.footer.sources}</span>
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-2 pb-4 md:pb-2 border-b border-lightBorder/60 dark:border-darkBorder/60">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-y-1">
+              <span className="uppercase tracking-wider opacity-70 w-full sm:w-auto">{t.footer.sources}</span>
               <a href="https://www.eia.gov/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
                 EIA
               </a>
@@ -482,7 +482,7 @@ export default function App() {
                 SEGEMAR
               </a>
             </div>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 shrink-0">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-4 sm:gap-y-1 shrink-0">
               <button
                 type="button"
                 onClick={() => setGlossaryOpen(true)}
@@ -508,7 +508,7 @@ export default function App() {
           </div>
 
           {/* Fila 2 */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 opacity-80">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-1 opacity-80 leading-relaxed">
             <p>{t.footer.disclaimer}</p>
             <p className="shrink-0">
               © 2026 <BrandWordmark size="xs" /> · {t.footer.rights}

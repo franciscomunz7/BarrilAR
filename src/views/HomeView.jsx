@@ -195,6 +195,10 @@ export default function HomeView({
 
   return (
     <div className="space-y-5">
+      <p className="text-xs sm:text-sm text-lightMuted dark:text-darkMuted leading-relaxed px-0.5">
+        Inteligencia de mercado energético y minero en Argentina y el mundo: cotizaciones, bonos y ONs, Vaca Muerta, noticias y empleo en un solo lugar.
+      </p>
+
       {/* 1. TOP TICKER: Acciones Energía & Minería (Auto-scroll + pause + drag) */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3">
         <div className="flex items-center justify-between mb-2 px-1">

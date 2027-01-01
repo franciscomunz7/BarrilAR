@@ -82,7 +82,10 @@ export default function VacaMuertaMap({ isDark = true }) {
       zoom: isMobile ? 5.6 : 6.4,
       scrollWheelZoom: false,
       attributionControl: true,
+      zoomControl: false,
     });
+
+    L.control.zoom({ position: isMobile ? 'bottomright' : 'topleft' }).addTo(map);
 
     const tiles = L.tileLayer(OSM_TILES, {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
@@ -108,7 +111,7 @@ export default function VacaMuertaMap({ isDark = true }) {
       }).addTo(map);
 
       const popupHtml = `
-        <div style="min-width:225px;max-width:275px;font-family:Inter,system-ui,sans-serif;line-height:1.42;color:#0F172A">
+        <div style="min-width:210px;max-width:265px;font-family:Inter,system-ui,sans-serif;line-height:1.42;color:#0F172A">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px">
             <strong style="font-size:13px">${z.province}</strong>
             <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:9999px;background:${z.badgeBg};color:${z.badgeText};white-space:nowrap">${z.level}</span>
@@ -120,9 +123,16 @@ export default function VacaMuertaMap({ isDark = true }) {
         </div>
       `;
 
+      const popupOpts = isMobile
+        ? {
+            autoPanPaddingTopLeft: L.point(16, 16),
+            autoPanPaddingBottomRight: L.point(16, 56),
+          }
+        : {};
+
       circle.bindTooltip(`<strong>${z.province}</strong> · ${z.level}`, { sticky: true });
-      circle.bindPopup(popupHtml);
-      marker.bindPopup(popupHtml);
+      circle.bindPopup(popupHtml, popupOpts);
+      marker.bindPopup(popupHtml, popupOpts);
     });
 
     mapRef.current = map;

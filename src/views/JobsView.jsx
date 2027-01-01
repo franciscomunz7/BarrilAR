@@ -410,9 +410,12 @@ export default function JobsView() {
                       <span className={`rounded-full px-2 py-0.5 ${getSectorBadgeClass(job?.sector)}`}>
                         {job?.sector || 'Energía / Otros'}
                       </span>
-                      <span className="rounded-full px-2 py-0.5 bg-slate-500/15 text-lightMuted dark:text-darkMuted">
-                        {job?.modality || 'No especificada'}
-                      </span>
+                      {job?.modality &&
+                        !/^no especificad[ao]$/i.test(String(job.modality).trim()) && (
+                          <span className="rounded-full px-2 py-0.5 bg-slate-500/15 text-lightMuted dark:text-darkMuted">
+                            {job.modality}
+                          </span>
+                        )}
                       <span className="rounded-full px-2 py-0.5 border border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted">
                         {job?.source || 'Fuente externa'}
                       </span>
