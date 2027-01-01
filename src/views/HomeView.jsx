@@ -196,23 +196,36 @@ export default function HomeView({
   return (
     <div className="space-y-5">
       {/* Hero */}
-      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder border-l-4 border-l-amberOil bg-amberOil/5 dark:bg-amberOil/10 px-4 py-3.5 sm:px-5 sm:py-4 space-y-2.5">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-amberOil/40 bg-amberOil/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amberOil">
-          <span className="h-1.5 w-1.5 rounded-full bg-amberOil" aria-hidden="true" />
-          BARRILAR · ENERGÍA &amp; MINERÍA
-        </div>
-        <h1 className="text-sm sm:text-base font-bold text-lightText dark:text-darkText leading-snug">
-          Inteligencia de mercado energético y minero en Argentina y el mundo
-        </h1>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {['Cotizaciones', 'Bonos y ONs', 'Vaca Muerta', 'Noticias', 'Empleo'].map((chip) => (
-            <span
-              key={chip}
-              className="rounded-md border border-lightBorder dark:border-darkBorder bg-lightCard/80 dark:bg-darkCard/80 px-2 py-0.5 text-[11px] font-medium text-lightMuted dark:text-darkMuted"
-            >
-              {chip}
-            </span>
-          ))}
+      <section className="relative overflow-hidden rounded-2xl border border-lightBorder/80 dark:border-darkBorder/80 bg-gradient-to-b from-lightCard via-lightCard/90 to-lightBg/70 dark:from-darkCard dark:via-darkCard/90 dark:to-darkBg/70 px-4 py-6 sm:px-8 sm:py-9 text-center flex flex-col items-center">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-10 mx-auto h-44 w-72 sm:w-[28rem] rounded-full bg-amberOil/15 dark:bg-amberOil/20 blur-3xl"
+        />
+        <div className="relative z-10 flex flex-col items-center gap-3 sm:gap-3.5">
+          <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-lightMuted dark:text-darkMuted">
+            <span className="h-1.5 w-1.5 rounded-full bg-amberOil animate-pulse" aria-hidden="true" />
+            <span>BARRILAR · ENERGÍA &amp; MINERÍA GLOBAL</span>
+          </div>
+
+          <h1 className="max-w-3xl text-xl sm:text-3xl font-bold tracking-tight leading-tight text-lightText dark:text-darkText">
+            Inteligencia de mercado{' '}
+            <span className="bg-gradient-to-r from-[#B8862E] via-amberOil to-[#D4A14E] dark:from-amberOil dark:via-[#E8BE74] dark:to-[#F3D399] bg-clip-text text-transparent">
+              energético y minero
+            </span>{' '}
+            en Argentina y el mundo
+          </h1>
+
+          <p className="max-w-2xl text-xs sm:text-sm text-lightMuted dark:text-darkMuted leading-relaxed">
+            El pulso en tiempo real del petróleo, gas, litio y minería global, desde un solo panel.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] text-lightMuted/90 dark:text-darkMuted/90 pt-0.5">
+            <span>Fuentes oficiales y de mercado</span>
+            <span aria-hidden="true" className="opacity-45">|</span>
+            <span>Actualización automática</span>
+            <span aria-hidden="true" className="opacity-45">|</span>
+            <span>Acceso libre sin registro</span>
+          </div>
         </div>
       </section>
 
