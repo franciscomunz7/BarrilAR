@@ -1,58 +1,58 @@
 import { useState } from 'react';
 
 const COMPANY_BRANDS = {
-  YPF:      { domain: 'ypf.com',             bg: '#0056A6', fg: '#FFFFFF', label: 'YPF' },
-  VIST:     { domain: 'vistaenergy.com',     bg: '#0F172A', fg: '#22C55E', label: 'VIST' },
-  PBR:      { domain: 'petrobras.com.br',    bg: '#008542', fg: '#FFD100', label: 'PBR' },
-  PAMP:     { domain: 'pampa.com',           bg: '#1E3A8A', fg: '#FDE047', label: 'PAMP' },
-  TGS:      { domain: 'tgs.com.ar',          bg: '#0E7490', fg: '#FFFFFF', label: 'TGS' },
-  XOM:      { domain: 'exxonmobil.com',      bg: '#DC2626', fg: '#FFFFFF', label: 'XOM' },
-  CVX:      { domain: 'chevron.com',         bg: '#1D4ED8', fg: '#F87171', label: 'CVX' },
-  SHEL:     { domain: 'shell.com',           bg: '#FACC15', fg: '#B91C1C', label: 'SHEL' },
-  TTE:      { domain: 'totalenergies.com',   bg: '#EF4444', fg: '#FFFFFF', label: 'TTE' },
-  BP:       { domain: 'bp.com',              bg: '#15803D', fg: '#FDE047', label: 'BP' },
-  COP:      { domain: 'conocophillips.com',  bg: '#991B1B', fg: '#FFFFFF', label: 'COP' },
-  SLB:      { domain: 'slb.com',             bg: '#001489', fg: '#FFFFFF', label: 'SLB' },
-  HAL:      { domain: 'halliburton.com',     bg: '#B91C1C', fg: '#FFFFFF', label: 'HAL' },
-  OXY:      { domain: 'oxy.com',             bg: '#1E40AF', fg: '#EF4444', label: 'OXY' },
-  EQNR:     { domain: 'equinor.com',         bg: '#EC4899', fg: '#FFFFFF', label: 'EQNR' },
-  EC:       { domain: 'ecopetrol.com.co',    bg: '#166534', fg: '#FACC15', label: 'EC' },
-  VLO:      { domain: 'valero.com',          bg: '#003865', fg: '#F59E0B', label: 'VLO' },
-  MPC:      { domain: 'marathonpetroleum.com', bg: '#1D4ED8', fg: '#FFFFFF', label: 'MPC' },
-  PSX:      { domain: 'phillips66.com',      bg: '#DC2626', fg: '#FFFFFF', label: 'PSX' },
-  EOG:      { domain: 'eogresources.com',    bg: '#0F172A', fg: '#38BDF8', label: 'EOG' },
-  CNQ:      { domain: 'cnrl.com',            bg: '#0369A1', fg: '#FFFFFF', label: 'CNQ' },
-  SU:       { domain: 'suncor.com',          bg: '#EA580C', fg: '#FFFFFF', label: 'SU' },
-  ENB:      { domain: 'enbridge.com',        bg: '#D97706', fg: '#0F172A', label: 'ENB' },
-  BKR:      { domain: 'bakerhughes.com',     bg: '#065F46', fg: '#34D399', label: 'BKR' },
+  YPF:      { tv: 'ypf',                        bg: '#00529B', fg: '#FFFFFF', label: 'YPF' },
+  VIST:     { tv: 'vista-energy',               bg: '#0F172A', fg: '#22C55E', label: 'VIST' },
+  PBR:      { tv: 'petrobras',                  bg: '#008542', fg: '#FFD100', label: 'PBR' },
+  PAMP:     { tv: 'pampa-energia',              bg: '#1E3A8A', fg: '#FDE047', label: 'PAMP' },
+  TGS:      { tv: 'transportadora-de-gas-del-sur', bg: '#0E7490', fg: '#FFFFFF', label: 'TGS' },
+  XOM:      { tv: 'exxon',                      bg: '#DC2626', fg: '#FFFFFF', label: 'XOM' },
+  CVX:      { tv: 'chevron',                    bg: '#1D4ED8', fg: '#F87171', label: 'CVX' },
+  SHEL:     { tv: 'shell',                      bg: '#FACC15', fg: '#B91C1C', label: 'SHEL' },
+  TTE:      { tv: 'totalenergies',              bg: '#EF4444', fg: '#FFFFFF', label: 'TTE' },
+  BP:       { tv: 'bp',                         bg: '#15803D', fg: '#FDE047', label: 'BP' },
+  COP:      { tv: 'conocophillips',             bg: '#991B1B', fg: '#FFFFFF', label: 'COP' },
+  SLB:      { tv: 'schlumberger',               bg: '#001489', fg: '#FFFFFF', label: 'SLB' },
+  HAL:      { tv: 'halliburton',                bg: '#B91C1C', fg: '#FFFFFF', label: 'HAL' },
+  OXY:      { tv: 'occidental',                 bg: '#1E40AF', fg: '#EF4444', label: 'OXY' },
+  EQNR:     { tv: 'equinor',                    bg: '#EC4899', fg: '#FFFFFF', label: 'EQNR' },
+  EC:       { tv: 'ecopetrol',                  bg: '#166534', fg: '#FACC15', label: 'EC' },
+  VLO:      { tv: 'valero-energy',              bg: '#003865', fg: '#F59E0B', label: 'VLO' },
+  MPC:      { tv: 'marathon-petroleum',         bg: '#1D4ED8', fg: '#FFFFFF', label: 'MPC' },
+  PSX:      { tv: 'phillips-66',                bg: '#DC2626', fg: '#FFFFFF', label: 'PSX' },
+  EOG:      { tv: 'eog-resources',              bg: '#0F172A', fg: '#38BDF8', label: 'EOG' },
+  CNQ:      { tv: 'canadian-natural-resources', bg: '#0369A1', fg: '#FFFFFF', label: 'CNQ' },
+  SU:       { tv: 'suncor-energy',              bg: '#EA580C', fg: '#FFFFFF', label: 'SU' },
+  ENB:      { tv: 'enbridge',                   bg: '#D97706', fg: '#0F172A', label: 'ENB' },
+  BKR:      { tv: 'baker-hughes',               bg: '#065F46', fg: '#34D399', label: 'BKR' },
   // Argentina Operators
-  PAE:      { domain: 'pan-energy.com',      bg: '#0F766E', fg: '#FFFFFF', label: 'PAE' },
-  PLUS:     { domain: 'pluspetrol.net',      bg: '#B45309', fg: '#FFFFFF', label: 'PLUS' },
-  TECP:     { domain: 'tecpetrol.com',       bg: '#334155', fg: '#38BDF8', label: 'TECP' },
-  CGC:      { domain: 'cgc.energy',          bg: '#7C2D12', fg: '#FDBA74', label: 'CGC' },
-  CAPX:     { domain: 'capex.com.ar',        bg: '#4338CA', fg: '#FFFFFF', label: 'CAPX' },
-  HARB:     { domain: 'harbourenergy.com',   bg: '#0369A1', fg: '#FFFFFF', label: 'HARB' },
-  PETRONAS: { domain: 'petronas.com',        bg: '#0D9488', fg: '#FFFFFF', label: 'PTR' },
+  PAE:      { tv: null, bg: '#0F766E', fg: '#FFFFFF', label: 'PAE' },
+  PLUS:     { tv: null, bg: '#B45309', fg: '#FFFFFF', label: 'PLUS' },
+  TECP:     { tv: null, bg: '#334155', fg: '#38BDF8', label: 'TECP' },
+  CGC:      { tv: null, bg: '#7C2D12', fg: '#FDBA74', label: 'CGC' },
+  CAPX:     { tv: null, bg: '#4338CA', fg: '#FFFFFF', label: 'CAPX' },
+  HARB:     { tv: 'harbour-energy', bg: '#0369A1', fg: '#FFFFFF', label: 'HARB' },
+  PETRONAS: { tv: 'petronas',       bg: '#0D9488', fg: '#FFFFFF', label: 'PTR' },
   // Minería, Litio & Metales Estratégicos
-  ALB:      { domain: 'albemarle.com',       bg: '#4C1D95', fg: '#C4B5FD', label: 'ALB' },
-  SQM:      { domain: 'sqm.com',             bg: '#0F766E', fg: '#FFFFFF', label: 'SQM' },
-  LAC:      { domain: 'lithiumamericas.com', bg: '#3730A3', fg: '#A5B4FC', label: 'LAC' },
-  SGML:     { domain: 'sigmalithiumresources.com', bg: '#065F46', fg: '#6EE7B7', label: 'SGML' },
-  LIT:      { domain: 'globalxetfs.com',     bg: '#5B21B6', fg: '#FDE047', label: 'LIT' },
-  FCX:      { domain: 'fcx.com',             bg: '#9A3412', fg: '#FDBA74', label: 'FCX' },
-  SCCO:     { domain: 'southerncoppercorp.com', bg: '#B45309', fg: '#FFFFFF', label: 'SCCO' },
-  BHP:      { domain: 'bhp.com',             bg: '#C2410C', fg: '#FFFFFF', label: 'BHP' },
-  RIO:      { domain: 'riotinto.com',        bg: '#991B1B', fg: '#FFFFFF', label: 'RIO' },
-  VALE:     { domain: 'vale.com',            bg: '#007E7A', fg: '#FACC15', label: 'VALE' },
-  TECK:     { domain: 'teck.com',            bg: '#1E3A8A', fg: '#93C5FD', label: 'TECK' },
-  COPX:     { domain: 'globalxetfs.com',     bg: '#7C2D12', fg: '#FDBA74', label: 'COPX' },
-  NEM:      { domain: 'newmont.com',         bg: '#1E293B', fg: '#FACC15', label: 'NEM' },
-  GOLD:     { domain: 'barrick.com',         bg: '#0F172A', fg: '#F59E0B', label: 'GOLD' },
-  PAAS:     { domain: 'panamericansilver.com', bg: '#334155', fg: '#E2E8F0', label: 'PAAS' },
-  HL:       { domain: 'hecla.com',           bg: '#475569', fg: '#F8FAFC', label: 'HL' },
-  CDE:      { domain: 'coeur.com',           bg: '#1F2937', fg: '#CBD5E1', label: 'CDE' },
-  GLD:      { domain: 'spdrgoldshares.com',  bg: '#A16207', fg: '#FEF08A', label: 'GLD' },
-  SLV:      { domain: 'ishares.com',         bg: '#475569', fg: '#FFFFFF', label: 'SLV' },
+  ALB:      { tv: 'albemarle',                  bg: '#4C1D95', fg: '#C4B5FD', label: 'ALB' },
+  SQM:      { tv: 'sociedad-quimica-y-minera',  bg: '#0F766E', fg: '#FFFFFF', label: 'SQM' },
+  LAC:      { tv: 'lithium-americas',           bg: '#3730A3', fg: '#A5B4FC', label: 'LAC' },
+  SGML:     { tv: 'sigma-lithium',              bg: '#065F46', fg: '#6EE7B7', label: 'SGML' },
+  LIT:      { tv: 'global-x-funds',             bg: '#5B21B6', fg: '#FDE047', label: 'LIT' },
+  FCX:      { tv: 'freeport-mcmoran',           bg: '#9A3412', fg: '#FDBA74', label: 'FCX' },
+  SCCO:     { tv: 'southern-copper',            bg: '#B45309', fg: '#FFFFFF', label: 'SCCO' },
+  BHP:      { tv: 'bhp',                        bg: '#C2410C', fg: '#FFFFFF', label: 'BHP' },
+  RIO:      { tv: 'rio-tinto',                  bg: '#991B1B', fg: '#FFFFFF', label: 'RIO' },
+  VALE:     { tv: 'vale',                       bg: '#007E7A', fg: '#FACC15', label: 'VALE' },
+  TECK:     { tv: 'teck-resources',             bg: '#1E3A8A', fg: '#93C5FD', label: 'TECK' },
+  COPX:     { tv: 'global-x-funds',             bg: '#7C2D12', fg: '#FDBA74', label: 'COPX' },
+  NEM:      { tv: 'newmont',                    bg: '#1E293B', fg: '#FACC15', label: 'NEM' },
+  GOLD:     { tv: 'barrick-gold',               bg: '#0F172A', fg: '#F59E0B', label: 'GOLD' },
+  PAAS:     { tv: 'pan-american-silver',        bg: '#334155', fg: '#E2E8F0', label: 'PAAS' },
+  HL:       { tv: 'hecla-mining',               bg: '#475569', fg: '#F8FAFC', label: 'HL' },
+  CDE:      { tv: 'coeur-mining',               bg: '#1F2937', fg: '#CBD5E1', label: 'CDE' },
+  GLD:      { tv: 'spdr',                       bg: '#A16207', fg: '#FEF08A', label: 'GLD' },
+  SLV:      { tv: 'ishares',                    bg: '#475569', fg: '#FFFFFF', label: 'SLV' },
 };
 
 export function getOperatorTicker(operatorName = '') {
@@ -82,33 +82,73 @@ const SIZE_CLASSES = {
 };
 
 export default function CompanyLogo({ ticker = '', name = '', size = 'md', className = '' }) {
-  const [fallbackStep, setFallbackStep] = useState(0);
+  const [imgError, setImgError] = useState(false);
   const code = String(ticker || '').toUpperCase().trim();
   const brand = COMPANY_BRANDS[code] || {
-    domain: null,
+    tv: null,
     bg: '#1F2937',
     fg: '#D4A14E',
     label: code.slice(0, 4) || '?',
   };
   const sz = SIZE_CLASSES[size] || SIZE_CLASSES.md;
 
-  const logoUrl =
-    brand.domain && fallbackStep === 0
-      ? `https://logo.clearbit.com/${brand.domain}`
-      : brand.domain && fallbackStep === 1
-      ? `https://www.google.com/s2/favicons?domain=${brand.domain}&sz=128`
-      : null;
+  if (code === 'YPF') {
+    return (
+      <span
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-[#003E78]/40 dark:border-white/15 bg-[#00529B] shadow-sm select-none ${sz.box} ${className}`}
+        title={name || 'YPF'}
+        aria-label={name || 'YPF'}
+      >
+        <svg viewBox="0 0 64 64" className="h-full w-full" role="img" aria-label="YPF">
+          <rect width="64" height="64" fill="#00529B" />
+          <text
+            x="32"
+            y="40"
+            textAnchor="middle"
+            fill="#FFFFFF"
+            fontFamily="Inter, system-ui, -apple-system, Arial, sans-serif"
+            fontWeight="800"
+            fontSize="22"
+            letterSpacing="0.5"
+          >
+            YPF
+          </text>
+          <rect x="12" y="45" width="40" height="3.2" rx="1.6" fill="#60A5FA" opacity="0.95" />
+        </svg>
+      </span>
+    );
+  }
+
+  if (code === 'VIST') {
+    return (
+      <span
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-emerald-500/35 bg-[#0B1220] shadow-sm select-none ${sz.box} ${className}`}
+        title={name || 'Vista Energy'}
+        aria-label={name || 'Vista Energy'}
+      >
+        <svg viewBox="0 0 64 64" className="h-full w-full" role="img" aria-label="Vista Energy">
+          <rect width="64" height="64" fill="#0B1220" />
+          <path d="M16 20L32 46L48 20H40L32 34L24 20H16Z" fill="#22C55E" />
+          <circle cx="32" cy="18" r="3.5" fill="#4ADE80" />
+        </svg>
+      </span>
+    );
+  }
+
+  const logoUrl = brand.tv && !imgError
+    ? `https://s3-symbol-logo.tradingview.com/${brand.tv}--big.svg`
+    : null;
 
   if (logoUrl) {
     return (
       <span
-        className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-lightBorder/70 dark:border-darkBorder bg-white dark:bg-slate-200/95 ${sz.box} ${className}`}
+        className={`inline-flex shrink-0 items-center justify-center overflow-hidden border border-lightBorder/60 dark:border-white/10 bg-lightBg/40 dark:bg-white/[0.04] ${sz.box} ${className}`}
         title={name || code}
       >
         <img
           src={logoUrl}
           alt={name || code}
-          onError={() => setFallbackStep((prev) => prev + 1)}
+          onError={() => setImgError(true)}
           loading="lazy"
           className="h-full w-full object-contain p-0.5"
         />
