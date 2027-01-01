@@ -13,7 +13,7 @@ export const translations = {
       calculators: 'Simuladores',
       vacaMuerta: 'Vaca Muerta',
       noticias: 'Noticias',
-      jobs: 'Empleo',
+      jobs: 'Oportunidades',
     },
     header: {
       searchAria: 'Buscar en BarrilAR',
@@ -211,7 +211,7 @@ export const translations = {
     },
     jobs: {
       badge: 'Bolsa Laboral del Sector',
-      title: 'Empleo',
+      title: 'Oportunidades',
       subtitle: 'Vacantes reales de energía, oil & gas, Vaca Muerta, litio, cobre, oro y minería a nivel global',
       lastUpdated: 'Última actualización',
       searchPlaceholder: 'Puesto, empresa o palabra clave...',

@@ -11,7 +11,7 @@ export const FORMACION_DATA = [
     modalidad: 'A distancia',
     costo: 'Gratuita',
     descripcion: 'Programas de becas, cursos técnicos y formación en energía y Vaca Muerta.',
-    url: 'https://www.fundacionypf.org/',
+    url: 'https://fundacionypf.org/',
   },
   {
     id: 'ar-iapg',

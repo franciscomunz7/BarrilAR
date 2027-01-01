@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
-import { Clock, ExternalLink, GraduationCap, MapPin, RotateCcw, Wallet } from 'lucide-react';
+import { ChevronDown, ChevronUp, Clock, ExternalLink, GraduationCap, MapPin, RotateCcw, Wallet } from 'lucide-react';
 import { FORMACION_DATA } from '../data/formacion';
 
+const FORMACION_BATCH = 6;
 const REGIONES = ['Todas', 'Argentina', 'Latam', 'Mundial'];
 const TIPOS = [
   'Todos',
@@ -17,6 +18,7 @@ export default function FormacionSection() {
   const [pais, setPais] = useState('Todos');
   const [tipo, setTipo] = useState('Todos');
   const [modalidad, setModalidad] = useState('Todas');
+  const [visibleCount, setVisibleCount] = useState(FORMACION_BATCH);
 
   const paisesDisponibles = useMemo(() => {
     const base =
@@ -30,6 +32,7 @@ export default function FormacionSection() {
   const handleRegionChange = (nextRegion) => {
     setRegion(nextRegion);
     setPais('Todos');
+    setVisibleCount(FORMACION_BATCH);
   };
 
   const hasActiveFilters =
@@ -40,6 +43,7 @@ export default function FormacionSection() {
     setPais('Todos');
     setTipo('Todos');
     setModalidad('Todas');
+    setVisibleCount(FORMACION_BATCH);
   };
 
   const filtered = useMemo(() => {
@@ -52,10 +56,13 @@ export default function FormacionSection() {
     });
   }, [region, pais, tipo, modalidad]);
 
+  const visibleItems = filtered.slice(0, visibleCount);
+  const remaining = Math.max(0, filtered.length - visibleCount);
+
   return (
     <section
       id="formacion"
-      className="scroll-mt-24 rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-5"
+      className="scroll-mt-24 rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-4 sm:p-5 space-y-4"
     >
       <div className="flex items-start gap-2.5">
         <GraduationCap className="h-4 w-4 text-amberOil shrink-0 mt-1" />
@@ -85,7 +92,10 @@ export default function FormacionSection() {
 
         <select
           value={pais}
-          onChange={(e) => setPais(e.target.value)}
+          onChange={(e) => {
+            setPais(e.target.value);
+            setVisibleCount(FORMACION_BATCH);
+          }}
           aria-label="Filtrar por país"
           className="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-xs font-medium focus:outline-none focus:border-amberOil cursor-pointer"
         >
@@ -98,7 +108,10 @@ export default function FormacionSection() {
 
         <select
           value={tipo}
-          onChange={(e) => setTipo(e.target.value)}
+          onChange={(e) => {
+            setTipo(e.target.value);
+            setVisibleCount(FORMACION_BATCH);
+          }}
           aria-label="Filtrar por tipo"
           className="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-xs font-medium focus:outline-none focus:border-amberOil cursor-pointer"
         >
@@ -111,7 +124,10 @@ export default function FormacionSection() {
 
         <select
           value={modalidad}
-          onChange={(e) => setModalidad(e.target.value)}
+          onChange={(e) => {
+            setModalidad(e.target.value);
+            setVisibleCount(FORMACION_BATCH);
+          }}
           aria-label="Filtrar por modalidad"
           className="rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-xs font-medium focus:outline-none focus:border-amberOil cursor-pointer"
         >
@@ -154,63 +170,88 @@ export default function FormacionSection() {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          {filtered.map((item) => (
-            <article
-              key={item.id}
-              className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 hover:border-amberOil/60 p-4 flex flex-col justify-between gap-3 transition-colors"
-            >
-              <div className="space-y-2">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <h3 className="text-xs sm:text-sm font-bold leading-snug text-lightText dark:text-darkText">
-                      {item.institucion}
-                    </h3>
-                    <div className="text-[11px] font-medium text-amberOil mt-0.5 truncate">
-                      {item.nombre}
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {visibleItems.map((item) => (
+              <article
+                key={item.id}
+                className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 hover:border-amberOil/60 p-3.5 sm:p-4 flex flex-col h-full gap-2 transition-colors"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <h3 className="text-sm font-bold leading-snug text-lightText dark:text-darkText">
+                        {item.institucion}
+                      </h3>
+                      <div className="text-xs font-medium text-amberOil mt-0.5 truncate">
+                        {item.nombre}
+                      </div>
                     </div>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-lightBorder dark:border-darkBorder px-2 py-0.5 text-[10px] font-medium text-lightMuted dark:text-darkMuted shrink-0 whitespace-nowrap">
+                      <MapPin className="h-2.5 w-2.5 text-amberOil" />
+                      {item.pais}
+                    </span>
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-lightBorder dark:border-darkBorder px-2 py-0.5 text-[10px] font-medium text-lightMuted dark:text-darkMuted shrink-0 whitespace-nowrap">
-                    <MapPin className="h-2.5 w-2.5 text-amberOil" />
-                    {item.pais}
-                  </span>
+
+                  <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-medium">
+                    <span className="rounded-full bg-amberOil/15 text-amberOil px-2 py-0.5">
+                      {item.tipo}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-lightBorder dark:border-darkBorder px-2 py-0.5 text-lightMuted dark:text-darkMuted">
+                      <Clock className="h-2.5 w-2.5" />
+                      {item.duracion}
+                    </span>
+                    <span className="rounded-full border border-lightBorder dark:border-darkBorder px-2 py-0.5 text-lightMuted dark:text-darkMuted">
+                      {item.modalidad}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-lightBorder dark:border-darkBorder px-2 py-0.5 text-lightMuted dark:text-darkMuted">
+                      <Wallet className="h-2.5 w-2.5" />
+                      {item.costo}
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-lightMuted dark:text-darkMuted leading-snug line-clamp-1">
+                    {item.descripcion}
+                  </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-medium">
-                  <span className="rounded-full bg-amberOil/15 text-amberOil px-2 py-0.5">
-                    {item.tipo}
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-lightBorder dark:border-darkBorder px-2 py-0.5 text-lightMuted dark:text-darkMuted">
-                    <Clock className="h-2.5 w-2.5" />
-                    {item.duracion}
-                  </span>
-                  <span className="rounded-full border border-lightBorder dark:border-darkBorder px-2 py-0.5 text-lightMuted dark:text-darkMuted">
-                    {item.modalidad}
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-lightBorder dark:border-darkBorder px-2 py-0.5 text-lightMuted dark:text-darkMuted">
-                    <Wallet className="h-2.5 w-2.5" />
-                    {item.costo}
-                  </span>
+                <div className="mt-auto pt-2 border-t border-lightBorder/60 dark:border-darkBorder/60 flex justify-end">
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-amberOil hover:text-amberOil-hover transition-colors"
+                  >
+                    Ver en sitio oficial
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
                 </div>
+              </article>
+            ))}
+          </div>
 
-                <p className="text-[11px] text-lightMuted dark:text-darkMuted leading-snug line-clamp-1">
-                  {item.descripcion}
-                </p>
-              </div>
-
-              <div className="pt-2 border-t border-lightBorder/60 dark:border-darkBorder/60 flex justify-end">
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-amberOil hover:text-amberOil-hover transition-colors"
+          {filtered.length > FORMACION_BATCH && (
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2 pt-1">
+              {remaining > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + FORMACION_BATCH)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-4 py-2 text-xs font-semibold hover:border-amberOil hover:text-amberOil transition-colors no-underline"
                 >
-                  Ver en sitio oficial
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </article>
-          ))}
+                  Mostrar más ({remaining} restantes) <ChevronDown className="h-3.5 w-3.5" />
+                </button>
+              )}
+              {visibleCount > FORMACION_BATCH && (
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(FORMACION_BATCH)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-4 py-2 text-xs font-medium text-lightMuted dark:text-darkMuted hover:border-amberOil hover:text-amberOil transition-colors no-underline"
+                >
+                  Mostrar menos <ChevronUp className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+          )}
         </div>
       )}
 

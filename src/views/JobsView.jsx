@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpDown,
-  Briefcase,
   Building2,
   ChevronDown,
   ChevronUp,
   ExternalLink,
   FileText,
+  Globe,
+  Handshake,
   Info,
   MapPin,
   Search,
@@ -16,7 +17,8 @@ import CompanyLogo from '../components/CompanyLogo';
 import FormacionSection from '../components/FormacionSection';
 import { useLanguage } from '../i18n/LanguageContext';
 
-const JOBS_BATCH = 12;
+const JOBS_BATCH = 2;
+const PORTALS_BATCH = 4;
 
 const REGIONS = ['Todas', 'Argentina', 'Brasil', 'EE. UU.', 'Europa', 'Global / Otros'];
 const SECTORS = ['Todos', 'Petróleo y Gas', 'Litio', 'Cobre', 'Oro / Minería', 'Energía / Otros'];
@@ -212,6 +214,7 @@ export default function JobsView() {
   const [modalityFilter, setModalityFilter] = useState('Todas');
   const [sortOrder, setSortOrder] = useState('desc');
   const [visibleCount, setVisibleCount] = useState(JOBS_BATCH);
+  const [visiblePortalsCount, setVisiblePortalsCount] = useState(PORTALS_BATCH);
 
   useEffect(() => {
     let cancelled = false;
@@ -270,12 +273,11 @@ export default function JobsView() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
         <div>
-          <div className="flex items-center gap-2 text-amberOil mb-1">
-            <Briefcase className="h-4 w-4" />
-            <span className="text-xs font-semibold uppercase tracking-wider">{t.jobs.badge}</span>
-          </div>
           <h1 className="text-2xl font-bold tracking-tight">{t.jobs.title}</h1>
-          <p className="text-sm text-lightMuted dark:text-darkMuted">{t.jobs.subtitle}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-amberOil mt-0.5">
+            Vacantes
+          </p>
+          <p className="text-sm text-lightMuted dark:text-darkMuted mt-1">{t.jobs.subtitle}</p>
         </div>
         {payload.lastUpdated && (
           <p className="text-[11px] text-lightMuted dark:text-darkMuted tabular-nums shrink-0">
@@ -398,15 +400,15 @@ export default function JobsView() {
           <div className="text-xs text-lightMuted dark:text-darkMuted">
             {filtered.length} {t.jobs.resultsCount}
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {visibleJobs.map((job, idx) => {
               const safeUrl = isSafeUrl(job?.url) ? job.url : null;
               return (
                 <article
                   key={job?.id ?? `job-${idx}`}
-                  className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 flex flex-col justify-between gap-4 hover:border-amberOil/50 transition-colors"
+                  className="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3.5 sm:p-4 flex flex-col h-full gap-2 hover:border-amberOil/50 transition-colors"
                 >
-                  <div className="space-y-2.5">
+                  <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
                       <span className={`rounded-full px-2 py-0.5 ${getSectorBadgeClass(job?.sector)}`}>
                         {job?.sector || 'Energía / Otros'}
@@ -422,7 +424,7 @@ export default function JobsView() {
                       </span>
                     </div>
 
-                    <h2 className="text-sm sm:text-[15px] font-bold leading-snug">
+                    <h2 className="text-sm font-bold leading-snug">
                       {job?.title || 'Sin título'}
                     </h2>
 
@@ -442,7 +444,7 @@ export default function JobsView() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-lightBorder/60 dark:border-darkBorder/60">
+                  <div className="mt-auto flex items-center justify-between gap-2 pt-2.5 border-t border-lightBorder/60 dark:border-darkBorder/60">
                     <span className="text-[11px] text-lightMuted dark:text-darkMuted tabular-nums">
                       {formatJobDate(job?.publishedAt)}
                     </span>
@@ -489,89 +491,89 @@ export default function JobsView() {
       )}
 
       {/* Official Career Portals */}
-      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-5">
-        <div>
-          <h2 className="text-base font-semibold">{t.jobs.portalsTitle}</h2>
-          <p className="text-xs text-lightMuted dark:text-darkMuted">{t.jobs.portalsSub}</p>
-        </div>
-
-        <div className="space-y-4">
-          <div className="space-y-2.5">
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
-              {t.jobs.portalsGroupArgentina}
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {OFFICIAL_PORTALS_AR.map((portal) => (
-                <a
-                  key={portal.name}
-                  href={portal.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 hover:border-amberOil/60 p-3.5 flex items-start justify-between gap-2.5 transition-colors group"
-                >
-                  <div className="flex items-start gap-2.5 min-w-0">
-                    <CompanyLogo ticker={portal.ticker} name={portal.name} size="sm" />
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold leading-snug group-hover:text-amberOil transition-colors">
-                        {portal.name}
-                      </div>
-                      <span className="inline-block mt-1 rounded-full border border-lightBorder dark:border-darkBorder px-1.5 py-0.5 text-[10px] font-medium text-lightMuted dark:text-darkMuted">
-                        {portal.badge}
-                      </span>
-                      <div className="text-[11px] text-lightMuted dark:text-darkMuted leading-snug mt-1">
-                        {portal.focus}
-                      </div>
-                    </div>
-                  </div>
-                  <ExternalLink className="h-3.5 w-3.5 text-lightMuted dark:text-darkMuted group-hover:text-amberOil shrink-0 mt-0.5" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-2.5 pt-2 border-t border-lightBorder/60 dark:border-darkBorder/60">
-            <h3 className="text-[11px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
-              {t.jobs.portalsGroupGlobal}
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {OFFICIAL_PORTALS_GLOBAL.map((portal) => (
-                <a
-                  key={portal.name}
-                  href={portal.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 hover:border-amberOil/60 p-3.5 flex items-start justify-between gap-2.5 transition-colors group"
-                >
-                  <div className="flex items-start gap-2.5 min-w-0">
-                    <CompanyLogo ticker={portal.ticker} name={portal.name} size="sm" />
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold leading-snug group-hover:text-amberOil transition-colors">
-                        {portal.name}
-                      </div>
-                      <span className="inline-block mt-1 rounded-full border border-lightBorder dark:border-darkBorder px-1.5 py-0.5 text-[10px] font-medium text-lightMuted dark:text-darkMuted">
-                        {portal.badge}
-                      </span>
-                      <div className="text-[11px] text-lightMuted dark:text-darkMuted leading-snug mt-1">
-                        {portal.focus}
-                      </div>
-                    </div>
-                  </div>
-                  <ExternalLink className="h-3.5 w-3.5 text-lightMuted dark:text-darkMuted group-hover:text-amberOil shrink-0 mt-0.5" />
-                </a>
-              ))}
-            </div>
+      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-4 sm:p-5 space-y-4">
+        <div className="flex items-start gap-2.5">
+          <Globe className="h-4 w-4 text-amberOil shrink-0 mt-1" />
+          <div>
+            <h2 className="text-base font-semibold">{t.jobs.portalsTitle}</h2>
+            <p className="text-xs text-lightMuted dark:text-darkMuted">{t.jobs.portalsSub}</p>
           </div>
         </div>
+
+        {(() => {
+          const allPortals = [...OFFICIAL_PORTALS_AR, ...OFFICIAL_PORTALS_GLOBAL];
+          const visiblePortals = allPortals.slice(0, visiblePortalsCount);
+          const remainingPortals = Math.max(0, allPortals.length - visiblePortalsCount);
+          return (
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {visiblePortals.map((portal) => (
+                  <a
+                    key={portal.name}
+                    href={portal.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 hover:border-amberOil/60 p-3.5 sm:p-4 flex flex-col h-full gap-2 transition-colors group"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <CompanyLogo ticker={portal.ticker} name={portal.name} size="sm" />
+                        <div className="min-w-0 space-y-1">
+                          <div className="text-sm font-bold leading-snug group-hover:text-amberOil transition-colors">
+                            {portal.name}
+                          </div>
+                          <span className="inline-block rounded-full border border-lightBorder dark:border-darkBorder px-2 py-0.5 text-[10px] font-medium text-lightMuted dark:text-darkMuted">
+                            {portal.badge}
+                          </span>
+                        </div>
+                      </div>
+                      <ExternalLink className="h-3.5 w-3.5 text-lightMuted dark:text-darkMuted group-hover:text-amberOil shrink-0 mt-0.5" />
+                    </div>
+                    <p className="text-xs text-lightMuted dark:text-darkMuted leading-snug mt-auto">
+                      {portal.focus}
+                    </p>
+                  </a>
+                ))}
+              </div>
+
+              {allPortals.length > PORTALS_BATCH && (
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-2 pt-1">
+                  {remainingPortals > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setVisiblePortalsCount((prev) => prev + PORTALS_BATCH)}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-4 py-2 text-xs font-semibold hover:border-amberOil hover:text-amberOil transition-colors no-underline"
+                    >
+                      {t.common.showMore} ({remainingPortals} {t.common.remaining}) <ChevronDown className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                  {visiblePortalsCount > PORTALS_BATCH && (
+                    <button
+                      type="button"
+                      onClick={() => setVisiblePortalsCount(PORTALS_BATCH)}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-4 py-2 text-xs font-medium text-lightMuted dark:text-darkMuted hover:border-amberOil hover:text-amberOil transition-colors no-underline"
+                    >
+                      {t.common.showLess} <ChevronUp className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })()}
       </section>
 
       {/* Formacion & Capacitacion */}
       <FormacionSection />
 
       {/* Tenders & Suppliers */}
-      <section id="licitaciones-proveedores" className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-5 scroll-mt-24">
-        <div>
-          <h2 className="text-base font-semibold">{t.jobs.tendersTitle}</h2>
-          <p className="text-xs text-lightMuted dark:text-darkMuted">{t.jobs.tendersSub}</p>
+      <section id="licitaciones-proveedores" className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-4 sm:p-5 space-y-4 scroll-mt-24">
+        <div className="flex items-start gap-2.5">
+          <Handshake className="h-4 w-4 text-amberOil shrink-0 mt-1" />
+          <div>
+            <h2 className="text-base font-semibold">{t.jobs.tendersTitle}</h2>
+            <p className="text-xs text-lightMuted dark:text-darkMuted">{t.jobs.tendersSub}</p>
+          </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {TENDER_PORTALS.map((portal) => {
@@ -582,23 +584,25 @@ export default function JobsView() {
                 href={portal.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 hover:border-amberOil/60 p-3.5 flex items-start justify-between gap-2.5 transition-colors group"
+                className="rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 hover:border-amberOil/60 p-3.5 sm:p-4 flex flex-col h-full gap-2 transition-colors group"
               >
-                <div className="flex items-start gap-2.5 min-w-0">
-                  <FileText className="h-4 w-4 text-amberOil shrink-0 mt-0.5" />
-                  <div className="min-w-0">
-                    <div className="text-xs font-bold leading-snug group-hover:text-amberOil transition-colors">
-                      {item.title}
-                    </div>
-                    <span className="inline-block mt-1 rounded-full border border-lightBorder dark:border-darkBorder px-1.5 py-0.5 text-[10px] font-medium text-lightMuted dark:text-darkMuted">
-                      {item.badge}
-                    </span>
-                    <div className="text-[11px] text-lightMuted dark:text-darkMuted leading-snug mt-1">
-                      {item.description}
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <FileText className="h-4 w-4 text-amberOil shrink-0 mt-0.5" />
+                    <div className="min-w-0 space-y-1">
+                      <div className="text-sm font-bold leading-snug group-hover:text-amberOil transition-colors">
+                        {item.title}
+                      </div>
+                      <span className="inline-block rounded-full border border-lightBorder dark:border-darkBorder px-2 py-0.5 text-[10px] font-medium text-lightMuted dark:text-darkMuted">
+                        {item.badge}
+                      </span>
                     </div>
                   </div>
+                  <ExternalLink className="h-3.5 w-3.5 text-lightMuted dark:text-darkMuted group-hover:text-amberOil shrink-0 mt-0.5" />
                 </div>
-                <ExternalLink className="h-3.5 w-3.5 text-lightMuted dark:text-darkMuted group-hover:text-amberOil shrink-0 mt-0.5" />
+                <p className="text-xs text-lightMuted dark:text-darkMuted leading-snug mt-auto">
+                  {item.description}
+                </p>
               </a>
             );
           })}
