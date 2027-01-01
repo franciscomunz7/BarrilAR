@@ -59,6 +59,24 @@ export default function HomeView({
   const [range, setRange] = useState('1A');
   const [stocksMode, setStocksMode] = useState('cards');
   const [selectedMover, setSelectedMover] = useState(null);
+  const [featuredBonds, setFeaturedBonds] = useState([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`./data/bonds.json?t=${Date.now()}`, { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !Array.isArray(data?.items)) return;
+        const picked = data.items
+          .filter((b) => b && b.symbol && Number.isFinite(Number(b.price)) && Number.isFinite(Number(b.change1d)))
+          .slice(0, 5);
+        setFeaturedBonds(picked);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (!selectedMover) return;
@@ -290,11 +308,11 @@ export default function HomeView({
         onOpenNewsTab={() => onNavigate('noticias')}
       />
 
-      {/* 3. SECOND TICKER: Commodities & Referencias (Auto-scroll + pause + drag) */}
+      {/* 3. SECOND TICKER: Commodities, Bonos & ONs (Auto-scroll + pause + drag) */}
       <section className="rounded-2xl border border-[#E2D6BF]/60 dark:border-white/[0.05] bg-lightCard dark:bg-darkCard p-3">
         <div className="flex items-center justify-between mb-2 px-1">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
-            {t.home.commoditiesStrip} ({currency})
+            COMMODITIES, BONOS & ONs ({currency})
           </span>
           <button
             type="button"
@@ -329,6 +347,37 @@ export default function HomeView({
                   </div>
                   <div className="text-[11px] font-medium text-lightMuted dark:text-darkMuted tabular-nums">
                     {formatMoney(b.priceUsd, currency, rates)}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+          {featuredBonds.map((bond) => {
+            const up = Number(bond.change1d || 0) >= 0;
+            return (
+              <button
+                key={`bond-${bond.symbol}`}
+                type="button"
+                onClick={() => onNavigate('bonos')}
+                className="shrink-0 h-[54px] min-w-[168px] flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amber-700/35 dark:hover:border-amber-500/35 transition-colors duration-200 text-left"
+              >
+                <CompanyLogo ticker={bond.logoTicker || bond.issuer} name={bond.issuer} size="sm" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-xs font-bold truncate">{bond.symbol}</span>
+                    <span
+                      className={`inline-flex items-center text-[10px] font-semibold tabular-nums shrink-0 ${
+                        up ? 'text-up' : 'text-down'
+                      }`}
+                    >
+                      {up ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
+                      {formatNumber(Math.abs(bond.change1d || 0), 2)}%
+                    </span>
+                  </div>
+                  <div className="text-[11px] font-medium text-lightMuted dark:text-darkMuted tabular-nums truncate">
+                    {Number.isFinite(Number(bond.tir))
+                      ? `TIR ${formatNumber(bond.tir, 1)}%`
+                      : `US$ ${formatNumber(bond.price, 2)} · c/100`}
                   </div>
                 </div>
               </button>

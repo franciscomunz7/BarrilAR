@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowDown, ArrowUp, ArrowUpDown, TrendingDown } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, Droplets, TrendingDown } from 'lucide-react';
 import { convertFromUsd, formatMoney, formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
 import InfoTip from './InfoTip';
@@ -168,10 +168,13 @@ export default function MarketsProPanels({ markets, currency, rates, isDark }) {
       {/* Crude Qualities Table */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
         <div className="mb-4">
-          <h2 className="text-base font-semibold">
-            Calidades de Crudo Internacional y Local
-            <InfoTip text="A mayor gravedad °API el crudo es más liviano; a menor % de azufre es más dulce y fácil de refinar." />
-          </h2>
+          <div className="flex items-center gap-2 mb-1">
+            <Droplets className="h-4 w-4 text-amberOil shrink-0" />
+            <h2 className="text-base font-semibold flex items-center gap-1.5">
+              Calidades de Crudo Internacional y Local
+              <InfoTip text="A mayor gravedad °API el crudo es más liviano; a menor % de azufre es más dulce y fácil de refinar." />
+            </h2>
+          </div>
           <p className="text-xs text-lightMuted dark:text-darkMuted">
             Comparativa técnica incluyendo los crudos argentinos Medanito (Vaca Muerta) y Escalante (Golfo San Jorge)
           </p>
