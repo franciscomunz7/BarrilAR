@@ -152,12 +152,31 @@ export default function App() {
   }, [isDark]);
 
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const [scrollBtnBottom, setScrollBtnBottom] = useState(null);
 
   useEffect(() => {
-    const onScroll = () => setShowScrollTop(window.scrollY > 350);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    const updateScrollBtn = () => {
+      setShowScrollTop(window.scrollY > 350);
+      if (window.innerWidth < 768) {
+        setScrollBtnBottom(null);
+        return;
+      }
+      const footer = document.querySelector('footer');
+      if (!footer) {
+        setScrollBtnBottom(24);
+        return;
+      }
+      const footerRect = footer.getBoundingClientRect();
+      const overlap = Math.max(0, window.innerHeight - footerRect.top);
+      setScrollBtnBottom(overlap > 0 ? overlap + 16 : 24);
+    };
+    window.addEventListener('scroll', updateScrollBtn, { passive: true });
+    window.addEventListener('resize', updateScrollBtn, { passive: true });
+    updateScrollBtn();
+    return () => {
+      window.removeEventListener('scroll', updateScrollBtn);
+      window.removeEventListener('resize', updateScrollBtn);
+    };
   }, []);
 
   useEffect(() => {
@@ -632,7 +651,8 @@ export default function App() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Volver arriba"
-        className={`fixed bottom-5 md:bottom-24 lg:bottom-28 right-4 z-40 w-9 h-9 md:w-10 md:h-10 rounded-xl flex items-center justify-center backdrop-blur-md border transition-all duration-300 bg-[#FFFDF8]/75 border-amber-700/30 text-amber-700 hover:bg-amber-700/10 dark:bg-zinc-950/60 dark:border-amber-500/30 dark:text-amber-400/90 dark:hover:bg-amber-500/15 ${
+        style={scrollBtnBottom !== null ? { bottom: `${scrollBtnBottom}px` } : undefined}
+        className={`fixed bottom-5 right-4 md:right-6 z-40 w-9 h-9 md:w-10 md:h-10 rounded-xl flex items-center justify-center backdrop-blur-md border transition-all duration-300 bg-[#FFFDF8]/75 border-amber-700/30 text-amber-700 hover:bg-amber-700/10 dark:bg-zinc-950/60 dark:border-amber-500/30 dark:text-amber-400/90 dark:hover:bg-amber-500/15 ${
           showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'
         }`}
       >
