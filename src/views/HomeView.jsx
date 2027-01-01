@@ -196,15 +196,15 @@ export default function HomeView({
   return (
     <div className="space-y-5">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-2xl border border-lightBorder/80 dark:border-darkBorder/80 bg-gradient-to-b from-lightCard via-lightCard/90 to-lightBg/70 dark:from-darkCard dark:via-darkCard/90 dark:to-darkBg/70 px-4 py-6 sm:px-8 sm:py-9 text-center flex flex-col items-center">
+      <section className="relative overflow-hidden rounded-2xl border border-lightBorder/80 dark:border-darkBorder/80 bg-gradient-to-b from-lightCard via-lightCard/90 to-lightBg/70 dark:from-darkCard dark:via-darkCard/90 dark:to-darkBg/70 px-4 py-5 sm:px-8 sm:py-7 text-center flex flex-col items-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-10 mx-auto h-44 w-72 sm:w-[28rem] rounded-full bg-amberOil/15 dark:bg-amberOil/20 blur-3xl"
+          className="pointer-events-none absolute inset-x-0 -top-10 mx-auto h-40 w-72 sm:w-[28rem] rounded-full bg-amberOil/15 dark:bg-amberOil/20 blur-3xl"
         />
-        <div className="relative z-10 flex flex-col items-center gap-3 sm:gap-3.5">
+        <div className="relative z-10 flex flex-col items-center gap-2.5 sm:gap-3">
           <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-lightMuted dark:text-darkMuted">
             <span className="h-1.5 w-1.5 rounded-full bg-amberOil animate-pulse" aria-hidden="true" />
-            <span>BARRILAR · ENERGÍA &amp; MINERÍA GLOBAL</span>
+            <span>ENERGÍA &amp; MINERÍA GLOBAL</span>
           </div>
 
           <h1 className="max-w-3xl text-xl sm:text-3xl font-bold tracking-tight leading-tight text-lightText dark:text-darkText">
@@ -216,16 +216,8 @@ export default function HomeView({
           </h1>
 
           <p className="max-w-2xl text-xs sm:text-sm text-lightMuted dark:text-darkMuted leading-relaxed">
-            El pulso en tiempo real del petróleo, gas, litio y minería global, desde un solo panel.
+            Datos en tiempo real de petróleo, gas, litio y minería a escala global.
           </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] text-lightMuted/90 dark:text-darkMuted/90 pt-0.5">
-            <span>Fuentes oficiales y de mercado</span>
-            <span aria-hidden="true" className="opacity-45">|</span>
-            <span>Actualización automática</span>
-            <span aria-hidden="true" className="opacity-45">|</span>
-            <span>Acceso libre sin registro</span>
-          </div>
         </div>
       </section>
 
