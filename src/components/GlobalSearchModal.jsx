@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
+import { FORMACION_DATA } from '../data/formacion';
 import { useLanguage } from '../i18n/LanguageContext';
 
 function normalizeText(str) {
@@ -10,10 +11,22 @@ function normalizeText(str) {
     .trim();
 }
 
+function matchesQuery(haystack, normalizedQuery) {
+  if (!normalizedQuery) return false;
+  const normHay = normalizeText(haystack);
+  if (normHay.includes(normalizedQuery)) return true;
+  const compactQuery = normalizedQuery.replace(/\s+/g, '');
+  if (compactQuery.length >= 3 && normHay.replace(/\s+/g, '').includes(compactQuery)) {
+    return true;
+  }
+  return false;
+}
+
 const GROUP_ORDER = [
   'Secciones',
   'Mercados / Commodities',
   'Acciones',
+  'Oportunidades & Formación',
   'Noticias',
   'Glosario',
 ];
@@ -34,7 +47,24 @@ export default function GlobalSearchModal({
 }) {
   const { t } = useLanguage();
   const [query, setQuery] = useState('');
+  const [jobsList, setJobsList] = useState([]);
   const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (!open || jobsList.length > 0) return;
+    let active = true;
+    fetch('./data/jobs.json', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data?.jobs)) {
+          setJobsList(data.jobs);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [open, jobsList.length]);
 
   useEffect(() => {
     if (!open) {
@@ -116,20 +146,56 @@ export default function GlobalSearchModal({
       },
       {
         title: t.nav.calculators,
-        sub: 'Conversor de unidades, Crack Spread 3-2-1 y simuladores',
-        keywords: 'simuladores simulators calculadoras conversor unidades barril bbl crack spread simulador herramienta litio cobre',
+        sub: 'Conversor de unidades, De dinero a energía, Crack Spread 3-2-1 y simuladores',
+        keywords: 'simuladores simulators calculadoras conversor unidades barril bbl crack spread simulador herramienta litio cobre dinero energia pozo surtidor',
+        action: () => onNavigate('calculators'),
+      },
+      {
+        title: 'De dinero a energía',
+        sub: 'Convertí ARS, USD o EUR a barriles Brent, litros de nafta/gasoil, tanques y km',
+        keywords: 'de dinero a energia ars usd eur barriles brent litros nafta gasoil tanques kilometros surtidor simulador calculadora',
+        action: () => onNavigate('calculators'),
+      },
+      {
+        title: 'Conversor Energético Completo',
+        sub: 'Equivalencias rápidas entre barriles, litros, energía y volumen',
+        keywords: 'conversor energetico completo barril bbl litro galon m3 tonelada boe mmbtu btu mwh calculadora',
+        action: () => onNavigate('calculators'),
+      },
+      {
+        title: 'Simulador “De Barril a Surtidor”',
+        sub: 'Incidencia del precio internacional del crudo y tipo de cambio en un litro de combustible',
+        keywords: 'simulador de barril a surtidor nafta gasoil combustible precio dolar tipo de cambio',
+        action: () => onNavigate('calculators'),
+      },
+      {
+        title: 'Calculadora de Crack Spread 3-2-1',
+        sub: 'Margen bruto teórico de refinación (Crudo, Gasolina RBOB y Diésel ULSD)',
+        keywords: 'crack spread 3-2-1 refineria margen bruto crudo gasolina rbob diesel ulsd calculadora',
+        action: () => onNavigate('calculators'),
+      },
+      {
+        title: 'Simulador Económico de Pozo / Producción',
+        sub: 'Modelo a 5 años para evaluar rentabilidad Shale (Vaca Muerta) vs. Convencional',
+        keywords: 'simulador economico de pozo produccion petrolera shale vaca muerta convencional capex breakeven',
+        action: () => onNavigate('calculators'),
+      },
+      {
+        title: 'Simulador de Valor de Extracción',
+        sub: 'Estimación bruta ilustrativa para cobre, oro y litio LCE',
+        keywords: 'simulador valor de extraccion mineria cobre oro litio lce tonelaje ley pureza',
         action: () => onNavigate('calculators'),
       },
       {
         title: t.vacaMuerta.title,
         sub: 'Indicadores nacionales, mapa interactivo, producción shale y bloques',
-        keywords: 'vaca muerta argentina panorama energetico nacional neuquen rio negro mendoza la pampa shale mapa cuenca',
+        keywords: 'vaca muerta vacamuerta argentina panorama energetico nacional neuquen rio negro mendoza la pampa shale mapa cuenca',
         action: () => onNavigate('vaca-muerta'),
       },
       {
         title: `${t.vacaMuerta.operatorsRanking} (Vaca Muerta)`,
         sub: 'Operadoras por Petróleo, Gas Natural y Energía / General',
-        keywords: 'ranking operadoras operators ypf vista pan american tecpetrol total shell chevron vaca muerta',
+        keywords: 'ranking operadoras operators ypf vista pan american tecpetrol total shell chevron vaca muerta vacamuerta',
         action: () => onNavigate('vaca-muerta', 'ranking-operadoras'),
       },
       {
@@ -140,14 +206,20 @@ export default function GlobalSearchModal({
       },
       {
         title: t.nav.jobs,
-        sub: 'Vacantes de energía, oil & gas, Vaca Muerta, litio, cobre y minería',
-        keywords: 'empleo trabajo vacantes carreras jobs empregos cv postular vaca muerta litio mineria adzuna',
+        sub: 'Vacantes, portales oficiales, formación y licitaciones del sector',
+        keywords: 'oportunidades trabajo vacantes carreras jobs empregos cv postular vaca muerta litio mineria adzuna portales oficiales ypf shell',
         action: () => onNavigate('jobs'),
+      },
+      {
+        title: 'Formación y Educación',
+        sub: 'Cursos, becas, tecnicaturas y carreras universitarias de energía y minería',
+        keywords: 'formacion educacion cursos becas capacitacion universidad tecnicatura posgrado fundacion ypf iapg uba itba unco utn',
+        action: () => onNavigate('jobs', 'formacion'),
       },
       {
         title: t.jobs.tendersTitle,
         sub: t.jobs.tendersSub,
-        keywords: 'licitaciones proveedores compras enarsa ypf pampa compr.ar neuquen neuquen gyp licitacion proveedores compras tender',
+        keywords: 'licitaciones proveedores compras enarsa ypf pampa compr.ar neuquen gyp licitacion proveedores compras tender',
         action: () => onNavigate('jobs', 'licitaciones-proveedores'),
       },
       {
@@ -170,6 +242,7 @@ export default function GlobalSearchModal({
     Secciones: t.search.groupSections,
     'Mercados / Commodities': t.search.groupMarkets,
     Acciones: t.search.groupStocks,
+    'Oportunidades & Formación': t.nav.jobs,
     Noticias: t.search.groupNews,
     Glosario: t.search.groupGlossary,
   };
@@ -182,13 +255,13 @@ export default function GlobalSearchModal({
       Secciones: [],
       'Mercados / Commodities': [],
       Acciones: [],
+      'Oportunidades & Formación': [],
       Noticias: [],
       Glosario: [],
     };
 
     sectionsIndex.forEach((sec) => {
-      const hay = normalizeText(`${sec.title} ${sec.sub} ${sec.keywords}`);
-      if (hay.includes(q)) {
+      if (matchesQuery(`${sec.title} ${sec.sub} ${sec.keywords}`, q)) {
         buckets.Secciones.push({
           title: sec.title,
           sub: sec.sub,
@@ -199,8 +272,7 @@ export default function GlobalSearchModal({
     });
 
     (markets?.benchmarks || []).forEach((b) => {
-      const hay = normalizeText(`${b?.name} ${b?.symbol} ${b?.category} ${b?.description}`);
-      if (hay.includes(q)) {
+      if (matchesQuery(`${b?.name} ${b?.symbol} ${b?.category} ${b?.description}`, q)) {
         buckets['Mercados / Commodities'].push({
           title: b.name,
           sub: `${b.category} · ${b.symbol}`,
@@ -214,8 +286,7 @@ export default function GlobalSearchModal({
     });
 
     (companies?.companies || []).forEach((c) => {
-      const hay = normalizeText(`${c?.ticker} ${c?.name} ${c?.country} ${c?.sector} ${c?.group}`);
-      if (hay.includes(q)) {
+      if (matchesQuery(`${c?.ticker} ${c?.name} ${c?.country} ${c?.sector} ${c?.group}`, q)) {
         buckets.Acciones.push({
           title: `${c.ticker} · ${c.name}`,
           sub: `${c.sector} · ${c.country}`,
@@ -224,6 +295,28 @@ export default function GlobalSearchModal({
             onSelectCompany?.(c.ticker);
             onNavigate('stocks');
           },
+        });
+      }
+    });
+
+    jobsList.forEach((job) => {
+      if (matchesQuery(`${job?.title} ${job?.company} ${job?.location} ${job?.country} ${job?.sector} vacante`, q)) {
+        buckets['Oportunidades & Formación'].push({
+          title: job.title,
+          sub: `${job.company} · ${job.location || job.country || 'Global'}`,
+          badge: 'Vacante',
+          action: () => onNavigate('jobs'),
+        });
+      }
+    });
+
+    FORMACION_DATA.forEach((edu) => {
+      if (matchesQuery(`${edu.nombre} ${edu.institucion} ${edu.pais} ${edu.region} ${edu.tipo} ${edu.descripcion} educacion formacion curso beca`, q)) {
+        buckets['Oportunidades & Formación'].push({
+          title: `${edu.institucion} · ${edu.nombre}`,
+          sub: `${edu.tipo} · ${edu.pais}`,
+          badge: 'Formación',
+          action: () => onNavigate('jobs', 'formacion'),
         });
       }
     });
