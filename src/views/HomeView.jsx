@@ -197,7 +197,7 @@ export default function HomeView({
   return (
     <div className="space-y-5">
       {/* Hero */}
-      <section className="group relative overflow-hidden rounded-2xl border border-lightBorder/80 dark:border-darkBorder/80 bg-gradient-to-b from-lightCard via-lightCard/90 to-lightBg/70 dark:from-darkCard dark:via-darkCard/90 dark:to-darkBg/70 px-2 sm:px-6 py-5 sm:py-6 md:py-6 lg:py-7 text-center flex flex-col items-center">
+      <section className="group relative overflow-hidden rounded-2xl border border-lightBorder/80 dark:border-darkBorder/80 bg-gradient-to-b from-lightCard via-lightCard/90 to-lightBg/70 dark:from-darkCard dark:via-darkCard/90 dark:to-darkBg/70 px-2 sm:px-6 py-4 sm:py-4 md:py-4 lg:py-5 text-center flex flex-col items-center">
         <LiquidGoldCanvas isDark={isDark} />
         <div
           aria-hidden="true"
