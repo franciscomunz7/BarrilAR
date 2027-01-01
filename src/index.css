@@ -179,37 +179,13 @@
   animation: ambientGoldDrift 22s ease-in-out infinite reverse;
 }
 
-@keyframes logoDropNudge {
-  0% {
-    transform: translate(0, 0) scale(0.6);
-    opacity: 0;
-  }
-  20% {
-    transform: translate(0.5px, 1px) scale(1);
-    opacity: 1;
-  }
-  78% {
-    transform: translate(2px, 10px) scale(0.95);
-    opacity: 0.9;
-  }
-  100% {
-    transform: translate(2.5px, 13px) scale(0.75);
-    opacity: 0;
-  }
-}
-
-.logo-drop-nudge {
-  animation: logoDropNudge 4s ease-in infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-breath,
   .hero-gold-shimmer,
   .hero-divider-pulse,
   .hero-oil-drop,
   .hero-ambient-gold,
-  .hero-ambient-gold-slow,
-  .logo-drop-nudge {
+  .hero-ambient-gold-slow {
     animation: none;
   }
   .hero-oil-drop {
