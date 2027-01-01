@@ -9,11 +9,14 @@ export default function CrackSpreadCalculator({ markets, currency, rates }) {
   const rbobDefault = benchmarks.find((b) => b?.id === 'rbob')?.priceUsd || 2.04;
   const ulsdDefault = benchmarks.find((b) => b?.id === 'ulsd')?.priceUsd || 2.28;
 
-  const [crudeUsd, setCrudeUsd] = useState(wtiDefault);
-  const [gasolineGal, setGasolineGal] = useState(rbobDefault);
-  const [dieselGal, setDieselGal] = useState(ulsdDefault);
+  const [crudeUsd, setCrudeUsd] = useState(String(wtiDefault));
+  const [gasolineGal, setGasolineGal] = useState(String(rbobDefault));
+  const [dieselGal, setDieselGal] = useState(String(ulsdDefault));
 
-  const crackSpreadUsd = (2 * gasolineGal * 42 + dieselGal * 42 - 3 * crudeUsd) / 3;
+  const safeCrude = parseFloat(crudeUsd) || 0;
+  const safeGasoline = parseFloat(gasolineGal) || 0;
+  const safeDiesel = parseFloat(dieselGal) || 0;
+  const crackSpreadUsd = (2 * safeGasoline * 42 + safeDiesel * 42 - 3 * safeCrude) / 3;
 
   return (
     <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
@@ -34,10 +37,10 @@ export default function CrackSpreadCalculator({ markets, currency, rates }) {
             Crudo (USD/bbl)
           </label>
           <input
-            type="number"
-            step="0.5"
+            type="text"
+            inputMode="decimal"
             value={crudeUsd}
-            onChange={(e) => setCrudeUsd(Number(e.target.value) || 0)}
+            onChange={(e) => setCrudeUsd(e.target.value)}
             className="w-full rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-amberOil"
           />
         </div>
@@ -46,10 +49,10 @@ export default function CrackSpreadCalculator({ markets, currency, rates }) {
             Gasolina RBOB (USD/gal)
           </label>
           <input
-            type="number"
-            step="0.05"
+            type="text"
+            inputMode="decimal"
             value={gasolineGal}
-            onChange={(e) => setGasolineGal(Number(e.target.value) || 0)}
+            onChange={(e) => setGasolineGal(e.target.value)}
             className="w-full rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-amberOil"
           />
         </div>
@@ -58,10 +61,10 @@ export default function CrackSpreadCalculator({ markets, currency, rates }) {
             Diésel ULSD (USD/gal)
           </label>
           <input
-            type="number"
-            step="0.05"
+            type="text"
+            inputMode="decimal"
             value={dieselGal}
-            onChange={(e) => setDieselGal(Number(e.target.value) || 0)}
+            onChange={(e) => setDieselGal(e.target.value)}
             className="w-full rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-amberOil"
           />
         </div>

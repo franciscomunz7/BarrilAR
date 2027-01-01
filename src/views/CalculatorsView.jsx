@@ -44,22 +44,23 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
   const wtiPriceUsd = wti?.priceUsd || 71;
 
   // 1. Converter state
-  const [convValue, setConvValue] = useState(1);
-  const [convUnit, setConvUnit] = useState('bbl');
+  const [convValue, setConvValue] = useState('');
+  const [convUnit, setConvUnit] = useState(null);
 
-  const safeUnit = UNIT_FACTORS[convUnit] ? convUnit : 'bbl';
-  const safeVal = Number.isFinite(Number(convValue)) ? Math.max(0, Number(convValue)) : 0;
+  const safeUnit = convUnit && UNIT_FACTORS[convUnit] ? convUnit : null;
+  const parsedConv = parseFloat(convValue);
+  const safeVal = safeUnit && Number.isFinite(parsedConv) ? Math.max(0, parsedConv) : 0;
 
   const convResults = useMemo(() => {
-    const bbls = safeVal * UNIT_FACTORS[safeUnit].toBbl;
+    const bbls = safeUnit ? safeVal * UNIT_FACTORS[safeUnit].toBbl : 0;
     return Object.entries(UNIT_FACTORS).map(([key, meta]) => ({
       key,
       label: meta.label,
-      value: Number.isFinite(bbls / meta.toBbl) ? bbls / meta.toBbl : 0,
+      value: safeUnit && Number.isFinite(bbls / meta.toBbl) ? bbls / meta.toBbl : 0,
     }));
   }, [safeVal, safeUnit]);
 
-  const bblEquivPriceUsd = safeVal * UNIT_FACTORS[safeUnit].toBbl * brentPriceUsd;
+  const bblEquivPriceUsd = safeUnit ? safeVal * UNIT_FACTORS[safeUnit].toBbl * brentPriceUsd : 0;
 
   // 2. Barrel-to-Pump simulator
   const [simOilUsd, setSimOilUsd] = useState(Math.round(brentPriceUsd));
@@ -142,29 +143,32 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
           <h2 className="text-base font-semibold">Conversor Energético Completo</h2>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 mb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
           <input
-            type="number"
-            min="0"
-            step="any"
+            type="text"
+            inputMode="decimal"
+            placeholder="0"
             value={convValue}
             onChange={(e) => setConvValue(e.target.value)}
             className="w-full sm:w-44 rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-amberOil"
           />
           <select
-            value={convUnit}
-            onChange={(e) => setConvUnit(e.target.value)}
+            value={convUnit || ''}
+            onChange={(e) => setConvUnit(e.target.value || null)}
             className="rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-medium focus:outline-none focus:border-amberOil"
           >
+            <option value="">Elegir unidad...</option>
             {Object.entries(UNIT_FACTORS).map(([k, v]) => (
               <option key={k} value={k}>
                 {v.label}
               </option>
             ))}
           </select>
-          <div className="flex-1 rounded-xl bg-amberOil/10 border border-amberOil/30 px-3 py-2 text-xs flex items-center justify-between">
-            <span className="text-lightMuted dark:text-darkMuted">Valor eq. a Brent actual:</span>
-            <span className="font-bold text-amberOil tabular-nums">
+          <div className="inline-flex items-center gap-3 self-start sm:self-auto rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg/50 dark:bg-darkBg/50 px-3.5 py-2 text-xs">
+            <span className="text-lightMuted dark:text-darkMuted whitespace-nowrap">
+              Valor Brent actual:
+            </span>
+            <span className="font-bold text-amberOil tabular-nums whitespace-nowrap">
               {formatMoney(bblEquivPriceUsd, currency, rates)}
             </span>
           </div>
@@ -172,7 +176,7 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {convResults.map((r) => {
-            const isSelected = r.key === safeUnit;
+            const isSelected = Boolean(safeUnit && r.key === safeUnit);
             return (
               <button
                 key={r.key}

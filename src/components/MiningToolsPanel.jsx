@@ -36,28 +36,28 @@ export default function MiningToolsPanel({ markets, currency, rates }) {
 
   // 2. Basic extraction gross value simulator
   const [mineralType, setMineralType] = useState('copper'); // copper | gold | lithium
-  const [tonnage, setTonnage] = useState(10000);
-  const [grade, setGrade] = useState(0.8); // % for copper/lithium, g/t for gold
-  const [priceRefUsd, setPriceRefUsd] = useState(9215); // USD/t copper default
+  const [tonnage, setTonnage] = useState('10000');
+  const [grade, setGrade] = useState('0.8'); // % for copper/lithium, g/t for gold
+  const [priceRefUsd, setPriceRefUsd] = useState('9215'); // USD/t copper default
 
   const applyMineralPreset = (m) => {
     setMineralType(m);
     if (m === 'copper') {
-      setGrade(0.8);
-      setPriceRefUsd(Math.round(copperUsdLb * 2204.62));
+      setGrade('0.8');
+      setPriceRefUsd(String(Math.round(copperUsdLb * 2204.62)));
     } else if (m === 'gold') {
-      setGrade(1.5);
-      setPriceRefUsd(Math.round(goldUsdOz));
+      setGrade('1.5');
+      setPriceRefUsd(String(Math.round(goldUsdOz)));
     } else {
-      setGrade(1.0);
-      setPriceRefUsd(12500);
+      setGrade('1.0');
+      setPriceRefUsd('12500');
     }
   };
 
   const simResult = useMemo(() => {
-    const safeTons = Math.max(0, Number(tonnage) || 0);
-    const safeGrade = Math.max(0, Number(grade) || 0);
-    const safePrice = Math.max(0, Number(priceRefUsd) || 0);
+    const safeTons = Math.max(0, parseFloat(tonnage) || 0);
+    const safeGrade = Math.max(0, parseFloat(grade) || 0);
+    const safePrice = Math.max(0, parseFloat(priceRefUsd) || 0);
 
     if (mineralType === 'gold') {
       const totalOz = (safeTons * safeGrade) / 31.1034768;
@@ -194,11 +194,10 @@ export default function MiningToolsPanel({ markets, currency, rates }) {
                 Tonelaje / volumen (t)
               </label>
               <input
-                type="number"
-                min="0"
-                step="100"
+                type="text"
+                inputMode="decimal"
                 value={tonnage}
-                onChange={(e) => setTonnage(Number(e.target.value) || 0)}
+                onChange={(e) => setTonnage(e.target.value)}
                 className="w-full rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-amberOil"
               />
             </div>
@@ -207,11 +206,10 @@ export default function MiningToolsPanel({ markets, currency, rates }) {
                 Ley / pureza ({mineralType === 'gold' ? 'g/t' : '%'})
               </label>
               <input
-                type="number"
-                min="0"
-                step="0.1"
+                type="text"
+                inputMode="decimal"
                 value={grade}
-                onChange={(e) => setGrade(Number(e.target.value) || 0)}
+                onChange={(e) => setGrade(e.target.value)}
                 className="w-full rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-amberOil"
               />
             </div>
@@ -220,11 +218,10 @@ export default function MiningToolsPanel({ markets, currency, rates }) {
                 Precio ref. (USD/{mineralType === 'gold' ? 'oz t' : 't'})
               </label>
               <input
-                type="number"
-                min="0"
-                step="10"
+                type="text"
+                inputMode="decimal"
                 value={priceRefUsd}
-                onChange={(e) => setPriceRefUsd(Number(e.target.value) || 0)}
+                onChange={(e) => setPriceRefUsd(e.target.value)}
                 className="w-full rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-amberOil"
               />
             </div>
