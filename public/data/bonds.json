@@ -1,8 +1,8 @@
 {
-  "lastUpdated": "2027-01-01T18:21:48.574926Z",
+  "lastUpdated": "2027-01-01T20:24:12.122846Z",
   "source": "Data912 (panel educativo BYMA · no real-time)",
   "sourceUrl": "https://data912.com/live/arg_corp",
-  "total": 222,
+  "total": 221,
   "items": [
     {
       "symbol": "CP36D",
@@ -437,23 +437,6 @@
       "currency": "ARS",
       "price": 144000.0,
       "change1d": 1.57,
-      "volume": 0.0,
-      "bid": null,
-      "ask": null,
-      "tir": null,
-      "coupon": null,
-      "maturity": null,
-      "law": null,
-      "source": "Data912 (BYMA)"
-    },
-    {
-      "symbol": "GN42O",
-      "issuer": "Genneia",
-      "logoTicker": "GNNE",
-      "sector": "Eléctricas / Renovables",
-      "currency": "ARS",
-      "price": 100000.0,
-      "change1d": 0.0,
       "volume": 0.0,
       "bid": null,
       "ask": null,
