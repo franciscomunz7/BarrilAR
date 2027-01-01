@@ -487,7 +487,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setSourcesOpen(true)}
-                className="md:hidden hover:text-amberOil transition-colors whitespace-nowrap font-medium underline underline-offset-2"
+                className="md:hidden no-underline hover:text-amberOil active:text-amberOil transition-colors whitespace-nowrap"
               >
                 Fuentes
               </button>
@@ -519,7 +519,7 @@ export default function App() {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-1 opacity-80 leading-relaxed">
             <p>{t.footer.disclaimer}</p>
             <p className="shrink-0">
-              © 2026 <BrandWordmark size="xs" /> · {t.footer.rights}
+              © {new Date().getFullYear()} <BrandWordmark size="xs" /> · {t.footer.rights}
             </p>
           </div>
         </div>
