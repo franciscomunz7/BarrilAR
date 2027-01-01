@@ -36,7 +36,7 @@ export default function LegalModal({ open, onClose, initialTab = 'aviso' }) {
         role="dialog"
         aria-modal="true"
         aria-label="Información legal de BarrilAR"
-        className="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard shadow-2xl overflow-hidden"
+        className="w-full max-w-3xl max-h-[88vh] flex flex-col rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -77,7 +77,7 @@ export default function LegalModal({ open, onClose, initialTab = 'aviso' }) {
         </div>
 
         {/* Scrollable Content */}
-        <div className="overflow-y-auto px-4 sm:px-6 py-4 space-y-3 text-xs sm:text-[13px] leading-relaxed text-lightMuted dark:text-darkMuted">
+        <div className="overflow-y-auto px-4 sm:px-6 py-4 space-y-3 text-xs sm:text-[13px] leading-relaxed text-pretty text-lightMuted dark:text-darkMuted">
           {activeTab === 'aviso' && (
             <>
               <p>
