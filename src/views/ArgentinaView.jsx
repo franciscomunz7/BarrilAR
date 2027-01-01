@@ -599,49 +599,65 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
 
       {/* Key Blocks & Infrastructure */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
-          <div className="flex items-center gap-2 mb-1">
-            <Layers className="h-4 w-4 text-amberOil" />
-            <h2 className="text-base font-semibold">Bloques clave de Vaca Muerta</h2>
-          </div>
-          <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
-            Principales áreas no convencionales por operadora y tipo de recurso
-          </p>
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs">
-              <thead>
-                <tr className="border-b border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted">
-                  <th className="text-left py-2 px-2 font-medium">Bloque</th>
-                  <th className="text-left py-2 px-2 font-medium">Operadora</th>
-                  <th className="text-left py-2 px-2 font-medium">Tipo</th>
-                  <th className="text-right py-2 px-2 font-medium">Prod. ref.</th>
-                </tr>
-              </thead>
-              <tbody>
-                {(argentina.keyBlocks || []).map((b) => (
-                  <tr
-                    key={b.name}
-                    className="border-b border-lightBorder/60 dark:border-darkBorder/60"
-                  >
-                    <td className="py-2 px-2 font-semibold">{b.name}</td>
-                    <td className="py-2 px-2 text-lightMuted dark:text-darkMuted">{b.operator}</td>
-                    <td className="py-2 px-2">
-                      <span
-                        className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${
-                          b.type.includes('Gas')
-                            ? 'bg-up/15 text-up'
-                            : 'bg-amberOil/15 text-amberOil'
-                        }`}
-                      >
-                        {b.type}
-                      </span>
-                    </td>
-                    <td className="py-2 px-2 text-right font-medium tabular-nums">{b.output}</td>
+        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 flex flex-col h-full justify-between">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <Layers className="h-4 w-4 text-amberOil shrink-0" />
+              <h2 className="text-base font-semibold">Bloques clave de Vaca Muerta</h2>
+            </div>
+            <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
+              Principales áreas no convencionales por operadora y tipo de recurso
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs">
+                <thead>
+                  <tr className="border-b border-lightBorder dark:border-darkBorder text-lightMuted dark:text-darkMuted">
+                    <th className="text-left py-2 px-2 font-medium">Bloque</th>
+                    <th className="text-left py-2 px-2 font-medium">Operadora</th>
+                    <th className="text-left py-2 px-2 font-medium">Tipo</th>
+                    <th className="text-right py-2 px-2 font-medium">Prod. ref.</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {(argentina.keyBlocks || []).map((b) => (
+                    <tr
+                      key={b.name}
+                      className="border-b border-lightBorder/60 dark:border-darkBorder/60"
+                    >
+                      <td className="py-2 lg:py-2.5 px-2 font-semibold">{b.name}</td>
+                      <td className="py-2 lg:py-2.5 px-2 text-lightMuted dark:text-darkMuted">{b.operator}</td>
+                      <td className="py-2 lg:py-2.5 px-2">
+                        <span
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${
+                            b.type.includes('Gas')
+                              ? 'bg-up/15 text-up'
+                              : 'bg-amberOil/15 text-amberOil'
+                          }`}
+                        >
+                          {b.type}
+                        </span>
+                      </td>
+                      <td className="py-2 lg:py-2.5 px-2 text-right font-medium tabular-nums">{b.output}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
+
+          {(() => {
+            const blocks = argentina.keyBlocks || [];
+            const gasCount = blocks.filter((b) => (b.type || '').includes('Gas')).length;
+            const oilCount = blocks.length - gasCount;
+            return (
+              <div className="mt-4 pt-3 border-t border-lightBorder/70 dark:border-darkBorder/70 flex flex-wrap items-center justify-between gap-2 text-[11px] text-lightMuted dark:text-darkMuted">
+                <span>
+                  <strong className="text-lightText dark:text-darkText">{blocks.length}</strong> bloques clave · {oilCount} de petróleo · {gasCount} de gas
+                </span>
+                <span>Fuente: Secretaría de Energía / IAPG</span>
+              </div>
+            );
+          })()}
         </section>
 
         <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
@@ -750,40 +766,76 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
 
       {/* Productividad relativa por operadora + Refinerías de Argentina */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
-          <div className="flex items-center gap-2 mb-1">
-            <Activity className="h-4 w-4 text-amberOil shrink-0" />
-            <h2 className="text-base font-semibold">Productividad relativa por operadora</h2>
-          </div>
-          <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
-            Barriles de petróleo diarios promedio por pozo activo (bbl/d por pozo)
-          </p>
-          <div className="w-full h-72">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={[...(argentina.operators || [])]
-                  .filter((o) => o.activeWells > 0)
-                  .map((o) => ({
-                    name: o.name.split(' ')[0],
-                    fullName: o.name,
-                    prodPerWell: Number(((o.oilKbblD * 1000) / o.activeWells).toFixed(0)),
-                  }))
-                  .sort((a, b) => b.prodPerWell - a.prodPerWell)}
-                layout="vertical"
-                margin={{ top: 4, right: 20, left: 10, bottom: 4 }}
-              >
-                <CartesianGrid strokeDasharray="3 3" stroke={getChartColors(isDark).grid} horizontal={false} />
-                <XAxis type="number" tick={{ fill: getChartColors(isDark).tick, fontSize: 10 }} axisLine={false} tickLine={false} />
-                <YAxis type="category" dataKey="name" tick={{ fill: getChartColors(isDark).tick, fontSize: 11 }} axisLine={false} tickLine={false} width={86} />
-                <Tooltip
-                  {...getTooltipProps(isDark, true)}
-                  formatter={(val, _n, props) => [`${formatInteger(val)} bbl/d`, props.payload.fullName]}
-                />
-                <Bar dataKey="prodPerWell" fill="#D4A14E" maxBarSize={16} radius={[0, 4, 4, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </section>
+        {(() => {
+          const prodData = [...(argentina.operators || [])]
+            .filter((o) => o.activeWells > 0)
+            .map((o) => ({
+              name: o.name.split(' ')[0],
+              fullName: o.name,
+              prodPerWell: Number(((o.oilKbblD * 1000) / o.activeWells).toFixed(0)),
+            }))
+            .sort((a, b) => b.prodPerWell - a.prodPerWell);
+          const leader = prodData[0];
+          const last = prodData[prodData.length - 1];
+          const avgProd = prodData.length
+            ? Math.round(prodData.reduce((sum, item) => sum + item.prodPerWell, 0) / prodData.length)
+            : 0;
+          const gapProd = leader && last ? leader.prodPerWell - last.prodPerWell : 0;
+
+          return (
+            <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 flex flex-col h-full justify-between">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <Activity className="h-4 w-4 text-amberOil shrink-0" />
+                  <h2 className="text-base font-semibold">Productividad relativa por operadora</h2>
+                </div>
+                <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
+                  Barriles de petróleo diarios promedio por pozo activo (bbl/d por pozo)
+                </p>
+              </div>
+              <div className="w-full h-72 lg:h-80 my-auto">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart
+                    data={prodData}
+                    layout="vertical"
+                    margin={{ top: 4, right: 20, left: 10, bottom: 4 }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" stroke={getChartColors(isDark).grid} horizontal={false} />
+                    <XAxis type="number" tick={{ fill: getChartColors(isDark).tick, fontSize: 10 }} axisLine={false} tickLine={false} />
+                    <YAxis type="category" dataKey="name" tick={{ fill: getChartColors(isDark).tick, fontSize: 11 }} axisLine={false} tickLine={false} width={86} />
+                    <Tooltip
+                      {...getTooltipProps(isDark, true)}
+                      formatter={(val, _n, props) => [`${formatInteger(val)} bbl/d`, props.payload.fullName]}
+                    />
+                    <Bar dataKey="prodPerWell" fill="#D4A14E" maxBarSize={16} radius={[0, 4, 4, 0]} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+              {prodData.length > 0 && (
+                <div className="mt-4 pt-3 border-t border-lightBorder/70 dark:border-darkBorder/70 grid grid-cols-3 gap-2 text-[11px]">
+                  <div className="min-w-0">
+                    <span className="block text-lightMuted dark:text-darkMuted truncate">Líder</span>
+                    <span className="font-semibold text-amberOil tabular-nums truncate block">
+                      {leader.name} · {formatInteger(leader.prodPerWell)} bbl/d
+                    </span>
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-lightMuted dark:text-darkMuted truncate">Promedio grupo</span>
+                    <span className="font-semibold tabular-nums truncate block">
+                      {formatInteger(avgProd)} bbl/d
+                    </span>
+                  </div>
+                  <div className="min-w-0 text-right">
+                    <span className="block text-lightMuted dark:text-darkMuted truncate">Brecha 1.º–últ.</span>
+                    <span className="font-semibold tabular-nums truncate block">
+                      +{formatInteger(gapProd)} bbl/d
+                    </span>
+                  </div>
+                </div>
+              )}
+            </section>
+          );
+        })()}
 
         <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
           <div className="flex items-center gap-2 mb-1">
