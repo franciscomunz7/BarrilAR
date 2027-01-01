@@ -126,6 +126,7 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [legalOpen, setLegalOpen] = useState(false);
+  const [legalTab, setLegalTab] = useState('aviso');
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [isDark, setIsDark] = useState(() => {
     try {
@@ -522,6 +523,42 @@ export default function App() {
               © {new Date().getFullYear()} <BrandWordmark size="xs" /> · {t.footer.rights}
             </p>
           </div>
+
+          {/* Fila 3: enlaces legales discretos */}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1 text-xs text-zinc-500">
+            <button
+              type="button"
+              onClick={() => {
+                setLegalTab('aviso');
+                setLegalOpen(true);
+              }}
+              className="hover:text-amber-400 transition-colors"
+            >
+              Aviso legal
+            </button>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => {
+                setLegalTab('terminos');
+                setLegalOpen(true);
+              }}
+              className="hover:text-amber-400 transition-colors"
+            >
+              Términos y Condiciones
+            </button>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => {
+                setLegalTab('privacidad');
+                setLegalOpen(true);
+              }}
+              className="hover:text-amber-400 transition-colors"
+            >
+              Política de Privacidad
+            </button>
+          </div>
         </div>
       </footer>
 
@@ -600,7 +637,7 @@ export default function App() {
       <LegalModal
         open={legalOpen}
         onClose={() => setLegalOpen(false)}
-        onOpenContact={() => setContactOpen(true)}
+        initialTab={legalTab}
       />
     </div>
   );
