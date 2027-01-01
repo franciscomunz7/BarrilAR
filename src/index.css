@@ -4,18 +4,6 @@
 
 @layer base {
   :root {
-    --color-amber-oil: #D4A14E;
-    --color-amber-oil-hover: #E2B466;
-    --color-light-bg: #F4F6F9;
-    --color-light-card: #FFFFFF;
-    --color-light-border: #CBD5E1;
-    --color-light-text: #0F172A;
-    --color-light-muted: #334155;
-    --color-up: #10B981;
-    --color-down: #EF4444;
-  }
-
-  html[data-theme='gold'] {
     --color-amber-oil: #B45309;
     --color-amber-oil-hover: #92400E;
     --color-light-bg: #FAF6EE;
@@ -25,6 +13,13 @@
     --color-light-muted: #57534E;
     --color-up: #15803D;
     --color-down: #B91C1C;
+  }
+
+  html.dark {
+    --color-amber-oil: #D4A14E;
+    --color-amber-oil-hover: #E2B466;
+    --color-up: #10B981;
+    --color-down: #EF4444;
   }
 
   html {
