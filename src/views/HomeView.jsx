@@ -195,9 +195,26 @@ export default function HomeView({
 
   return (
     <div className="space-y-5">
-      <p className="text-xs sm:text-sm text-lightMuted dark:text-darkMuted leading-relaxed px-0.5">
-        Inteligencia de mercado energético y minero en Argentina y el mundo: cotizaciones, bonos y ONs, Vaca Muerta, noticias y empleo en un solo lugar.
-      </p>
+      {/* Hero */}
+      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder border-l-4 border-l-amberOil bg-amberOil/5 dark:bg-amberOil/10 px-4 py-3.5 sm:px-5 sm:py-4 space-y-2.5">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-amberOil/40 bg-amberOil/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amberOil">
+          <span className="h-1.5 w-1.5 rounded-full bg-amberOil" aria-hidden="true" />
+          BARRILAR · ENERGÍA &amp; MINERÍA
+        </div>
+        <h1 className="text-sm sm:text-base font-bold text-lightText dark:text-darkText leading-snug">
+          Inteligencia de mercado energético y minero en Argentina y el mundo
+        </h1>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {['Cotizaciones', 'Bonos y ONs', 'Vaca Muerta', 'Noticias', 'Empleo'].map((chip) => (
+            <span
+              key={chip}
+              className="rounded-md border border-lightBorder dark:border-darkBorder bg-lightCard/80 dark:bg-darkCard/80 px-2 py-0.5 text-[11px] font-medium text-lightMuted dark:text-darkMuted"
+            >
+              {chip}
+            </span>
+          ))}
+        </div>
+      </section>
 
       {/* 1. TOP TICKER: Acciones Energía & Minería (Auto-scroll + pause + drag) */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3">
@@ -303,7 +320,7 @@ export default function HomeView({
       />
 
       {/* 4 KPIs */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         {[
           {
             label: 'Brent Spot',
@@ -338,16 +355,16 @@ export default function HomeView({
             key={kpi.label}
             type="button"
             onClick={kpi.onClick}
-            className="text-left rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 hover:border-amberOil/60 transition-colors"
+            className="text-left rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3 sm:p-5 hover:border-amberOil/60 transition-colors"
           >
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-medium text-lightMuted dark:text-darkMuted uppercase tracking-wider">
+            <div className="flex items-center justify-between gap-1 mb-1.5 sm:mb-2">
+              <span className="text-[11px] sm:text-xs font-medium text-lightMuted dark:text-darkMuted uppercase tracking-wider truncate">
                 {kpi.label}
               </span>
               <ChangePill value={kpi.change} compact />
             </div>
-            <div className="text-2xl font-bold tabular-nums tracking-tight">{kpi.value}</div>
-            <div className="text-xs text-lightMuted dark:text-darkMuted mt-1">{kpi.sub}</div>
+            <div className="text-lg sm:text-2xl font-bold tabular-nums tracking-tight">{kpi.value}</div>
+            <div className="hidden sm:block text-xs text-lightMuted dark:text-darkMuted mt-1">{kpi.sub}</div>
           </button>
         ))}
       </section>

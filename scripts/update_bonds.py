@@ -64,7 +64,7 @@ ISSUER_PREFIX_MAP: list[tuple[str, str, str, str]] = [
     ("EDN", "Edenor", "EDN", "Eléctricas / Renovables"),
     ("DNC", "Edenor", "EDN", "Eléctricas / Renovables"),
     ("CEPU", "Central Puerto", "CEPU", "Eléctricas / Renovables"),
-    ("RC", "Rizobacter / Agro-Energía", "RZO", "Eléctricas / Renovables"),
+    ("YFC", "YPF Luz", "YPF", "Eléctricas / Renovables"),
 ]
 
 

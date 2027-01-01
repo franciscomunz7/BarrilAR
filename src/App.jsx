@@ -126,6 +126,7 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
   const [legalOpen, setLegalOpen] = useState(false);
+  const [sourcesOpen, setSourcesOpen] = useState(false);
   const [isDark, setIsDark] = useState(() => {
     try {
       const saved = window.localStorage.getItem('barrilar-theme');
@@ -455,8 +456,8 @@ export default function App() {
         <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 py-6 sm:py-4 text-[11px] font-normal text-lightMuted dark:text-darkMuted space-y-4 sm:space-y-2">
           {/* Fila 1 */}
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-2 pb-4 md:pb-2 border-b border-lightBorder/60 dark:border-darkBorder/60">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-y-1">
-              <span className="uppercase tracking-wider opacity-70 w-full sm:w-auto">{t.footer.sources}</span>
+            <div className="hidden md:flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span className="uppercase tracking-wider opacity-70">{t.footer.sources}</span>
               <a href="https://www.eia.gov/" target="_blank" rel="noopener noreferrer" className="hover:text-amberOil transition-colors">
                 EIA
               </a>
@@ -483,6 +484,13 @@ export default function App() {
               </a>
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-4 sm:gap-y-1 shrink-0">
+              <button
+                type="button"
+                onClick={() => setSourcesOpen(true)}
+                className="md:hidden hover:text-amberOil transition-colors whitespace-nowrap font-medium underline underline-offset-2"
+              >
+                Fuentes
+              </button>
               <button
                 type="button"
                 onClick={() => setGlossaryOpen(true)}
@@ -516,6 +524,54 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {sourcesOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
+          onClick={() => setSourcesOpen(false)}
+        >
+          <div
+            className="w-full max-w-sm rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard shadow-2xl p-5 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="text-base font-bold text-lightText dark:text-darkText">Fuentes</h2>
+              <button
+                type="button"
+                onClick={() => setSourcesOpen(false)}
+                className="h-8 w-8 rounded-lg inline-flex items-center justify-center border border-lightBorder dark:border-darkBorder hover:border-amberOil transition-colors"
+                aria-label="Cerrar fuentes"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <ul className="grid grid-cols-1 gap-2 text-xs">
+              {[
+                { label: 'EIA', url: 'https://www.eia.gov/' },
+                { label: 'Secretaría de Energía', url: 'https://www.argentina.gob.ar/economia/energia' },
+                { label: 'IAPG', url: 'https://www.iapg.org.ar/' },
+                { label: 'EconoJournal', url: 'https://econojournal.com.ar/' },
+                { label: 'OilPrice', url: 'https://oilprice.com/' },
+                { label: 'Rigzone', url: 'https://www.rigzone.com/' },
+                { label: 'SIACAM / Minería', url: 'https://www.argentina.gob.ar/economia/mineria' },
+                { label: 'SEGEMAR', url: 'https://www.argentina.gob.ar/economia/mineria/segemar' },
+              ].map((src) => (
+                <li key={src.label}>
+                  <a
+                    href={src.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/50 dark:bg-darkBg/50 px-3 py-2 font-medium text-lightText dark:text-darkText hover:border-amberOil hover:text-amberOil transition-colors"
+                  >
+                    <span>{src.label}</span>
+                    <span className="text-[11px] opacity-70">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
 
       {/* Modals & Drawers */}
       <GlossaryDrawer
