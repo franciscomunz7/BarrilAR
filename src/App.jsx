@@ -632,7 +632,7 @@ export default function App() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Volver arriba"
-        className={`md:hidden fixed bottom-5 right-4 z-40 w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md border transition-all duration-300 bg-[#FFFDF8]/75 border-amber-700/30 text-amber-700 hover:bg-amber-700/10 dark:bg-zinc-950/60 dark:border-amber-500/30 dark:text-amber-400/90 dark:hover:bg-amber-500/15 ${
+        className={`fixed bottom-5 right-4 z-40 w-9 h-9 md:w-10 md:h-10 rounded-xl flex items-center justify-center backdrop-blur-md border transition-all duration-300 bg-[#FFFDF8]/75 border-amber-700/30 text-amber-700 hover:bg-amber-700/10 dark:bg-zinc-950/60 dark:border-amber-500/30 dark:text-amber-400/90 dark:hover:bg-amber-500/15 ${
           showScrollTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'
         }`}
       >
