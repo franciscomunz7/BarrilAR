@@ -273,10 +273,19 @@ export default function HomeView({
               <button
                 key={c.ticker}
                 type="button"
-                onClick={() => {
-                  onSelectCompany(c.ticker);
-                  onNavigate('stocks');
-                }}
+                onClick={() =>
+                  setSelectedMover({
+                    ticker: c.ticker,
+                    fullName: c.name,
+                    name: c.name,
+                    category: c.sector || 'Energía & Minería',
+                    priceUsd: c.priceUsd,
+                    change1d: c.change1d,
+                    ytd: c.changeYtd,
+                    marketCapB: c.marketCapB,
+                    country: c.country,
+                  })
+                }
                 className="shrink-0 h-[54px] min-w-[168px] flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amber-700/35 dark:hover:border-amber-500/35 transition-colors duration-200"
               >
                 <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
@@ -323,66 +332,111 @@ export default function HomeView({
           </button>
         </div>
         <AutoScrollTicker speed={0.55} direction="right">
-          {tickerBenchmarks.map((b) => {
-            const up = Number(b.change1d || 0) >= 0;
-            return (
-              <button
-                key={b.id}
-                type="button"
-                onClick={() => (onSelectCommodity ? onSelectCommodity(b.id) : onNavigate('markets'))}
-                className="shrink-0 h-[54px] min-w-[168px] flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amber-700/35 dark:hover:border-amber-500/35 transition-colors duration-200 text-left"
-              >
-                <CommodityIcon id={b.id} name={b.name} category={b.category} size="sm" />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-1.5">
-                    <span className="text-xs font-bold truncate">{b.name}</span>
-                    <span
-                      className={`inline-flex items-center text-[10px] font-semibold tabular-nums shrink-0 ${
-                        up ? 'text-up' : 'text-down'
-                      }`}
-                    >
-                      {up ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
-                      {formatNumber(Math.abs(b.change1d || 0), 2)}%
-                    </span>
+          {(() => {
+            const mixed = [];
+            let bi = 0;
+            tickerBenchmarks.forEach((b, idx) => {
+              mixed.push({ kind: 'commodity', data: b });
+              if ((idx + 1) % 2 === 0 && bi < featuredBonds.length) {
+                mixed.push({ kind: 'bond', data: featuredBonds[bi] });
+                bi += 1;
+              }
+            });
+            while (bi < featuredBonds.length) {
+              mixed.push({ kind: 'bond', data: featuredBonds[bi] });
+              bi += 1;
+            }
+            return mixed.map((entry) => {
+              if (entry.kind === 'commodity') {
+                const b = entry.data;
+                const up = Number(b.change1d || 0) >= 0;
+                return (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() =>
+                      setSelectedMover({
+                        commodityId: b.id,
+                        name: b.name,
+                        fullName: b.name,
+                        category: b.category || 'Commodity',
+                        source: b.source,
+                        priceUsd: b.priceUsd,
+                        change1d: b.change1d,
+                        description: b.description,
+                        unit: b.unit,
+                      })
+                    }
+                    className="shrink-0 h-[54px] min-w-[168px] flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amber-700/35 dark:hover:border-amber-500/35 transition-colors duration-200 text-left"
+                  >
+                    <CommodityIcon id={b.id} name={b.name} category={b.category} size="sm" />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="text-xs font-bold truncate">{b.name}</span>
+                        <span
+                          className={`inline-flex items-center text-[10px] font-semibold tabular-nums shrink-0 ${
+                            up ? 'text-up' : 'text-down'
+                          }`}
+                        >
+                          {up ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
+                          {formatNumber(Math.abs(b.change1d || 0), 2)}%
+                        </span>
+                      </div>
+                      <div className="text-[11px] font-medium text-lightMuted dark:text-darkMuted tabular-nums">
+                        {formatMoney(b.priceUsd, currency, rates)}
+                      </div>
+                    </div>
+                  </button>
+                );
+              }
+              const bond = entry.data;
+              const up = Number(bond.change1d || 0) >= 0;
+              return (
+                <button
+                  key={`bond-${bond.symbol}`}
+                  type="button"
+                  onClick={() =>
+                    setSelectedMover({
+                      ticker: bond.logoTicker || bond.issuer,
+                      fullName: `${bond.issuer} · ${bond.symbol}`,
+                      name: bond.symbol,
+                      category: bond.sector || 'Renta Fija · ON',
+                      source: bond.source,
+                      priceUsd: bond.price,
+                      change1d: bond.change1d,
+                      isBond: true,
+                      tir: bond.tir,
+                      coupon: bond.coupon,
+                      maturity: bond.maturity,
+                      law: bond.law,
+                      bondCurrency: bond.currency,
+                    })
+                  }
+                  className="shrink-0 h-[54px] min-w-[168px] flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amber-700/35 dark:hover:border-amber-500/35 transition-colors duration-200 text-left"
+                >
+                  <CompanyLogo ticker={bond.logoTicker || bond.issuer} name={bond.issuer} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="text-xs font-bold truncate">{bond.symbol}</span>
+                      <span
+                        className={`inline-flex items-center text-[10px] font-semibold tabular-nums shrink-0 ${
+                          up ? 'text-up' : 'text-down'
+                        }`}
+                      >
+                        {up ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
+                        {formatNumber(Math.abs(bond.change1d || 0), 2)}%
+                      </span>
+                    </div>
+                    <div className="text-[11px] font-medium text-lightMuted dark:text-darkMuted tabular-nums truncate">
+                      {Number.isFinite(Number(bond.tir))
+                        ? `TIR ${formatNumber(bond.tir, 1)}%`
+                        : `US$ ${formatNumber(bond.price, 2)} · c/100`}
+                    </div>
                   </div>
-                  <div className="text-[11px] font-medium text-lightMuted dark:text-darkMuted tabular-nums">
-                    {formatMoney(b.priceUsd, currency, rates)}
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-          {featuredBonds.map((bond) => {
-            const up = Number(bond.change1d || 0) >= 0;
-            return (
-              <button
-                key={`bond-${bond.symbol}`}
-                type="button"
-                onClick={() => onNavigate('bonos')}
-                className="shrink-0 h-[54px] min-w-[168px] flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amber-700/35 dark:hover:border-amber-500/35 transition-colors duration-200 text-left"
-              >
-                <CompanyLogo ticker={bond.logoTicker || bond.issuer} name={bond.issuer} size="sm" />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-1.5">
-                    <span className="text-xs font-bold truncate">{bond.symbol}</span>
-                    <span
-                      className={`inline-flex items-center text-[10px] font-semibold tabular-nums shrink-0 ${
-                        up ? 'text-up' : 'text-down'
-                      }`}
-                    >
-                      {up ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
-                      {formatNumber(Math.abs(bond.change1d || 0), 2)}%
-                    </span>
-                  </div>
-                  <div className="text-[11px] font-medium text-lightMuted dark:text-darkMuted tabular-nums truncate">
-                    {Number.isFinite(Number(bond.tir))
-                      ? `TIR ${formatNumber(bond.tir, 1)}%`
-                      : `US$ ${formatNumber(bond.price, 2)} · c/100`}
-                  </div>
-                </div>
-              </button>
-            );
-          })}
+                </button>
+              );
+            });
+          })()}
         </AutoScrollTicker>
       </section>
 
