@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowUpDown, BarChart3, Building2, ChevronDown, ChevronUp, ExternalLink, Factory, Info, Layers, Map, Route, X } from 'lucide-react';
+import { Activity, ArrowUpDown, BarChart3, Building2, ChevronDown, ChevronUp, ExternalLink, Factory, Info, Layers, Map, Route, X } from 'lucide-react';
 import { ChangePill, ViewToggle } from '../components/UI';
 import { formatInteger, formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
@@ -753,7 +753,10 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
       {/* Productividad relativa por operadora + Refinerías de Argentina */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
-          <h2 className="text-base font-semibold mb-1">Productividad relativa por operadora</h2>
+          <div className="flex items-center gap-2 mb-1">
+            <Activity className="h-4 w-4 text-amberOil shrink-0" />
+            <h2 className="text-base font-semibold">Productividad relativa por operadora</h2>
+          </div>
           <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
             Barriles de petróleo diarios promedio por pozo activo (bbl/d por pozo)
           </p>
