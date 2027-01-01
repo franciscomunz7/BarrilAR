@@ -538,7 +538,7 @@ def update_news(global_data: dict) -> bool:
     # Traducir al español (title_es / summary_es) solo noticias en inglés sin traducción previa
     prev_cache = {}
     for prev in global_data.get("news", []) or []:
-        if isinstance(prev, dict) and prev.get("title_es"):
+        if isinstance(prev, dict) and prev.get("title_es") and prev.get("title_es") != prev.get("title"):
             if prev.get("url"):
                 prev_cache[prev["url"]] = prev
             if prev.get("title"):
@@ -551,36 +551,80 @@ def update_news(global_data: dict) -> bool:
         return any(w in low for w in (" de ", " la ", " el ", " en ", " para ", " con ", " por ", " del ", " los ", " las "))
 
     try:
-        from deep_translator import GoogleTranslator
-        translator = GoogleTranslator(source="auto", target="es")
+        from deep_translator import GoogleTranslator, MyMemoryTranslator
     except Exception:
-        translator = None
+        GoogleTranslator = None
+        MyMemoryTranslator = None
+
+    def traducir_a_es(texto: str) -> str | None:
+        if not texto or MyMemoryTranslator is None:
+            return None
+        try:
+            res = MyMemoryTranslator(source="en-US", target="es-ES").translate(texto[:450])
+            if res and res.strip() and res.strip() != texto.strip():
+                return res.strip()
+        except Exception as exc:
+            logger.warning("Fallback MyMemoryTranslator falló: %s", exc)
+        return None
+
+    cached_count = 0
+    new_count = 0
+    skipped_count = 0
+    to_translate_items = []
 
     for item in selected:
         cached = prev_cache.get(item.get("url")) or prev_cache.get(item.get("title"))
-        if cached and cached.get("title_es"):
+        if cached and cached.get("title_es") and cached.get("title_es") != item.get("title"):
             item["title_es"] = cached["title_es"]
             if cached.get("summary_es"):
                 item["summary_es"] = cached["summary_es"]
+            cached_count += 1
             continue
 
         title_txt = str(item.get("title") or "").strip()
-        summary_txt = str(item.get("summary") or "").strip()
         if not title_txt or item.get("origin") == "Argentina" or looks_spanish(title_txt):
+            skipped_count += 1
             continue
 
-        if translator is not None:
-            try:
-                tr_title = translator.translate(title_txt)
-                if tr_title:
-                    item["title_es"] = tr_title
+        to_translate_items.append(item)
+
+    if to_translate_items and GoogleTranslator is not None:
+        titles_batch = [str(it.get("title") or "").strip() for it in to_translate_items]
+        translated_titles: list[str | None] = [None] * len(titles_batch)
+        try:
+            gt = GoogleTranslator(source="en", target="es")
+            batch_res = gt.translate_batch(titles_batch)
+            if isinstance(batch_res, list) and len(batch_res) == len(titles_batch):
+                translated_titles = batch_res
+        except Exception as exc:
+            logger.warning("GoogleTranslator.translate_batch falló (%s); usando MyMemoryTranslator.", exc)
+
+        for idx, item in enumerate(to_translate_items):
+            orig_title = titles_batch[idx]
+            tr_title = translated_titles[idx]
+            if not tr_title or tr_title.strip() == orig_title:
+                tr_title = traducir_a_es(orig_title)
+                time.sleep(0.25)
+
+            if tr_title and tr_title.strip() != orig_title:
+                item["title_es"] = tr_title.strip()
+                new_count += 1
+                summary_txt = str(item.get("summary") or "").strip()
                 if summary_txt and not looks_spanish(summary_txt):
-                    tr_sum = translator.translate(summary_txt[:450])
+                    tr_sum = traducir_a_es(summary_txt[:450])
                     if tr_sum:
                         item["summary_es"] = tr_sum
-                time.sleep(0.3)
-            except Exception as exc:
-                logger.warning("Error traduciendo noticia '%s': %s", title_txt[:40], exc)
+            else:
+                skipped_count += 1
+    else:
+        skipped_count += len(to_translate_items)
+
+    logger.info(
+        "Traducciones completadas: %d nuevas, %d desde caché, %d sin traducir.",
+        new_count,
+        cached_count,
+        skipped_count,
+    )
 
     global_data["news"] = selected
     logger.info("Noticias finales guardadas (ventana 30d, equilibradas, orden desc): %d", len(global_data["news"]))
