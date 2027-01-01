@@ -199,8 +199,27 @@ export default function HomeView({
       <section className="relative overflow-hidden rounded-2xl border border-lightBorder/80 dark:border-darkBorder/80 bg-gradient-to-b from-lightCard via-lightCard/90 to-lightBg/70 dark:from-darkCard dark:via-darkCard/90 dark:to-darkBg/70 px-4 py-5 sm:px-8 sm:py-7 text-center flex flex-col items-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-10 mx-auto h-40 w-72 sm:w-[28rem] rounded-full bg-amberOil/15 dark:bg-amberOil/20 blur-3xl"
+          className="pointer-events-none absolute inset-x-0 -top-10 mx-auto h-40 w-72 sm:w-[28rem] rounded-full bg-amberOil/15 dark:bg-amberOil/20 blur-3xl z-0"
         />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden z-0">
+          {[
+            { left: '12%', width: 'w-6', height: 'h-28', duration: '10.5s', delay: '-1.5s' },
+            { left: '29%', width: 'w-4', height: 'h-24', duration: '13s', delay: '-6s' },
+            { left: '51%', width: 'w-7', height: 'h-32', duration: '9.5s', delay: '-3.5s' },
+            { left: '72%', width: 'w-5', height: 'h-24', duration: '12s', delay: '-8s' },
+            { left: '88%', width: 'w-6', height: 'h-28', duration: '14s', delay: '-4s' },
+          ].map((stream, i) => (
+            <span
+              key={i}
+              style={{
+                left: stream.left,
+                '--fall-duration': stream.duration,
+                '--fall-delay': stream.delay,
+              }}
+              className={`hero-liquid-stream absolute -top-24 ${stream.width} ${stream.height} rounded-full bg-gradient-to-b from-transparent via-amberOil/25 dark:via-amberOil/30 to-transparent blur-md`}
+            />
+          ))}
+        </div>
         <div className="relative z-10 flex flex-col items-center gap-2.5 sm:gap-3">
           <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-lightMuted dark:text-darkMuted">
             <span className="h-1.5 w-1.5 rounded-full bg-amberOil animate-pulse" aria-hidden="true" />
@@ -212,9 +231,12 @@ export default function HomeView({
             className="max-w-3xl text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.15] text-lightText dark:text-darkText"
           >
             Mercados{' '}
-            <span className="text-[#B8862E] dark:text-amberOil">energéticos.</span>{' '}
+            <span className="text-[#B8862E] dark:text-amberOil">energéticos</span>
+            <span aria-hidden="true" className="opacity-40 mx-2 font-light">
+              |
+            </span>
             Visión{' '}
-            <span className="text-[#B8862E] dark:text-amberOil">global.</span>
+            <span className="text-[#B8862E] dark:text-amberOil">global</span>
           </h1>
 
           <p className="max-w-2xl text-xs sm:text-sm text-lightMuted dark:text-darkMuted leading-relaxed">

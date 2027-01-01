@@ -62,6 +62,29 @@
   animation: newsSlideFromLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes liquidFall {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(220%);
+    opacity: 0;
+  }
+}
+
+.hero-liquid-stream {
+  animation: liquidFall var(--fall-duration, 11s) linear infinite;
+  animation-delay: var(--fall-delay, 0s);
+  will-change: transform, opacity;
+}
+
 /* Light-mode-only contrast refinements (dark mode untouched) */
 html:not(.dark) .text-amberOil {
   color: #9A6B16;
