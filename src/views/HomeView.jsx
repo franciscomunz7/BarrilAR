@@ -855,8 +855,8 @@ export default function HomeView({
         )}
       </section>
 
-      {/* Dynamic auto-rotating summary carousel (Noticias, Vacantes AR, Vacantes Global, Formación) */}
-      <HomeSummaryCarousel news={globalData?.news} onNavigate={onNavigate} />
+      {/* Dynamic auto-rotating summary carousel (Vacantes AR, Vacantes Global, Formación, Operadoras, Infraestructura) */}
+      <HomeSummaryCarousel argentina={argentina} onNavigate={onNavigate} />
 
       {/* Direct Termómetro del día Modal */}
       {selectedMover && (
