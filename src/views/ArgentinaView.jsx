@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowUpDown, ChevronDown, ChevronUp, ExternalLink, Factory, Info, Layers, Route, X } from 'lucide-react';
+import { ArrowUpDown, BarChart3, Building2, ChevronDown, ChevronUp, ExternalLink, Factory, Info, Layers, Map, Route, X } from 'lucide-react';
 import { ChangePill, ViewToggle } from '../components/UI';
 import { formatInteger, formatNumber } from '../utils/format';
 import { getChartColors, getTooltipProps } from '../utils/chartTheme';
@@ -180,33 +180,40 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
 
       {/* Complete clickable KPIs — uniform single-line header, value, and footer alignment */}
       <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 items-stretch">
-        {kpiItems.map((kpi) => (
-          <button
-            key={kpi.key}
-            type="button"
-            onClick={() => setSelectedKpi({ ...KPI_DETAILS[kpi.key], label: kpi.label, val: kpi.val, change: kpi.change })}
-            className="h-full text-left rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard hover:border-amberOil/70 p-3.5 transition-colors cursor-pointer group flex flex-col justify-between gap-2 min-w-0"
-          >
-            <div className="flex items-center justify-between gap-1.5 min-w-0">
-              <span className="text-[10px] font-medium uppercase tracking-wide text-lightMuted dark:text-darkMuted group-hover:text-amberOil transition-colors whitespace-nowrap truncate">
-                {kpi.label}
-              </span>
-              <Info className="h-3 w-3 text-lightMuted dark:text-darkMuted group-hover:text-amberOil opacity-60 shrink-0" aria-hidden="true" />
-            </div>
-            <div className="text-[15px] sm:text-base xl:text-[17px] font-bold tabular-nums leading-tight whitespace-nowrap truncate">
-              {kpi.val}
-            </div>
-            <div className="h-5 flex items-center">
-              {kpi.change !== undefined ? (
-                <ChangePill value={kpi.change} compact />
-              ) : (
-                <span className="text-[10px] font-medium text-lightMuted dark:text-darkMuted whitespace-nowrap truncate">
-                  {kpi.sub}
+        {kpiItems.map((kpi) => {
+          const isFrac = kpi.key === 'frac';
+          return (
+            <button
+              key={kpi.key}
+              type="button"
+              onClick={() => setSelectedKpi({ ...KPI_DETAILS[kpi.key], label: kpi.label, val: kpi.val, change: kpi.change })}
+              className={`h-full text-left rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard hover:border-amberOil/70 p-3.5 transition-colors cursor-pointer group flex ${
+                isFrac
+                  ? 'col-span-2 sm:col-span-1 flex-row sm:flex-col items-center sm:items-stretch justify-between gap-3 sm:gap-2'
+                  : 'flex-col justify-between gap-2'
+              } min-w-0`}
+            >
+              <div className="flex items-center justify-between gap-1.5 min-w-0">
+                <span className="text-[10px] font-medium uppercase tracking-wide text-lightMuted dark:text-darkMuted group-hover:text-amberOil transition-colors whitespace-nowrap truncate">
+                  {kpi.label}
                 </span>
-              )}
-            </div>
-          </button>
-        ))}
+                <Info className="h-3 w-3 text-lightMuted dark:text-darkMuted group-hover:text-amberOil opacity-60 shrink-0" aria-hidden="true" />
+              </div>
+              <div className="text-[15px] sm:text-base xl:text-[17px] font-bold tabular-nums leading-tight whitespace-nowrap truncate">
+                {kpi.val}
+              </div>
+              <div className="h-5 flex items-center shrink-0">
+                {kpi.change !== undefined ? (
+                  <ChangePill value={kpi.change} compact />
+                ) : (
+                  <span className="text-[10px] font-medium text-lightMuted dark:text-darkMuted whitespace-nowrap truncate">
+                    {kpi.sub}
+                  </span>
+                )}
+              </div>
+            </button>
+          );
+        })}
       </section>
 
       <VacaMuertaMap isDark={isDark} />
@@ -215,11 +222,14 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
           <div>
-            <h2 className="text-base font-semibold">
-              {seriesMode === 'exports'
-                ? 'Evolución mensual de exportaciones de crudo'
-                : 'Producción mensual: Shale vs Convencional'}
-            </h2>
+            <div className="flex items-center gap-2 mb-1">
+              <BarChart3 className="h-4 w-4 text-amberOil shrink-0" />
+              <h2 className="text-base font-semibold">
+                {seriesMode === 'exports'
+                  ? 'Evolución mensual de exportaciones de crudo'
+                  : 'Producción mensual: Shale vs Convencional'}
+              </h2>
+            </div>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
               {seriesMode === 'oil'
                 ? 'Petróleo en miles de barriles diarios (kbbl/d)'
@@ -359,13 +369,26 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
       <section id="ranking-operadoras" className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-4 scroll-mt-20">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
           <div>
-            <h2 className="text-base font-semibold">Ranking de operadoras</h2>
+            <div className="flex items-center gap-2 mb-1">
+              <Building2 className="h-4 w-4 text-amberOil shrink-0" />
+              <h2 className="text-base font-semibold">Ranking de operadoras</h2>
+            </div>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
-              {rankTab === 'oil'
-                ? 'Ordenado por producción de petróleo (kbbl/d) · Hacé clic en los encabezados para reordenar'
-                : rankTab === 'gas'
-                  ? 'Ordenado por producción de gas natural (MMm³/d) · Hacé clic en los encabezados para reordenar'
-                  : 'Referencia eq. (kboed est.): petróleo kbbl/d + gas MMm³/d × 6,29'}
+              {rankTab === 'oil' ? (
+                <>
+                  <span>Ordenado por producción de petróleo (kbbl/d)</span>
+                  <span className="hidden sm:inline"> · </span>
+                  <span className="block sm:inline">Hacé clic en los encabezados para reordenar</span>
+                </>
+              ) : rankTab === 'gas' ? (
+                <>
+                  <span>Ordenado por producción de gas natural (MMm³/d)</span>
+                  <span className="hidden sm:inline"> · </span>
+                  <span className="block sm:inline">Hacé clic en los encabezados para reordenar</span>
+                </>
+              ) : (
+                'Referencia eq. (kboed est.): petróleo kbbl/d + gas MMm³/d × 6,29'
+              )}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -662,7 +685,10 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
 
       {/* Basins */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
-        <h2 className="text-base font-semibold mb-1">Cuencas productivas</h2>
+        <div className="flex items-center gap-2 mb-1">
+          <Map className="h-4 w-4 text-amberOil shrink-0" />
+          <h2 className="text-base font-semibold">Cuencas productivas</h2>
+        </div>
         <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
           Distribución de la producción petrolera nacional por cuenca
         </p>

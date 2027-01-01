@@ -158,8 +158,8 @@ export default function VacaMuertaMap({ isDark = true }) {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
           <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-amberOil" />
-            <h2 className="text-base font-semibold">Mapa interactivo: Cuenca Neuquina & Vaca Muerta</h2>
+            <MapPin className="h-4 w-4 text-amberOil shrink-0" />
+            <h2 className="text-[15px] sm:text-base font-semibold">Mapa interactivo: Cuenca Neuquina & Vaca Muerta</h2>
           </div>
           <p className="text-xs text-lightMuted dark:text-darkMuted">
             Tocá o pasá el mouse sobre cada provincia para ver su nivel de actividad, bloques delimitantes e infraestructura
@@ -187,7 +187,7 @@ export default function VacaMuertaMap({ isDark = true }) {
         className="w-full h-[300px] sm:h-[360px] rounded-xl overflow-hidden border border-lightBorder dark:border-darkBorder relative z-0 bg-[#111318] dark:bg-[#0B0D10]"
       />
 
-      <p className="text-[11px] text-lightMuted dark:text-darkMuted">
+      <p className="text-[10px] leading-snug sm:text-xs text-lightMuted dark:text-darkMuted">
         * Las delimitaciones, polígonos y referencias son orientativas según información pública del sector (Secretaría de Energía de la Nación / IAPG).
       </p>
     </section>
