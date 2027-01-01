@@ -197,13 +197,13 @@ export default function HomeView({
   return (
     <div className="space-y-5">
       {/* Hero */}
-      <section className="group relative overflow-hidden rounded-2xl border border-lightBorder/80 dark:border-darkBorder/80 bg-gradient-to-b from-lightCard via-lightCard/90 to-lightBg/70 dark:from-darkCard dark:via-darkCard/90 dark:to-darkBg/70 px-2 sm:px-6 py-4 sm:py-4 md:py-4 lg:py-5 text-center flex flex-col items-center">
+      <section className="group relative overflow-hidden rounded-2xl border border-lightBorder/80 dark:border-darkBorder/80 bg-gradient-to-b from-lightCard via-lightCard/90 to-lightBg/70 dark:from-darkCard dark:via-darkCard/90 dark:to-darkBg/70 px-2 sm:px-6 py-4 md:py-3.5 lg:py-4 text-center flex flex-col items-center">
         <LiquidGoldCanvas isDark={isDark} />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(11,13,16,0.35)_100%)] dark:bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(11,13,16,0.55)_100%)] z-0"
         />
-        <div className="relative z-10 w-full flex flex-col items-center gap-2 sm:gap-3">
+        <div className="relative z-10 w-full flex flex-col items-center gap-2 md:gap-1.5">
           <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-lightMuted dark:text-darkMuted">
             <span className="h-1.5 w-1.5 rounded-full bg-amberOil animate-pulse" aria-hidden="true" />
             <span>ENERGÍA &amp; MINERÍA GLOBAL</span>
@@ -211,7 +211,7 @@ export default function HomeView({
 
           <h1
             style={{ fontFamily: "'Plus Jakarta Sans', Inter, sans-serif" }}
-            className="hero-breath max-w-full text-[clamp(14px,4.1vw,18px)] sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] whitespace-nowrap text-lightText dark:text-darkText transition-transform duration-500 sm:group-hover:scale-[1.03]"
+            className="hero-breath max-w-full text-[clamp(14px,4.1vw,18px)] sm:text-3xl md:text-3xl lg:text-4xl font-extrabold tracking-tight leading-[1.15] whitespace-nowrap text-lightText dark:text-darkText transition-transform duration-500 sm:group-hover:scale-[1.03]"
           >
             Mercados{' '}
             <span className="hero-gold-shimmer bg-gradient-to-r from-[#9A6B16] via-[#D4A14E] to-[#9A6B16] dark:from-[#D4A14E] dark:via-[#F3D399] dark:to-[#D4A14E] bg-clip-text text-transparent">
