@@ -352,7 +352,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setIsDark((prev) => !prev)}
-              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightMuted dark:text-darkMuted hover:text-amberOil hover:border-amberOil/50 transition-colors shrink-0"
+              className="inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg text-lightMuted dark:text-darkMuted hover:text-amberOil hover:border-amber-700/35 dark:hover:border-amber-500/35 transition-colors duration-200 shrink-0"
               aria-label={isDark ? t.header.lightMode : t.header.darkMode}
             >
               {isDark ? <Sun className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amberOil" /> : <Moon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />}

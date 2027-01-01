@@ -235,7 +235,7 @@ export default function HomeView({
       </section>
 
       {/* 1. TOP TICKER: Acciones Energía & Minería (Auto-scroll + pause + drag) */}
-      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3">
+      <section className="rounded-2xl border border-[#E2D6BF]/60 dark:border-white/[0.05] bg-lightCard dark:bg-darkCard p-3">
         <div className="flex items-center justify-between mb-2 px-1">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
             {t.home.stocksStrip}
@@ -259,7 +259,7 @@ export default function HomeView({
                   onSelectCompany(c.ticker);
                   onNavigate('stocks');
                 }}
-                className="shrink-0 h-[54px] min-w-[168px] flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amberOil/60 transition-colors"
+                className="shrink-0 h-[54px] min-w-[168px] flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amber-700/35 dark:hover:border-amber-500/35 transition-colors duration-200"
               >
                 <CompanyLogo ticker={c.ticker} name={c.name} size="sm" />
                 <div className="text-left min-w-0 flex-1">
@@ -291,7 +291,7 @@ export default function HomeView({
       />
 
       {/* 3. SECOND TICKER: Commodities & Referencias (Auto-scroll + pause + drag) */}
-      <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3">
+      <section className="rounded-2xl border border-[#E2D6BF]/60 dark:border-white/[0.05] bg-lightCard dark:bg-darkCard p-3">
         <div className="flex items-center justify-between mb-2 px-1">
           <span className="text-[10px] font-semibold uppercase tracking-wider text-lightMuted dark:text-darkMuted">
             {t.home.commoditiesStrip} ({currency})
@@ -312,7 +312,7 @@ export default function HomeView({
                 key={b.id}
                 type="button"
                 onClick={() => (onSelectCommodity ? onSelectCommodity(b.id) : onNavigate('markets'))}
-                className="shrink-0 h-[54px] min-w-[168px] flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amberOil/60 transition-colors text-left"
+                className="shrink-0 h-[54px] min-w-[168px] flex items-center gap-2.5 rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/60 dark:bg-darkBg/60 px-3 py-2 hover:border-amber-700/35 dark:hover:border-amber-500/35 transition-colors duration-200 text-left"
               >
                 <CommodityIcon id={b.id} name={b.name} category={b.category} size="sm" />
                 <div className="min-w-0 flex-1">
