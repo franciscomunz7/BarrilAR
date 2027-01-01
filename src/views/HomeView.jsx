@@ -196,18 +196,18 @@ export default function HomeView({
   return (
     <div className="space-y-5">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-2xl border border-lightBorder/80 dark:border-darkBorder/80 bg-gradient-to-b from-lightCard via-lightCard/90 to-lightBg/70 dark:from-darkCard dark:via-darkCard/90 dark:to-darkBg/70 px-4 py-5 sm:px-8 sm:py-7 text-center flex flex-col items-center">
+      <section className="relative overflow-hidden rounded-2xl border border-lightBorder/80 dark:border-darkBorder/80 bg-gradient-to-b from-lightCard via-lightCard/90 to-lightBg/70 dark:from-darkCard dark:via-darkCard/90 dark:to-darkBg/70 px-2 sm:px-6 py-5 sm:py-8 md:py-10 text-center flex flex-col items-center">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-10 mx-auto h-40 w-72 sm:w-[28rem] rounded-full bg-amberOil/15 dark:bg-amberOil/20 blur-3xl z-0"
+          className="pointer-events-none absolute inset-x-0 -top-10 mx-auto h-40 w-72 sm:w-[28rem] rounded-full bg-amberOil/20 dark:bg-amberOil/25 blur-3xl z-0"
         />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden z-0">
           {[
-            { left: '12%', width: 'w-6', height: 'h-28', duration: '10.5s', delay: '-1.5s' },
-            { left: '29%', width: 'w-4', height: 'h-24', duration: '13s', delay: '-6s' },
-            { left: '51%', width: 'w-7', height: 'h-32', duration: '9.5s', delay: '-3.5s' },
-            { left: '72%', width: 'w-5', height: 'h-24', duration: '12s', delay: '-8s' },
-            { left: '88%', width: 'w-6', height: 'h-28', duration: '14s', delay: '-4s' },
+            { left: '10%', width: 'w-2.5 sm:w-3.5', height: 'h-28', duration: '10.5s', delay: '-1.5s' },
+            { left: '27%', width: 'w-2 sm:w-3', height: 'h-24', duration: '13s', delay: '-6s' },
+            { left: '50%', width: 'w-3 sm:w-4', height: 'h-32', duration: '9.5s', delay: '-3.5s' },
+            { left: '73%', width: 'w-2 sm:w-3', height: 'h-24', duration: '12s', delay: '-8s' },
+            { left: '89%', width: 'w-2.5 sm:w-3.5', height: 'h-28', duration: '14s', delay: '-4s' },
           ].map((stream, i) => (
             <span
               key={i}
@@ -216,11 +216,11 @@ export default function HomeView({
                 '--fall-duration': stream.duration,
                 '--fall-delay': stream.delay,
               }}
-              className={`hero-liquid-stream absolute -top-24 ${stream.width} ${stream.height} rounded-full bg-gradient-to-b from-transparent via-amberOil/25 dark:via-amberOil/30 to-transparent blur-md`}
+              className={`hero-liquid-stream absolute -top-28 ${stream.width} ${stream.height} rounded-full bg-gradient-to-b from-transparent via-amberOil/45 dark:via-amberOil/55 to-transparent blur-[2px] ring-1 ring-amberOil/20 dark:ring-amberOil/30`}
             />
           ))}
         </div>
-        <div className="relative z-10 flex flex-col items-center gap-2.5 sm:gap-3">
+        <div className="relative z-10 w-full flex flex-col items-center gap-2 sm:gap-3">
           <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-lightMuted dark:text-darkMuted">
             <span className="h-1.5 w-1.5 rounded-full bg-amberOil animate-pulse" aria-hidden="true" />
             <span>ENERGÍA &amp; MINERÍA GLOBAL</span>
@@ -228,18 +228,18 @@ export default function HomeView({
 
           <h1
             style={{ fontFamily: "'Plus Jakarta Sans', Inter, sans-serif" }}
-            className="max-w-3xl text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.15] text-lightText dark:text-darkText"
+            className="max-w-full text-[clamp(14px,4.1vw,18px)] sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15] whitespace-nowrap text-lightText dark:text-darkText"
           >
             Mercados{' '}
             <span className="text-[#B8862E] dark:text-amberOil">energéticos</span>
-            <span aria-hidden="true" className="opacity-40 mx-2 font-light">
+            <span aria-hidden="true" className="opacity-40 mx-1.5 sm:mx-2.5 font-light">
               |
             </span>
             Visión{' '}
             <span className="text-[#B8862E] dark:text-amberOil">global</span>
           </h1>
 
-          <p className="max-w-2xl text-xs sm:text-sm text-lightMuted dark:text-darkMuted leading-relaxed">
+          <p className="max-w-full text-[clamp(9.5px,2.6vw,12px)] sm:text-sm md:text-base whitespace-nowrap tracking-tight sm:tracking-normal text-lightMuted dark:text-darkMuted leading-relaxed">
             Datos en tiempo real de petróleo, gas, litio y minería a escala global.
           </p>
         </div>
