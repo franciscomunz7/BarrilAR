@@ -21,6 +21,7 @@ import CommodityIcon from '../components/CommodityIcon';
 import CrackSpreadCalculator from '../components/CrackSpreadCalculator';
 import MiningToolsPanel from '../components/MiningToolsPanel';
 import WellEconomicSimulator from '../components/WellEconomicSimulator';
+import MoneyToEnergyCalculator from '../components/MoneyToEnergyCalculator';
 import { useLanguage } from '../i18n/LanguageContext';
 
 // Conversion factors relative to 1 barrel of oil equivalent (BOE ~ 158.987 L, ~ 5.8 MMBtu, ~ 1.7 MWh, ~ 0.1364 t)
@@ -202,6 +203,8 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
           })}
         </div>
       </section>
+
+      <MoneyToEnergyCalculator brentPriceUsd={brentPriceUsd} rates={rates} />
 
       {/* 2. Barrel to Pump Simulator */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
