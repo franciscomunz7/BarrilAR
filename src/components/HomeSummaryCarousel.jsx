@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Briefcase, Building2, ExternalLink, GraduationCap, MapPin, Newspaper } from 'lucide-react';
+import { Briefcase, Building2, ChevronLeft, ChevronRight, ExternalLink, GraduationCap, MapPin, Newspaper } from 'lucide-react';
 import { FORMACION_DATA } from '../data/formacion';
 import { formatNewsDateAr, sortNewsDesc } from '../utils/format';
 
@@ -178,120 +178,140 @@ export default function HomeSummaryCarousel({ news = [], onNavigate }) {
   };
 
   return (
-    <section
-      className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-4 sm:p-5 select-none"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => {
-        pointerStartXRef.current = null;
-        setPaused(false);
-      }}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerEnd}
-      onPointerCancel={handlePointerEnd}
-      style={{ touchAction: 'pan-y' }}
-    >
-      {/* Minimalist header */}
-      <div className="flex items-center justify-between gap-3 mb-3.5">
-        <div className="flex items-center gap-2">
-          <Icon className="h-4 w-4 text-amberOil shrink-0" />
-          <h2 className="text-base font-semibold">{current.title}</h2>
+    <div className="flex items-center gap-1.5 sm:gap-2.5 w-full">
+      <button
+        type="button"
+        onClick={() => goTo(-1)}
+        aria-label="Bloque anterior"
+        className="w-8 h-8 rounded-full shrink-0 border border-lightBorder dark:border-amber-500/25 bg-lightCard dark:bg-zinc-900/80 text-amberOil hover:bg-amberOil/15 hover:border-amberOil/50 transition-colors flex items-center justify-center"
+      >
+        <ChevronLeft className="h-4 w-4" />
+      </button>
+
+      <section
+        className="flex-1 min-w-0 rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-3.5 sm:p-4 select-none"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => {
+          pointerStartXRef.current = null;
+          setPaused(false);
+        }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+        style={{ touchAction: 'pan-y' }}
+      >
+        {/* Minimalist header */}
+        <div className="flex items-center justify-between gap-3 mb-2.5">
+          <div className="flex items-center gap-2">
+            <Icon className="h-4 w-4 text-amberOil shrink-0" />
+            <h2 className="text-sm sm:text-base font-semibold">{current.title}</h2>
+          </div>
+          <button
+            type="button"
+            onClick={current.onSeeAll}
+            className="text-xs font-semibold text-amberOil hover:text-amberOil-hover whitespace-nowrap"
+          >
+            Ver todo →
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={current.onSeeAll}
-          className="text-xs font-semibold text-amberOil hover:text-amberOil-hover whitespace-nowrap"
-        >
-          Ver todo →
-        </button>
-      </div>
 
-      {/* 3 compact cards */}
-      <div className="overflow-hidden">
-        <div
-          key={current.id}
-          className={`${slideAnimClass} grid grid-cols-1 md:grid-cols-3 gap-3`}
-        >
-          {current.cards.map((card) => {
-            const inner = (
-              <>
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-[10px]">
-                    <span className="font-semibold px-2 py-0.5 rounded-full bg-amberOil/15 text-amberOil truncate">
-                      {card.badge}
-                    </span>
-                    <span className="text-lightMuted dark:text-darkMuted tabular-nums truncate">
-                      {card.sub}
-                    </span>
+        {/* 3 compact cards */}
+        <div className="overflow-hidden">
+          <div
+            key={current.id}
+            className={`${slideAnimClass} grid grid-cols-1 md:grid-cols-3 gap-2.5`}
+          >
+            {current.cards.map((card) => {
+              const inner = (
+                <>
+                  <div className="space-y-1">
+                    <div className="flex items-center justify-between gap-2 text-[10px]">
+                      <span className="font-semibold px-1.5 py-0.5 rounded-full bg-amberOil/15 text-amberOil truncate">
+                        {card.badge}
+                      </span>
+                      <span className="text-lightMuted dark:text-darkMuted tabular-nums truncate">
+                        {card.sub}
+                      </span>
+                    </div>
+                    <h3 className="text-xs font-semibold leading-snug line-clamp-2 text-lightText dark:text-darkText group-hover:text-amberOil transition-colors">
+                      {card.title}
+                    </h3>
                   </div>
-                  <h3 className="text-xs sm:text-sm font-semibold leading-snug line-clamp-2 text-lightText dark:text-darkText group-hover:text-amberOil transition-colors">
-                    {card.title}
-                  </h3>
-                </div>
-                <div className="mt-auto pt-2 border-t border-lightBorder/60 dark:border-darkBorder/60 flex items-center justify-between gap-2 text-[11px] text-lightMuted dark:text-darkMuted">
-                  <span className="inline-flex items-center gap-1 truncate">
-                    {current.id.startsWith('vacantes') ? (
-                      <Building2 className="h-3 w-3 text-amberOil shrink-0" />
-                    ) : current.id === 'formacion' ? (
-                      <MapPin className="h-3 w-3 text-amberOil shrink-0" />
-                    ) : null}
-                    <span className="truncate">{card.meta}</span>
-                  </span>
-                  {card.href && <ExternalLink className="h-3 w-3 text-amberOil shrink-0" />}
-                </div>
-              </>
-            );
+                  <div className="mt-auto pt-1.5 border-t border-lightBorder/60 dark:border-darkBorder/60 flex items-center justify-between gap-2 text-[11px] text-lightMuted dark:text-darkMuted">
+                    <span className="inline-flex items-center gap-1 truncate">
+                      {current.id.startsWith('vacantes') ? (
+                        <Building2 className="h-3 w-3 text-amberOil shrink-0" />
+                      ) : current.id === 'formacion' ? (
+                        <MapPin className="h-3 w-3 text-amberOil shrink-0" />
+                      ) : null}
+                      <span className="truncate">{card.meta}</span>
+                    </span>
+                    {card.href && <ExternalLink className="h-3 w-3 text-amberOil shrink-0" />}
+                  </div>
+                </>
+              );
 
-            if (card.href) {
+              if (card.href) {
+                return (
+                  <a
+                    key={card.key}
+                    href={card.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    draggable={false}
+                    className="group rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/40 dark:bg-darkBg/40 hover:border-amberOil/60 p-3 flex flex-col h-full gap-1.5 transition-colors"
+                  >
+                    {inner}
+                  </a>
+                );
+              }
+
               return (
-                <a
+                <button
                   key={card.key}
-                  href={card.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  draggable={false}
-                  className="group rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/40 dark:bg-darkBg/40 hover:border-amberOil/60 p-3.5 sm:p-4 flex flex-col h-full gap-2.5 transition-colors"
+                  type="button"
+                  onClick={card.onClick}
+                  className="group text-left rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/40 dark:bg-darkBg/40 hover:border-amberOil/60 p-3 flex flex-col h-full gap-1.5 transition-colors"
                 >
                   {inner}
-                </a>
+                </button>
               );
-            }
+            })}
+          </div>
+        </div>
 
-            return (
+        {/* Minimalist indicator dots */}
+        {total > 1 && (
+          <div className="flex items-center justify-center gap-1.5 mt-2.5">
+            {slides.map((s, i) => (
               <button
-                key={card.key}
+                key={s.id}
                 type="button"
-                onClick={card.onClick}
-                className="group text-left rounded-xl border border-lightBorder/80 dark:border-darkBorder/80 bg-lightBg/40 dark:bg-darkBg/40 hover:border-amberOil/60 p-3.5 sm:p-4 flex flex-col h-full gap-2.5 transition-colors"
-              >
-                {inner}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+                onClick={() => {
+                  setDirection(i >= index ? 'next' : 'prev');
+                  setIndex(i);
+                }}
+                aria-label={`Ver ${s.title}`}
+                className={`h-1.5 rounded-full transition-all ${
+                  i === index
+                    ? 'w-5 bg-amberOil'
+                    : 'w-1.5 bg-lightBorder dark:bg-darkBorder hover:bg-amberOil/50'
+                }`}
+              />
+            ))}
+          </div>
+        )}
+      </section>
 
-      {/* Minimalist indicator dots */}
-      {total > 1 && (
-        <div className="flex items-center justify-center gap-1.5 mt-3.5">
-          {slides.map((s, i) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => {
-                setDirection(i >= index ? 'next' : 'prev');
-                setIndex(i);
-              }}
-              aria-label={`Ver ${s.title}`}
-              className={`h-1.5 rounded-full transition-all ${
-                i === index
-                  ? 'w-5 bg-amberOil'
-                  : 'w-1.5 bg-lightBorder dark:bg-darkBorder hover:bg-amberOil/50'
-              }`}
-            />
-          ))}
-        </div>
-      )}
-    </section>
+      <button
+        type="button"
+        onClick={() => goTo(1)}
+        aria-label="Siguiente bloque"
+        className="w-8 h-8 rounded-full shrink-0 border border-lightBorder dark:border-amber-500/25 bg-lightCard dark:bg-zinc-900/80 text-amberOil hover:bg-amberOil/15 hover:border-amberOil/50 transition-colors flex items-center justify-center"
+      >
+        <ChevronRight className="h-4 w-4" />
+      </button>
+    </div>
   );
 }
