@@ -19,16 +19,64 @@ export default function LiquidGoldCanvas({ isDark = true }) {
     let dpr = 1;
     let rafId = 0;
 
-    const mouse = { x: -9999, y: -9999, active: false };
+    const mouse = { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5, active: false };
 
-    const blobs = [
-      { x: 0.14, y: 0.28, vx: 0.00035, vy: 0.00022, r: 0.16, phase: 0.0, gold: true },
-      { x: 0.34, y: 0.72, vx: -0.00028, vy: -0.00018, r: 0.19, phase: 1.4, gold: false },
-      { x: 0.54, y: 0.36, vx: 0.00024, vy: -0.00026, r: 0.15, phase: 2.7, gold: true },
-      { x: 0.74, y: 0.68, vx: -0.00032, vy: 0.00021, r: 0.18, phase: 4.1, gold: false },
-      { x: 0.88, y: 0.32, vx: -0.00022, vy: 0.00028, r: 0.14, phase: 5.2, gold: true },
-      { x: 0.24, y: 0.52, vx: 0.00026, vy: 0.00016, r: 0.13, phase: 3.3, gold: true },
-      { x: 0.64, y: 0.18, vx: -0.0002, vy: 0.00025, r: 0.14, phase: 0.9, gold: false },
+    const layers = [
+      {
+        baseY: 0.24,
+        amp1: 0.08,
+        amp2: 0.04,
+        freq1: 1.6,
+        freq2: 3.1,
+        speed: 0.00028,
+        phase: 0.4,
+        tilt: 0.06,
+        specularAlpha: 0.36,
+      },
+      {
+        baseY: 0.40,
+        amp1: 0.09,
+        amp2: 0.045,
+        freq1: 1.3,
+        freq2: 2.7,
+        speed: -0.00022,
+        phase: 1.9,
+        tilt: -0.05,
+        specularAlpha: 0.48,
+      },
+      {
+        baseY: 0.56,
+        amp1: 0.075,
+        amp2: 0.035,
+        freq1: 1.9,
+        freq2: 3.5,
+        speed: 0.0002,
+        phase: 3.2,
+        tilt: 0.04,
+        specularAlpha: 0.55,
+      },
+      {
+        baseY: 0.72,
+        amp1: 0.085,
+        amp2: 0.04,
+        freq1: 1.4,
+        freq2: 2.9,
+        speed: -0.00018,
+        phase: 4.7,
+        tilt: -0.04,
+        specularAlpha: 0.42,
+      },
+      {
+        baseY: 0.86,
+        amp1: 0.06,
+        amp2: 0.03,
+        freq1: 2.1,
+        freq2: 3.8,
+        speed: 0.00024,
+        phase: 5.8,
+        tilt: 0.03,
+        specularAlpha: 0.34,
+      },
     ];
 
     const resize = () => {
@@ -48,8 +96,9 @@ export default function LiquidGoldCanvas({ isDark = true }) {
 
     const onPointerMove = (e) => {
       const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
+      if (!rect.width || !rect.height) return;
+      mouse.targetX = (e.clientX - rect.left) / rect.width;
+      mouse.targetY = (e.clientY - rect.top) / rect.height;
       mouse.active = true;
     };
     const onPointerLeave = () => {
@@ -66,70 +115,87 @@ export default function LiquidGoldCanvas({ isDark = true }) {
       if (!width || !height) return;
       ctx.clearRect(0, 0, width, height);
 
-      const minDim = Math.min(width, height);
+      if (!prefersReduced) {
+        mouse.x += (mouse.targetX - mouse.x) * 0.04;
+        mouse.y += (mouse.targetY - mouse.y) * 0.04;
+      }
 
-      for (let i = 0; i < blobs.length; i += 1) {
-        const b = blobs[i];
-        if (!prefersReduced) {
-          b.x += b.vx + Math.sin(time * 0.0004 + b.phase) * 0.00018;
-          b.y += b.vy + Math.cos(time * 0.00035 + b.phase) * 0.00016;
+      const step = Math.max(18, Math.round(width / 36));
 
-          if (b.x < -0.12) b.x = 1.12;
-          if (b.x > 1.12) b.x = -0.12;
-          if (b.y < -0.15) b.y = 1.15;
-          if (b.y > 1.15) b.y = -0.15;
-        }
+      for (let i = 0; i < layers.length; i += 1) {
+        const layer = layers[i];
+        const t = prefersReduced ? 0 : time * layer.speed;
+        const points = [];
 
-        let cx = b.x * width;
-        let cy = b.y * height;
+        for (let x = -step; x <= width + step; x += step) {
+          const nx = x / width;
+          const diag = (nx - 0.5) * layer.tilt;
+          const w1 = Math.sin(nx * Math.PI * layer.freq1 + t + layer.phase) * layer.amp1;
+          const w2 = Math.cos(nx * Math.PI * layer.freq2 - t * 1.35 + layer.phase * 0.7) * layer.amp2;
 
-        if (!prefersReduced && mouse.active) {
-          const dx = mouse.x - cx;
-          const dy = mouse.y - cy;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 180 && dist > 1) {
-            const pull = ((180 - dist) / 180) * 14;
-            cx += (dx / dist) * pull;
-            cy += (dy / dist) * pull;
+          let cursorRipple = 0;
+          if (mouse.active && !prefersReduced) {
+            const dx = nx - mouse.x;
+            const dist = Math.abs(dx);
+            if (dist < 0.28) {
+              const influence = 1 - dist / 0.28;
+              cursorRipple = Math.sin(influence * Math.PI) * (mouse.y - 0.5) * 0.07;
+            }
           }
+
+          const y = (layer.baseY + diag + w1 + w2 + cursorRipple) * height;
+          points.push({ x, y });
         }
 
-        const radius = Math.max(42, b.r * minDim * 1.45);
-        const stretchX = 1 + Math.sin(time * 0.0007 + b.phase) * 0.14;
-        const stretchY = 1 + Math.cos(time * 0.0006 + b.phase) * 0.14;
-
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.scale(stretchX, stretchY);
-
-        const grad = ctx.createRadialGradient(-radius * 0.22, -radius * 0.22, radius * 0.08, 0, 0, radius);
-        if (isDark) {
-          if (b.gold) {
-            grad.addColorStop(0, 'rgba(243, 211, 153, 0.34)');
-            grad.addColorStop(0.42, 'rgba(212, 161, 78, 0.24)');
-            grad.addColorStop(0.78, 'rgba(138, 94, 24, 0.10)');
-            grad.addColorStop(1, 'rgba(11, 13, 16, 0)');
-          } else {
-            grad.addColorStop(0, 'rgba(212, 161, 78, 0.22)');
-            grad.addColorStop(0.45, 'rgba(120, 82, 22, 0.15)');
-            grad.addColorStop(0.82, 'rgba(24, 28, 36, 0.08)');
-            grad.addColorStop(1, 'rgba(11, 13, 16, 0)');
-          }
-        } else if (b.gold) {
-          grad.addColorStop(0, 'rgba(212, 161, 78, 0.26)');
-          grad.addColorStop(0.45, 'rgba(184, 134, 46, 0.14)');
-          grad.addColorStop(1, 'rgba(247, 248, 250, 0)');
-        } else {
-          grad.addColorStop(0, 'rgba(184, 134, 46, 0.18)');
-          grad.addColorStop(0.5, 'rgba(148, 163, 184, 0.10)');
-          grad.addColorStop(1, 'rgba(247, 248, 250, 0)');
-        }
-
-        ctx.fillStyle = grad;
+        // Fill viscous oil body
         ctx.beginPath();
-        ctx.arc(0, 0, radius, 0, Math.PI * 2);
+        ctx.moveTo(points[0].x, points[0].y);
+        for (let p = 1; p < points.length - 1; p += 1) {
+          const xc = (points[p].x + points[p + 1].x) * 0.5;
+          const yc = (points[p].y + points[p + 1].y) * 0.5;
+          ctx.quadraticCurveTo(points[p].x, points[p].y, xc, yc);
+        }
+        ctx.lineTo(width + step, height + 10);
+        ctx.lineTo(-step, height + 10);
+        ctx.closePath();
+
+        const bodyGrad = ctx.createLinearGradient(0, layer.baseY * height - 40, 0, height);
+        if (isDark) {
+          bodyGrad.addColorStop(0, i % 2 === 0 ? 'rgba(18, 16, 11, 0.86)' : 'rgba(10, 11, 14, 0.88)');
+          bodyGrad.addColorStop(0.28, 'rgba(38, 28, 14, 0.55)');
+          bodyGrad.addColorStop(1, 'rgba(5, 6, 8, 0.92)');
+        } else {
+          bodyGrad.addColorStop(0, i % 2 === 0 ? 'rgba(212, 161, 78, 0.14)' : 'rgba(184, 134, 46, 0.10)');
+          bodyGrad.addColorStop(0.45, 'rgba(247, 248, 250, 0.25)');
+          bodyGrad.addColorStop(1, 'rgba(247, 248, 250, 0.45)');
+        }
+        ctx.fillStyle = bodyGrad;
         ctx.fill();
-        ctx.restore();
+
+        // Specular golden oil crest highlight
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y);
+        for (let p = 1; p < points.length - 1; p += 1) {
+          const xc = (points[p].x + points[p + 1].x) * 0.5;
+          const yc = (points[p].y + points[p + 1].y) * 0.5;
+          ctx.quadraticCurveTo(points[p].x, points[p].y, xc, yc);
+        }
+
+        const crestGrad = ctx.createLinearGradient(0, 0, width, 0);
+        if (isDark) {
+          const highlightX = mouse.active ? Math.max(0.15, Math.min(0.85, mouse.x)) : 0.5;
+          crestGrad.addColorStop(0, 'rgba(212, 161, 78, 0.08)');
+          crestGrad.addColorStop(highlightX, `rgba(255, 215, 120, ${layer.specularAlpha})`);
+          crestGrad.addColorStop(1, 'rgba(245, 180, 60, 0.10)');
+        } else {
+          crestGrad.addColorStop(0, 'rgba(184, 134, 46, 0.08)');
+          crestGrad.addColorStop(0.5, 'rgba(212, 161, 78, 0.28)');
+          crestGrad.addColorStop(1, 'rgba(184, 134, 46, 0.08)');
+        }
+
+        ctx.strokeStyle = crestGrad;
+        ctx.lineWidth = isDark ? 1.5 : 1.2;
+        ctx.stroke();
       }
     };
 

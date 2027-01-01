@@ -467,10 +467,10 @@ export default function JobsView() {
               {remaining > 0 && (
                 <button
                   type="button"
-                  onClick={() => setVisibleCount(filtered.length)}
+                  onClick={() => setVisibleCount((prev) => Math.min(filtered.length, prev + JOBS_BATCH))}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-4 py-2 text-xs font-semibold hover:border-amberOil hover:text-amberOil transition-colors"
                 >
-                  {t.common.showMore} ({remaining} {t.common.remaining}) <ChevronDown className="h-3.5 w-3.5" />
+                  {t.common.showMore} (+{Math.min(JOBS_BATCH, remaining)} · {remaining} {t.common.remaining}) <ChevronDown className="h-3.5 w-3.5" />
                 </button>
               )}
               {visibleCount > JOBS_BATCH && (
