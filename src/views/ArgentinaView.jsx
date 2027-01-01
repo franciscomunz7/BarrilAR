@@ -224,18 +224,16 @@ export default function ArgentinaView({ argentina, isDark, isSimple }) {
           <div>
             <div className="flex items-center gap-2 mb-1">
               <BarChart3 className="h-4 w-4 text-amberOil shrink-0" />
-              <h2 className="text-base font-semibold">
-                {seriesMode === 'exports'
-                  ? 'Evolución mensual de exportaciones de crudo'
-                  : 'Producción mensual: Shale vs Convencional'}
+              <h2 className="text-base font-semibold whitespace-nowrap">
+                {seriesMode === 'exports' ? 'Exportaciones de crudo' : 'Producción mensual'}
               </h2>
             </div>
             <p className="text-xs text-lightMuted dark:text-darkMuted">
               {seriesMode === 'oil'
-                ? 'Petróleo en miles de barriles diarios (kbbl/d)'
+                ? 'Shale vs Convencional · Petróleo en miles de barriles diarios (kbbl/d)'
                 : seriesMode === 'gas'
-                  ? 'Gas en millones de m³ diarios (MMm³/d)'
-                  : 'Exportaciones de crudo en miles de barriles diarios (kbbl/d)'}
+                  ? 'Shale vs Convencional · Gas en millones de m³ diarios (MMm³/d)'
+                  : 'Evolución mensual en miles de barriles diarios (kbbl/d)'}
             </p>
           </div>
           <div className="inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5 self-start">
