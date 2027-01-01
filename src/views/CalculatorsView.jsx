@@ -139,9 +139,16 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
 
       {/* 1. Energy Converter */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
-        <div className="flex items-center gap-2 mb-3">
-          <Droplets className="h-4 w-4 text-amberOil" />
-          <h2 className="text-base font-semibold">Conversor Energético Completo</h2>
+        <div className="flex items-start gap-3 mb-4">
+          <div className="w-9 h-9 rounded-lg bg-amberOil/10 border border-amberOil/20 text-amberOil flex items-center justify-center shrink-0">
+            <Droplets className="h-4 w-4" />
+          </div>
+          <div className="flex flex-col min-w-0">
+            <h2 className="text-base font-semibold">Conversor Energético Completo</h2>
+            <p className="text-xs sm:text-sm text-lightMuted dark:text-darkMuted">
+              Equivalencias rápidas entre barriles, litros, energía y volumen
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
@@ -208,13 +215,17 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
 
       {/* 2. Barrel to Pump Simulator */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
-        <div className="flex items-center gap-2 mb-1">
-          <Fuel className="h-4 w-4 text-amberOil" />
-          <h2 className="text-base font-semibold">Simulador “De Barril a Surtidor”</h2>
+        <div className="flex items-start gap-3 mb-4">
+          <div className="w-9 h-9 rounded-lg bg-amberOil/10 border border-amberOil/20 text-amberOil flex items-center justify-center shrink-0">
+            <Fuel className="h-4 w-4" />
+          </div>
+          <div className="flex flex-col min-w-0">
+            <h2 className="text-base font-semibold">Simulador “De Barril a Surtidor”</h2>
+            <p className="text-xs sm:text-sm text-lightMuted dark:text-darkMuted">
+              Cálculo didáctico orientativo de cómo inciden el precio internacional del crudo y el tipo de cambio en un litro de combustible
+            </p>
+          </div>
         </div>
-        <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
-          Cálculo didáctico orientativo de cómo inciden el precio internacional del crudo y el tipo de cambio en un litro de combustible (no representa un precio regulado oficial).
-        </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-4">
@@ -282,9 +293,16 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
 
       {/* 3. Investment & Dividend Calculator */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
-        <div className="flex items-center gap-2 mb-3">
-          <Calculator className="h-4 w-4 text-amberOil" />
-          <h2 className="text-base font-semibold">Calculadora de Inversión & Dividendos Petroleros</h2>
+        <div className="flex items-start gap-3 mb-4">
+          <div className="w-9 h-9 rounded-lg bg-amberOil/10 border border-amberOil/20 text-amberOil flex items-center justify-center shrink-0">
+            <Calculator className="h-4 w-4" />
+          </div>
+          <div className="flex flex-col min-w-0">
+            <h2 className="text-base font-semibold">Calculadora de Inversión & Dividendos Petroleros</h2>
+            <p className="text-xs sm:text-sm text-lightMuted dark:text-darkMuted">
+              Proyección orientativa de acciones, dividendos anuales y variación 1A
+            </p>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
@@ -374,11 +392,13 @@ export default function CalculatorsView({ markets, companies, currency, rates, i
       {/* 4. Quick 1Y Return Comparator */}
       <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-          <div className="flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-amberOil" />
-            <div>
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 rounded-lg bg-amberOil/10 border border-amberOil/20 text-amberOil flex items-center justify-center shrink-0">
+              <TrendingUp className="h-4 w-4" />
+            </div>
+            <div className="flex flex-col min-w-0">
               <h2 className="text-base font-semibold">Comparador de Rendimiento Rápido (1 año)</h2>
-              <p className="text-xs text-lightMuted dark:text-darkMuted">
+              <p className="text-xs sm:text-sm text-lightMuted dark:text-darkMuted">
                 Cuánto tendrías hoy si hubieras invertido {currency} {formatNumber(compAmountCur, 0)} hace 1 año
               </p>
             </div>

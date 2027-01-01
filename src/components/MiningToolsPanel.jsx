@@ -75,11 +75,13 @@ export default function MiningToolsPanel({ markets, currency, rates }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-2 pt-2">
-        <Gem className="h-5 w-5 text-amberOil" />
-        <div>
+      <div className="flex items-start gap-3 pt-2">
+        <div className="w-9 h-9 rounded-lg bg-amberOil/10 border border-amberOil/20 text-amberOil flex items-center justify-center shrink-0">
+          <Gem className="h-4 w-4" />
+        </div>
+        <div className="flex flex-col min-w-0">
           <h2 className="text-lg font-bold tracking-tight">Herramientas Mineras</h2>
-          <p className="text-xs text-lightMuted dark:text-darkMuted">
+          <p className="text-xs sm:text-sm text-lightMuted dark:text-darkMuted">
             Conversor de unidades de metales y estimador orientativo de valor bruto de extracción en {currency}
           </p>
         </div>
@@ -88,10 +90,17 @@ export default function MiningToolsPanel({ markets, currency, rates }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 1. Metal Unit Converter */}
         <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-4">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Scale className="h-4 w-4 text-amberOil" />
-              <h3 className="text-base font-semibold">Conversor de Unidades de Metales</h3>
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-lg bg-amberOil/10 border border-amberOil/20 text-amberOil flex items-center justify-center shrink-0">
+                <Scale className="h-4 w-4" />
+              </div>
+              <div className="flex flex-col min-w-0">
+                <h3 className="text-base font-semibold">Conversor de Unidades de Metales</h3>
+                <p className="text-xs text-lightMuted dark:text-darkMuted">
+                  Equivalencias entre onza troy, gramo, kilogramo, libra y tonelada
+                </p>
+              </div>
             </div>
             <div className="inline-flex rounded-lg border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-0.5 text-[11px]">
               {[

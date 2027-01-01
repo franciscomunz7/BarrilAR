@@ -9,39 +9,66 @@ const CURRENCIES = [
 ];
 
 export default function MoneyToEnergyCalculator({ brentPriceUsd = 75, rates }) {
+  const defaultArsPerUsd = Math.round(rates?.usdArsRate || 1185);
+  const defaultUsdPerEur = Number((rates?.usdEurRate ? 1 / rates.usdEurRate : 1.08).toFixed(2));
+
   const [inputCurrency, setInputCurrency] = useState('ARS');
   const [amountStr, setAmountStr] = useState('');
   const [showRefs, setShowRefs] = useState(false);
 
-  const [arsPerUsdStr, setArsPerUsdStr] = useState(
-    String(Math.round(rates?.usdArsRate || 1185))
-  );
-  const [usdPerEurStr, setUsdPerEurStr] = useState(
-    String(Number((rates?.usdEurRate ? 1 / rates.usdEurRate : 1.08).toFixed(2)))
-  );
-  const [naftaUsdStr, setNaftaUsdStr] = useState('1.15');
-  const [gasoilUsdStr, setGasoilUsdStr] = useState('1.10');
-  const [kmPerLStr, setKmPerLStr] = useState('12');
+  const [arsPerUsdStr, setArsPerUsdStr] = useState(String(defaultArsPerUsd));
+  const [usdPerEurStr, setUsdPerEurStr] = useState(String(defaultUsdPerEur));
+
+  const [naftaPriceStr, setNaftaPriceStr] = useState(String(Math.round(1.15 * defaultArsPerUsd)));
+  const [gasoilPriceStr, setGasoilPriceStr] = useState(String(Math.round(1.10 * defaultArsPerUsd)));
+
+  const handleCurrencySwitch = (nextCur) => {
+    if (nextCur === inputCurrency) return;
+    const arsPerUsd = Math.max(1, parseFloat(String(arsPerUsdStr).replace(',', '.')) || defaultArsPerUsd);
+    const usdPerEur = Math.max(0.1, parseFloat(String(usdPerEurStr).replace(',', '.')) || defaultUsdPerEur);
+
+    const convertFuel = (valStr, fallbackUsd) => {
+      const curVal = parseFloat(String(valStr).replace(',', '.'));
+      if (!Number.isFinite(curVal) || curVal <= 0) return '';
+      let usd = curVal;
+      if (inputCurrency === 'ARS') usd = curVal / arsPerUsd;
+      else if (inputCurrency === 'EUR') usd = curVal * usdPerEur;
+      const safeUsd = usd > 0 ? usd : fallbackUsd;
+      if (nextCur === 'ARS') return String(Math.round(safeUsd * arsPerUsd));
+      if (nextCur === 'EUR') return String(Number((safeUsd / usdPerEur).toFixed(2)));
+      return String(Number(safeUsd.toFixed(2)));
+    };
+
+    setNaftaPriceStr((prev) => convertFuel(prev, 1.15));
+    setGasoilPriceStr((prev) => convertFuel(prev, 1.10));
+    setInputCurrency(nextCur);
+  };
 
   const parsed = useMemo(() => {
     const raw = parseFloat(String(amountStr).replace(',', '.'));
     const hasValue = amountStr.trim() !== '' && Number.isFinite(raw) && raw > 0;
     if (!hasValue) return null;
 
-    const arsPerUsd = Math.max(1, parseFloat(String(arsPerUsdStr).replace(',', '.')) || 1185);
-    const usdPerEur = Math.max(0.1, parseFloat(String(usdPerEurStr).replace(',', '.')) || 1.08);
-    const naftaUsd = Math.max(0.05, parseFloat(String(naftaUsdStr).replace(',', '.')) || 1.15);
-    const gasoilUsd = Math.max(0.05, parseFloat(String(gasoilUsdStr).replace(',', '.')) || 1.10);
-    const kmPerL = Math.max(1, parseFloat(String(kmPerLStr).replace(',', '.')) || 12);
+    const arsPerUsd = Math.max(1, parseFloat(String(arsPerUsdStr).replace(',', '.')) || defaultArsPerUsd);
+    const usdPerEur = Math.max(0.1, parseFloat(String(usdPerEurStr).replace(',', '.')) || defaultUsdPerEur);
 
-    let usd = raw;
-    if (inputCurrency === 'ARS') usd = raw / arsPerUsd;
-    else if (inputCurrency === 'EUR') usd = raw * usdPerEur;
+    const toUsd = (v) => {
+      if (inputCurrency === 'ARS') return v / arsPerUsd;
+      if (inputCurrency === 'EUR') return v * usdPerEur;
+      return v;
+    };
+
+    const usd = toUsd(raw);
+    const naftaLocal = Math.max(0.01, parseFloat(String(naftaPriceStr).replace(',', '.')) || 0);
+    const gasoilLocal = Math.max(0.01, parseFloat(String(gasoilPriceStr).replace(',', '.')) || 0);
+
+    const naftaUsd = naftaLocal > 0 ? toUsd(naftaLocal) : 1.15;
+    const gasoilUsd = gasoilLocal > 0 ? toUsd(gasoilLocal) : 1.10;
 
     const bbls = brentPriceUsd > 0 ? usd / brentPriceUsd : 0;
     const crudeLiters = bbls * 158.987;
-    const naftaLiters = usd / naftaUsd;
-    const gasoilLiters = usd / gasoilUsd;
+    const naftaLiters = naftaUsd > 0 ? usd / naftaUsd : 0;
+    const gasoilLiters = gasoilUsd > 0 ? usd / gasoilUsd : 0;
 
     return {
       usd,
@@ -49,61 +76,107 @@ export default function MoneyToEnergyCalculator({ brentPriceUsd = 75, rates }) {
       crudeLiters,
       naftaLiters,
       naftaTanks: naftaLiters / 50,
-      naftaKm: naftaLiters * kmPerL,
+      naftaKm: naftaLiters * 12,
       gasoilLiters,
       gasoilTanks: gasoilLiters / 50,
-      gasoilKm: gasoilLiters * kmPerL,
+      gasoilKm: gasoilLiters * 12,
     };
-  }, [amountStr, inputCurrency, arsPerUsdStr, usdPerEurStr, naftaUsdStr, gasoilUsdStr, kmPerLStr, brentPriceUsd]);
+  }, [
+    amountStr,
+    inputCurrency,
+    arsPerUsdStr,
+    usdPerEurStr,
+    naftaPriceStr,
+    gasoilPriceStr,
+    brentPriceUsd,
+    defaultArsPerUsd,
+    defaultUsdPerEur,
+  ]);
 
   return (
     <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5 space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <DollarSign className="h-4 w-4 text-amberOil" />
-          <div>
-            <h2 className="text-base font-semibold">De dinero a energía</h2>
-            <p className="text-xs text-lightMuted dark:text-darkMuted">
-              Convertí un monto en ARS, USD o EUR a barriles Brent, litros de combustible, tanques (50 L) y km estimados
-            </p>
-          </div>
+      <div className="flex items-start gap-3">
+        <div className="w-9 h-9 rounded-lg bg-amberOil/10 border border-amberOil/20 text-amberOil flex items-center justify-center shrink-0">
+          <DollarSign className="h-4 w-4" />
+        </div>
+        <div className="flex flex-col min-w-0">
+          <h2 className="text-base font-semibold">De dinero a energía</h2>
+          <p className="text-xs sm:text-sm text-lightMuted dark:text-darkMuted">
+            Convertí un monto en ARS, USD o EUR a barriles Brent, litros de combustible, tanques (50 L) y km estimados
+          </p>
         </div>
       </div>
 
-      {/* Currency selector + amount input */}
-      <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-        <div className="inline-flex rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-1 self-start">
-          {CURRENCIES.map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              onClick={() => setInputCurrency(c.id)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
-                inputCurrency === c.id
-                  ? 'bg-amberOil text-darkBg'
-                  : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
-              }`}
-            >
-              {c.label}
-            </button>
-          ))}
+      {/* Currency selector + amount + visible pump prices */}
+      <div className="space-y-2">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+          <div className="lg:col-span-3">
+            <span className="block text-[11px] text-lightMuted dark:text-darkMuted mb-1">
+              Moneda
+            </span>
+            <div className="inline-flex rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg p-1">
+              {CURRENCIES.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => handleCurrencySwitch(c.id)}
+                  className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                    inputCurrency === c.id
+                      ? 'bg-amberOil text-darkBg'
+                      : 'text-lightMuted dark:text-darkMuted hover:text-lightText dark:hover:text-darkText'
+                  }`}
+                >
+                  {c.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-3">
+            <label className="block text-[11px] text-lightMuted dark:text-darkMuted mb-1">
+              Monto ({inputCurrency})
+            </label>
+            <input
+              type="text"
+              inputMode="decimal"
+              value={amountStr}
+              onChange={(e) => setAmountStr(e.target.value)}
+              placeholder="Ej. 100000"
+              aria-label="Monto a convertir"
+              className="w-full rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-amberOil"
+            />
+          </div>
+
+          <div className="lg:col-span-3">
+            <label className="block text-[11px] text-lightMuted dark:text-darkMuted mb-1">
+              Precio / L nafta ({inputCurrency})
+            </label>
+            <input
+              type="text"
+              inputMode="decimal"
+              value={naftaPriceStr}
+              onChange={(e) => setNaftaPriceStr(e.target.value)}
+              className="w-full rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-amberOil"
+            />
+          </div>
+
+          <div className="lg:col-span-3">
+            <label className="block text-[11px] text-lightMuted dark:text-darkMuted mb-1">
+              Precio / L gasoil ({inputCurrency})
+            </label>
+            <input
+              type="text"
+              inputMode="decimal"
+              value={gasoilPriceStr}
+              onChange={(e) => setGasoilPriceStr(e.target.value)}
+              className="w-full rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-amberOil"
+            />
+          </div>
         </div>
 
-        <input
-          type="text"
-          inputMode="decimal"
-          value={amountStr}
-          onChange={(e) => setAmountStr(e.target.value)}
-          placeholder="Ingresá un monto (ej. 100000)"
-          aria-label="Monto a convertir"
-          className="w-full sm:w-56 rounded-xl border border-lightBorder dark:border-darkBorder bg-lightBg dark:bg-darkBg px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-amberOil"
-        />
-
-        {parsed && (
-          <span className="text-xs text-lightMuted dark:text-darkMuted tabular-nums">
-            ≈ <strong className="text-lightText dark:text-darkText">USD {formatNumber(parsed.usd, 2)}</strong>
-          </span>
-        )}
+        <p className="text-[11px] text-lightMuted dark:text-darkMuted">
+          Valores de referencia editables — varían según provincia, ciudad y estación.
+        </p>
       </div>
 
       {/* Results grid */}
@@ -145,7 +218,7 @@ export default function MoneyToEnergyCalculator({ brentPriceUsd = 75, rates }) {
         </div>
       </div>
 
-      {/* Collapsible reference values */}
+      {/* Collapsible FX reference values */}
       <div>
         <button
           type="button"
@@ -157,7 +230,7 @@ export default function MoneyToEnergyCalculator({ brentPriceUsd = 75, rates }) {
         </button>
 
         {showRefs && (
-          <div className="mt-3 grid grid-cols-2 sm:grid-cols-5 gap-2.5 rounded-xl border border-lightBorder/70 dark:border-darkBorder/70 bg-lightBg/40 dark:bg-darkBg/40 p-3">
+          <div className="mt-3 grid grid-cols-2 sm:grid-cols-2 max-w-md gap-2.5 rounded-xl border border-lightBorder/70 dark:border-darkBorder/70 bg-lightBg/40 dark:bg-darkBg/40 p-3">
             <div>
               <label className="block text-[10px] text-lightMuted dark:text-darkMuted mb-1">
                 ARS por USD
@@ -179,42 +252,6 @@ export default function MoneyToEnergyCalculator({ brentPriceUsd = 75, rates }) {
                 inputMode="decimal"
                 value={usdPerEurStr}
                 onChange={(e) => setUsdPerEurStr(e.target.value)}
-                className="w-full rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-2.5 py-1.5 text-xs font-semibold tabular-nums focus:outline-none focus:border-amberOil"
-              />
-            </div>
-            <div>
-              <label className="block text-[10px] text-lightMuted dark:text-darkMuted mb-1">
-                USD / L nafta
-              </label>
-              <input
-                type="text"
-                inputMode="decimal"
-                value={naftaUsdStr}
-                onChange={(e) => setNaftaUsdStr(e.target.value)}
-                className="w-full rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-2.5 py-1.5 text-xs font-semibold tabular-nums focus:outline-none focus:border-amberOil"
-              />
-            </div>
-            <div>
-              <label className="block text-[10px] text-lightMuted dark:text-darkMuted mb-1">
-                USD / L gasoil
-              </label>
-              <input
-                type="text"
-                inputMode="decimal"
-                value={gasoilUsdStr}
-                onChange={(e) => setGasoilUsdStr(e.target.value)}
-                className="w-full rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-2.5 py-1.5 text-xs font-semibold tabular-nums focus:outline-none focus:border-amberOil"
-              />
-            </div>
-            <div>
-              <label className="block text-[10px] text-lightMuted dark:text-darkMuted mb-1">
-                Consumo (km/L)
-              </label>
-              <input
-                type="text"
-                inputMode="decimal"
-                value={kmPerLStr}
-                onChange={(e) => setKmPerLStr(e.target.value)}
                 className="w-full rounded-lg border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard px-2.5 py-1.5 text-xs font-semibold tabular-nums focus:outline-none focus:border-amberOil"
               />
             </div>

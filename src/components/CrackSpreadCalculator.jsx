@@ -20,16 +20,20 @@ export default function CrackSpreadCalculator({ markets, currency, rates }) {
 
   return (
     <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
-      <div className="flex items-center gap-2 mb-1">
-        <Flame className="h-4 w-4 text-amberOil" />
-        <h2 className="text-base font-semibold">
-          Calculadora de Crack Spread 3-2-1
-          <InfoTip text="Margen bruto teórico de una refinería: el valor de 2 barriles de gasolina + 1 barril de diésel menos 3 barriles de crudo." />
-        </h2>
+      <div className="flex items-start gap-3 mb-4">
+        <div className="w-9 h-9 rounded-lg bg-amberOil/10 border border-amberOil/20 text-amberOil flex items-center justify-center shrink-0">
+          <Flame className="h-4 w-4" />
+        </div>
+        <div className="flex flex-col min-w-0">
+          <h2 className="text-base font-semibold">
+            Calculadora de Crack Spread 3-2-1
+            <InfoTip text="Margen bruto teórico de una refinería: el valor de 2 barriles de gasolina + 1 barril de diésel menos 3 barriles de crudo." />
+          </h2>
+          <p className="text-xs sm:text-sm text-lightMuted dark:text-darkMuted">
+            Fórmula estándar NYMEX: (2 × Gasolina×42 + 1 × Diésel×42 − 3 × Crudo) / 3
+          </p>
+        </div>
       </div>
-      <p className="text-xs text-lightMuted dark:text-darkMuted mb-4">
-        Fórmula estándar NYMEX: (2 × Gasolina×42 + 1 × Diésel×42 − 3 × Crudo) / 3
-      </p>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
         <div>

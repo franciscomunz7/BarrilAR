@@ -215,15 +215,15 @@ export default function WellEconomicSimulator({ currency, rates, isDark, default
   return (
     <section className="rounded-2xl border border-lightBorder dark:border-darkBorder bg-lightCard dark:bg-darkCard p-5">
       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-4">
-        <div className="flex items-start gap-2.5">
-          <div className="mt-0.5 rounded-lg bg-amberOil/15 p-2 text-amberOil">
+        <div className="flex items-start gap-3">
+          <div className="w-9 h-9 rounded-lg bg-amberOil/10 border border-amberOil/20 text-amberOil flex items-center justify-center shrink-0">
             <Activity className="h-4 w-4" />
           </div>
-          <div>
+          <div className="flex flex-col min-w-0">
             <h2 className="text-base font-semibold">
               Simulador Económico de Pozo / Producción Petrolera
             </h2>
-            <p className="text-xs text-lightMuted dark:text-darkMuted">
+            <p className="text-xs sm:text-sm text-lightMuted dark:text-darkMuted">
               Modelo simplificado a 5 años para evaluar rentabilidad de un pozo Shale (Vaca Muerta) vs. Convencional en {currency}
             </p>
           </div>
