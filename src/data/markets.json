@@ -2517,11 +2517,11 @@
       "priceUsd": 3588.9,
       "change1d": 0.48,
       "change1w": 1.32,
-      "change1m": -7.95,
+      "change1m": -2.1,
       "change3m": 6.4,
       "changeYtd": -24.37,
       "change1y": -24.37,
-      "high52w": 4745.1,
+      "high52w": 5247.9,
       "low52w": 3588.9,
       "source": "COMEX / Referencia Snapshot",
       "isReference": false,
@@ -2532,6 +2532,14 @@
         {
           "date": "2026-01",
           "price": 4745.1
+        },
+        {
+          "date": "2026-02",
+          "price": 5247.9
+        },
+        {
+          "date": "2026-03",
+          "price": 4647.6
         },
         {
           "date": "2026-04",
@@ -2562,6 +2570,10 @@
           "price": 3898.9
         },
         {
+          "date": "2026-11",
+          "price": 3665.8
+        },
+        {
           "date": "2026-12",
           "price": 3588.9
         }
@@ -2577,11 +2589,11 @@
       "priceUsd": 42.54,
       "change1d": 1.12,
       "change1w": 2.04,
-      "change1m": -13.36,
+      "change1m": -0.89,
       "change3m": 4.9,
       "changeYtd": -45.66,
       "change1y": -45.66,
-      "high52w": 78.29,
+      "high52w": 92.68,
       "low52w": 42.54,
       "source": "COMEX / Referencia Snapshot",
       "isReference": false,
@@ -2592,6 +2604,14 @@
         {
           "date": "2026-01",
           "price": 78.29
+        },
+        {
+          "date": "2026-02",
+          "price": 92.68
+        },
+        {
+          "date": "2026-03",
+          "price": 74.69
         },
         {
           "date": "2026-04",
@@ -2620,6 +2640,10 @@
         {
           "date": "2026-10",
           "price": 49.1
+        },
+        {
+          "date": "2026-11",
+          "price": 42.92
         },
         {
           "date": "2026-12",
@@ -2697,12 +2721,12 @@
       "priceUsd": 1450.9,
       "change1d": 0.25,
       "change1w": -1.1,
-      "change1m": 0.9,
+      "change1m": 11.6,
       "change3m": 0.75,
       "changeYtd": -31.0,
       "change1y": -31.0,
-      "high52w": 2102.8,
-      "low52w": 1438.0,
+      "high52w": 2365.6,
+      "low52w": 1300.1,
       "source": "NYMEX / Referencia Snapshot",
       "isReference": false,
       "referenceBadge": "Referencia",
@@ -2712,6 +2736,14 @@
         {
           "date": "2026-01",
           "price": 2102.8
+        },
+        {
+          "date": "2026-02",
+          "price": 2365.6
+        },
+        {
+          "date": "2026-03",
+          "price": 1950.0
         },
         {
           "date": "2026-04",
@@ -2742,6 +2774,10 @@
           "price": 1438.0
         },
         {
+          "date": "2026-11",
+          "price": 1300.1
+        },
+        {
           "date": "2026-12",
           "price": 1450.9
         }
@@ -2757,7 +2793,7 @@
       "priceUsd": 2547.75,
       "change1d": 0.72,
       "change1w": 1.65,
-      "change1m": -23.04,
+      "change1m": -9.87,
       "change3m": 5.2,
       "changeYtd": -16.04,
       "change1y": -16.04,
@@ -2772,6 +2808,14 @@
         {
           "date": "2026-01",
           "price": 3034.5
+        },
+        {
+          "date": "2026-02",
+          "price": 3044.25
+        },
+        {
+          "date": "2026-03",
+          "price": 3405.5
         },
         {
           "date": "2026-04",
@@ -2800,6 +2844,10 @@
         {
           "date": "2026-10",
           "price": 3310.5
+        },
+        {
+          "date": "2026-11",
+          "price": 2826.75
         },
         {
           "date": "2026-12",
