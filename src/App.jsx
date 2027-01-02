@@ -71,6 +71,7 @@ const HASH_TO_TAB = {
   'noticias-global': { tab: 'noticias', noticias: 'global', assetTab: 'stocks' },
   global: { tab: 'noticias', noticias: 'global', assetTab: 'stocks' },
   empleo: { tab: 'jobs', noticias: 'argentina', assetTab: 'stocks' },
+  oportunidades: { tab: 'jobs', noticias: 'argentina', assetTab: 'stocks' },
   jobs: { tab: 'jobs', noticias: 'argentina', assetTab: 'stocks' },
 };
 
@@ -78,17 +79,17 @@ const TAB_TO_PATH = {
   home: '/',
   markets: '/mercados',
   stocks: '/acciones',
-  calculators: '/calculadoras',
+  calculators: '/simuladores',
   'vaca-muerta': '/vaca-muerta',
   noticias: '/noticias',
-  jobs: '/empleo',
+  jobs: '/oportunidades',
 };
 
 const ROUTE_SEO = {
   home: {
     path: '/',
     title: 'BarrilAR · Terminal de Petróleo, Energía y Vaca Muerta',
-    description: 'Inteligencia de mercado energético y minero en Argentina y el mundo: cotizaciones, bonos y ONs, Vaca Muerta, noticias y empleo.',
+    description: 'Inteligencia de mercado energético y minero en Argentina y el mundo: cotizaciones, bonos y ONs, Vaca Muerta, noticias y oportunidades.',
   },
   markets: {
     path: '/mercados',
@@ -101,7 +102,7 @@ const ROUTE_SEO = {
     description: 'Comparador financiero, múltiplos y obligaciones negociables de YPF, Vista, Pampa Energía, Petrobras, litio y minería global.',
   },
   calculators: {
-    path: '/calculadoras',
+    path: '/simuladores',
     title: 'Simuladores y Calculadoras Energéticas · BarrilAR',
     description: 'Calculadoras de barril a surtidor, crack spread, valor de extracción, simulador económico de pozo y conversor energético.',
   },
@@ -116,7 +117,7 @@ const ROUTE_SEO = {
     description: 'Actualidad energética y minera de Argentina y el mundo: Vaca Muerta, OPEP, transición energética, litio y macroeconomía.',
   },
   jobs: {
-    path: '/empleo',
+    path: '/oportunidades',
     title: 'Oportunidades, Empleo y Formación en Energía y Minería · BarrilAR',
     description: 'Vacantes laborales, licitaciones, portales oficiales y programas de formación en petróleo, gas, Vaca Muerta, litio y minería.',
   },
