@@ -74,51 +74,81 @@ const HASH_TO_TAB = {
   jobs: { tab: 'jobs', noticias: 'argentina', assetTab: 'stocks' },
 };
 
-const TAB_TO_HASH = {
-  home: 'inicio',
-  markets: 'mercados',
-  stocks: 'acciones',
-  calculators: 'calculadoras',
-  'vaca-muerta': 'vaca-muerta',
-  noticias: 'noticias',
-  jobs: 'empleo',
+const TAB_TO_PATH = {
+  home: '/',
+  markets: '/mercados',
+  stocks: '/acciones',
+  calculators: '/calculadoras',
+  'vaca-muerta': '/vaca-muerta',
+  noticias: '/noticias',
+  jobs: '/empleo',
 };
 
-function readRouteFromHash() {
+const ROUTE_SEO = {
+  home: {
+    path: '/',
+    title: 'BarrilAR · Terminal de Petróleo, Energía y Vaca Muerta',
+    description: 'Inteligencia de mercado energético y minero en Argentina y el mundo: cotizaciones, bonos y ONs, Vaca Muerta, noticias y empleo.',
+  },
+  markets: {
+    path: '/mercados',
+    title: 'Mercados Energéticos & Minería · BarrilAR',
+    description: 'Cotizaciones en tiempo real de Brent, WTI, Henry Hub, litio, cobre, oro y rankings mundiales de producción y reservas.',
+  },
+  stocks: {
+    path: '/acciones',
+    title: 'Acciones, Bonos y ONs de Energía y Minería · BarrilAR',
+    description: 'Comparador financiero, múltiplos y obligaciones negociables de YPF, Vista, Pampa Energía, Petrobras, litio y minería global.',
+  },
+  calculators: {
+    path: '/calculadoras',
+    title: 'Simuladores y Calculadoras Energéticas · BarrilAR',
+    description: 'Calculadoras de barril a surtidor, crack spread, valor de extracción, simulador económico de pozo y conversor energético.',
+  },
+  'vaca-muerta': {
+    path: '/vaca-muerta',
+    title: 'Vaca Muerta & Panorama Energético Nacional · BarrilAR',
+    description: 'Producción mensual shale vs convencional, mapa geológico de la Cuenca Neuquina, ranking de operadoras e infraestructura.',
+  },
+  noticias: {
+    path: '/noticias',
+    title: 'Noticias de Energía, Petróleo, Gas y Minería · BarrilAR',
+    description: 'Actualidad energética y minera de Argentina y el mundo: Vaca Muerta, OPEP, transición energética, litio y macroeconomía.',
+  },
+  jobs: {
+    path: '/empleo',
+    title: 'Oportunidades, Empleo y Formación en Energía y Minería · BarrilAR',
+    description: 'Vacantes laborales, licitaciones, portales oficiales y programas de formación en petróleo, gas, Vaca Muerta, litio y minería.',
+  },
+};
+
+function readRouteFromLocation() {
   try {
-    const raw = (window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
-    return HASH_TO_TAB[raw] || { tab: 'home', noticias: 'argentina', assetTab: 'stocks' };
+    const pathname = (window.location.pathname || '/').replace(/\/+$/, '').replace(/^\/+/, '').toLowerCase();
+    if (pathname && HASH_TO_TAB[pathname]) {
+      return HASH_TO_TAB[pathname];
+    }
+    const rawHashVal = (window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
+    if (rawHashVal && HASH_TO_TAB[rawHashVal]) {
+      return HASH_TO_TAB[rawHashVal];
+    }
+    return { tab: 'home', noticias: 'argentina', assetTab: 'stocks' };
   } catch {
     return { tab: 'home', noticias: 'argentina', assetTab: 'stocks' };
   }
 }
 
-function rawHash() {
-  return (window.location.hash || '').replace(/^#\/?/, '').trim().toLowerCase();
-}
-
-function isKnownTabHash(hash) {
-  return Object.prototype.hasOwnProperty.call(HASH_TO_TAB, hash);
-}
-
-const INITIAL_ROUTE = readRouteFromHash();
+const INITIAL_ROUTE = readRouteFromLocation();
 
 if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
   window.history.scrollRestoration = INITIAL_ROUTE.tab === 'home' ? 'manual' : 'auto';
 }
 
-if (typeof window !== 'undefined') {
-  const initialHash = rawHash();
-  if (initialHash && !isKnownTabHash(initialHash)) {
-    window.history.replaceState(null, '', '#inicio');
-  }
-}
-
 export default function App() {
   const { lang, setLang, t } = useLanguage();
-  const [activeTab, setActiveTab] = useState(() => readRouteFromHash().tab);
-  const [noticiasSection, setNoticiasSection] = useState(() => readRouteFromHash().noticias);
-  const [stocksAssetTab, setStocksAssetTab] = useState(() => readRouteFromHash().assetTab || 'stocks');
+  const [activeTab, setActiveTab] = useState(() => INITIAL_ROUTE.tab);
+  const [noticiasSection, setNoticiasSection] = useState(() => INITIAL_ROUTE.noticias);
+  const [stocksAssetTab, setStocksAssetTab] = useState(() => INITIAL_ROUTE.assetTab || 'stocks');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [currency, setCurrency] = useState('USD');
   const [selectedTicker, setSelectedTicker] = useState('YPF');
@@ -200,22 +230,23 @@ export default function App() {
 
   // Keep active tab synchronized with browser Back/Forward & manual hash changes
   useEffect(() => {
-    const onHashChange = () => {
-      const hash = rawHash();
-      const route = readRouteFromHash();
-      if (hash && !isKnownTabHash(hash)) {
-        window.history.replaceState(null, '', '#inicio');
-        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-      }
+    const seo = ROUTE_SEO[activeTab] || ROUTE_SEO.home;
+    document.title = seo.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', seo.description);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', `https://www.barrilar.com.ar${seo.path}`);
+  }, [activeTab]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const route = readRouteFromLocation();
       setActiveTab(route.tab);
       setNoticiasSection(route.noticias);
       setStocksAssetTab(route.assetTab || 'stocks');
-      if (route.tab === 'home' && isKnownTabHash(hash)) {
-        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-      }
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const rates = {
@@ -237,27 +268,27 @@ export default function App() {
     let nextTab = tab;
     let nextNoticias = noticiasSection;
     let nextAssetTab = stocksAssetTab;
-    let nextHash = TAB_TO_HASH[tab] || 'inicio';
+    let nextPath = TAB_TO_PATH[tab] || '/';
 
     if (tab === 'bonos' || tab === 'ons') {
       nextTab = 'stocks';
       nextAssetTab = 'bonds';
-      nextHash = 'bonos';
+      nextPath = '/acciones';
     } else if (tab === 'stocks' || tab === 'acciones') {
       nextTab = 'stocks';
       nextAssetTab = 'stocks';
-      nextHash = 'acciones';
+      nextPath = '/acciones';
     } else if (tab === 'vaca-muerta' || tab === 'argentina') {
       nextTab = 'vaca-muerta';
-      nextHash = 'vaca-muerta';
+      nextPath = '/vaca-muerta';
     } else if (tab === 'global') {
       nextTab = 'noticias';
       nextNoticias = 'global';
-      nextHash = 'noticias-global';
+      nextPath = '/noticias';
     } else if (tab === 'noticias') {
       nextTab = 'noticias';
       nextNoticias = 'argentina';
-      nextHash = 'noticias';
+      nextPath = '/noticias';
     }
 
     setActiveTab(nextTab);
@@ -266,8 +297,8 @@ export default function App() {
     setMobileMenuOpen(false);
 
     try {
-      if (window.location.hash !== `#${nextHash}`) {
-        window.history.pushState(null, '', `#${nextHash}`);
+      if (window.location.pathname !== nextPath) {
+        window.history.pushState(null, '', nextPath);
       }
     } catch {
       // ignore
